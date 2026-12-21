@@ -1,3 +1,13 @@
+# 7.2.0 — Mapa com chão de verdade
+**Ilhas de quadradinhos.** Cada área virou uma ilha desenhada em células de 8 unidades: costa recortada, praia, relevo no miolo (com dithering), sombra deslocada e águas rasas em volta, sobre um mar de cor própria (claro e escuro). Saiu a mancha translúcida.
+**Enfeites em pixel art** (3 por área: lago e juncos, pedras e cristal, árvores e flor, casinha e bandeira, frasco e bolhas, moedas, livros e capelo) e ondas e barquinho no mar, sempre longe dos campos, dos rótulos e das vagas.
+**Névoa no chão.** Quando o jogo está ligado, a terra de um campo ainda não explorado fica esmaecida e "ganha cor" conforme você estuda ou abre o campo.
+**Rota em linha de metrô de verdade:** trechos só na horizontal, vertical e a 45 graus.
+**Detalhe por zoom.** Longe, só as ilhas, os números e os rótulos das áreas; perto, tudo e os enfeites nítidos. O mini-mapa mostra o mar e as ilhas.
+**Celular:** o zoom inicial agora centraliza a ilha do destino (antes mostrava muito mar vazio) e o rótulo da ilha desvia do Brotinho.
+**Desempenho:** a forma das ilhas é calculada uma vez (arrays tipados, ~9 ms) e guardada; é aquecida logo depois da abertura. Troca para o Mapa no teste de iPhone: 166 a 204 ms.
+**Testes:** `tests/terreno.test.mjs` (9).
+
 # 7.1.0 — Radar vivo
 **Comando semanal `npm run radar`.** Confere os links das vagas abertas e dos portais da Varredura da semana (um pedido por vez em cada site, respeitando robots.txt; LinkedIn, Gupy, Indeed e links de busca nunca são consultados), avisa de página quebrada (só após duas falhas seguidas, ou 404/410) e de página que mudou (ignora as que mudam toda semana), busca pistas nos diários oficiais e grava `src/data/radar-relatorio.js` e `tools/radar-estado.json`.
 **Workflow "Radar semanal".** Segunda 06h17 de Brasília, ou na hora em Actions → Run workflow: roda o comando, confere que o app continua íntegro, grava o relatório e manda republicar.

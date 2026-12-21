@@ -1,5 +1,5 @@
 // sprites-mapa.js — ícones em pixel art (8×8) das áreas do mapa e das trilhas, e o jeito de pôr um sprite dentro do SVG do mapa.
-import { desenha } from './sprites.js';
+import { desenha, retangulos } from './sprites.js';
 
 const ICONES_AREA = {
   agua: ['...aa...', '...aa...', '..aaaa..', '.aaaaaa.', '.aaaaaa.', '.aa.aaa.', '..aaaa..', '...aa...'],
@@ -15,4 +15,27 @@ export function spArea(id, escala) { return desenha(ICONES_AREA[id] || ICONES_AR
 
 // Coloca um sprite (string <svg ...>) numa posição dentro de outro SVG.
 export function pxEm(svgStr, x, y) { return svgStr.replace('<svg ', '<svg x="' + Math.round(x) + '" y="' + Math.round(y) + '" '); }
+
+// Enfeites do chão do mapa (três variações por área; "mar" são as ondas e o barquinho). Mesma paleta fechada dos outros sprites.
+export const DECOR_MAPA = {
+  agua: [['.aaaa.', 'aaaaaa', '.aaaa.'], ['..aa..', '.aaaa.', 'aaaaaa', '.aaaa.'], ['.g..g.', '.g.gg.', '.gggg.', '..bb..']],
+  geotec: [['..xx..', '.xxxx.', 'xxxxxx'], ['..a..', '.aaa.', 'aaaaa', '.xxx.'], ['..x...', '.xxx..', 'xxxxx.', 'xxxxxx']],
+  floresta: [['..gg..', '.gGGg.', 'gGGGGg', '.gGGg.', '..bb..', '..bb..'], ['.gGg..', 'gGGGg.', '.bbb..'], ['..p..', '.pYp.', '..g..', '..g..']],
+  publico: [['..bb..', '.bBBb.', 'bBBBBb', 'BBkkBB', 'BBkkBB'], ['..x..', '.xxx.', '.xxx.', '.xxx.', 'xxxxx'], ['.kk..', '.kYY.', '.k...', '.k...', '.k...']],
+  lab: [['..k...', '..k...', '.xYx..', 'xYYYx.', '.xxx..'], ['.a.a..', 'a..a.a', '.a....'], ['.xxx.', 'xYYYx', 'xYYYx', '.xxx.']],
+  financas: [['.yyy.', 'yYYYy', 'yYyYy', 'yYYYy', '.yyy.'], ['yyyyy', 'YYYYY', 'yyyyy', 'YYYYY'], ['yyyyyy', 'yYYYYy', 'yYgGYy', 'yYYYYy', 'yyyyyy']],
+  academia: [['BBBBB', 'BkBkB', 'BBBBB', 'bbbbb'], ['.xxxx.', 'xkkkkx', 'xxxxxx', 'xkkkkx', '.xxxx.'], ['..kk..', '.kkkk.', 'kkkkkk', '.kkkk.', '...Y..', '...Y..']],
+  mar: [['a..a..', '.aa.aa'], ['.a..a.', 'a.aa.a'], ['..k...', '.kb...', 'bbbbb.', '.bbb..']]
+};
+
+// <symbol> de cada enfeite, para desenhar dezenas deles com <use> sem repetir os quadradinhos.
+export function simbolosMapa() {
+  let s = '';
+  Object.keys(DECOR_MAPA).forEach(k => DECOR_MAPA[k].forEach((linhas, i) => {
+    const larg = linhas.reduce((m, l) => Math.max(m, l.length), 0);
+    s += '<symbol id="dc-' + k + '-' + i + '" viewBox="0 0 ' + larg + ' ' + linhas.length + '" shape-rendering="crispEdges">' + retangulos(linhas) + '</symbol>';
+  }));
+  return s;
+}
+export const tamanhoDecor = (k, i) => { const l = DECOR_MAPA[k][i]; return { w: l.reduce((m, x) => Math.max(m, x.length), 0), h: l.length }; };
 /* EOF:sprites-mapa */

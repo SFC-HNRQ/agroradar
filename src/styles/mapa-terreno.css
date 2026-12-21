@@ -1,0 +1,13 @@
+/* mapa-terreno.css — o chão do Mapa: mar, águas rasas, ilhas de quadradinhos, praia, sombra e névoa. Cores por tema. */
+:root{--mar:#E6EEEE;--raso1:#D6E5E8;--raso2:#DDEBED;--areia:#EADFC6;--terra:#F6F3EA;--sombra:#1F1E1D}
+:root[data-dark="1"]{--mar:#1D272A;--raso1:#26373B;--raso2:#22312F;--areia:#4C4435;--terra:#2A2926;--sombra:#000}
+svg.mapa .mar,svg.mini .mar{fill:var(--mar)}.mar-raso1{fill:var(--raso1)}.mar-raso2{fill:var(--raso2)}
+.terra-sombra{fill:var(--sombra);opacity:.09}.terra-base{fill:var(--terra)}
+.t-terra{fill-opacity:.24}.t-alto{fill-opacity:.2}.t-praia{fill:var(--areia)}
+.terra{transition:opacity 300ms}.terra-nv{opacity:.5}
+.dc{opacity:.9;pointer-events:none}.dc-mar{opacity:.5}.dc-nv{opacity:.3}
+@media (prefers-reduced-motion:reduce){.terra{transition:none}}
+/* Longe: só as ilhas e os números; perto: tudo, com enfeites nítidos. */
+svg.mapa[data-z=lo] .no .rot,svg.mapa[data-z=lo] .no .rot-bg,svg.mapa[data-z=lo] rect.top,svg.mapa[data-z=lo] .dc{display:none}
+svg.mapa[data-z=lo] .ilha-rot text{font-size:18px}
+svg.mapa[data-z=hi] .dc{opacity:1}

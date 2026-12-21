@@ -1,19 +1,24 @@
 // sprites.js — todo o pixel art do app (lista fechada): Brotinho, ícones do menu, estágios de domínio e barra de blocos.
 const PAL = { g: '#2F7D4F', G: '#7ED39A', b: '#6B4423', B: '#D79A62', k: '#2B1D12', p: '#F2A7A0', x: '#A29E94', Y: '#F0C040', y: '#B8861B', a: '#5B9BD5', c: 'currentColor' };
 
-export function desenha(linhas, escala, rotulo) {
-  const larg = linhas[0].length, alt = linhas.length;
+export function retangulos(linhas) { // o desenho em faixas horizontais de mesma cor (poucos elementos SVG)
+  const larg = linhas.reduce((m, l) => Math.max(m, l.length), 0);
   let rects = '';
   linhas.forEach((ln, y) => {
     let x = 0;
     while (x < larg) {
       const ch = ln[x];
-      if (ch === '.') { x++; continue; }
+      if (ch === undefined || ch === '.') { x++; continue; }
       let f = x; while (f < larg && ln[f] === ch) f++;
       rects += '<rect x="' + x + '" y="' + y + '" width="' + (f - x) + '" height="1" fill="' + PAL[ch] + '"/>';
       x = f;
     }
   });
+  return rects;
+}
+
+export function desenha(linhas, escala, rotulo) {
+  const larg = linhas[0].length, alt = linhas.length, rects = retangulos(linhas);
   return '<svg class="px" xmlns="http://www.w3.org/2000/svg" width="' + larg * escala + '" height="' + alt * escala + '" viewBox="0 0 ' + larg + ' ' + alt + '" shape-rendering="crispEdges" role="img" aria-label="' + rotulo + '">' + rects + '</svg>';
 }
 

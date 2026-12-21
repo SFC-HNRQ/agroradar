@@ -6,7 +6,8 @@ import { bandeiras, nevoa, jogoLigado, acessorioEscolhido } from '../core/jogo.j
 import { dominioDoNo } from '../core/mastery.js';
 import { COR_ESTAGIO, NOMES_ESTAGIOS, spBrotinho } from '../ui/sprites.js';
 import { spArea, pxEm } from '../ui/sprites-mapa.js';
-import { nuvem, raioDoNo } from '../core/layout.js';
+import { raioDoNo } from '../core/layout.js';
+import { terrenoDoMapa, camadaTerreno } from './mapa-terreno.js';
 import { vizinhos } from '../core/graph.js';
 
 export const COR_STATUS = { 'No Radar': '#9a8f7e', 'Preparando': '#c9822b', 'Inscrito': '#4a6fa5', 'Entrevista/Prova': '#7a5aa0', 'Aprovado': '#3f7d5c', 'Encerrada': '#a29e94', 'Descartada': '#a29e94' };
@@ -29,6 +30,17 @@ function curva(a, b, k) { // ligação levemente curva (fica menos "teia" que re
   return 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'Q' + (mx - dy * k).toFixed(1) + ' ' + (my + dx * k).toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
 }
 
+// Linha de metrô: só trechos retos nos eixos e a 45 graus, como nos mapas de metrô.
+export function caminhoMetro(pts) {
+  let p = 'M' + pts[0].x + ' ' + pts[0].y;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], dx = b.x - a.x, dy = b.y - a.y, adx = Math.abs(dx), ady = Math.abs(dy), dg = Math.min(adx, ady);
+    const m = adx >= ady ? { x: a.x + Math.sign(dx) * (adx - dg), y: a.y } : { x: a.x, y: a.y + Math.sign(dy) * (ady - dg) };
+    p += 'L' + m.x.toFixed(1) + ' ' + m.y.toFixed(1) + 'L' + b.x + ' ' + b.y;
+  }
+  return p;
+}
+
 function lente(modo, n, d, ui) {
   const o = { apagado: false, badge: '', tom: '' };
   if (modo === 'lacunas') { const i = d.lac.findIndex(x => x.id === n.id); if (i < 0) o.apagado = true; else if (i < 6) { o.badge = String(i + 1); o.tom = 'var(--ac)'; } }
@@ -42,16 +54,15 @@ export function desenhaMapa(ctx, ui, d) {
   const corCl = {}; map.clusters.forEach(c => { corCl[c.id] = c.color; });
   const lig = jogoLigado(state), flags = lig ? bandeiras(ctx) : new Set(), nev = lig && modo === 'explorar' ? nevoa(ctx) : new Set();
   const viz = new Set(sel ? vizinhos(map, sel).concat(sel) : []);
-  let svg = '<defs><pattern id="mp-pontos" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" class="mp-ponto"/></pattern></defs>'
-    + '<rect x="' + -vb.w + '" y="' + -vb.h + '" width="' + vb.w * 3 + '" height="' + vb.h * 3 + '" fill="url(#mp-pontos)"/>';
+  const terreno = terrenoDoMapa(ctx, ui, pos);
+  let svg = camadaTerreno(ctx, terreno, corCl, nev);
 
-  // Ilhas (uma por área) com rótulo em "pílula" e ícone em pixel art.
+  // Rótulo de cada ilha em "pílula", com o ícone em pixel art, logo acima da costa.
   map.clusters.forEach(c => {
-    const pts = []; map.nodes.filter(n => n.cluster === c.id).forEach(n => { pts.push(pos[n.id]); Object.keys(d.sats).forEach(k => { if (d.dono[k] === n.id) pts.push(d.sats[k]); }); });
-    const nu = nuvem(pts, 30); if (!nu.d) return;
+    const ilha = terreno.T.ilhas[c.id]; if (!ilha || !isFinite(ilha.topo)) return;
     const nVagas = Object.keys(d.sats).filter(k => k[0] === 'o' && map.nodes.some(n => n.cluster === c.id && d.dono[k] === n.id)).length;
-    svg += '<path class="ilha" d="' + nu.d + '" fill="' + alfa(c.color, 0.08) + '" stroke="' + alfa(c.color, 0.35) + '"/>';
-    const txt = c.short + (nVagas ? ' · ' + nVagas : ''), w = txt.length * 8.4 + 44, x0 = nu.cx - w / 2, y0 = nu.topo - 30;
+    const txt = c.short + (nVagas ? ' · ' + nVagas : ''), w = txt.length * 8.4 + 44, y0 = ilha.topo + 3;
+    let x0 = ilha.cx - w / 2; const vn = d.voce && ctx.nodesById[d.voce]; if (vn && vn.cluster === c.id && pos[d.voce]) x0 = Math.max(x0, pos[d.voce].x + 26); // o Brotinho não cobre o rótulo
     svg += '<g class="ilha-rot"><rect x="' + x0.toFixed(0) + '" y="' + y0.toFixed(0) + '" width="' + w.toFixed(0) + '" height="28" rx="14" fill="var(--sf)" stroke="' + alfa(c.color, 0.5) + '"/>'
       + pxEm(spArea(c.id, 2), x0 + 9, y0 + 6) + '<text x="' + (x0 + 32).toFixed(0) + '" y="' + (y0 + 19).toFixed(0) + '" fill="' + c.color + '">' + esc(txt) + '</text></g>';
   });
@@ -66,8 +77,7 @@ export function desenhaMapa(ctx, ui, d) {
 
   // Rota até o destino: linha de metrô por cima das ligações.
   if (d.rota && d.rota.caminho.length > 1) {
-    const ptsR = d.rota.caminho.map(id => pos[id]);
-    let p = 'M' + ptsR[0].x + ' ' + ptsR[0].y; for (let i = 1; i < ptsR.length; i++) p += 'L' + ptsR[i].x + ' ' + ptsR[i].y;
+    const p = caminhoMetro(d.rota.caminho.map(id => pos[id]));
     svg += '<path class="metro-f" d="' + p + '"/><path class="metro" d="' + p + '"/>';
   }
 
@@ -110,9 +120,10 @@ export function desenhaMapa(ctx, ui, d) {
 }
 
 export function miniMapa(ctx, d, vb) {
-  const w = 150, h = Math.round(150 * vb.h / vb.w), kx = w / vb.w;
+  const w = 150, h = Math.round(150 * vb.h / vb.w), kx = w / vb.w, T = d.terreno && d.terreno.T;
   let s = '<svg id="mini" class="mini" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">';
   const cor = {}; ctx.map.clusters.forEach(c => { cor[c.id] = c.color; });
+  if (T && !T.vazio) { s += '<g transform="scale(' + kx.toFixed(5) + ')"><rect x="' + T.caixa.x + '" y="' + T.caixa.y + '" width="' + T.caixa.w + '" height="' + T.caixa.h + '" class="mar"/><path class="terra-base" d="' + T.global.base + '"/></g>'; }
   ctx.map.nodes.forEach(n => { const p = d.pos[n.id]; s += '<circle cx="' + (p.x * kx).toFixed(1) + '" cy="' + (p.y * kx).toFixed(1) + '" r="2.6" fill="' + cor[n.cluster] + '"/>'; });
   return s + '<rect id="mini-vp" x="0" y="0" width="' + w + '" height="' + h + '" fill="none" stroke="var(--ac)" stroke-width="1.5"/></svg>';
 }

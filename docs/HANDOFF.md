@@ -35,3 +35,6 @@ Ver `docs/PUBLICAR.md`.
 
 ## Radar vivo (7.1.0)
 Feito: `npm run radar`, workflow semanal, painel Radar → Atualizações com animação. Falta: rodar a primeira vez de verdade (Actions → Radar semanal → Run workflow) e conferir `diarios.formatoInesperado`; depois, vínculo curso↔vaga como bloco opcional que abre (pedido do usuário), arte do mapa e Fase 6 (polimento).
+
+## Mapa (7.2.0)
+Feito: chão em ilhas de quadradinhos, enfeites, névoa no chão, metrô em 45 graus, zoom por nível. Falta: ver no iPhone real (desempenho da troca para o Mapa), e a Fase 6 (polimento geral).

@@ -12,3 +12,6 @@ Maquetes: artefato "AgroRadar 7 — maquetes para iPhone 12" (5 telas + folha de
 - **Mapa no iPhone:** tela cheia com folha inferior (campo selecionado, rota, "Estudar agora"), lentes em faixa rolável, zoom em botões de 44 pt, legenda das formas; sem mini-mapa.
 - **Radar no iPhone:** o calendário do ano vira faixa de 12 meses por programa (cabe em 350 pt); detalhe abre em folha inferior.
 - **Pixel art:** lista fechada (Brotinho, 5 ícones de aba, 5 fases, ouro, gota, murchinho, barra de blocos). Ícones de interface comuns ficam em traço fino.
+
+## Mapa 7.2.0 — chão
+Mar `--mar`, águas rasas `--raso1/--raso2` (a segunda em xadrez), praia `--areia`, terra `--terra` com a cor da área a 24% (relevo a 20% em xadrez nas bordas do miolo) e sombra `--sombra` a 9% deslocada uma célula. Enfeites 6×6 a escala 2 (nítidos a partir de zoom 1). Névoa: terra a 50%. Rótulos de campo somem abaixo de zoom 0,85.

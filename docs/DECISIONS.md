@@ -76,3 +76,12 @@
 - **Dispensar = chave curta (djb2) de tipo + id + causa** em `state.radarDispensados` (máx. 400); a causa muda, o aviso volta. Lista de textos: sincroniza por união.
 - **Limite conhecido:** o GitHub pausa agendamentos de repositório público sem atividade por 60 dias. Se o painel mostrar "atrasado" (mais de 9 dias), reative em Actions.
 - **Diários:** os nomes dos campos da API foram escritos pela documentação; a primeira rodada real mostra em "Como atualizar" se veio formato inesperado.
+
+## 7.2.0 — Mapa com chão
+- **Terreno por campo de influência, não por contorno.** Cada campo espalha uma influência (alcance 78 + 2,2 por vaga aberta, até 16); onde a soma passa de 0,5 é terra; a área de maior influência é a dona da célula, com folga de 0,08 para sobrar um canal de mar entre ilhas. O alcance depende só do total de vagas abertas (não do filtro de categoria), então a ilha não muda de forma quando você filtra.
+- **Grade de 8 unidades** em vez de curvas: dá a estética de pixel sem sprites gigantes e rende poucos elementos (um caminho por camada e por campo, faixas horizontais unidas).
+- **Enfeites com `<symbol>` + `<use>`**, uma definição por desenho. Mesma paleta fechada dos outros sprites (PAL de `sprites.js`); lista de desenhos em `DECOR_MAPA`.
+- **Névoa por campo** muda só a opacidade do grupo de terra (CSS), sem refazer o terreno.
+- **Cálculo guardado por chave** (id, posição arredondada e alcance de cada campo). Arrastar um campo recalcula (~10 a 25 ms).
+- **Metrô em oito direções:** o trecho entre dois campos anda reto no eixo maior e fecha na diagonal.
+- **Limite conhecido:** no teste de iPhone com CPU 4× o Mapa está em ~170 a 200 ms (teto 250). Se passar, o próximo corte é tirar a sombra e o relevo do miolo.

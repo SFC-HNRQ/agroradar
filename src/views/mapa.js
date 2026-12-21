@@ -5,6 +5,7 @@ import { lacunas, rota, habilidades, tempo, abertas, nosDosAlvos, dominioEfetivo
 import { kBotao } from '../ui/kit.js';
 import { desenhaMapa, miniMapa, formaCat, COR_CAT, NOME_CAT } from './mapa-svg.js';
 import { LENTES, lateral } from './mapa-modos.js';
+import { terrenoDoMapa, nivelZoomMapa } from './mapa-terreno.js';
 
 export function achadosDaBusca(ctx, q) {
   const s = new Set(); const t = (q || '').trim().toLowerCase(); if (t.length < 2) return s;
@@ -30,7 +31,7 @@ function dadosDoMapa(ctx, ui) {
     const k = 'o:' + o.id + ':' + id; (grupos[id] = grupos[id] || []).push(k); dono[k] = id; nOpp[id] = (nOpp[id] || 0) + 1;
   }));
   if (ui.mapaNivel === 'topicos') ctx.topics.forEach(t => { const k = 't:' + t.id; (grupos[t.node] = grupos[t.node] || []).push(k); dono[k] = t.node; });
-  const d = { pos: pos, sats: espalhar(nos, grupos, 6.5), dono: dono, nOpp: nOpp, alvos: nosDosAlvos(ctx), achados: achadosDaBusca(ctx, ui.mapaBusca), lac: [], hab: [], tempo: {}, rota: null };
+  const d = { terreno: terrenoDoMapa(ctx, ui, pos), pos: pos, sats: espalhar(nos, grupos, 6.5), dono: dono, nOpp: nOpp, alvos: nosDosAlvos(ctx), achados: achadosDaBusca(ctx, ui.mapaBusca), lac: [], hab: [], tempo: {}, rota: null };
   if (ui.mapaModo === 'lacunas' || ui.mapaModo === 'habilidades') d.lac = lacunas(ctx);
   if (ui.mapaModo === 'habilidades') d.hab = habilidades(ctx);
   if (ui.mapaModo === 'tempo') d.tempo = tempo(ctx);
@@ -54,7 +55,7 @@ function vistaMapa(ctx, ui) {
     + '<span class="grow"></span><input type="search" id="mapa-busca" data-input="mapa-busca" placeholder="Buscar campo, tópico ou vaga" value="' + esc(ui.mapaBusca || '') + '">'
     + '<label class="peq mut"><input type="checkbox" data-change="mapa-topicos"' + (ui.mapaNivel === 'topicos' ? ' checked' : '') + '> tópicos</label></div>'
     + '<div class="mapa-layout"><div class="mapa-box"><div class="mapa-ctl">' + kBotao('+', 'zoom', { v: 'mais' }, 'peq') + kBotao('−', 'zoom', { v: 'menos' }, 'peq') + kBotao('Centralizar', 'zoom', { v: 'reset' }, 'peq') + kBotao('Reorganizar', 'mapa-reorg', {}, 'peq') + '</div>'
-    + '<svg class="mapa' + (ui.mapaSel ? ' com-sel' : '') + '" id="mapa-svg" viewBox="0 0 ' + vb.w + ' ' + vb.h + '" role="group" aria-label="Mapa de campos de atuação e oportunidades"><g id="mapa-g">' + desenhaMapa(ctx, ui, d) + '</g></svg>'
+    + '<svg class="mapa' + (ui.mapaSel ? ' com-sel' : '') + '" data-z="' + nivelZoomMapa((ui.pz && ui.pz.k) || 1) + '" id="mapa-svg" viewBox="0 0 ' + vb.w + ' ' + vb.h + '" role="group" aria-label="Mapa de campos de atuação e oportunidades"><g id="mapa-g">' + desenhaMapa(ctx, ui, d) + '</g></svg>'
     + '<div class="mini-box">' + miniMapa(ctx, d, vb) + '</div></div>'
     + '<aside class="mapa-lado">' + lateral(ctx, ui, d) + '</aside></div>' + legenda()
     + '<p class="mut peq mapa-ajuda" style="margin-top:6px">Passe o mouse num campo para acender as ligações. Clique para ver detalhes. Arraste para reposicionar (fica salvo).</p>';

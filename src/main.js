@@ -5,6 +5,8 @@ import { replanejar } from './core/planner.js';
 import { todayISO, addDays, monthStart } from './core/util.js';
 import { spIcone, spBrotinho } from './ui/sprites.js';
 import { criarPanZoom } from './ui/panzoom.js';
+import { posicoesDosNos } from './core/layout.js';
+import { terrenoDoMapa, nivelZoomMapa } from './views/mapa-terreno.js';
 import { viewHoje } from './views/hoje.js';
 import { viewAlvos } from './views/alvos.js';
 import { viewMapa } from './views/mapa.js';
@@ -99,8 +101,9 @@ function desenhaTela() {
   app.className = ui.painel ? 'com-painel' : '';
   morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlPaleta(c) : ''));
   rotaDesenhada = ui.rota;
-  if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], p = n && (state.nodePos[n.id] || n), vb = svg.viewBox.baseVal; if (p) ui.pz = { k: 1.4, x: Math.round(vb.width / 2 - p.x * 1.4), y: Math.round(vb.height / 2 - p.y * 1.4) }; } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
+  if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], vb = svg.viewBox.baseVal, irm = n ? c.map.nodes.filter(q => q.cluster === n.cluster).map(q => state.nodePos[q.id] || q) : [], k = 1.2; if (irm.length) { const cx = irm.reduce((a, q) => a + q.x, 0) / irm.length, cy = irm.reduce((a, q) => a + q.y, 0) / irm.length; ui.pz = { k: k, x: Math.round(vb.width / 2 - cx * k), y: Math.round(vb.height * 0.3 - cy * k) }; } } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
+  if (!ui.aquecido) { ui.aquecido = true; setTimeout(() => { try { terrenoDoMapa(c, ui, posicoesDosNos(c)); } catch (e) { /* só aquece a forma das ilhas; o mapa calcula sozinho se precisar */ } }, 150); }
   if (idFoco && document.activeElement !== ativo) { const el = document.getElementById(idFoco); if (el) { el.focus(); try { el.setSelectionRange(ini, fim); } catch (e) { /* campo sem seleção */ } } }
   if (ui.paleta && !idFoco) { const pi = document.getElementById('paleta-q'); if (pi) { pi.focus(); pi.setSelectionRange(pi.value.length, pi.value.length); } }
   if (ui.rota === 'calendario') { const gc = document.querySelector('.g-corpo'); if (gc) { gc.scrollTop = ui.calScroll != null ? ui.calScroll : Math.max(0, (c.agora.getHours() - 1 - H0) * PX); ponteiro.tique(); } }
@@ -138,6 +141,7 @@ function medeGanho() {
 function atualizaMini(est) {
   const r = document.getElementById('mini-vp'), svg = document.getElementById('mapa-svg'); if (!r || !svg) return;
   const vb = svg.viewBox.baseVal, f = 150 / vb.width, k = est.k;
+  svg.dataset.z = nivelZoomMapa(k);
   r.setAttribute('x', (-est.x / k * f).toFixed(1)); r.setAttribute('y', (-est.y / k * f).toFixed(1)); r.setAttribute('width', (vb.width / k * f).toFixed(1)); r.setAttribute('height', (vb.height / k * f).toFixed(1));
 }
 
