@@ -55,3 +55,9 @@
 - **Tempo separado das medidas.** `estritas` reprova largura, toque e fonte; `estritasTempo` reprova o tempo de troca acima de `trocaMsMax` (250 ms, teto de regressão). A meta de 50 ms segue em `metaTrocaMs`.
 - **CSS em vários arquivos.** `build.mjs` junta `app.css` e depois os demais `src/styles/*.css` em ordem alfabética; `mobile.css` guarda a casca do iPhone.
 - **Tempo só é portão no Chromium.** O WebKit do Linux no GitHub (desenho por software) leva de 0,7 a 2,5 s para trocar de tela, sem relação com o Safari do iPhone. Lá, largura, toque e fonte reprovam; o tempo só é relatado.
+
+## 6.9.0
+- **localStorage continua sendo o armazenamento principal; o IndexedDB é o espelho.** Trocar o principal exigiria carregar de forma assíncrona antes de desenhar e abriria uma janela de perda de dados. O espelho dá a mesma proteção contra limpeza do navegador, com risco menor. Revisitar se o espaço do localStorage (cerca de 5 MB) apertar.
+- **Service worker: rede primeiro para a página.** Garante que a versão nova chega ao abrir com internet, sem aviso de atualização. O custo é no máximo 3 s de espera com rede ruim, antes de usar a cópia.
+- **Compartilhar só conta como backup se concluído.** Cancelar o menu não muda `lastBackupAt`.
+- **Selo: sem pedir notificações ainda.** O selo é chamado e falha em silêncio onde não há permissão.

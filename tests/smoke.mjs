@@ -349,7 +349,7 @@ if (shots) { await page.evaluate(() => { location.hash = '#/alvos'; }); await pa
 // 6.2-A: dados seguros
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/voce'; }); await page.waitForTimeout(150);
 ok((await page.locator('#salvo').innerText()).includes('neste navegador'), 'indicador mostra onde está salvo');
-ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps', 1); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').count(); q.onsuccess = () => res(q.result); }; r.onerror = () => res(0); }))) >= 1, 'cópia automática do dia foi criada (IndexedDB)');
+ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps'); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').count(); q.onsuccess = () => res(q.result); }; r.onerror = () => res(0); }))) >= 1, 'cópia automática do dia foi criada (IndexedDB)');
 ok((await page.evaluate(() => localStorage.getItem('agroradar_snaps_v1'))) === null, 'cópias não ocupam mais o localStorage');
 const bkp = await page.evaluate(() => { const s = JSON.parse(JSON.stringify(window.__agroradar.state)); s.studyLog = [{ date: '2026-01-01', minutes: 5, topicId: 'x' }]; return JSON.stringify({ formato: 'agroradar-backup', versao: 6, estado: s }); });
 await page.setInputFiles('input[data-change=importa]', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(bkp) }); await page.waitForTimeout(250);
@@ -362,7 +362,7 @@ await page.setInputFiles('input[data-change=importa]', { name: 'b.json', mimeTyp
 await page.click('button[data-act=restaura-confirma]'); await page.waitForTimeout(200);
 ok((await page.evaluate(() => window.__agroradar.state.studyLog.length)) === 1, 'confirmar restaura o backup');
 await page.waitForTimeout(300);
-ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps', 1); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').getAll(); q.onsuccess = () => res(q.result.some(x => x.rotulo === 'antes de restaurar')); }; r.onerror = () => res(false); }))), 'cópia do que existia antes ficou guardada');
+ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps'); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').getAll(); q.onsuccess = () => res(q.result.some(x => x.rotulo === 'antes de restaurar')); }; r.onerror = () => res(false); }))), 'cópia do que existia antes ficou guardada');
 await page.click('button[data-act=snap-ver]:last-of-type'); await page.waitForTimeout(150);
 ok((await page.locator('text=Conferir antes de restaurar').count()) === 1, 'cópia automática também passa pela conferência');
 await page.click('button[data-act=restaura-cancela]'); await page.waitForTimeout(90);
@@ -501,6 +501,18 @@ ok(cc.acertos > cc.erros, 'contexto em cache: mais acertos (' + cc.acertos + ') 
     ok((await A.evaluate(() => window.__agroradar.ui.bloqueio)) === 'outra-aba', 'Web Locks: a aba antiga é avisada na hora');
   } else console.log('ok    (sem Web Locks neste navegador: trava por batimento)');
   await cl.close();
+}
+
+// Cópia contínua: se o navegador apagar o localStorage, o app oferece restaurar a partir do IndexedDB
+{
+  const ctxE = await browser.newContext(); const pe = await ctxE.newPage(); pe.on('pageerror', e => erros.push('espelho: ' + e.message));
+  await pe.goto(url); await pe.waitForSelector('#app *');
+  await pe.evaluate(() => { const a = window.__agroradar; a.executa('alvo-modelo', {}); a.executa('compacto', {}); });
+  await pe.waitForTimeout(3300);
+  await pe.evaluate(() => localStorage.clear()); await pe.reload(); await pe.waitForTimeout(900);
+  ok(await pe.evaluate(() => !!window.__agroradar.ui.restaurar && window.__agroradar.ui.restaurar.nome.includes('cópia automática')), 'dados apagados: o app propõe restaurar a cópia contínua');
+  ok(await pe.evaluate(() => window.__agroradar.state.targets.length) === 0, 'nada é trocado antes de a pessoa confirmar');
+  await ctxE.close();
 }
 
 // Mobile

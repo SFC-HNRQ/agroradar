@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 84 módulos, 8209 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 86 módulos, 8273 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -21,7 +21,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/jogo.js | 139 | gamificação sóbria: só conta estudo de verdade (nunca abrir o app). Tudo é calculado do histórico; nada de ran | META_REGA_MIN, NIVEIS_H, NOMES_NIVEL, ACESSORIOS, LOJA_OURO, xpTotal, nivelXp, ouroGasto, ouroDisponivel, itensComprados, compraItem, minutosDoDia (+13) | 8 |
 | core/layout.js | 64 | posições do mapa: pontos-satélite (vagas e tópicos) ao redor dos campos e contorno das nuvens. | hashMapa, posicoesDosNos, raioDoNo, espalhar, nuvem | 2 |
 | core/mapa-calc.js | 100 | o "cérebro" do mapa: demanda do mercado, lacunas, rota com custo em horas, habilidades e tempo. | abertas, oppsAbertasDoNo, nosDosAlvos, dominioEfetivo, minutosFaltando, demandaPorNo, lacunas, rota, forcaHabilidade, habilidades, tempo | 3 |
-| core/mastery.js | 72 | domínio de cada tópico: registra estudo/questões e calcula o estágio (0 a 4) usado no mapa. | ESTAGIOS, dominio, estagio, registrarEstudo, registrarQuestoes, revisoesVencidas, minutosEstudados, dominioDoNo | 19 |
+| core/mastery.js | 72 | domínio de cada tópico: registra estudo/questões e calcula o estágio (0 a 4) usado no mapa. | ESTAGIOS, dominio, estagio, registrarEstudo, registrarQuestoes, revisoesVencidas, minutosEstudados, dominioDoNo | 20 |
 | core/metas.js | 36 | metas com quantidade e prazo: divide em etapas semanais e diz se você está no ritmo. | novaMeta, etapasDaMeta, ritmoDaMeta, somarProgresso | 6 |
 | core/planner.js | 142 | planejamento reverso: da data da prova para trás, respeitando a capacidade diária. | MARCOS, marcosDoEdital, gerarPlano, replanejar, concluiBloco, blocosDoDia, sobrecargaDoDia, agendarTopicos | 5 |
 | core/prontidao.js | 36 | "onde estou e onde chego": cobertura por disciplina, ritmo real e projeção até a prova. | ritmoReal, minutosPossiveis, prontidaoDoAlvo, textoSituacao | 1 |
@@ -74,7 +74,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/revisao.js | 44 | assistente de revisão semanal (domingo, ~10 min), em 5 passos. | viewRevisao | 1 |
 | views/simulado.js | 43 | banco de questões, importação por IA, prova cronometrada e correção. | viewBanco, viewSimulado | 1 |
 | views/trilhas.js | 68 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, viewTrilhas | 1 |
-| views/voce.js | 60 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
+| views/voce.js | 61 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
 
 ## Interface com DOM (sprites, gestos, armazenamento do navegador)
 
@@ -90,7 +90,8 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | ui/morph.js | 63 | deixa o DOM existente igual ao HTML novo mexendo só no que mudou. | morphHtml | 1 |
 | ui/paleta.js | 32 | busca rápida (Ctrl+K): vai para telas, vagas, campos e tópicos. Busca difusa própria, sem biblioteca. | pontua, itensPaleta, buscaPaleta | 1 |
 | ui/panzoom.js | 44 | arrastar e dar zoom no mapa (roda do mouse, botões e toque), sem biblioteca. | criarPanZoom | 1 |
-| ui/snaps.js | 47 | cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais). | criaSnaps | 1 |
+| ui/selo.js | 19 | número no ícone do app instalado (revisões e blocos de estudo que vencem hoje). Só onde o sistema permite; sen | pendentesDeHoje, atualizaSelo | 1 |
+| ui/snaps.js | 50 | cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais). | criaSnaps | 1 |
 | ui/sprites-jogo.js | 28 | pixel art da gamificação: planta murcha, gota de rega, guarda-chuva, bandeira, acessórios do Brotinho e selos. | spMoeda, spMurcho, spGota, spGuardaChuva, spBandeira, spSelo | 2 |
 | ui/sprites-mapa.js | 19 | ícones em pixel art (8×8) das áreas do mapa e das trilhas, e o jeito de pôr um sprite dentro do SVG do mapa. | spArea, pxEm | 4 |
 | ui/sprites.js | 72 | todo o pixel art do app (lista fechada): Brotinho, ícones do menu, estágios de domínio e barra de blocos. | desenha, spBrotinho, spIcone, spEstagio, spBarra, NOMES_ESTAGIOS, COR_ESTAGIO | 16 |
@@ -110,5 +111,5 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | acoes-quadro.js | 46 | ações do quadro estilo Trello: mover cartões, etiquetas, arquivar, filtros e regras. | moveStatus, ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO | 1 |
 | acoes-revisao.js | 11 | revisão semanal guiada. | ACOES_REVISAO | 1 |
 | acoes-sim.js | 36 | importar questões, montar e corrigir simulados. | ACOES_SIM | 1 |
-| actions.js | 143 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
-| main.js | 294 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |
+| actions.js | 149 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
+| main.js | 308 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |

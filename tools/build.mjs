@@ -44,5 +44,6 @@ const web = path.join(root, 'dist/web');
 fs.rmSync(web, { recursive: true, force: true }); fs.mkdirSync(web, { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'src/web'))) fs.copyFileSync(path.join(root, 'src/web', f), path.join(web, f));
 fs.writeFileSync(path.join(web, 'index.html'), html.replace('<!--__PWA__-->', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-title" content="AgroRadar">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">'));
+fs.writeFileSync(path.join(web, 'sw.js'), fs.readFileSync(path.join(web, 'sw.js'), 'utf8').replace(/__VERSION__/g, version));
 fs.writeFileSync(path.join(web, '.nojekyll'), '');
 console.log(`OK dist/agroradar.html — ${order.length} módulos, ${names.size} nomes, ${(html.length / 1024).toFixed(0)} KB`);

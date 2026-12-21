@@ -1,5 +1,5 @@
 // main.js — liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento.
-import { carregar, salvar, criarHistorico, capturar, restaurar } from './core/store.js';
+import { carregar, salvar, criarHistorico, capturar, restaurar, importarJSON } from './core/store.js';
 import { montarContexto } from './core/ctx.js';
 import { replanejar } from './core/planner.js';
 import { todayISO, addDays, monthStart } from './core/util.js';
@@ -27,6 +27,7 @@ import { H0, PX } from './views/calendario-grade.js';
 import { criaPonteiro } from './ui/cal-ponteiro.js';
 import { morphHtml } from './ui/morph.js';
 import { criaCacheCtx } from './ui/cache-ctx.js';
+import { atualizaSelo } from './ui/selo.js';
 
 const NOMES = { hoje: 'Hoje', alvos: 'Radar', mapa: 'Mapa', estudar: 'Estudar', calendario: 'Calendário', voce: 'Você' };
 const VIEWS = { hoje: viewHoje, alvos: viewAlvos, mapa: viewMapa, estudar: viewEstudar, calendario: viewCalendario, voce: viewVoce };
@@ -44,7 +45,7 @@ const hist = criarHistorico();
 const snaps = criaSnaps(armazenamento, () => { if (ui.rota === 'voce') render(); });
 const trava = criaTrava(armazenamento, () => { if (!ui.bloqueio) { ui.bloqueio = 'outra-aba'; render(); } });
 const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: 'semana', calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
-ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
+ui.podeCompartilhar = !!(navigator.share && navigator.canShare); ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
 let pz = null, timerToast = null, disco = null, rotaDesenhada = null;
 const cacheCtx = criaCacheCtx(state, montarContexto, todayISO);
 const ctx = () => cacheCtx.obter();
@@ -84,7 +85,7 @@ function desenhaTela() {
   if (ui.rota === 'calendario') { const gc = document.querySelector('.g-corpo'); if (gc) { gc.scrollTop = ui.calScroll != null ? ui.calScroll : Math.max(0, (c.agora.getHours() - 1 - H0) * PX); ponteiro.tique(); } }
   ui.calAnim = null;
   medeGanho();
-  atualizaSalvo();
+  atualizaSalvo(); if (!ui.bloqueio) atualizaSelo(state, c.hoje, ui);
   const fx = document.getElementById('faixa'); if (fx) { const h = htmlFaixa(ui, snaps.lista().length); if (fx.innerHTML !== h) fx.innerHTML = h; fx.className = h ? 'on' : ''; }
   document.title = NOMES[ui.rota] + ' · AgroRadar';
 }
@@ -144,8 +145,10 @@ function persiste() {
   const novos = registraSelos(state, ctx()); if (novos.length && jogoLigado(state)) ui.seloNovo = novos[0];
   const ok = salvar(armazenamento, state), mudou = ui.falhaSalvar === ok;
   ui.falhaSalvar = !ok; if (mudou) render();
-  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo();
+  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo(); agendaEspelho();
 }
+let timerEspelho = null;
+function agendaEspelho() { clearTimeout(timerEspelho); timerEspelho = setTimeout(() => { if (!ui.bloqueio) snaps.espelha(JSON.stringify(state)); }, 2500); }
 const MSG_BLOQ = { corrompido: 'Seus dados salvos estão ilegíveis. Escolha uma opção no aviso do topo antes de continuar.', futuro: 'Estes dados vêm de uma versão mais nova do app: esta versão só mostra, não salva.', 'outra-aba': 'O AgroRadar está aberto em outra aba. Esta aba é só leitura.' };
 // Em modo somente leitura (aba sem a trava, dados futuros ou corrompidos) a mudança é desfeita na hora.
 function guardaEscrita(antes, r) {
@@ -177,6 +180,9 @@ const env = {
   },
   diagnostico: () => relatorioDiagnostico(state, { rota: ui.rota, bloqueio: ui.bloqueio, soMemoria: ui.soMemoria, copias: snaps.lista().length }),
   snaps, assume: () => { trava.forca().then(() => location.reload()); },
+  // Compartilhar (iPhone): devolve null se o aparelho não abre o menu com arquivo; senão uma promessa que diz se a pessoa concluiu.
+  compartilha: (nome, texto) => { try { const f = new File([texto], nome, { type: 'application/json' }); if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] }))) return null; return navigator.share({ files: [f], title: 'Backup do AgroRadar' }).then(() => true, () => false); } catch (e) { return null; } },
+  salva: () => { persiste(); }, aviso,
   baixar: (nome, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
   aviso: msg => aviso(msg),
   importado: n => { persiste(); replan(); render(); aviso(n ? n + ' eventos importados.' : 'Nenhum evento novo encontrado nesse arquivo.'); },
@@ -283,9 +289,17 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
   trava.inicia();
   if (ui.bloqueio) render();
   setTimeout(() => { if (!ui.bloqueio && !trava.confere()) { ui.bloqueio = 'outra-aba'; render(); } }, 300);
-  snaps.inicia().then(() => { if (!ui.bloqueio) snaps.guarda(state, todayISO()); });
+  snaps.inicia().then(async () => {
+    // Abriu vazio, mas existe a cópia contínua: o navegador pode ter apagado os dados. Propõe restaurar (nada é trocado sem a pessoa confirmar).
+    if (carga.semDados && !ui.bloqueio) {
+      const esp = await snaps.lerEspelho(), r = esp && importarJSON(esp.json);
+      if (r && r.ok && !r.futuro) { await snaps.guarda(r.state, esp.t.slice(0, 10), 'cópia contínua'); propoe(r.state, 'a cópia automática de ' + esp.t.slice(8, 10) + '/' + esp.t.slice(5, 7)); aviso('Encontrei uma cópia dos seus dados. Confira e restaure em Você.'); return; }
+    }
+    if (!ui.bloqueio) snaps.guarda(state, todayISO());
+  });
   if (carga.descartados) aviso(carga.descartados + ' item(ns) com formato inválido foram descartados ao abrir os dados.');
-  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* sem suporte */ }
+  try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* sem service worker: o app segue normal */ }); } catch (e) { /* sem suporte */ }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
   window.__agroradar = { state, ui, ctx, executa, morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };

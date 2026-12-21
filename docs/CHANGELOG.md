@@ -1,3 +1,11 @@
+# 6.9.0 — Fase 4 do AgroRadar 7: web app de verdade
+**Funciona sem internet.** A versão web (`dist/web`) ganhou um service worker (`sw.js`): guarda o app, abre sem rede e, com rede, busca a versão nova (espera até 3 s, depois usa a guardada). Não existe no arquivo único aberto por duplo clique.
+**Cópia contínua dos dados.** Além das cópias diárias, o estado atual é espelhado no IndexedDB 2,5 s depois de cada mudança. Se o navegador apagar o localStorage (o iPhone faz isso com sites sem uso), o app abre vazio, acha o espelho e leva para a tela "Conferir antes de restaurar"; nada é trocado sem confirmação.
+**Armazenamento protegido.** O app pede ao navegador que não apague os dados (`storage.persist`) e mostra o resultado em Você.
+**Backup pelo Compartilhar.** Em Você, "Enviar backup (Compartilhar)" abre o menu do iPhone com o arquivo `.json` (Arquivos, iCloud Drive, AirDrop, e-mail). Só conta como backup feito se a pessoa concluir o envio.
+**Selo no ícone.** Número de revisões e blocos de estudo que vencem hoje, onde o sistema permite. No iPhone, o selo costuma exigir a permissão de notificações, que ainda não pedimos (fica para a fase das notificações).
+**Testes.** `tests/web.mjs` (parte de `npm run all`): service worker, app sem internet, Compartilhar e selo. A fumaça cobre a recuperação pelo espelho.
+
 # 6.8.0 — Fase 3 do AgroRadar 7: casca para iPhone
 **5 abas.** Hoje, Radar, Mapa, Estudar e Você. Cursos virou uma seção de Estudar (Trilhas, Cursos, Assuntos, Prática) e o Calendário abre a partir de Hoje, com a aba Hoje marcada. Os endereços `#/cursos` e `#/calendario` continuam funcionando. Atalhos: 1 a 5 as abas, 6 o Calendário.
 **Trilhas e Assuntos saíram do Mapa** e foram para Estudar. O Mapa ficou só com o mapa.

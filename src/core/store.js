@@ -66,7 +66,7 @@ export function carregar(storage) {
       if (t) { const st = normalizaEstado(JSON.parse(t)); return { state: st, migradoDe: k, problema: null, descartados: st.descartados }; }
     } catch (e) { /* tenta a próxima chave */ }
   }
-  return { state: estadoInicial(), migradoDe: null, problema: null, descartados: 0 };
+  return { state: estadoInicial(), migradoDe: null, problema: null, descartados: 0, semDados: true };
 }
 
 export function salvar(storage, state, agora) {

@@ -1,12 +1,12 @@
 // snaps.js — cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais).
 import { MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, CHAVE_SNAPS } from '../core/arquivo.js';
-const BD_SNAPS = 'agroradar-snaps', LOJA_SNAPS = 'snaps';
+const BD_SNAPS = 'agroradar-snaps', LOJA_SNAPS = 'snaps', LOJA_ESP = 'espelho';
 
 function abreSnaps() {
   return new Promise((ok, falha) => {
     if (typeof indexedDB === 'undefined') { falha(new Error('sem IndexedDB')); return; }
-    const r = indexedDB.open(BD_SNAPS, 1);
-    r.onupgradeneeded = () => r.result.createObjectStore(LOJA_SNAPS, { keyPath: 'k' });
+    const r = indexedDB.open(BD_SNAPS, 2);
+    r.onupgradeneeded = () => { const b = r.result; [LOJA_SNAPS, LOJA_ESP].forEach(n => { if (!b.objectStoreNames.contains(n)) b.createObjectStore(n, { keyPath: 'k' }); }); };
     r.onsuccess = () => ok(r.result); r.onerror = () => falha(r.error);
   });
 }
@@ -23,6 +23,9 @@ export function criaSnaps(armazem, aoMudar) {
   return {
     lista: () => cache,
     noDisco: () => noDisco,
+    // Espelho: cópia contínua do estado atual, para recuperar se o navegador apagar o localStorage (o iPhone faz isso com sites que ficam sem uso).
+    async espelha(json) { if (!bd) return false; try { const tx = bd.transaction(LOJA_ESP, 'readwrite'); tx.objectStore(LOJA_ESP).put({ k: 'atual', t: new Date().toISOString(), json: json }); await new Promise((ok, falha) => { tx.oncomplete = ok; tx.onerror = () => falha(tx.error); }); return true; } catch (e) { return false; } },
+    async lerEspelho() { if (!bd) return null; try { const x = await pedeIdb(bd.transaction(LOJA_ESP).objectStore(LOJA_ESP).get('atual')); return x && typeof x.json === 'string' ? x : null; } catch (e) { return null; } },
     async inicia() {
       try {
         bd = await abreSnaps();

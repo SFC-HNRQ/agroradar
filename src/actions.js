@@ -105,6 +105,12 @@ export const ACOES = {
   compacto: (d, e) => { e.state.compact = !e.state.compact; return { salva: true }; },
   tema: (d, e) => { e.state.theme = d.v === 'claro' ? 'claro' : d.v === 'escuro' ? 'escuro' : 'auto'; return { salva: true }; },
 
+  'backup-compartilha': (d, e) => {
+    const r = e.compartilha('agroradar-backup-' + e.ctx().hoje + '.json', exportarJSON(e.state));
+    if (!r) return { msg: 'Este aparelho não abre o Compartilhar com arquivo. Use "Baixar backup".' };
+    r.then(ok => { if (ok) { e.state.lastBackupAt = new Date().toISOString(); e.salva(); e.redesenha(); e.aviso('Backup enviado. Guarde-o em Arquivos ou no iCloud Drive.'); } });
+    return {};
+  },
   backup: (d, e) => { e.state.lastBackupAt = new Date().toISOString(); e.baixar('agroradar-backup-' + e.ctx().hoje + '.json', exportarJSON(e.state), 'application/json'); return { salva: true, msg: 'Backup baixado. Guarde em um lugar seguro.' }; },
   ics: (d, e) => { const c = e.ctx(); e.baixar('agroradar-' + c.hoje + '.ics', gerarICS(itensDaAgenda(c), TIPOS), 'text/calendar'); return { msg: 'Calendário exportado.' }; },
   reset: (d, e) => { e.ui.pedeReset = true; return {}; },

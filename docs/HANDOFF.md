@@ -3,7 +3,7 @@
 Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de arquitetura e design para iPhone".
 
 ## Onde estamos
-- Versão 6.8.0. **Fases 0, 1 e 2 concluídas; Fase 3 (casca mobile) feita, falta conferir no iPhone real**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
+- Versão 6.9.0. **Fases 0 a 4 concluídas; falta conferir a Fase 3 e a 4 no iPhone real**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
 - Decisões do usuário: Windows; GitHub sim; web app instalado também no PC; demais decisões seguem as recomendações do plano (5 abas, notificações depois, fonte pixel só nos números do jogo).
 
 ## Como começar uma sessão sem gastar tokens
@@ -24,7 +24,9 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 - 5 abas, Estudar com Trilhas/Cursos/Assuntos/Prática, folha inferior, medidas do iPhone, tokens `--okt/--wnt/--act`. Detalhes em `docs/CHANGELOG.md` e `docs/DECISIONS.md`.
 - `npm run iphone --estrito` reprova medidas das 6 telas e tempo acima de 250 ms.
 - Pendente: tempo de troca ainda acima de 50 ms em CPU 4× (≈120–230 ms na sandbox, ≈90–130 ms no GitHub). Medir no iPhone 12 de verdade antes de investir mais.
-- Próximo: Fase 4 (web app: service worker, IndexedDB como armazenamento principal, armazenamento persistente, backup pelo Compartilhar, selo no ícone).
+## Fase 4 (web app) — feita em 6.9.0
+- `src/web/sw.js` (sem internet), espelho no IndexedDB (`src/ui/snaps.js`, recuperação em `main.js`), `storage.persist`, backup pelo Compartilhar (`backup-compartilha`), selo (`src/ui/selo.js`). `tests/web.mjs` cobre.
+- Próximo: Fase 5 (sincronização: registros com data e aparelho, mesclar por arquivo via iCloud; depois Gist criptografado).
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.
