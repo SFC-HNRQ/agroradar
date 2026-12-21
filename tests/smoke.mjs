@@ -17,7 +17,7 @@ const page = await ctxb.newPage();
 page.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
 page.on('pageerror', e => { erros.push('pageerror: ' + e.message); console.log('ERRO JS', e.message); });
 await page.goto(url);
-const tecla = async k => { await page.keyboard.press(k); await page.waitForTimeout(90); };
+const tecla = async k => { const antes = await page.evaluate(() => { const c = document.getElementById('conteudo'); return c ? c.dataset.rota : ''; }); await page.keyboard.press(k); if (/^[1-6]$/.test(k)) await page.waitForFunction(a => { const c = document.getElementById('conteudo'); return !c || c.dataset.rota !== a; }, antes, { timeout: 1500 }).catch(() => {}); await page.waitForTimeout(90); };
 const txt = async sel => (await page.locator(sel).first().innerText()).replace(/\s+/g, ' ');
 
 ok(/Bo[ma] (dia|tarde|noite)/.test(await txt('h1')), 'Hoje mostra a saudação');
@@ -40,7 +40,7 @@ if (shots) await page.screenshot({ path: path.join(shots, 'hoje-claro.png') });
 
 for (const [k, nome] of [['2', 'Radar'], ['3', 'Mapa'], ['4', 'Estudar'], ['5', 'Você'], ['6', 'Calendário'], ['1', 'Bo']]) {
   await page.keyboard.press(k);
-  await page.waitForTimeout(80);
+  await page.waitForFunction(n => { const h = document.querySelector('#conteudo h1'); return !!h && h.textContent.includes(n); }, nome, { timeout: 4000 }).catch(() => {});
   ok((await txt('h1')).includes(nome), 'atalho ' + k + ' abre ' + nome);
 }
 
