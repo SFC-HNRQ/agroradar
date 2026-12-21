@@ -4,7 +4,7 @@
 const ehObjMescla = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const igualMescla = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // Pontos em que o valor é uma unidade só (misturar campos de dois aparelhos deixaria a repetição espaçada incoerente).
-const ATOMICOS_MESCLA = [/^mastery\.[^.]+$/, /^cursos\.[^.]+$/];
+const ATOMICOS_MESCLA = [/^mastery\.[^.]+$/, /^cursos\.[^.]+$/, /^cursoLinks\.[^.]+$/, /^cursoVinculos\.[^.]+$/];
 const META_MAX_MESCLA = ['lastModifiedAt', 'lastBackupAt', 'schemaVersion', 'version'];
 
 function chaveDeMescla(lista) {

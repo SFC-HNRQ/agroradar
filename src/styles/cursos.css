@@ -1,0 +1,9 @@
+/* cursos.css — blocos recolhidos dos cursos (links e vagas ligadas) e certificado. */
+.vinc { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+.vinc > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 15px; color: var(--ink); list-style: none; }
+.vinc > summary::-webkit-details-marker { display: none; }
+.vinc > summary::after { content: '+'; margin-left: auto; font-size: 18px; line-height: 1; }
+.vinc[open] > summary::after { content: '−'; }
+.vinc-c { padding: 4px 0 8px; }
+.vinc-c .lim li { margin: 6px 0; }
+.cert { margin-top: 4px; }

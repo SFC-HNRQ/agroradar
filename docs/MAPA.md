@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 97 módulos, 8965 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 98 módulos, 9134 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -13,7 +13,8 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 3 |
 | core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
 | core/ctx.js | 35 | monta o "contexto" que as telas e os motores leem: catálogo + edições do usuário, já mesclados. | oppsMescladas, montarContexto, oppsDoNo, topicosDoNo | 2 |
-| core/cursos.js | 83 | estado dos cursos (quero, fazendo, feito), tempo dedicado, nível do currículo e bloco pronto para o currículo. | ESTADOS_CURSO, ROTULO_ESTADO, NIVEIS_CV, NOMES_CV, todosCursos, pontosDoCurso, estadoDoCurso, marcaCurso, guardaLinkCertificado, registraMinutosCurso, cursosFeitos, minutosNoCurso (+8) | 4 |
+| core/cursos-vagas.js | 76 | links externos que você guarda em cada curso, e a ligação entre cursos e vagas (manual ou sugerida pelas trilh | MAX_LINKS_CURSO, MAX_VAGAS_CURSO, linksDoCurso, adicionaLinkCurso, removeLinkCurso, vinculosDoCurso, ligaCursoVaga, vagasSugeridasDoCurso, cursosDaVaga | 3 |
+| core/cursos.js | 83 | estado dos cursos (quero, fazendo, feito), tempo dedicado, nível do currículo e bloco pronto para o currículo. | ESTADOS_CURSO, ROTULO_ESTADO, NIVEIS_CV, NOMES_CV, todosCursos, pontosDoCurso, estadoDoCurso, marcaCurso, guardaLinkCertificado, registraMinutosCurso, cursosFeitos, minutosNoCurso (+8) | 5 |
 | core/diarios.js | 31 | monta a busca no Querido Diário (API pública) e converte a resposta em rascunhos de ficha. | API_DIARIOS, CIDADES_IBGE, PALAVRAS_DIARIOS, urlBusca, rascunhosDeResposta, semRepetidos, ehRascunhoValido | 2 |
 | core/eventos.js | 62 | seus compromissos (aulas, eventos) com horário e repetição semanal, e a janela de estudo. | hhmm, minDeHHMM, JANELA_PADRAO, janelaIni, validaEvento, novoEvento, ocorrencias, ocupadoDoDia, posicionar, sobrepoe | 8 |
 | core/ficha.js | 81 | a "ficha padrão" de oportunidade: valida, normaliza, acha duplicadas e cria o id. | similaridade, assinatura, slug, validaFicha, criaId, normalizaFicha, acharDuplicada, promptFicha, vencidasParaConferir | 4 |
@@ -33,27 +34,27 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/rapido.js | 54 | "criar evento digitando": entende frases como "prova 14h amanhã" ou "aula seg 8h-10h semanal". | leRapido | 1 |
 | core/regras.js | 82 | o "Butler" do AgroRadar: regras quando → se → então, cada uma pode ser ligada ou desligada em Você. | COLUNAS, LIMITES, REGRAS, MODELOS, ativa, colunaDe, registraHistorico, programaDoOpp, mudaStatus, alertasPrazo, sugestoesEncerrar, novaEtiqueta | 5 |
 | core/revisao.js | 33 | revisão semanal guiada: reúne o que olhar em cada passo e registra quando foi feita. | PASSOS, revisaoPendente, dadosDaRevisao, concluiRevisao | 3 |
-| core/sanea.js | 54 | limpa o estado vindo de fora (disco, backup, localStorage): descarta o que não tem o formato esperado. | saneiaColecao, COLECOES_SANEADAS | 1 |
+| core/sanea.js | 74 | limpa o estado vindo de fora (disco, backup, localStorage): descarta o que não tem o formato esperado. | saneiaColecao, COLECOES_SANEADAS | 1 |
 | core/score.js | 58 | aderência das vagas (0 a 100), prontidão por edital e urgência de prazos. | aderencia, urgencia, prontidaoEdital, diasAte, validaEdital | 11 |
 | core/srs.js | 51 | agendador de revisão espaçada no estilo FSRS 4.5 (implementação própria, simplificada). | SRS_W, RETENCAO_ALVO, newCard, retrievability, intervalo, review | 2 |
 | core/store.js | 101 | estado do usuário (só o que ele alterou), salvamento, migração, backup e desfazer. | CHAVE_V6, FORMATO, SCHEMA, estadoInicial, normalizaEstado, carregar, salvar, exportarJSON, importarJSON, MAX_DESFAZER, criarHistorico, capturar (+2) | 8 |
 | core/terreno.js | 117 | o "chão" do mapa: transforma os campos (pontos com raio de influência) em ilhas feitas de quadradinhos. | CELULA_TERRENO, calculaTerreno, posicionaEnfeites | 1 |
 | core/trilhas-calc.js | 56 | estações de cada trilha (tópicos em ordem de pré-requisito), progresso, próxima estação e relevância. | DOMINIO_FIRME, ordenaPorPrereq, estacoesDaTrilha, resumoDaTrilha, trilhasOrdenadas | 3 |
-| core/util.js | 45 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+8) | 57 |
+| core/util.js | 45 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+8) | 58 |
 
 ## Dados estáticos (catálogos e pesquisas)
 
 | Módulo | Linhas | Para quê | Exporta | Usado por |
 | --- | --- | --- | --- | --- |
 | data/catalog.js | 2236 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_OPPS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 17 |
-| data/cursos.js | 136 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |
+| data/cursos.js | 176 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |
 | data/editais.js | 22 | programas de editais. O edital abaixo é um MODELO DE DEMONSTRAÇÃO (dados fictícios) para testar o fluxo | EDITAIS | 2 |
 | data/extra-opps.js | 187 | oportunidades acrescentadas por tools/merge-opps.mjs (não edite à mão). | EXTRA_OPPS | 1 |
 | data/map-data.js | 602 |  | CAREER_MAP | 1 |
 | data/radar-relatorio.js | 125 | GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve. | RADAR_RELATORIO | 1 |
 | data/radar.js | 172 | pesquisa de 20/12/2026: oportunidades novas nas 3 categorias do radar, ciclos anuais e portais. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, RADAR_OPPS, RADAR_PATCH, PORTAIS_RADAR | 2 |
 | data/topics.js | 117 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
-| data/trilhas.js | 30 | trilhas de estudo: caminhos entre campos do mapa, ligados às 3 categorias do radar e às áreas de Cursos. | TRILHAS | 3 |
+| data/trilhas.js | 30 | trilhas de estudo: caminhos entre campos do mapa, ligados às 3 categorias do radar e às áreas de Cursos. | TRILHAS | 4 |
 
 ## Telas (devolvem HTML em texto)
 
@@ -65,7 +66,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/calendario-grade.js | 66 | grade de horas (dia e semana) estilo Google Agenda: eventos posicionados, arrastar, linha do "agora". | H0, camadaDe, itensVisiveis, gradeHoras | 3 |
 | views/calendario.js | 56 | agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app. | CAMADAS, viewCalendario | 1 |
 | views/categorias.js | 94 | as 3 categorias do radar: concursos, estágios em empresas e universidade. | cartaoRadar, viewCategoria | 1 |
-| views/cursos.js | 94 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
+| views/cursos.js | 110 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
 | views/estudar.js | 76 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
 | views/hoje.js | 121 | tela inicial: o que fazer agora, em ordem, e como estou indo. | viewHoje | 1 |
 | views/jogo.js | 54 | rega diária, horta de tópicos, conquistas e missões. Tudo some com o "modo sóbrio". | viewRegas, viewHorta, viewConquistas | 3 |
@@ -74,7 +75,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/mapa-terreno.js | 48 | o chão do Mapa: mar, águas rasas, ilhas em quadradinhos com praia e relevo, e enfeites em pixel art. | nivelZoomMapa, terrenoDoMapa, camadaTerreno | 3 |
 | views/mapa.js | 68 | Mapa de oportunidades: três vistas (Mapa, Trilhas, Quadro de assuntos), lentes, filtro por categoria e busca. | achadosDaBusca, campoDoVoce, viewMapa | 2 |
 | views/painel-cal.js | 33 | painéis do calendário: novo evento, evento, bloco de estudo. | painelNovo, painelEvento, painelBloco | 1 |
-| views/painel.js | 97 | painel de contexto à direita: detalhes de vaga, edital, campo do mapa ou dia. | viewPainel | 1 |
+| views/painel.js | 109 | painel de contexto à direita: detalhes de vaga, edital, campo do mapa ou dia. | viewPainel | 1 |
 | views/prontidao.js | 24 | painel de prontidão por alvo: cobertura por disciplina e projeção até a prova. | viewProntidao | 1 |
 | views/quadro.js | 52 | quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam. | viewQuadro | 1 |
 | views/radar-painel.js | 51 | Radar → Atualizações: o que mudou desde a última conferência e o que pede uma decisão sua. | radarAnimado, viewAtualizacoes | 1 |
@@ -113,7 +114,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | acoes-caixa.js | 46 | ações da Caixa de entrada (fichas novas) e do banco de oportunidades. | ACOES_CAIXA | 1 |
 | acoes-cal.js | 88 | ações do calendário: navegar, criar, arrastar, editar eventos, metas com progresso, janela de estudo, importar | ACOES_CAL, FORMS_CAL, MUDANCAS_CAL | 1 |
 | acoes-calmo.js | 15 | "Não hoje", reentrada leve e "ver mais" da tela Hoje. | ACOES_CALMO | 1 |
-| acoes-cursos.js | 25 | estado dos cursos, tempo, filtros, cursos próprios e bloco para o currículo. | ACOES_CURSOS, FORMS_CURSOS | 1 |
+| acoes-cursos.js | 30 | estado dos cursos, tempo, filtros, cursos próprios e bloco para o currículo. | ACOES_CURSOS, FORMS_CURSOS | 1 |
 | acoes-dados.js | 44 | arquivo de dados, cópias automáticas e restauração com conferência. | ACOES_DADOS, MUDANCAS_DADOS | 1 |
 | acoes-jogo.js | 11 | escolhas da gamificação. | ACOES_JOGO, MUDANCAS_JOGO | 1 |
 | acoes-mapa.js | 65 | ações do Mapa 2.0: modos, destino, rota no plano, busca e reposicionamento. | ACOES_MAPA, MUDANCAS_MAPA | 1 |
