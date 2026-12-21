@@ -1,0 +1,60 @@
+# 6.6.0 — Fase 0 do AgroRadar 7: fundação
+**Versão web instalável.** O build gera também `dist/web/` (página, manifesto e ícones do Brotinho para iPhone e PC). O Chrome a considera instalável. O arquivo único `dist/agroradar.html` continua.
+**Portões de iPhone.** `npm run iphone` mede cada tela no tamanho do iPhone 12 (largura, alvos de toque, fonte de campos, tempo de troca, erros) e aponta o elemento que estoura a largura. No modo estrito, reprova o envio.
+**Relatório de diagnóstico.** Em Você → Diagnóstico: copia um texto com versão, tela, tempos por aba, espaço usado e erros, sem dados pessoais, para colar na conversa.
+**Mapa do código.** `docs/MAPA.md`, gerado a cada `npm run all`, resume os 82 módulos para as próximas sessões.
+**GitHub pronto.** Verificação automática a cada envio (Chromium e WebKit) e publicação no GitHub Pages; falta só o repositório. Passo a passo em `docs/PUBLICAR.md`.
+
+# 6.5.0 — Radar em 3 categorias + Mapa de oportunidades 3.0
+**Radar (antigo Alvos).** Três abas: Concursos e provas, Estágios em empresas e Universidade. Concursos são agrupados por etapa (aberto, abre em breve, previsto ou pedido, sem previsão). Estágios e Universidade têm um calendário do ano mostrando quando cada programa costuma abrir, com cor de encaixe com sua formatura (dez/2027). Cada categoria tem portais de busca (só links).
+**Pesquisa de 20/12/2026.** 24 oportunidades novas e 7 correções, como CETESB (cargo de agrônomo, inscrições até 11/01/2027 segundo fonte secundária), Prefeitura de Itu (até 15/02), Corteva (até 23/12), Cepea na ESALQ (publicada em 16/12), Raízen Acelerar, ciclos de Bayer, Syngenta, SLC, Vylor, John Deere, Bunge e Suzano, PIBIC, FAPESP, intercâmbio USP, grupos de extensão da ESALQ, MAPA, MMA e CNU 3 (pedidos ou previstos). O que não foi conferido na fonte oficial está marcado como hipótese.
+**Mapa 3.0.** Ilhas por área com ícone em pixel art e contagem de vagas. Campos com anel do que você já estudou e número de oportunidades. Oportunidades com forma e cor por categoria (quadrado = concurso, círculo = estágio, triângulo = universidade) e filtro por categoria. As ligações ficam escondidas e acendem ao passar o mouse. O destino vira uma rota em linha de metrô, e o Brotinho marca "você está aqui". As lentes (Visão geral, Onde estudar, Prazos, Habilidades) ficam num seletor só.
+**Trilhas de estudo.** 8 trilhas desenhadas como metrô: estações são tópicos em ordem de pré-requisito, na cor do estágio da plantinha, com a próxima estação marcada, cursos que ajudam, vagas por categoria e "Pôr a trilha no plano".
+**Quadro de assuntos.** Uma coluna por área, cada tópico como cartão com a plantinha do estágio; filtro "só o que falta firmar"; clique leva a Estudar.
+**Correção importante.** Desde a 6.2.2 o saneamento de dados descartava o progresso dos cursos ao reabrir o app, e o XP de curso concluído não contava. Corrigido, com teste de regressão.
+
+# 6.4.0 — Ciclo 3: Hoje calmo (com a gamificação mantida)
+**Hoje com uma ação.** O cartão "Agora" traz um item com até 3 razões ("o prazo é em 1 dia", "seu domínio está em 40%", "cai no edital X, prova em 84 dias"), um primeiro passo de 2 minutos e o botão "Não hoje" com motivo de um toque (cansado, sem tempo, não faz sentido agora). Embaixo, no máximo 2 itens em "Depois" e um aviso. O resto (outros avisos, 14 dias, prontidão, semana, metas) fica em "Ver mais". Cabe em 1366×768 sem rolagem.
+**Plano que esquece.** Bloco passado não feito some no replanejamento, e não existe mais "atrasado", "ficou para trás", "N itens na fila", "+18" nem "Revisões (12)". Revisões vencidas: no máximo 3 por dia, as de maior peso no edital primeiro.
+**Reentrada.** Parado há 3 dias ou mais, Hoje dá boas-vindas e oferece "Começar leve": 3 dias com um bloco curto por dia.
+**Selos que não somem.** Selo ganho fica guardado com a data. Selo novo aparece na animação de XP.
+**Prontidão em contagem.** "8 de 15 tópicos com domínio de 70% ou mais" no lugar de porcentagem.
+Ficou para depois: triagem em 3 faixas no lugar da aderência 0-100, e Alvos com 2 sub-abas.
+
+# 6.3.0 — Ciclo 2 da auditoria + XP e ouro
+**Correções.** Vagas próprias agora respondem a status, checklist e notas (antes ficavam congeladas). Errar nunca aumenta o domínio: erro em tópico novo só registra o erro, e "Errei" limita o domínio a 0,3. O planejador respeita a capacidade do dia contando os blocos fixados e mantidos (antes passava de 90 para 136-152 min). Concluir bloco tem um caminho só e registra o estudo uma vez. "Adicionar rota ao plano" não duplica mais blocos nem metas, e a meta da rota avança pelos tópicos concluídos.
+**Desfazer.** Pilha de até 20 passos (para qualquer ação que salva) e atalho Ctrl+Z. Esc num campo de notas salva antes de fechar o painel.
+**Outros.** Prompt de ficha alinhado ao validador (link oficial ou rascunho). Proteções contra vaga/trilha inexistente. Copiar avisa se o clipboard falhar. Prontidão mostra faixa de 10 pontos e diz que é estimativa. A verificação do projeto agora acusa ação repetida (havia `cal-nav`, `cal-modo` e `meta` duplicadas).
+**XP e ouro (gamificação).** Nível de XP, XP total e ouro aparecem em Hoje. XP vem de minutos de estudo, questões acertadas, cursos concluídos e metas feitas; 1 ouro a cada 10 XP. Ao ganhar XP sobe um "+N XP" animado (e aviso de nível novo). Loja de ouro em Você: faixa dourada e coroa para o Brotinho. Continua valendo o modo sóbrio.
+
+# 6.2.2 — Ciclo 1 da auditoria: integridade dos dados
+**Nada some em silêncio.** Se os dados salvos estiverem ilegíveis, o app não volta mais para uma versão antiga sem avisar: guarda o texto em quarentena, não salva nada novo e oferece restaurar a cópia automática mais recente, baixar o texto ou começar vazio.
+**Versões futuras.** Dados com `schemaVersion` maior que o do app abrem somente leitura. Chaves desconhecidas passam a ser preservadas ao abrir, salvar, importar e exportar (a 6.2.0 e anteriores ainda as apagam).
+**Uma aba edita por vez.** Trava com batimento no navegador; a outra aba fica somente leitura com botão "Editar por aqui".
+**Avisos fixos no topo** (não somem sozinhos): navegador sem armazenamento, falha ao salvar (cota), dados corrompidos, versão futura e somente leitura. O indicador "Salvo" passa a refletir isso.
+**Cópias automáticas no IndexedDB**, fora do limite do localStorage onde ficam os dados principais; as cópias antigas migram sozinhas.
+**Dados saneados** ao abrir/importar: itens com formato inválido são descartados e contados; datas bloqueadas são validadas e escapadas no HTML (corrige injeção por backup malicioso).
+**Apagar tudo** pede para digitar "apagar" e guarda uma cópia antes. Ao abrir, se o arquivo no disco for mais novo que o navegador, o app propõe restaurá-lo. Copiar para a área de transferência avisa se falhar.
+
+# 6.2.1
+**Aba Cursos (nova).** 44 cursos, testes e certificações (13 de inglês, mais geotecnologias, dados, gestão ambiental e EHS, água, florestal, clima, legislação e carreira), cada um com "o que agrega", nota de 0 a 10 do AgroRadar, custo, prazo sugerido e origem do dado (página conferida, portal oficial ou link de busca). Trilha de inglês em 4 passos, 14 portais, filtros, cursos próprios e botão que copia o bloco "Cursos e Certificações" para o currículo.
+**Gamificação.** Cada curso concluído soma pontos ao nível do currículo (6 níveis); o tempo dedicado entra na rega diária e nas horas do Brotinho; 3 selos novos (primeiro certificado, três cursos, inglês em dia) e uma missão semanal de curso.
+**Atalhos.** Cursos é a tela 5; Calendário passa a 6 e Você a 7.
+
+# 6.2.0
+**Vagas.** SP Águas (inscrição até 21/12, 18h) e IPA-SP (até 22/12) corrigidos; novas fichas em hipótese: CETESB 01/2026, Polícia Científica de SP (perito, próximo concurso), PC-TO Perito Oficial e Perícia Oficial MA. 5 tópicos de perícia ambiental.
+**Seus dados.** Cópias automáticas (8) no navegador, pedido de armazenamento persistente, arquivo no disco (File System Access, Chrome/Edge), indicador "Salvo", restauração com confirmação e cópia "antes de restaurar".
+**Prontidão e revisão semanal.** Aba Prontidão (ritmo real x necessário até a prova) e assistente de revisão em 5 passos.
+**Gamificação sóbria (com modo sóbrio).** Rega diária (25 min), guarda-chuva semanal, horta de tópicos com planta murcha, Brotinho por horas com 5 acessórios, 12 selos, 3 missões semanais, bandeiras e névoa no mapa, trilha pontilhada na rota. Só conta estudo real.
+**Calendário fluido.** Animação de troca de semana, rolagem preservada, esticar duração, arrastar em faixa vazia para criar, fantasma de 15 min ao mover, linha do agora ao vivo, bloco atual pulsando, barra de progresso do dia, criar digitando ("prova 14h amanhã"), atalho N.
+**Banco de questões.** Importação por JSON de IA com validação, simulado cronometrado, correção; erros voltam para a revisão espaçada.
+
+# 6.1.0
+**Oportunidades padronizadas.** Ficha única de vaga (validação em português, `hipotese` por padrão), Caixa de entrada com "conferir de novo", detecção de duplicadas, varredura semanal de portais (abertura manual), exportação de novidades, `npm run merge` (ficha conferida → catálogo) e `npm run feed` (Querido Diário → rascunhos; não testado com a rede real).
+**Calendário tipo Google Agenda.** Grade Dia/Semana/Mês/Agenda, eventos com hora e repetição semanal, arrastar para mover, blocos de estudo posicionados dentro da sua janela de estudo e desviando de eventos, metas com quantidade e ritmo, importação/exportação .ics, camadas por tipo, atalhos d/w/m/a/t.
+**Quadro estilo Trello.** Colunas por etapa, arrastar cartões, etiquetas, arquivar, filtros, atividade, limite de 5 em Preparando e 5 automações que se ligam/desligam em Você.
+**Mapa 2.0.** Nuvens de vagas e de conhecimento, cinco modos (Explorar, Lacunas, Rota, Habilidades, Tempo), rota com custo em horas e "Adicionar ao plano", busca, minimapa, campos arrastáveis e destino.
+**Acabamento.** Brotinho com 4 expressões, busca rápida Ctrl+K, densidade compacta, contraste testado.
+
+# 6.0.0
+Reescrita: 6 telas integradas (Hoje, Alvos, Mapa, Estudar, Calendário, Você), plano reverso, revisão espaçada, mapa de tópicos, .ics, backup, desfazer, tema claro/escuro, migração da v5.

@@ -1,0 +1,34 @@
+# Roda a cada envio e em cada pull request: build, verificação de dados, testes, fumaça e portões de iPhone (Chromium e WebKit).
+name: Verificar
+on:
+  push:
+  pull_request:
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run all
+      - name: Portões de iPhone (Chromium, CPU 4×)
+        run: node tests/iphone.mjs --estrito --capturas
+      - name: Portões de iPhone (WebKit, motor do Safari)
+        run: NAVEGADOR=webkit node tests/iphone.mjs --estrito
+      - name: Resumo
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat dist/iphone.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-iphone
+          path: dist/iphone/
+          retention-days: 14

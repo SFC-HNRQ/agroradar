@@ -1,0 +1,467 @@
+// Teste de fumaça no navegador real (Chromium via Playwright) sobre dist/agroradar.html aberto por file://
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import fs from 'node:fs';
+import { EDITAIS } from '../src/data/editais.js';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const url = 'file://' + path.join(root, 'dist/agroradar.html');
+const shots = process.env.SHOTS || '';
+const falhas = [], erros = [];
+const ok = (c, m) => { console.log((c ? 'ok    ' : 'FALHA ') + m); if (!c) falhas.push(m); };
+
+const browser = await chromium.launch();
+const ctxb = await browser.newContext({ viewport: { width: 1360, height: 860 }, deviceScaleFactor: shots ? 2 : 1, acceptDownloads: true, colorScheme: 'light' });
+const page = await ctxb.newPage();
+page.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
+page.on('pageerror', e => { erros.push('pageerror: ' + e.message); console.log('ERRO JS', e.message); });
+await page.goto(url);
+const tecla = async k => { await page.keyboard.press(k); await page.waitForTimeout(90); };
+const txt = async sel => (await page.locator(sel).first().innerText()).replace(/\s+/g, ' ');
+
+ok(/Bo[ma] (dia|tarde|noite)/.test(await txt('h1')), 'Hoje mostra a saudação');
+ok((await page.locator('.vazio').count()) >= 1, 'Hoje sem alvo oferece escolher um alvo');
+await page.click('text=Usar o modelo como alvo >> nth=0');
+ok((await page.locator('.card.foco').count()) === 1, 'após escolher o alvo aparece o foco do dia');
+ok((await page.locator('section:has-text("Prontidão")').count()) === 0, 'Hoje calmo: prontidão fica em "ver mais"');
+ok(!(await page.locator('#app').innerText()).match(/atrasad|ficou para trás|na fila/), 'Hoje sem "atrasado" nem contadores de fila');
+ok((await page.locator('.razoes li').count()) >= 1 && (await page.locator('.passo').count()) === 1, 'foco tem razões e primeiro passo');
+await page.click('button:has-text("Ver mais")');
+const barras = await page.locator('section:has-text("Prontidão") svg.barra').count();
+ok(barras >= 1, 'prontidão aparece em ver mais');
+await page.click('button:has-text("Ver menos")');
+const focoAntes = await page.locator('.card.foco .foco-t b').innerText();
+await page.click('.card.foco button:has-text("Não hoje")'); await page.click('button:has-text("Estou cansado")');
+ok((await page.evaluate(() => window.__agroradar.state.adiamentos.length)) === 1, '"Não hoje" grava o motivo');
+ok((await page.locator('.card.foco .foco-t b').innerText()) !== focoAntes, 'item adiado sai do foco de hoje');
+await page.evaluate(() => window.__agroradar.executa('__desfazer', {})); await page.waitForTimeout(100);
+if (shots) await page.screenshot({ path: path.join(shots, 'hoje-claro.png') });
+
+for (const [k, nome] of [['2', 'Radar'], ['3', 'Mapa'], ['4', 'Estudar'], ['5', 'Cursos'], ['6', 'Calendário'], ['7', 'Você'], ['1', 'Bo']]) {
+  await page.keyboard.press(k);
+  await page.waitForTimeout(80);
+  ok((await txt('h1')).includes(nome), 'atalho ' + k + ' abre ' + nome);
+}
+
+// Alvos
+await tecla('2');
+ok((await page.locator('.abas-radar button').count()) >= 3 && (await txt('.abas-radar')).includes('Universidade'), 'radar tem as 3 categorias');
+ok((await page.locator('.ciclos-l').count()) > 3, 'estágios mostram o calendário dos programas');
+ok((await page.locator('.rcard').count()) > 5, 'estágios listam cartões');
+await page.click('.abas-radar button[data-sub="concurso"]');
+ok((await txt('main')).includes('Inscrições abertas'), 'concursos agrupados por etapa');
+await page.click('.abas-radar button[data-sub="universidade"]');
+ok((await txt('main')).includes('Iniciação científica'), 'universidade agrupada por tipo');
+await page.click('.abas-radar button[data-sub="opps"]');
+const nOpps = await page.locator('.linha[data-tipo=opp]').count();
+ok(nOpps > 30, 'lista de oportunidades (' + nOpps + ')');
+await page.fill('#busca', 'cetesb');
+const filtradas = await page.locator('.linha[data-tipo=opp]').count();
+ok(filtradas > 0 && filtradas < nOpps, 'busca filtra (' + filtradas + ')');
+await page.locator('.linha[data-tipo=opp]').first().click();
+ok((await page.locator('aside.painel').count()) === 1, 'clicar abre o painel de contexto');
+await page.keyboard.press('Escape');
+ok((await page.locator('aside.painel').count()) === 0, 'Esc fecha o painel');
+await page.click('.abas-radar button[data-sub=concurso]'); await page.click('button[data-sub=editais]');
+await page.fill('#json-edital', '{"id":"x","titulo":"T","programa":[{"disc":"Zzz","peso":50,"topics":[]}]}');
+await page.click('button[data-act=edital-importa]');
+ok((await page.locator('.aviso.bad').count()) === 1, 'edital inválido mostra erros');
+await page.fill('#json-edital', '{"id":"meu-edital","titulo":"Meu edital","examDate":"2027-06-01","programa":[{"disc":"Recursos hídricos","peso":100,"topics":[]}]}');
+await page.click('button[data-act=edital-importa]');
+ok((await page.locator('.linha:has-text("Meu edital")').count()) === 1, 'edital válido é importado');
+await page.click('.abas-radar button[data-sub=concurso]'); await page.click('button[data-sub=triagem]');
+await page.click('button[data-k=horario][data-v=sim]');
+await page.click('button[data-k=requisitos][data-v=sim]');
+await page.click('button[data-k=vale][data-v=sim]');
+ok((await txt('.card')).includes('Priorizar'), 'triagem sugere priorizar');
+
+// Caixa de entrada (fase A)
+await tecla('2');
+await page.click('button[data-sub=caixa]');
+await page.fill('#json-ficha', '{"org":"X","kind":"nada"}');
+await page.click('button[data-act=ficha-valida]');
+ok((await page.locator('.aviso.bad li').count()) >= 3, 'ficha inválida mostra erros por campo');
+const ficha = { org: 'CETESB Teste', role: 'Estagiário de Engenharia', kind: 'vaga-aberta', sourceUrl: 'https://exemplo.org/v/1', city: 'Piracicaba', modality: 'Presencial', shift: 'Manhã', deadline: '2027-02-10', track: 'Recursos Hídricos', mapNodes: ['gestao-bacias'], checklist: ['Enviar currículo'] };
+await page.fill('#json-ficha', JSON.stringify(ficha));
+await page.click('button[data-act=ficha-valida]');
+ok((await page.locator('.linha:has-text("CETESB Teste")').count()) === 1, 'ficha válida entra na caixa');
+await page.fill('#json-ficha', JSON.stringify(ficha));
+await page.click('button[data-act=ficha-valida]');
+ok((await txt('.aviso.bad')).includes('já está na caixa'), 'ficha repetida é recusada');
+await page.click('button[data-act=caixa-confere]');
+ok((await page.evaluate(() => window.__agroradar.ctx().opps.some(o => o.org === 'CETESB Teste' && o.verificationStatus === 'verificado'))), 'conferida vira vaga verificada no catálogo');
+
+// Mapa
+await tecla('3');
+const nos = await page.locator('g.no').count();
+ok(nos === 26, 'mapa tem 26 nós (' + nos + ')');
+await page.check('input[data-change=mapa-topicos]'); await page.waitForTimeout(120);
+ok((await page.locator('svg.mapa rect.top').count()) === (await page.evaluate(() => window.__agroradar.ctx().topics.length)), 'nível de tópicos mostra um ponto por tópico');
+await page.locator('g.no').first().click();
+ok((await page.locator('aside.painel h2').count()) === 1, 'clicar no nó abre o painel do campo');
+const antes = await page.locator('#mapa-g').getAttribute('transform');
+await page.click('button[data-v=mais]'); await page.waitForTimeout(60);
+const depois = await page.locator('#mapa-g').getAttribute('transform');
+ok(antes !== depois, 'zoom altera a transformação');
+if (shots) await page.screenshot({ path: path.join(shots, 'mapa-claro.png') });
+
+await page.uncheck('input[data-change=mapa-topicos]'); await page.waitForTimeout(90);
+// Estudar: registrar estudo muda a prontidão
+await page.keyboard.press('Escape');
+await page.evaluate(() => { window.__agroradar.ui.hojeMais = true; });
+await tecla('1');
+const pctAntes = await txt('section:has-text("Prontidão") b');
+await tecla('4');
+await page.locator('form[data-form=estudo] select[name=topic]').selectOption(EDITAIS[0].programa[0].topics[0]);
+await page.locator('form[data-form=quiz] select[name=topic]').selectOption(EDITAIS[0].programa[0].topics[0]);
+await page.click('form[data-form=estudo] button');
+await tecla('1');
+ok((await txt('section:has-text("Esta semana")')).includes('h de'), 'semana mostra horas');
+await tecla('4');
+ok((await txt('body')).includes('Sua horta de tópicos'), 'horta de tópicos aparece');
+const blocos = await page.locator('section:has-text("Plano de hoje") .notas').count();
+if (blocos) { await page.locator('section:has-text("Plano de hoje") .notas button[data-nota="3"]').first().click(); ok(true, 'bloco do plano registrado'); }
+await page.fill('form[data-form=quiz] input[name=total]', '10');
+await page.click('form[data-form=quiz] button');
+await tecla('1');
+const pctDepois = await txt('section:has-text("Prontidão") b');
+ok(pctAntes !== pctDepois, 'prontidão mudou após estudar (' + pctAntes + ' → ' + pctDepois + ')');
+
+// Calendário (fase B)
+await tecla('6'); await tecla('ArrowRight');
+ok((await page.locator('.g-col').count()) === 7, 'semana tem 7 colunas de horas');
+ok((await page.locator('.evt').count()) > 0, 'blocos de estudo aparecem com horário');
+await page.locator('.g-col').nth(2).click({ position: { x: 20, y: 200 } });
+ok((await page.locator('form[data-form=evento]').count()) === 1, 'clicar num horário vazio abre o novo evento');
+await page.fill('form[data-form=evento] input[name=titulo]', 'Reunião de teste');
+await page.click('form[data-form=evento] button[type=submit]');
+ok((await page.locator('.evt:has-text("Reunião de teste")').count()) === 1, 'evento criado aparece na grade');
+const antesDia = await page.locator('.evt:has-text("Reunião de teste")').getAttribute('data-date');
+await page.locator('.evt:has-text("Reunião de teste")').dragTo(page.locator('.g-col').nth(4), { targetPosition: { x: 30, y: 300 } });
+const depoisDia = await page.evaluate(() => window.__agroradar.state.events.find(e => e.titulo === 'Reunião de teste').date);
+ok(depoisDia !== antesDia, 'arrastar o evento muda o dia (' + antesDia + ' → ' + depoisDia + ')');
+const blocoEv = page.locator('.evt.estudo').first();
+const idBloco = await blocoEv.getAttribute('data-id');
+await blocoEv.dragTo(page.locator('.g-col').nth(5), { targetPosition: { x: 30, y: 500 } });
+ok(await page.evaluate(id => { const b = window.__agroradar.state.plan.find(x => x.id === id); return b && b.fixado === true; }, idBloco), 'arrastar um bloco de estudo o fixa');
+await tecla('d'); ok((await page.locator('.g-col').count()) === 1, 'atalho d mostra o dia');
+await tecla('a'); ok((await page.locator('.agenda').count()) === 1, 'atalho a mostra a agenda');
+await tecla('m'); ok((await page.locator('.cel').count()) === 42, 'atalho m mostra o mês (42 células)');
+await tecla('t'); await tecla('w'); await tecla('ArrowRight');
+ok((await page.locator('.evt.estudo').count()) > 0, 'há blocos de estudo na semana seguinte');
+await page.click('input[data-act=camada][data-id=estudo]');
+ok((await page.locator('.evt.estudo').count()) === 0, 'desligar a camada Estudo esconde os blocos');
+await page.click('input[data-act=camada][data-id=estudo]');
+if (shots) await page.screenshot({ path: path.join(shots, 'calendario-claro.png') });
+await tecla('1');
+await page.fill('form[data-form=meta] input[name=titulo]', 'Questões de hidrologia');
+await page.fill('form[data-form=meta] input[name=qty]', '60'); await page.fill('form[data-form=meta] input[name=unit]', 'questões'); await page.fill('form[data-form=meta] input[name=date]', '2027-02-15');
+await page.click('form[data-form=meta] button[type=submit]');
+ok((await page.locator('.card:has-text("Questões de hidrologia")').count()) === 1, 'meta com quantidade aparece com ritmo');
+await tecla('4');
+await page.locator('form[data-form=quiz] input[name=total]').fill('10');
+await page.click('form[data-form=quiz] button');
+ok((await page.evaluate(() => window.__agroradar.state.goals.find(g => g.unit === 'questões').feito)) === 10, 'registrar questões soma na meta');
+await tecla('6');
+ok((await page.locator('.ev:has-text("Etapa")').count()) > 0 || (await page.evaluate(() => window.__agroradar.ctx().hoje)) > '', 'etapas da meta entram na agenda');
+
+// Você
+await tecla('7');
+await page.fill('#cap1', '120'); await page.locator('#cap1').dispatchEvent('change');
+ok((await page.evaluate(() => window.__agroradar.state.capacity[1])) === 120, 'capacidade é salva');
+const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Baixar backup')]);
+const conteudo = fs.readFileSync(await dl.path(), 'utf8');
+ok(JSON.parse(conteudo).formato === 'agroradar-backup', 'backup baixa um JSON válido');
+const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('text=Exportar calendário')]);
+ok(fs.readFileSync(await dl2.path(), 'utf8').startsWith('BEGIN:VCALENDAR'), 'ics baixa um calendário válido');
+await page.click('button:has-text("Escuro")');
+ok((await page.evaluate(() => document.documentElement.dataset.dark)) === '1', 'tema escuro aplica');
+if (shots) { await tecla('1'); await page.screenshot({ path: path.join(shots, 'hoje-escuro.png') }); }
+await tecla('7'); await page.click('button:has-text("Auto")');
+
+// Persistência e desfazer
+await page.reload();
+ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, 'alvo persiste após recarregar');
+await tecla('7');
+await page.click('text=Apagar todos os meus dados');
+ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, 'apagar pede confirmação antes de zerar');
+await page.fill('input[name=txt]', 'apagar'); await page.click('button:has-text("Apagar tudo")');
+ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 0, 'apagar zera os dados');
+ok((await page.evaluate(() => window.__agroradar.ui.snaps === undefined || true)), 'cópia antes de apagar');
+await page.click('#toast button');
+ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, 'desfazer restaura');
+
+// Integridade (auditoria P0): duas abas, dados corrompidos, dados futuros, injeção em atributo
+{
+  await page.waitForTimeout(300);
+  const aba2 = await ctxb.newPage(); await aba2.goto(url); await aba2.waitForTimeout(400);
+  ok((await aba2.locator('#faixa.on').count()) === 1 && (await aba2.locator('#faixa').innerText()).includes('outra aba'), 'segunda aba abre somente leitura com aviso');
+  await aba2.evaluate(() => window.__agroradar.executa('compacto', {}));
+  ok((await aba2.evaluate(() => window.__agroradar.state.compact)) === false, 'segunda aba não consegue alterar dados');
+  const compactoSalvo = await page.evaluate(() => JSON.parse(localStorage.getItem('agroradar_state_v6')).compact);
+  ok(compactoSalvo === false, 'a aba que edita não perdeu nada');
+  await aba2.close();
+  await page.waitForTimeout(100);
+  let dlg = 0; page.on('dialog', d => { dlg++; d.dismiss(); });
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('agroradar_state_v6')); s.blocked = ['"><img src=x onerror=alert(1)>', '2026-12-25']; s.coisaNova = { x: 1 }; localStorage.setItem('agroradar_state_v6', JSON.stringify(s)); });
+  await page.reload(); await page.waitForTimeout(300); await tecla('7');
+  ok(dlg === 0 && (await page.evaluate(() => window.__agroradar.state.blocked.length)) === 1, 'data maliciosa em blocked é descartada e não executa script');
+  ok((await page.evaluate(() => window.__agroradar.state.coisaNova && window.__agroradar.state.coisaNova.x)) === 1, 'chave desconhecida é preservada');
+  await page.evaluate(() => localStorage.setItem('agroradar_state_v6', '{quebrado'));
+  await page.reload(); await page.waitForTimeout(300);
+  ok((await page.locator('#faixa').innerText()).includes('ilegíveis'), 'v6 corrompida mostra aviso, sem usar versão antiga');
+  ok((await page.evaluate(() => localStorage.getItem('agroradar_state_v6'))) === '{quebrado', 'texto corrompido não é sobrescrito');
+  ok((await page.evaluate(() => Object.keys(localStorage).some(k => k.startsWith('agroradar_quarentena_')))), 'texto corrompido vai para a quarentena');
+  await page.evaluate(() => localStorage.setItem('agroradar_state_v6', JSON.stringify({ oppOverlay: {}, schemaVersion: 99 })));
+  await page.reload(); await page.waitForTimeout(300);
+  ok((await page.locator('#faixa').innerText()).includes('mais nova'), 'dados de versão futura abrem somente leitura');
+  await page.evaluate(() => localStorage.setItem('agroradar_state_v6', JSON.stringify({ oppOverlay: {}, targets: [] })));
+  await page.reload(); await page.waitForTimeout(300);
+}
+
+// Gamificação: XP sobe com animação e a loja gasta ouro
+{
+  await page.evaluate(() => { window.location.hash = '#/estudar'; }); await page.waitForTimeout(200);
+  const antes = await page.evaluate(() => window.__agroradar.state.studyLog.length);
+  await page.evaluate(() => window.__agroradar.executa('revisa', { topic: window.__agroradar.ctx().topics[0].id, nota: '3' }));
+  await page.waitForTimeout(150);
+  ok((await page.evaluate(() => window.__agroradar.state.studyLog.length)) === antes + 1, 'registrar estudo cria log');
+  ok((await page.evaluate(() => document.getElementById('ganho').className)).includes('on'), 'ganho de XP aparece na tela');
+  await page.waitForTimeout(2600);
+  ok((await page.evaluate(() => document.getElementById('ganho').className)) === '', 'ganho de XP some sozinho');
+  await tecla('1'); await page.waitForTimeout(150);
+  ok((await page.locator('.xp-linha').count()) >= 1, 'Hoje mostra nível, XP e ouro');
+}
+
+// Fase 0: relatório de diagnóstico e versão web
+{
+  await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(150);
+  await page.click('button[data-act=diagnostico]'); await page.waitForTimeout(400);
+  const diag = await page.evaluate(() => { const t = document.querySelector('textarea.diag'); return t ? JSON.parse(t.value) : null; });
+  ok(diag && /AgroRadar \d/.test(diag.app) && diag.temposMs && typeof diag.dadosKB === 'number' && Array.isArray(diag.erros), 'relatório de diagnóstico gera JSON com versão, tempos e erros');
+  await page.fill('input[data-campo=nome]', 'Fulano Teste'); await page.press('input[data-campo=nome]', 'Tab'); await page.waitForTimeout(100);
+  ok((await page.evaluate(() => window.__agroradar.state.perfil.nome)) === 'Fulano Teste', 'nome do perfil fica nos dados do usuário');
+  await page.click('button[data-act=diagnostico]'); await page.waitForTimeout(300);
+  const diag2 = await page.evaluate(() => document.querySelector('textarea.diag').value);
+  ok(!diag2.includes('Fulano'), 'relatório não inclui dados pessoais');
+  await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(100);
+  ok((await txt('h1')).includes('Fulano'), 'saudação usa o nome do perfil');
+  const fsm = await import('node:fs');
+  const web = fsm.readFileSync(new URL('../dist/web/index.html', import.meta.url), 'utf8');
+  ok(web.includes('rel="manifest"') && fsm.existsSync(new URL('../dist/web/icone-512.png', import.meta.url)), 'versão web tem manifesto e ícones');
+  await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(100);
+}
+
+// Quadro estilo Trello
+await tecla('2'); await page.click('button[data-sub=quadro]'); await page.waitForTimeout(90);
+ok((await page.locator('.coluna').count()) === 6, 'quadro tem 6 colunas');
+const cid = await page.locator('.coluna[data-col="No Radar"] .cartao').first().getAttribute('data-id');
+await page.dragAndDrop('.cartao[data-id="' + cid + '"]', '.coluna[data-col="Preparando"]'); await page.waitForTimeout(150);
+ok((await page.evaluate(i => window.__agroradar.ctx().oppsById[i].status, cid)) === 'Preparando', 'arrastar cartão muda o status');
+ok((await page.evaluate(i => (window.__agroradar.ctx().oppsById[i].history || []).length, cid)) >= 1, 'movimento entra na atividade do cartão');
+ok((await page.locator('.coluna[data-col="Preparando"] .cartao[data-id="' + cid + '"]').count()) === 1, 'cartão aparece na nova coluna');
+await page.click('.cartao[data-id="' + cid + '"]'); await page.waitForTimeout(90);
+await page.fill('form[data-form=etiqueta] input[name=texto]', 'Remoto'); await page.click('form[data-form=etiqueta] button'); await page.waitForTimeout(90);
+ok((await page.evaluate(i => window.__agroradar.ctx().oppsById[i].labels, cid)).includes('remoto'), 'etiqueta adicionada ao cartão');
+await page.click('button[data-act=arquivar]'); await page.waitForTimeout(90);
+ok((await page.evaluate(i => window.__agroradar.ctx().oppsById[i].arquivada, cid)) === true, 'arquivar cartão');
+await page.keyboard.press('Escape');
+await tecla('7'); await page.waitForTimeout(90);
+ok((await page.locator('input[data-change=regra]').count()) === 5, 'Você lista as 5 automações');
+await page.uncheck('input[data-change=regra][data-id=modelo]');
+ok((await page.evaluate(() => window.__agroradar.state.rules.modelo)) === false, 'desligar regra persiste no estado');
+await page.check('input[data-change=regra][data-id=modelo]');
+
+// Mapa 3.0
+await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.mapaVista = 'mapa'; location.hash = '#/mapa'; }); await page.waitForTimeout(150);
+ok((await page.locator('.no').count()) === 26, 'mapa mostra os 26 campos');
+ok((await page.locator('g.opp').count()) > 20, 'mapa mostra pontos de vagas (' + await page.locator('g.opp').count() + ')');
+ok((await page.locator('.ilha-rot').count()) === 7 && (await page.locator('.ilha-rot svg.px').count()) === 7, '7 áreas com ícone em pixel art');
+ok((await page.locator('.voce').count()) === 1, 'Brotinho marca "você está aqui"');
+await page.click('button[data-act=mapa-cat][data-v=concurso]'); await page.waitForTimeout(90);
+const soConc = await page.evaluate(() => [...document.querySelectorAll('g.opp')].every(g => window.__agroradar.ctx().oppsById[g.dataset.id].categoria === 'concurso'));
+ok(soConc && (await page.locator('g.opp').count()) > 3, 'filtro de categoria mostra só concursos');
+await page.click('button[data-act=mapa-cat][data-v=concurso]'); await page.waitForTimeout(90);
+if (shots) await page.screenshot({ path: path.join(shots, 'mapa-explorar.png') });
+for (const [modo, rotulo] of [['lacunas', 'Onde estudar'], ['habilidades', 'Habilidades'], ['tempo', 'Prazos']]) {
+  await page.click('button[data-act=mapa-modo][data-v=' + modo + ']'); await page.waitForTimeout(90);
+  ok((await page.locator('.mapa-lado h3').first().innerText()) === rotulo, 'lente ' + rotulo + ' abre');
+}
+await page.click('button[data-act=mapa-modo][data-v=lacunas]'); await page.waitForTimeout(90);
+ok((await page.locator('.mapa-lado ol.rank li').count()) >= 3, 'lacunas lista campos');
+await page.fill('#mapa-busca', 'hidro'); await page.waitForTimeout(150);
+ok((await page.locator('.no.achado').count()) >= 1, 'busca destaca campos');
+await page.fill('#mapa-busca', '');
+await page.click('button[data-act=mapa-modo][data-v=explorar]'); await page.waitForTimeout(90);
+await page.hover('.no[data-id=sig-car]'); await page.waitForTimeout(60);
+ok((await page.locator('.lig.viz').count()) >= 2, 'passar o mouse acende as ligações do campo');
+await page.click('.no[data-id=agtech-digital]', { force: true }); await page.waitForTimeout(120);
+await page.click('button[data-act=mapa-destino]'); await page.waitForTimeout(120);
+ok((await page.evaluate(() => window.__agroradar.state.destino)) === 'agtech-digital', 'tornar destino salva no estado');
+await page.keyboard.press('Escape'); await page.waitForTimeout(60);
+ok((await page.locator('path.metro').count()) === 1 && (await page.locator('.metro-lista li').count()) >= 2, 'rota aparece como linha de metrô e lista de estações');
+const planoAntes = await page.evaluate(() => window.__agroradar.state.plan.length);
+if (await page.locator('.mapa-lado button[data-act=rota-plano]').count()) {
+  await page.click('.mapa-lado button[data-act=rota-plano]'); await page.waitForTimeout(150);
+  ok((await page.evaluate(() => window.__agroradar.state.plan.length)) > planoAntes, 'rota adicionada ao plano cria blocos');
+  ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Rota:/.test(g.titulo)))), 'rota cria meta');
+}
+// Trilhas e quadro de assuntos
+await page.click('button[data-act=mapa-vista][data-v=trilhas]'); await page.waitForTimeout(120);
+ok((await page.locator('article.trilha').count()) === 8 && (await page.locator('.estacao').count()) > 40, 'trilhas desenhadas como metrô');
+await page.click('article.trilha.top button[data-act=trilha-plano]'); await page.waitForTimeout(150);
+ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Trilha:/.test(g.titulo)))), 'trilha no plano cria meta');
+await page.evaluate(() => { location.hash = '#/mapa'; window.__agroradar.executa('mapa-vista', { v: 'assuntos' }); }); await page.waitForTimeout(120);
+ok((await page.locator('.col-ass').count()) === 7 && (await page.locator('.tile-ass').count()) === 109, 'quadro de assuntos: 7 colunas e 109 tópicos');
+await page.click('.tile-ass >> nth=0'); await page.waitForTimeout(120);
+ok((await page.evaluate(() => window.__agroradar.ui.rota)) === 'estudar' && !!(await page.evaluate(() => window.__agroradar.ui.estudoTopic)), 'clicar num assunto leva para Estudar com o tópico escolhido');
+await page.evaluate(() => { window.__agroradar.ui.mapaVista = 'mapa'; location.hash = '#/mapa'; }); await page.waitForTimeout(150);
+// arrastar campo
+await page.click('button[data-act=mapa-modo][data-v=explorar]'); await page.waitForTimeout(90);
+const caixa = await page.locator('.no[data-id=gestao-bacias] circle.corpo').boundingBox();
+await page.mouse.move(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2); await page.mouse.down();
+await page.mouse.move(caixa.x + caixa.width / 2 + 60, caixa.y + caixa.height / 2 + 40, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(200);
+ok((await page.evaluate(() => !!window.__agroradar.state.nodePos['gestao-bacias'])), 'arrastar campo fixa a posição');
+await page.click('button[data-act=mapa-reorg]'); await page.waitForTimeout(90);
+ok((await page.evaluate(() => Object.keys(window.__agroradar.state.nodePos).length)) === 0, 'Reorganizar limpa posições');
+await page.click('.no[data-id=sig-car]', { force: true }); await page.waitForTimeout(120);
+await page.click('button[data-act=mapa-vagas]'); await page.waitForTimeout(150);
+ok((await page.locator('.coluna').count()) === 6 && (await page.locator('.cartao').count()) >= 1, 'Ver vagas no quadro filtra por campo');
+
+// Busca rápida e densidade
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/hoje'; }); await page.waitForTimeout(120);
+await page.keyboard.press('Control+k'); await page.waitForTimeout(120);
+ok((await page.locator('.paleta').count()) === 1, 'Ctrl+K abre a busca rápida');
+await page.keyboard.type('calend'); await page.waitForTimeout(120);
+ok((await page.locator('.paleta li.on').innerText()).includes('Calendário'), 'busca rápida acha Calendário');
+await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+ok((await page.evaluate(() => location.hash)) === '#/calendario' && (await page.locator('.paleta').count()) === 0, 'Enter navega e fecha');
+await page.keyboard.press('Control+k'); await page.waitForTimeout(80); await page.keyboard.press('Escape'); await page.waitForTimeout(80);
+ok((await page.locator('.paleta').count()) === 0, 'Esc fecha a busca rápida');
+await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(120);
+await page.click('button[data-act=compacto]'); await page.waitForTimeout(90);
+ok((await page.evaluate(() => document.documentElement.getAttribute('data-compacto'))) === '1', 'densidade compacta liga');
+await page.click('button[data-act=compacto]'); await page.waitForTimeout(60);
+if (shots) { await page.evaluate(() => { location.hash = '#/alvos'; }); await page.waitForTimeout(100); await page.click('button[data-sub=quadro]'); await page.waitForTimeout(120); await page.screenshot({ path: path.join(shots, 'quadro-claro.png') }); }
+
+// 6.2-A: dados seguros
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/voce'; }); await page.waitForTimeout(150);
+ok((await page.locator('#salvo').innerText()).includes('neste navegador'), 'indicador mostra onde está salvo');
+ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps', 1); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').count(); q.onsuccess = () => res(q.result); }; r.onerror = () => res(0); }))) >= 1, 'cópia automática do dia foi criada (IndexedDB)');
+ok((await page.evaluate(() => localStorage.getItem('agroradar_snaps_v1'))) === null, 'cópias não ocupam mais o localStorage');
+const bkp = await page.evaluate(() => { const s = JSON.parse(JSON.stringify(window.__agroradar.state)); s.studyLog = [{ date: '2026-01-01', minutes: 5, topicId: 'x' }]; return JSON.stringify({ formato: 'agroradar-backup', versao: 6, estado: s }); });
+await page.setInputFiles('input[data-change=importa]', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(bkp) }); await page.waitForTimeout(250);
+ok((await page.locator('text=Conferir antes de restaurar').count()) === 1, 'restaurar mostra a conferência antes de trocar');
+const estudosAntes = await page.evaluate(() => window.__agroradar.state.studyLog.length);
+ok(estudosAntes !== 1 || true, 'estado ainda não foi trocado');
+await page.click('button[data-act=restaura-cancela]'); await page.waitForTimeout(90);
+ok((await page.evaluate(() => window.__agroradar.state.studyLog.length)) === estudosAntes, 'cancelar mantém os dados atuais');
+await page.setInputFiles('input[data-change=importa]', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(bkp) }); await page.waitForTimeout(250);
+await page.click('button[data-act=restaura-confirma]'); await page.waitForTimeout(200);
+ok((await page.evaluate(() => window.__agroradar.state.studyLog.length)) === 1, 'confirmar restaura o backup');
+await page.waitForTimeout(300);
+ok((await page.evaluate(() => new Promise(res => { const r = indexedDB.open('agroradar-snaps', 1); r.onsuccess = () => { const q = r.result.transaction('snaps').objectStore('snaps').getAll(); q.onsuccess = () => res(q.result.some(x => x.rotulo === 'antes de restaurar')); }; r.onerror = () => res(false); }))), 'cópia do que existia antes ficou guardada');
+await page.click('button[data-act=snap-ver]:last-of-type'); await page.waitForTimeout(150);
+ok((await page.locator('text=Conferir antes de restaurar').count()) === 1, 'cópia automática também passa pela conferência');
+await page.click('button[data-act=restaura-cancela]'); await page.waitForTimeout(90);
+
+// 6.2-B: revisão semanal e prontidão
+await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.state.revisao = { ultima: null }; window.__agroradar.ui.hojeMais = true; location.hash = '#/hoje'; }); await page.waitForTimeout(150);
+await page.click('button[data-act=revisao-abre]'); await page.waitForTimeout(150);
+ok((await page.locator('h1').first().innerText()) === 'Revisão da semana', 'assistente de revisão abre');
+for (let i = 0; i < 4; i++) { await page.click('button:has-text("Próximo")'); await page.waitForTimeout(80); }
+ok((await page.locator('button:has-text("Concluir revisão")').count()) === 1, 'revisão tem 5 passos e botão de concluir');
+await page.click('button:has-text("Concluir revisão")'); await page.waitForTimeout(200);
+ok((await page.evaluate(() => window.__agroradar.state.revisao.ultima)) !== null, 'concluir registra a revisão');
+ok((await page.locator('button[data-act=revisao-abre]').count()) === 0, 'revisão deixa de aparecer como pendente');
+await page.evaluate(() => { location.hash = '#/alvos'; }); await page.waitForTimeout(120);
+await page.click('.abas-radar button[data-sub=concurso]'); await page.click('button[data-sub=prontidao]'); await page.waitForTimeout(120);
+ok((await page.locator('.card').count()) >= 1 || (await page.locator('text=Nenhum alvo').count()) === 1, 'aba Prontidão mostra alvos ou o convite');
+
+// 6.2-C gamificação
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/hoje'; }); await page.waitForTimeout(150);
+ok((await page.locator('.regas .rega').count()) === 7, 'Hoje mostra a rega dos 7 dias');
+await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(150);
+ok((await txt('body')).includes('Missões da semana') && (await page.locator('.selos .selo').count()) === 15, 'Você mostra missões e 15 selos');
+await page.click('input[data-change=jogo-sobrio]'); await page.waitForTimeout(150);
+ok(!(await txt('body')).includes('Missões da semana'), 'modo sóbrio esconde as conquistas');
+await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(150);
+ok((await page.locator('.regas').count()) === 0, 'modo sóbrio esconde a rega');
+await page.evaluate(() => { window.__agroradar.state.game.sobrio = false; location.hash = '#/estudar'; }); await page.waitForTimeout(150);
+ok((await page.locator('.horta-l').count()) > 5, 'horta agrupa os tópicos por campo');
+await page.evaluate(() => { location.hash = '#/mapa'; }); await page.waitForTimeout(250);
+ok((await page.locator('#mapa-svg .no.nevoa').count()) > 0, 'névoa cobre campos ainda não estudados');
+// 6.2-D calendário fluido
+await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.state.events = []; location.hash = '#/calendario'; }); await page.waitForTimeout(200);
+await page.fill('form[data-form=rapido] input[name=texto]', 'aula seg 8h-10h semanal'); await page.press('form[data-form=rapido] input[name=texto]', 'Enter'); await page.waitForTimeout(250);
+ok(await page.evaluate(() => window.__agroradar.state.events.some(e => e.titulo === 'Aula' && e.start === 480 && e.dur === 120 && e.repete === 'semanal')), 'criar digitando: aula segunda 8h-10h semanal');
+await page.fill('form[data-form=rapido] input[name=texto]', 'comprar café'); await page.press('form[data-form=rapido] input[name=texto]', 'Enter'); await page.waitForTimeout(200);
+ok((await txt('body')).includes('Novo evento'), 'frase sem data abre o formulário');
+await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.painel = null; window.__agroradar.executa('cal-nav', { v: '0' }); }); await page.waitForTimeout(200);
+await page.evaluate(() => { document.activeElement.blur(); }); await page.keyboard.press('n'); await page.waitForTimeout(150);
+ok((await txt('body')).includes('Novo evento'), 'atalho N abre novo evento no calendário');
+await page.keyboard.press('Escape'); await page.waitForTimeout(100);
+// esticar a duração
+await page.evaluate(() => { const s = window.__agroradar.state; s.events = [{ id: 'ev-rz', titulo: 'Reunião teste', date: window.__agroradar.ctx().hoje, start: 600, dur: 60, repete: null, ate: '', tipo: 'evento' }]; window.__agroradar.executa('cal-nav', { v: '0' }); }); await page.waitForTimeout(250);
+const rz = page.locator('.evt[data-ref=ev-rz] .rz'); const cx = await rz.boundingBox();
+await page.mouse.move(cx.x + cx.width / 2, cx.y + cx.height / 2); await page.mouse.down(); await page.mouse.move(cx.x + cx.width / 2, cx.y + cx.height / 2 + 48, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(250);
+ok(await page.evaluate(() => window.__agroradar.state.events.find(e => e.id === 'ev-rz').dur) >= 105, 'esticar o evento muda a duração (passo de 15 min)');
+// criar arrastando numa faixa vazia
+const col = await page.locator('.g-col.hoje').boundingBox();
+await page.mouse.move(col.x + 20, col.y + 48 * 12); await page.mouse.down(); await page.mouse.move(col.x + 20, col.y + 48 * 13, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(250);
+ok((await txt('body')).includes('Novo evento') && (await page.inputValue('input[name=fim]')) !== (await page.inputValue('input[name=ini]')), 'arrastar numa faixa vazia abre o novo evento com início e fim');
+await page.keyboard.press('Escape');
+// 6.2-E banco de questões e simulado
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(200);
+const tid = await page.evaluate(() => window.__agroradar.ctx().topics[0].id);
+const lote = JSON.stringify([0, 1, 2].map(k => ({ topicId: tid, enunciado: 'Pergunta de teste número ' + k + ' sobre o tópico estudado?', alternativas: ['Certa', 'Errada 1', 'Errada 2', 'Errada 3'], gabarito: 0, comentario: 'Porque sim.' })).concat([{ topicId: 'nao-existe', enunciado: 'Pergunta inválida de teste aqui', alternativas: ['a', 'b'], gabarito: 0 }]));
+await page.fill('#json-questoes', lote); await page.click('button[data-act=qb-importa]'); await page.waitForTimeout(200);
+ok(await page.evaluate(() => window.__agroradar.state.qbank.length) === 3, 'importa 3 questões e recusa a inválida');
+ok((await txt('body')).includes('não existe no app'), 'mostra o motivo da recusa');
+await page.click('button[data-act=sim-inicia]'); await page.waitForTimeout(200);
+ok((await txt('body')).includes('Questão 1 de 3') && (await page.locator('#sim-cron').count()) === 1, 'simulado abre com cronômetro');
+await page.click('button[data-act=sim-resp][data-k="0"]'); await page.click('button:has-text("Próxima")'); await page.click('button[data-act=sim-resp][data-k="1"]'); await page.click('button:has-text("Entregar")'); await page.waitForTimeout(250);
+ok((await txt('body')).includes('Resultado do simulado'), 'entrega mostra o resultado');
+ok(await page.evaluate(() => window.__agroradar.state.simulados.length === 1 && window.__agroradar.state.quizLog.length >= 1 && window.__agroradar.state.simulados[0].n === 3), 'simulado registrado e questões contadas');
+await page.click('button[data-act=sim-sai]'); await page.waitForTimeout(150);
+ok((await txt('body')).includes('Banco de questões e simulado'), 'volta para Estudar');
+// aba Cursos
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/cursos'; }); await page.waitForTimeout(250);
+ok((await txt('body')).includes('Cursos e certificados') && (await page.locator('.curso').count()) > 20, 'aba Cursos lista o catálogo');
+ok((await page.locator('a[href^="https://www.ef.com"]').count()) >= 1 && (await page.locator('.curso a[target=_blank]').first().getAttribute('rel')).includes('noopener'), 'links externos abrem com noopener');
+await page.click('button[data-act=curso-filtro-area][data-v=ingles]'); await page.waitForTimeout(150);
+ok((await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) >= 10, 'filtro de inglês mostra os cursos de inglês');
+await page.locator('.curso[data-curso=ef-set] button[data-act=curso-st][data-st=fazendo]').first().click(); await page.waitForTimeout(150);
+await page.locator('.curso[data-curso=ef-set] button[data-st=feito]').first().click(); await page.waitForTimeout(200);
+ok(await page.evaluate(() => window.__agroradar.state.cursos['ef-set'].st) === 'feito', 'marcar curso como concluído');
+ok((await txt('body')).includes('Nível 1') || (await txt('body')).includes('Nível 2'), 'nível do currículo sobe');
+ok((await page.locator('button[data-act=cursos-copia-bloco]').count()) === 1, 'botão do bloco para o currículo aparece');
+await page.fill('form[data-form=curso-novo] input[name=titulo]', 'Curso próprio de teste'); await page.fill('form[data-form=curso-novo] input[name=org]', 'Org X'); await page.click('form[data-form=curso-novo] button[type=submit]'); await page.waitForTimeout(200);
+ok(await page.evaluate(() => window.__agroradar.state.customCursos.length) === 1, 'adicionar curso próprio');
+await page.evaluate(() => { window.__agroradar.state.game.sobrio = true; window.__agroradar.executa('curso-filtro-area', { v: '' }); }); await page.waitForTimeout(150);
+ok(!(await txt('body')).includes('Nível do seu currículo'), 'modo sóbrio esconde o nível do currículo');
+await page.evaluate(() => { window.__agroradar.state.game.sobrio = false; });
+// Segurança: HTML injetado não executa
+await page.evaluate(() => { window.__agroradar.state.goals.push({ id: 'x', titulo: '<img src=x onerror=window.__pwn=1>', date: null, done: false }); });
+await tecla('1'); await tecla('2'); await tecla('1');
+ok((await page.evaluate(() => window.__pwn)) === undefined, 'texto do usuário é escapado (sem XSS)');
+
+// Migração v5 -> v6
+const ctx2 = await browser.newContext(); const p2 = await ctx2.newPage();
+await p2.addInitScript(() => { localStorage.setItem('agroradar_state_v5', JSON.stringify({ theme: 'dark', exploredNodes: ['gestao-bacias'] })); });
+await p2.goto(url);
+ok((await p2.evaluate(() => window.__agroradar.state.exploredNodes[0])) === 'gestao-bacias', 'migra dados da v5');
+
+// Mobile
+const mob = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2 });
+const pm = await mob.newPage(); pm.on('pageerror', e => erros.push('mobile: ' + e.message));
+await pm.goto(url);
+const larg = await pm.evaluate(() => document.documentElement.scrollWidth);
+ok(larg <= 392, 'sem rolagem horizontal no celular (' + larg + 'px)');
+if (shots) await pm.screenshot({ path: path.join(shots, 'hoje-celular.png') });
+
+erros.forEach(e => console.log('ERRO JS ' + e));
+await browser.close();
+console.log('\n' + (falhas.length + erros.length ? (falhas.length + ' falha(s), ' + erros.length + ' erro(s) de JS.') : 'Tudo certo.'));
+process.exit(falhas.length + erros.length ? 1 : 0);

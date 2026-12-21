@@ -1,0 +1,41 @@
+# Decisões
+- Sem dependências: o ambiente de construção não tinha rede. FSRS é implementação própria (não ts-fsrs), grafo é busca em largura (não Cytoscape), mapa é SVG com pan/zoom próprio (não force-graph), armazenamento é localStorage com backup JSON (não Dexie).
+- Planejamento reverso em regras (sem IA): marcos 30/14/7/1 dias, 85% da capacidade para estudo novo, últimos 3 dias só revisão e simulado.
+- Prontidão é estimativa: soma(peso × domínio médio dos tópicos).
+- O edital de exemplo é FICTÍCIO e marcado como tal.
+- Dados pessoais só no navegador do usuário; nada no catálogo.
+
+## 6.1
+- Sem rede no ambiente de build: EventCalendar, SortableJS, d3-force, Fuse, pixelarticons e ts-fsrs foram substituídos por implementações próprias pequenas (grade de calendário, arrastar nativo HTML5, relaxamento de pontos determinístico, busca difusa, ícones já existentes). Trocar por bibliotecas depois é possível; a licença de todas é permissiva.
+- Vagas novas entram sempre como `hipotese` na Caixa; só viram `verificado` quando você confere no link oficial.
+- Nunca raspar LinkedIn/Gupy/Indeed (termos de uso). Querido Diário é API pública, mas só gera rascunhos.
+- Rota do mapa: Dijkstra com custo = minutos de estudo que faltam por campo.
+- Gamificação só lê o histórico de estudo (nada é guardado além do acessório e do modo sóbrio); sem ranking, sem pontos por abrir o app.
+- Questões vêm de IA e entram como não conferidas; erro vira revisão (nota 1, 0 minutos) sem inflar horas de estudo.
+- Gestos do calendário usam eventos de ponteiro só com mouse; no toque continua o clique.
+- Cursos com link de busca (Google, Coursera) em vez de URL específica quando não foi possível abrir a página: evita link quebrado ou curso inventado.
+- Nota dos cursos é opinião declarada do app para o perfil do usuário, não dado de terceiros.
+
+## 6.2.2 — integridade (auditoria P0)
+- A chave de armazenamento continua `agroradar_state_v6`; o formato é versionado por `schemaVersion` dentro do estado (hoje 2).
+- Desconhecido é preservado, nunca descartado: chave nova de versão futura sobrevive a abrir e salvar na versão atual. Só itens de coleções conhecidas com formato inválido são descartados (e o usuário é avisado).
+- Modo somente leitura é aplicado desfazendo a mudança na hora (o estado volta ao que era antes da ação), sem tocar nas ações existentes.
+- Trava entre abas por batimento no localStorage (2 s; velha após 7 s). Limite conhecido: duas abas abertas no mesmo instante podem se disputar por até ~2 s.
+- Cópias automáticas vão para IndexedDB; se ele não existir, cai no localStorage como antes.
+
+## 6.3.0
+- XP e ouro são derivados dos registros reais; só o ouro gasto e os itens comprados ficam guardados. Desfazer um estudo também tira o XP.
+- Erro em tópico nunca estudado não cria cartão de revisão (o tópico segue como lacuna).
+- Fica para depois (Ciclo 3 revisado): Hoje mais calmo e reentrada após dias parados, selos persistentes (P1-9), atrasados que expiram (P1-7), mover `promptEdital`/`achadosDaBusca` para o núcleo.
+
+## 6.4.0 — Ciclo 3 revisado (o usuário pediu para manter e melhorar a gamificação)
+- A auditoria propunha cortar a gamificação; o usuário decidiu mantê-la. Ficou: Hoje calmo, plano que esquece, reentrada, selos persistentes.
+- `state.adiamentos` guarda 60 dias de "Não hoje" com motivo (para o planejador usar depois). `state.reentrada = {de, ate}` limita a capacidade a 1 bloco curto (25 min) por dia.
+- Blocos fixados no passado e não feitos também somem (inclusive de rota); clicar de novo em "Adicionar rota" replaneja sem duplicar.
+
+## 6.5.0
+- Categoria do radar = campo `categoria` quando existe; senão vem do tipo (concurso → concursos; vaga, empregador e trainee → estágios; bolsa e pós → universidade).
+- Pesquisa nova entra em `src/data/radar.js` (RADAR_OPPS) e correções de itens antigos em RADAR_PATCH, aplicadas em `oppsMescladas`; `tools/check.mjs` valida ids, nós, links https, ciclos e trilhas.
+- Programas recorrentes têm `ciclo {abre, fecha}` (meses) e `formatura {de, ate}`: o app mostra "costuma abrir", nunca inventa data.
+- Mapa: anel = domínio estudado (não o crédito de base); a base aparece como preenchimento. Névoa do jogo ficou mais sutil para não apagar o mapa.
+- Trilhas usam a mesma meta de rota (`rotaId = 'trilha:<id>'`), então concluir bloco avança a meta.
