@@ -47,7 +47,7 @@ function legenda() {
 
 function vistaMapa(ctx, ui) {
   ui.mapaModo = ui.mapaModo === 'rota' ? 'explorar' : (ui.mapaModo || 'explorar');
-  const vb = ctx.map.viewBox, d = dadosDoMapa(ctx, ui);
+  const vb = ctx.mobile ? { w: 620, h: 760 } : ctx.map.viewBox, d = dadosDoMapa(ctx, ui); // celular: janela mais alta, já aproximada no seu campo
   const lentes = LENTES.map(m => '<button type="button" class="seg' + (ui.mapaModo === m[0] ? ' on' : '') + '" data-act="mapa-modo" data-v="' + m[0] + '" title="' + esc(m[2]) + '">' + esc(m[1]) + '</button>').join('');
   const cats = [['', 'Tudo']].concat(Object.keys(NOME_CAT).map(k => [k, NOME_CAT[k]])).map(c => '<button type="button" class="chip-f' + ((ui.mapaCat || '') === c[0] ? ' on' : '') + '" data-act="mapa-cat" data-v="' + c[0] + '"' + (c[0] ? ' style="--c:' + COR_CAT[c[0]] + '"' : '') + '>' + (c[0] ? '<i></i>' : '') + esc(c[1]) + '</button>').join('');
   return '<div class="mp-barra"><div class="segs" role="group" aria-label="Lente">' + lentes + '</div><div class="chips-f" role="group" aria-label="Categoria">' + cats + '</div>'
@@ -57,10 +57,10 @@ function vistaMapa(ctx, ui) {
     + '<svg class="mapa' + (ui.mapaSel ? ' com-sel' : '') + '" id="mapa-svg" viewBox="0 0 ' + vb.w + ' ' + vb.h + '" role="group" aria-label="Mapa de campos de atuação e oportunidades"><g id="mapa-g">' + desenhaMapa(ctx, ui, d) + '</g></svg>'
     + '<div class="mini-box">' + miniMapa(ctx, d, vb) + '</div></div>'
     + '<aside class="mapa-lado">' + lateral(ctx, ui, d) + '</aside></div>' + legenda()
-    + '<p class="mut peq" style="margin-top:6px">Passe o mouse num campo para acender as ligações. Clique para ver detalhes. Arraste para reposicionar (fica salvo).</p>';
+    + '<p class="mut peq mapa-ajuda" style="margin-top:6px">Passe o mouse num campo para acender as ligações. Clique para ver detalhes. Arraste para reposicionar (fica salvo).</p>';
 }
 
 export function viewMapa(ctx, ui) {
-  return '<h1 style="margin-bottom:6px">Mapa</h1><p class="mut" style="margin-bottom:12px">Onde estão as vagas e o que você já domina. As trilhas de estudo ficam em Estudar.</p>' + vistaMapa(ctx, ui);
+  return '<h1 style="margin-bottom:6px">Mapa</h1><p class="mut mapa-intro" style="margin-bottom:12px">Onde estão as vagas e o que você já domina. As trilhas de estudo ficam em Estudar.</p>' + vistaMapa(ctx, ui);
 }
 /* EOF:mapa */

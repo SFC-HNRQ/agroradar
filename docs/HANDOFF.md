@@ -3,7 +3,7 @@
 Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de arquitetura e design para iPhone".
 
 ## Onde estamos
-- Versão 6.7.0. **Fases 0 e 1 concluídas**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
+- Versão 6.8.0. **Fases 0, 1 e 2 concluídas; Fase 3 (casca mobile) feita, falta conferir no iPhone real**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
 - Decisões do usuário: Windows; GitHub sim; web app instalado também no PC; demais decisões seguem as recomendações do plano (5 abas, notificações depois, fonte pixel só nos números do jogo).
 
 ## Como começar uma sessão sem gastar tokens
@@ -13,22 +13,18 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 4. Para ver telas: `node tests/iphone.mjs --capturas` grava `dist/iphone/*.png`; abra só as que falharam.
 
 ## Portões de iPhone
-- Orçamentos em `tests/orcamento-iphone.json`. Hoje o modo estrito só reprova erros de JavaScript: a lista `estritas` está vazia.
-- Na Fase 3, cada tela corrigida entra em `estritas` e passa a reprovar o envio se piorar.
+- Orçamentos em `tests/orcamento-iphone.json`. `estritas` (medidas) e `estritasTempo` (tempo de troca) listam as telas que reprovam o envio.
 - No GitHub Actions o mesmo teste roda também com WebKit (motor do Safari).
 
 ## Fase 1 (motor fluido) — concluída em 6.7.0
 - `src/ui/morph.js` (atualização incremental), `src/ui/cache-ctx.js` (contexto em cache), View Transitions na troca de aba, Web Locks em `src/ui/trava.js`. Testes novos no `tests/smoke.mjs`.
 - Troca de aba nas telas pesadas (Estudar, Cursos, Mapa) segue acima de 50 ms em CPU 4×: é peso de DOM, não de redesenho. Resolver na Fase 3 (telas menores, listas sob demanda).
 
-## Fase 2 (maquetes) — entregue, aguardando aprovação do usuário
-- Artefato "AgroRadar 7 — maquetes para iPhone 12": 5 telas + folha de detalhe, claro e escuro, mais quadro de sistema. Tokens e regras em `docs/DESIGN.md` (seção "AgroRadar 7").
-- Não começar a Fase 3 sem o "pode seguir" do usuário sobre as maquetes.
-
-## Próximo passo: Fase 3 (casca mobile)
-- Reduzir a barra a 5 abas (Cursos dentro de Estudar, Calendário dentro de Hoje), folhas inferiores, alvos de 44 pt, áreas seguras, `dvh`, teclado.
-- Corrigir contraste dos chips (tokens `--okt`, `--wnt`, `--act`) e cobrir em `tests/contraste.test.mjs`.
-- Telas pesadas (Estudar, Cursos, Mapa) acima de 50 ms na troca: reduzir DOM e carregar listas sob demanda. Colocar cada tela corrigida em `estritas` de `tests/orcamento-iphone.json`.
+## Fase 3 (casca mobile) — feita em 6.8.0, maquetes aprovadas pelo usuário
+- 5 abas, Estudar com Trilhas/Cursos/Assuntos/Prática, folha inferior, medidas do iPhone, tokens `--okt/--wnt/--act`. Detalhes em `docs/CHANGELOG.md` e `docs/DECISIONS.md`.
+- `npm run iphone --estrito` reprova medidas das 6 telas e tempo acima de 250 ms.
+- Pendente: tempo de troca ainda acima de 50 ms em CPU 4× (≈120–230 ms na sandbox, ≈90–130 ms no GitHub). Medir no iPhone 12 de verdade antes de investir mais.
+- Próximo: Fase 4 (web app: service worker, IndexedDB como armazenamento principal, armazenamento persistente, backup pelo Compartilhar, selo no ícone).
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.

@@ -59,3 +59,21 @@
   .seg-grande button{font-size:14px;padding:0 2px;white-space:nowrap}
   .cal-lado{flex-direction:column;flex-wrap:nowrap}.cal-lado .mini{width:100%}
 }
+
+/* folha inferior: o painel de detalhes (vaga, campo do mapa) sobe de baixo em vez de cobrir a tela */
+@media (max-width:760px){
+  aside.painel{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;background:var(--sf);padding:8px 20px calc(24px + env(safe-area-inset-bottom));z-index:30}
+  aside.painel::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+  #app.com-painel::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}
+  .painel-h button{min-width:44px;min-height:44px}
+  /* mapa: título curto, lentes numa faixa rolável, mapa mais alto, sem mini-mapa */
+  .mapa-intro,.mapa-ajuda,.mini-box{display:none}
+  .mp-barra{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.mp-barra::-webkit-scrollbar{display:none}
+  .mp-barra>*{flex:none}
+  .mp-barra .segs{flex:none}.mp-barra .seg{white-space:nowrap;min-height:44px}
+  .mp-barra input[type=search]{min-width:200px}
+  .mapa-layout{display:block}.mapa-lado{margin-top:12px}
+}
+@media (max-width:760px){
+  .mapa-ctl{top:10px!important;bottom:auto!important}.mapa-ctl .btn:nth-child(n+3){display:none}
+}

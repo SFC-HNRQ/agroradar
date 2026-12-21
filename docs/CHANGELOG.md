@@ -1,3 +1,15 @@
+# 6.8.0 — Fase 3 do AgroRadar 7: casca para iPhone
+**5 abas.** Hoje, Radar, Mapa, Estudar e Você. Cursos virou uma seção de Estudar (Trilhas, Cursos, Assuntos, Prática) e o Calendário abre a partir de Hoje, com a aba Hoje marcada. Os endereços `#/cursos` e `#/calendario` continuam funcionando. Atalhos: 1 a 5 as abas, 6 o Calendário.
+**Trilhas e Assuntos saíram do Mapa** e foram para Estudar. O Mapa ficou só com o mapa.
+**Contraste.** Novos tokens de texto sobre fundo suave (`--okt`, `--wnt`, `--act`): os chips verde, âmbar e terracota estavam em 4,3, 3,9 e 4,1:1 no claro (mínimo 4,5). `tests/contraste.test.mjs` passou a cobrir esses pares.
+**Medidas do iPhone.** Toques de 44 pt, campos com fonte 16, largura 390 sem rolagem lateral, áreas seguras e `dvh`. As seis telas passam nos portões de medidas em modo estrito.
+**Folha inferior.** O detalhe da vaga e do campo do mapa sobe de baixo, com fundo escurecido; tocar fora fecha.
+**Mapa no celular.** Janela mais alta, já aproximada no seu campo, zoom com os dois dedos, só os botões + e −, lentes numa faixa rolável.
+**Radar no celular.** Três categorias num seletor grande; Todas, Quadro e Caixa como chips.
+**Trilhas no celular.** Lista vertical de estações (linhas de 48 pt); só uma trilha mostra as estações por vez.
+**Você.** O estado "Salvo neste aparelho" saiu da barra e ficou num cartão no topo de Você, com o botão de backup. Avisos graves continuam na faixa do topo.
+**Tempo de troca.** Teto de regressão de 250 ms em CPU 4× (meta continua 50 ms; ainda não atingida). Confirmar no iPhone de verdade.
+
 # 6.7.0 — Fase 1 do AgroRadar 7: motor fluido
 **Atualização incremental da tela.** Em vez de apagar e refazer a tela inteira a cada ação, o app compara com o que já está na tela e muda só o que mudou (`src/ui/morph.js`, sem biblioteca). O campo em que você digita, o foco, a rolagem interna e o resto continuam no lugar. Na troca de aba a tela nova ainda é montada do zero; o mapa também.
 **Contexto em cache.** Os cálculos do dia (`montarContexto`) só rodam de novo quando os dados mudam (`src/ui/cache-ctx.js`; chave = carimbo dos dados + dia + minuto). Digitar na busca não recalcula nada.

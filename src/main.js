@@ -77,7 +77,7 @@ function desenhaTela() {
   app.className = ui.painel ? 'com-painel' : '';
   morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlPaleta(c) : ''));
   rotaDesenhada = ui.rota;
-  if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
+  if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], p = n && (state.nodePos[n.id] || n), vb = svg.viewBox.baseVal; if (p) ui.pz = { k: 1.4, x: Math.round(vb.width / 2 - p.x * 1.4), y: Math.round(vb.height / 2 - p.y * 1.4) }; } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
   if (idFoco && document.activeElement !== ativo) { const el = document.getElementById(idFoco); if (el) { el.focus(); try { el.setSelectionRange(ini, fim); } catch (e) { /* campo sem seleção */ } } }
   if (ui.paleta && !idFoco) { const pi = document.getElementById('paleta-q'); if (pi) { pi.focus(); pi.setSelectionRange(pi.value.length, pi.value.length); } }
@@ -258,6 +258,8 @@ document.addEventListener('keydown', ev => {
   if (ev.key === '/') { ev.preventDefault(); ui.rota = 'alvos'; ui.alvosSub = 'opps'; location.hash = '#/alvos'; render(); const b = document.getElementById('busca'); if (b) b.focus(); }
   if (ev.key === 'n') { ev.preventDefault(); ui.rota = 'hoje'; location.hash = '#/hoje'; render(); const f = document.querySelector('form[data-form=meta] input[name=titulo]'); if (f) f.focus(); }
 });
+// Folha inferior: tocar fora dela (no fundo escurecido) fecha.
+document.addEventListener('click', ev => { if (ev.target.id === 'app' && ui.painel && ui.mobile) { ui.painel = null; render(); } });
 window.addEventListener('hashchange', () => {
   const r0 = location.hash.replace('#/', ''); if (!rotaValida(r0)) return;
   const antes = ui.rota, subAntes = ui.estudarSub, r = vaiPara(ui, r0);

@@ -44,13 +44,13 @@ export function metroLista(ctx, r) {
   return h + '</ol>';
 }
 
-function cartaoTrilha(ctx, r, i) {
-  const tr = r.trilha, pct = Math.round(r.progresso * 100);
+function cartaoTrilha(ctx, r, i, ui) {
+  const tr = r.trilha, aberta = ui.metroAberto === undefined ? i === 0 : ui.metroAberto === tr.id, pct = Math.round(r.progresso * 100);
   const serve = tr.serve.map(c => '<span class="serve" style="--c:' + COR_CAT[c] + '"><i></i>' + NOME_CAT[c] + (r.porCat[c] ? ' · ' + r.porCat[c] : '') + '</span>').join('');
   let h = '<article class="trilha' + (i === 0 ? ' top' : '') + '">'
     + '<header class="trilha-h">' + spArea(tr.icone, 3) + '<div class="trilha-tt"><h3>' + esc(tr.titulo) + (i === 0 ? ' ' + kChip('mais útil agora', 'ac') : '') + '</h3><div class="serves">' + serve + '</div></div>'
     + '<div class="trilha-pct"><b>' + pct + '%</b><span class="mut peq">' + (r.faltaMin ? 'faltam ' + horasTxt(r.faltaMin) : 'trilha completa') + '</span></div></header>'
-    + '<p class="trilha-p">' + esc(tr.porque) + '</p>'+ (ctx.mobile ? metroLista(ctx, r) : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>');
+    + '<p class="trilha-p">' + esc(tr.porque) + '</p>'+ (ctx.mobile ? (aberta ? metroLista(ctx, r) : kBotao('Ver as ' + r.estacoes.length + ' estações', 'metro-abre', { id: tr.id }, 'suave')) : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>');
   h += '<div class="trilha-pe">' + (r.proxima ? '<p><span class="mut peq">Próxima estação</span><br><b>' + esc(r.proxima.titulo) + '</b> <span class="mut peq">' + r.proxima.min + ' min</span></p>' : '<p><b>Todas as estações firmes.</b></p>')
     + '<div class="trilha-acoes">' + (r.proxima ? kBotao('Estudar agora', 'trilha-estudar', { id: r.proxima.id }, 'pri peq') + kBotao('Pôr a trilha no plano', 'trilha-plano', { id: tr.id }, 'peq') : '')
     + kBotao('Ver no mapa', 'trilha-mapa', { id: tr.id }, 'suave peq') + '</div></div>';
@@ -62,6 +62,6 @@ export function viewTrilhas(ctx, ui) {
   const lista = trilhasOrdenadas(ctx);
   const leg = '<div class="mp-leg">' + NOMES_ESTAGIOS.map((n, i) => '<span><i class="leg-est" style="background:' + COR_ESTAGIO[i] + '"></i>' + n + '</span>').join('') + '<span>✓ = firme (domínio de 60% ou mais)</span></div>';
   return '<p class="mut" style="margin-bottom:10px">Cada trilha é uma linha de metrô: as estações são tópicos, na ordem em que um depende do outro. A ordem das trilhas segue as vagas abertas agora, com peso maior para estágio.</p>' + leg
-    + '<div class="trilhas">' + lista.map((r, i) => cartaoTrilha(ctx, r, i)).join('') + '</div>';
+    + '<div class="trilhas">' + lista.map((r, i) => cartaoTrilha(ctx, r, i, ui)).join('') + '</div>';
 }
 /* EOF:trilhas */

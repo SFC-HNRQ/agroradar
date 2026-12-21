@@ -47,3 +47,10 @@
 - Web Locks é a autoridade da trava quando existe; o batimento no localStorage fica como reserva. Aba que perdeu a trava não retoma o batimento sozinha: só "Editar por aqui" (que toma o lock com `steal`).
 - View Transitions só na troca de aba, e só sem `prefers-reduced-motion`.
 - Testado e descartado: `content-visibility:auto` nas seções (sem ganho medido).
+
+## 6.8.0
+- **5 abas; "cursos" é apelido.** `ROTAS` virou `ABAS` (barra) mais rotas com tela própria (`calendario`, filho de Hoje). `vaiPara()` traduz `cursos` em Estudar › Cursos.
+- **Estudar tem 4 seções, não 3 como na maquete.** Acrescentei "Prática" (plano do dia, estudo livre, questões, banco, horta, trilhas de desenvolvimento) para não perder nenhuma função.
+- **Exceção de toque documentada.** Peças que codificam posição ou duração (nós do mapa e da trilha em SVG, blocos de horário do calendário) ficam fora da regra de 44 pt, porque cada uma tem caminho equivalente com 44 pt (lista de estações em Estudar, Agenda no Calendário, folha com detalhes). Links no meio de uma frase também ficam fora (WCAG 2.5.8). Botões, links soltos e campos entram.
+- **Tempo separado das medidas.** `estritas` reprova largura, toque e fonte; `estritasTempo` reprova o tempo de troca acima de `trocaMsMax` (250 ms, teto de regressão). A meta de 50 ms segue em `metaTrocaMs`.
+- **CSS em vários arquivos.** `build.mjs` junta `app.css` e depois os demais `src/styles/*.css` em ordem alfabética; `mobile.css` guarda a casca do iPhone.

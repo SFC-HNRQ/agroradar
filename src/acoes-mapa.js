@@ -10,6 +10,7 @@ import { resumoDaTrilha } from './core/trilhas-calc.js';
 export const ACOES_MAPA = {
   // Trilhas e Assuntos moraram no Mapa; agora ficam em Estudar. O link antigo leva para lá.
   'mapa-vista': (d, e) => { e.ui.painel = null; if (d.v === 'trilhas' || d.v === 'assuntos') { e.ui.estudarSub = d.v; e.ui.rota = 'estudar'; return { nav: true }; } e.ui.mapaVista = 'mapa'; return {}; },
+  'metro-abre': (d, e) => { e.ui.metroAberto = d.id; return {}; }, // celular: só uma trilha mostra as estações por vez
   'mapa-cat': (d, e) => { e.ui.mapaCat = e.ui.mapaCat === d.v ? '' : d.v; return {}; },
   'assuntos-lacunas': (d, e) => { e.ui.assLacunas = !e.ui.assLacunas; return {}; },
   'trilha-estudar': (d, e) => {
