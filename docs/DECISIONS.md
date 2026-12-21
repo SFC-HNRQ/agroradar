@@ -67,3 +67,12 @@
 - **Mescla em 3 vias em vez de relógio por item.** Os registros não têm data própria; a última versão sincronizada (base, no IndexedDB) diz quem mudou o quê. Sem a base, a mescla só soma.
 - **Chave e senha em texto no localStorage deste aparelho.** Necessário para sincronizar sem pedir a toda hora. O app não carrega scripts de terceiros. A chave só tem a permissão "gist" (não acessa repositórios). Para revogar: github.com/settings/tokens.
 - **Histórico no GitHub.** Todo Gist guarda as revisões anteriores: se algo der errado na nuvem, dá para voltar uma versão pela página do Gist.
+
+## 7.1.0 — Radar vivo
+- **Relatório em arquivo do repositório, não em servidor.** O robô roda no GitHub (de graça) e grava `radar-relatorio.js`; o app lê o arquivo que já veio no pacote. Vantagem: continua funcionando sem internet e sem conta. Custo: o dado só chega ao celular depois de republicar e reabrir o app.
+- **O que depende só da data (prazo vencido, conferir de novo) é calculado no app**, na hora; o relatório só traz o que exige internet (links, diários).
+- **Alarme falso custa mais que atraso.** Falha de rede só vira "link com problema" na segunda semana seguida (404/410 valem na hora); 401/403/429 são "o site não deixa robô", não quebra; página que muda 3 semanas seguidas é marcada instável e para de avisar.
+- **Conferência cortês:** identifica-se no User-Agent, um pedido por vez por site com pausa de 1,5 s, robots.txt respeitado. Sites que proíbem robô ficam na conferência manual (Varredura da semana).
+- **Dispensar = chave curta (djb2) de tipo + id + causa** em `state.radarDispensados` (máx. 400); a causa muda, o aviso volta. Lista de textos: sincroniza por união.
+- **Limite conhecido:** o GitHub pausa agendamentos de repositório público sem atividade por 60 dias. Se o painel mostrar "atrasado" (mais de 9 dias), reative em Actions.
+- **Diários:** os nomes dos campos da API foram escritos pela documentação; a primeira rodada real mostra em "Como atualizar" se veio formato inesperado.

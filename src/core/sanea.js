@@ -24,7 +24,7 @@ const ITENS = {
   qbank: q => ehObj(q) && ehTxt(q.id) && ehTxt(q.topicId) && ehTxt(q.enunciado, 3000) && Array.isArray(q.alternativas) && q.alternativas.length >= 2 && q.alternativas.length <= 6
     && q.alternativas.every(a => typeof a === 'string') && Number.isInteger(q.gabarito) && q.gabarito >= 0 && q.gabarito < q.alternativas.length
 };
-const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes'];
+const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes', 'radarDispensados'];
 
 // Devolve { ok: valor limpo, descartados: n } para uma coleção qualquer do estado.
 export function saneiaColecao(nome, valor) {

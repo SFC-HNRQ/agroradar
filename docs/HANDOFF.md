@@ -32,3 +32,6 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.
+
+## Radar vivo (7.1.0)
+Feito: `npm run radar`, workflow semanal, painel Radar → Atualizações com animação. Falta: rodar a primeira vez de verdade (Actions → Radar semanal → Run workflow) e conferir `diarios.formatoInesperado`; depois, vínculo curso↔vaga como bloco opcional que abre (pedido do usuário), arte do mapa e Fase 6 (polimento).

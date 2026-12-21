@@ -1,7 +1,6 @@
 // caixa.js — Caixa de entrada: varredura semanal, fichas novas aguardando conferência e vagas para conferir de novo.
-import { esc, safeUrl, mondayOf, fmtBR, daysBetween } from '../core/util.js';
+import { esc, safeUrl, mondayOf, fmtBR } from '../core/util.js';
 import { DEFAULT_MONDAY_PORTALS } from '../data/catalog.js';
-import { vencidasParaConferir } from '../core/ficha.js';
 import { kChip, kSecao, kBotao, kVazio } from '../ui/kit.js';
 
 export function viewCaixa(ctx, ui) {
@@ -19,8 +18,6 @@ export function viewCaixa(ctx, ui) {
     return '<div class="linha"><div class="l-e">' + kChip(f.rascunho ? 'rascunho' : 'ficha', f.rascunho ? 'warn' : 'ac') + '</div><div class="l-m"><div class="t">' + esc(f.org) + '</div><div class="mut peq">' + esc(f.role) + ' · via ' + esc(f.foundVia || 'manual') + (f.deadline ? ' · prazo ' + fmtBR(f.deadline) : '') + '</div></div><div class="l-d">'
       + (u ? '<a class="btn peq" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Abrir link</a>' : '') + (f.rascunho ? '' : kBotao('Conferido', 'caixa-confere', { id: f.id }, 'peq')) + kBotao('Descartar', 'caixa-descarta', { id: f.id }, 'peq suave') + '</div></div>'; }).join('')
     : kVazio('Caixa vazia', 'Cole uma ficha acima ou importe os rascunhos do robô dos diários (npm run feed).'));
-  const velhas = vencidasParaConferir(ctx.opps, hoje, 30).sort((a, b) => a.lastVerified < b.lastVerified ? -1 : 1);
-  if (velhas.length) h += kSecao('Conferir de novo (' + velhas.length + ')', velhas.slice(0, 8).map(o => '<div class="linha"><div class="l-e">' + kChip(daysBetween(o.lastVerified, hoje) + ' d', 'warn') + '</div><div class="l-m"><div class="t">' + esc(o.org) + '</div><div class="mut peq">' + esc(o.role) + '</div></div><div class="l-d">' + kBotao('Abrir', 'painel', { tipo: 'opp', id: o.id }, 'peq') + kBotao('Conferi hoje', 'caixa-reconferir', { id: o.id }, 'peq') + '</div></div>').join(''));
   h += kSecao('Levar para o catálogo', '<p class="mut peq" style="margin-bottom:8px">Uma vez por mês: exporte o que você conferiu e rode no terminal <code>npm run merge -- novidades.json</code> e depois <code>npm run build</code>.</p><p>' + kBotao('Exportar novidades (.json)', 'exporta-novidades', {}) + '</p>');
   return h;
 }

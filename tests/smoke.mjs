@@ -92,6 +92,25 @@ ok((await txt('.aviso.bad')).includes('já está na caixa'), 'ficha repetida é 
 await page.click('button[data-act=caixa-confere]');
 ok((await page.evaluate(() => window.__agroradar.ctx().opps.some(o => o.org === 'CETESB Teste' && o.verificationStatus === 'verificado'))), 'conferida vira vaga verificada no catálogo');
 
+// Radar vivo: painel de atualizações (relatório semanal injetado, sem internet)
+await page.evaluate(() => {
+  const c = window.__agroradar.ctx(), r = c.radar, alvo = c.opps.find(o => o.status === 'No Radar' && o.sourceUrl);
+  r.geradoEm = c.hoje; r.links = { verificados: 5, ok: 4, quebrados: 1, mudaram: 0, bloqueados: 0, foraDaLista: 2 }; r.diarios = { consultas: 28, falhas: 0, formatoInesperado: 0 };
+  r.avisos = [{ tipo: 'quebrado', id: alvo.id, nome: alvo.org + ' — ' + alvo.role, url: alvo.sourceUrl, http: 404, desde: c.hoje }];
+  r.candidatos = [{ org: 'Diário Oficial de Piracicaba (teste)', role: 'A conferir: estágio em engenharia', kind: 'vaga-aberta', sourceUrl: 'https://diario.exemplo.org/teste-1', city: 'Piracicaba', foundAt: c.hoje }, { org: 'Diário Oficial de Limeira (teste)', role: 'A conferir: processo seletivo', kind: 'vaga-aberta', sourceUrl: 'https://diario.exemplo.org/teste-2', city: 'Limeira', foundAt: c.hoje }];
+});
+await tecla('2'); await page.click('button[data-sub=radar]');
+ok((await page.locator('.radar-anim').count()) === 1 && (await page.locator('.radar-blip').count()) >= 3, 'Atualizações mostra o radar com pontos para o que pede atenção');
+ok((await txt('#conteudo')).includes('Link com problema (1)') && (await txt('#conteudo')).includes('Novidades nos diários oficiais (2)'), 'painel separa link com problema e novidades dos diários');
+await page.click('button[data-act=radar-aceita] >> nth=0');
+ok((await page.evaluate(() => window.__agroradar.state.inbox.some(f => f.rascunho && f.sourceUrl === 'https://diario.exemplo.org/teste-1'))), '"Levar para a Caixa" cria rascunho');
+ok((await txt('#conteudo')).includes('Novidades nos diários oficiais (1)'), 'a novidade levada sai do painel');
+await page.click('button[data-act=radar-dispensa][data-t=cand]');
+ok(!(await txt('#conteudo')).includes('Novidades nos diários oficiais'), 'ignorar tira a novidade do painel');
+await page.click('button[data-act=radar-dispensa][data-t=link]');
+ok((await txt('#conteudo')).includes('Tudo em dia') || !(await txt('#conteudo')).includes('Link com problema'), 'dispensar o aviso de link o remove');
+await page.evaluate(() => { const c = window.__agroradar.ctx(); c.radar.geradoEm = null; c.radar.avisos = []; c.radar.candidatos = []; });
+
 // Mapa
 await tecla('3');
 const nos = await page.locator('g.no').count();

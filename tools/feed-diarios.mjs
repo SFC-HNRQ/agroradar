@@ -2,29 +2,20 @@
 // Uso: npm run feed            (cidades aceitas × palavras, últimos 14 dias)
 //      npm run feed -- --demo  (usa uma resposta de exemplo, sem internet)
 import fs from 'node:fs';
-import { urlBusca, rascunhosDeResposta, semRepetidos, CIDADES_IBGE, PALAVRAS_DIARIOS } from '../src/core/diarios.js';
+import { rascunhosDeResposta, semRepetidos } from '../src/core/diarios.js';
+import { buscaDiarios } from './diarios-rede.mjs';
 
 const hoje = new Date().toISOString().slice(0, 10);
-const desde = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
 const demo = process.argv.includes('--demo');
-const espera = ms => new Promise(r => setTimeout(r, ms));
 let rascunhos = [];
 
 if (demo) {
-  rascunhos = rascunhosDeResposta({ gazettes: [{ territory_name: 'Piracicaba', date: hoje, url: 'https://exemplo.invalid/diario.pdf', excerpts: ['Processo seletivo para estágio em engenharia agronômica'] }] }, 'Piracicaba', 'estágio', hoje);
+  rascunhos = semRepetidos(rascunhosDeResposta({ gazettes: [{ territory_name: 'Piracicaba', date: hoje, url: 'https://exemplo.invalid/diario.pdf', excerpts: ['Processo seletivo para estágio em engenharia agronômica'] }] }, 'Piracicaba', 'estágio', hoje));
 } else {
-  for (const [cidade, ibge] of Object.entries(CIDADES_IBGE)) {
-    for (const palavra of PALAVRAS_DIARIOS) {
-      try {
-        const r = await fetch(urlBusca(ibge, palavra, { desde: desde }));
-        if (!r.ok) { console.log('Falhou ' + cidade + ' / ' + palavra + ': HTTP ' + r.status); continue; }
-        rascunhos = rascunhos.concat(rascunhosDeResposta(await r.json(), cidade, palavra, hoje));
-      } catch (e) { console.log('Falhou ' + cidade + ' / ' + palavra + ': ' + e.message); }
-      await espera(1100); // a API pede no máximo 60 consultas por minuto
-    }
-  }
+  const r = await buscaDiarios({ fetch: fetch, hoje: hoje, log: console.log });
+  rascunhos = r.rascunhos;
+  console.log(r.consultas + ' consultas, ' + r.falhas + ' falhas' + (r.formatoInesperado ? ', ' + r.formatoInesperado + ' respostas em formato inesperado (a API pode ter mudado)' : '') + '.');
 }
-rascunhos = semRepetidos(rascunhos);
 const arq = 'feed-' + hoje + '.json';
 fs.writeFileSync(arq, JSON.stringify(rascunhos, null, 2));
-console.log(rascunhos.length + ' rascunhos gravados em ' + arq + '. No app: Alvos → Caixa → cole o conteúdo em "Nova ficha".');
+console.log(rascunhos.length + ' rascunhos gravados em ' + arq + '. No app: Radar → Caixa → cole o conteúdo em "Nova ficha". (O comando semanal "npm run radar" já faz isso sozinho.)');

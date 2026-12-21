@@ -1,0 +1,45 @@
+# Radar semanal: toda segunda de manhã confere os links das vagas, busca pistas nos diários oficiais,
+# grava o relatório no repositório e manda republicar o app. Dá para rodar na hora em Actions → Radar semanal → Run workflow.
+name: Radar semanal
+on:
+  schedule:
+    - cron: '17 9 * * 1' # segunda, 06h17 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: radar
+  cancel-in-progress: false
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Conferir links e diários
+        run: node tools/radar.mjs
+      - name: Garantir que o relatório não quebra o app
+        run: |
+          node tools/build.mjs
+          node tools/check.mjs
+          node --test tests/*.test.mjs
+      - name: Gravar o relatório
+        id: grava
+        run: |
+          git config user.name "agroradar-bot"
+          git config user.email "agroradar-bot@users.noreply.github.com"
+          git add src/data/radar-relatorio.js tools/radar-estado.json
+          if git diff --cached --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo nesta semana."; else
+            git commit -m "Radar semanal: relatório de $(date -u +%F)"
+            git push
+            echo "mudou=sim" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Republicar o app
+        if: steps.grava.outputs.mudou == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main

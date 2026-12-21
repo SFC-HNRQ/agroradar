@@ -4,6 +4,7 @@ import { EXTRA_OPPS } from '../data/extra-opps.js';
 import { RADAR_OPPS, RADAR_PATCH } from '../data/radar.js';
 import { categoriaDaOpp } from './radar-calc.js';
 import { TOPICS } from '../data/topics.js';
+import { RADAR_RELATORIO } from '../data/radar-relatorio.js';
 import { EDITAIS } from '../data/editais.js';
 import { CAREER_MAP } from '../data/map-data.js';
 import { todayISO } from './util.js';
@@ -17,7 +18,7 @@ export function montarContexto(state, hoje) {
   const opps = oppsMescladas(state);
   const editais = EDITAIS.concat(state.customEditais);
   const ctx = {
-    state, hoje: hoje || todayISO(), agora: new Date(), opps, editais, map: CAREER_MAP, topics: TOPICS,
+    state, hoje: hoje || todayISO(), agora: new Date(), opps, radar: RADAR_RELATORIO, editais, map: CAREER_MAP, topics: TOPICS,
     oppsById: {}, editaisById: {}, topicsById: {}, nodesById: {}
   };
   opps.forEach(o => { ctx.oppsById[o.id] = o; });

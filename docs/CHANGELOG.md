@@ -1,3 +1,10 @@
+# 7.1.0 — Radar vivo
+**Comando semanal `npm run radar`.** Confere os links das vagas abertas e dos portais da Varredura da semana (um pedido por vez em cada site, respeitando robots.txt; LinkedIn, Gupy, Indeed e links de busca nunca são consultados), avisa de página quebrada (só após duas falhas seguidas, ou 404/410) e de página que mudou (ignora as que mudam toda semana), busca pistas nos diários oficiais e grava `src/data/radar-relatorio.js` e `tools/radar-estado.json`.
+**Workflow "Radar semanal".** Segunda 06h17 de Brasília, ou na hora em Actions → Run workflow: roda o comando, confere que o app continua íntegro, grava o relatório e manda republicar.
+**Radar → Atualizações.** Radar animado (varredura em passos, 3 voltas, respeita "reduzir movimento"), prazo que passou, link com problema, página que mudou, conferir de novo (saiu da Caixa) e novidades dos diários com "Levar para a Caixa" / "Ignorar". Avisos dispensados voltam se a causa mudar e sincronizam entre aparelhos.
+**O robô nunca cria vaga sozinho:** tudo que ele acha entra como rascunho em hipótese.
+**Testes:** `tests/radar-vivo.test.mjs` (12) e roteiro novo no smoke.
+
 # 7.0.0 — Fase 5 do AgroRadar 7: sincronização entre aparelhos
 **Gist privado do GitHub, cifrado.** Em Você → "Sincronizar com outros aparelhos": cola uma chave do GitHub (só com a permissão "gist") e uma senha. Os dados são cifrados no aparelho (PBKDF2 + AES-256-GCM, do próprio navegador) antes de subir; o GitHub guarda só texto ilegível. A mesma chave e a mesma senha nos outros aparelhos.
 **Mescla em três vias** (`src/core/merge3.js`): compara este aparelho, a nuvem e a última versão em comum. Mudanças em itens diferentes se juntam; apagar vale, a menos que o outro lado tenha mudado o item; no mesmo ponto vale o lado mais recente. Cartões de repetição espaçada são tratados como unidade (campos de dois aparelhos não se misturam).

@@ -1,6 +1,6 @@
 {
   "name": "agroradar6",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,8 @@
     "iphone:estrito": "node tests/iphone.mjs --estrito",
     "mapa": "node tools/mapa-codigo.mjs",
     "icones": "node tools/icones.mjs",
-    "web": "node tests/web.mjs"
+    "web": "node tests/web.mjs",
+    "radar": "node tools/radar.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

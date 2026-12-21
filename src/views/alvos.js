@@ -5,6 +5,8 @@ import { aderencia, prontidaoEdital } from '../core/score.js';
 import { spBarra } from '../ui/sprites.js';
 import { kChip, kSecao, kBotao, kVazio, kPct } from '../ui/kit.js';
 import { viewCaixa } from './caixa.js';
+import { viewAtualizacoes } from './radar-painel.js';
+import { resumoRadar } from '../core/radar-saude.js';
 import { viewQuadro } from './quadro.js';
 import { viewProntidao } from './prontidao.js';
 import { viewCategoria } from './categorias.js';
@@ -13,14 +15,15 @@ import { contagemPorCategoria } from '../core/radar-calc.js';
 const FECHADO = ['Encerrada', 'Descartada'];
 
 function ctxCaixa(ui) { return ui.nCaixa ? ' (' + ui.nCaixa + ')' : ''; }
+function ctxRadar(ui) { return ui.nRadar ? ' (' + ui.nRadar + ')' : ''; }
 
 function abas(ui, n) {
   const bt = (a, cls) => '<button type="button"' + (cls ? ' class="' + cls + '"' : '') + ' data-act="alvos-sub" data-sub="' + a[0] + '" aria-pressed="' + (ui.alvosSub === a[0]) + '">' + a[1] + '</button>';
   if (ui.mobile) { // celular: três categorias em seletor grande e, abaixo, os outros modos como chips
     return '<div class="segs seg-grande" role="group" aria-label="Categoria">' + [['concurso', 'Concursos · ' + n.concurso], ['estagio', 'Estágios · ' + n.estagio], ['universidade', 'Universidade']].map(a => bt(a)).join('') + '</div>'
-      + '<div class="chips-f chips-modo" role="group" aria-label="Modo">' + [['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)]].map(a => bt(a, 'chip-f')).join('') + '</div>';
+      + '<div class="chips-f chips-modo" role="group" aria-label="Modo">' + [['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)], ['radar', 'Atualizações' + ctxRadar(ui)]].map(a => bt(a, 'chip-f')).join('') + '</div>';
   }
-  return '<div class="abas abas-radar">' + [['concurso', 'Concursos e provas · ' + n.concurso], ['estagio', 'Estágios em empresas · ' + n.estagio], ['universidade', 'Universidade · ' + n.universidade], ['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)]].map(a => bt(a)).join('') + '</div>';
+  return '<div class="abas abas-radar">' + [['concurso', 'Concursos e provas · ' + n.concurso], ['estagio', 'Estágios em empresas · ' + n.estagio], ['universidade', 'Universidade · ' + n.universidade], ['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)], ['radar', 'Atualizações' + ctxRadar(ui)]].map(a => bt(a)).join('') + '</div>';
 }
 
 function listaOpps(ctx, ui) {
@@ -76,12 +79,12 @@ function triagem(ctx, ui) {
 }
 
 export function viewAlvos(ctx, ui) {
-  ui.nCaixa = ctx.state.inbox.length;
+  ui.nCaixa = ctx.state.inbox.length; ui.nRadar = resumoRadar(ctx, ctx.hoje).total;
   const sub = ui.alvosSub, cat = ['concurso', 'estagio', 'universidade'].indexOf(sub) >= 0;
   let h = '<h1 style="margin-bottom:16px">Radar de oportunidades</h1>' + abas(ui, contagemPorCategoria(ctx.opps.filter(o => FECHADO.indexOf(o.status) < 0)));
   if (['editais', 'prontidao', 'triagem'].indexOf(sub) >= 0) h += '<p class="voltar">' + kBotao('← Concursos e provas', 'alvos-sub', { sub: 'concurso' }, 'suave peq') + '</p>';
   if (cat) return h + viewCategoria(ctx, ui, sub);
-  h += ui.alvosSub === 'editais' ? listaEditais(ctx, ui) : ui.alvosSub === 'caixa' ? viewCaixa(ctx, ui) : ui.alvosSub === 'quadro' ? viewQuadro(ctx, ui) : ui.alvosSub === 'prontidao' ? viewProntidao(ctx) : ui.alvosSub === 'triagem' ? triagem(ctx, ui) : listaOpps(ctx, ui);
+  h += ui.alvosSub === 'editais' ? listaEditais(ctx, ui) : ui.alvosSub === 'caixa' ? viewCaixa(ctx, ui) : ui.alvosSub === 'radar' ? viewAtualizacoes(ctx, ui) : ui.alvosSub === 'quadro' ? viewQuadro(ctx, ui) : ui.alvosSub === 'prontidao' ? viewProntidao(ctx) : ui.alvosSub === 'triagem' ? triagem(ctx, ui) : listaOpps(ctx, ui);
   return h;
 }
 /* EOF:alvos */
