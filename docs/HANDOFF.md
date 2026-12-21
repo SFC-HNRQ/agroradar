@@ -21,8 +21,14 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 - `src/ui/morph.js` (atualização incremental), `src/ui/cache-ctx.js` (contexto em cache), View Transitions na troca de aba, Web Locks em `src/ui/trava.js`. Testes novos no `tests/smoke.mjs`.
 - Troca de aba nas telas pesadas (Estudar, Cursos, Mapa) segue acima de 50 ms em CPU 4×: é peso de DOM, não de redesenho. Resolver na Fase 3 (telas menores, listas sob demanda).
 
-## Próximo passo: Fase 2 (maquetes)
-- Maquetes estáticas das 5 telas no tamanho do iPhone 12, claro e escuro, com tokens (cores, tipo, espaçamento) e ícones em pixel art. Precisa da aprovação do usuário antes da Fase 3 (casca mobile: 5 abas, folhas inferiores, alvos de 44 pt, áreas seguras).
+## Fase 2 (maquetes) — entregue, aguardando aprovação do usuário
+- Artefato "AgroRadar 7 — maquetes para iPhone 12": 5 telas + folha de detalhe, claro e escuro, mais quadro de sistema. Tokens e regras em `docs/DESIGN.md` (seção "AgroRadar 7").
+- Não começar a Fase 3 sem o "pode seguir" do usuário sobre as maquetes.
+
+## Próximo passo: Fase 3 (casca mobile)
+- Reduzir a barra a 5 abas (Cursos dentro de Estudar, Calendário dentro de Hoje), folhas inferiores, alvos de 44 pt, áreas seguras, `dvh`, teclado.
+- Corrigir contraste dos chips (tokens `--okt`, `--wnt`, `--act`) e cobrir em `tests/contraste.test.mjs`.
+- Telas pesadas (Estudar, Cursos, Mapa) acima de 50 ms na troca: reduzir DOM e carregar listas sob demanda. Colocar cada tela corrigida em `estritas` de `tests/orcamento-iphone.json`.
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.
