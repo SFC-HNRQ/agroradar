@@ -32,13 +32,25 @@ export function metroSvg(ctx, r) {
   return s + '</svg>';
 }
 
+// No celular a linha de metrô vira uma lista vertical: cada estação é uma linha de 48 pt que dá para tocar com o polegar.
+export function metroLista(ctx, r) {
+  const iProx = r.proxima ? r.estacoes.indexOf(r.proxima) : -1;
+  let noAnt = null, h = '<ol class="metro-v" aria-label="Estações da trilha: ' + r.firmes + ' de ' + r.estacoes.length + ' firmes">';
+  r.estacoes.forEach((e, i) => {
+    if (e.no !== noAnt) { const n = ctx.nodesById[e.no]; h += '<li class="campo-v">' + esc(n ? n.short : e.no) + '</li>'; noAnt = e.no; }
+    h += '<li class="est-v' + (e.firme ? ' firme' : '') + (i === iProx ? ' prox' : '') + '"><button type="button" data-act="trilha-estudar" data-id="' + esc(e.id) + '"><span class="pt-v" style="--c:' + COR_ESTAGIO[e.est] + '"></span>'
+      + '<span class="tt-v">' + esc(e.titulo) + '<small class="mut">' + NOMES_ESTAGIOS[e.est] + ' · ' + e.min + ' min</small></span>' + (i === iProx ? kChip('Próxima', 'ac') : '') + '</button></li>';
+  });
+  return h + '</ol>';
+}
+
 function cartaoTrilha(ctx, r, i) {
   const tr = r.trilha, pct = Math.round(r.progresso * 100);
   const serve = tr.serve.map(c => '<span class="serve" style="--c:' + COR_CAT[c] + '"><i></i>' + NOME_CAT[c] + (r.porCat[c] ? ' · ' + r.porCat[c] : '') + '</span>').join('');
   let h = '<article class="trilha' + (i === 0 ? ' top' : '') + '">'
     + '<header class="trilha-h">' + spArea(tr.icone, 3) + '<div class="trilha-tt"><h3>' + esc(tr.titulo) + (i === 0 ? ' ' + kChip('mais útil agora', 'ac') : '') + '</h3><div class="serves">' + serve + '</div></div>'
     + '<div class="trilha-pct"><b>' + pct + '%</b><span class="mut peq">' + (r.faltaMin ? 'faltam ' + horasTxt(r.faltaMin) : 'trilha completa') + '</span></div></header>'
-    + '<p class="trilha-p">' + esc(tr.porque) + '</p><div class="metro-wrap">' + metroSvg(ctx, r) + '</div>';
+    + '<p class="trilha-p">' + esc(tr.porque) + '</p>'+ (ctx.mobile ? metroLista(ctx, r) : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>');
   h += '<div class="trilha-pe">' + (r.proxima ? '<p><span class="mut peq">Próxima estação</span><br><b>' + esc(r.proxima.titulo) + '</b> <span class="mut peq">' + r.proxima.min + ' min</span></p>' : '<p><b>Todas as estações firmes.</b></p>')
     + '<div class="trilha-acoes">' + (r.proxima ? kBotao('Estudar agora', 'trilha-estudar', { id: r.proxima.id }, 'pri peq') + kBotao('Pôr a trilha no plano', 'trilha-plano', { id: tr.id }, 'peq') : '')
     + kBotao('Ver no mapa', 'trilha-mapa', { id: tr.id }, 'suave peq') + '</div></div>';

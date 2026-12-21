@@ -9,10 +9,17 @@
     "alvos",
     "mapa",
     "estudar",
-    "cursos",
     "calendario",
     "voce"
   ],
-  "estritas": [],
-  "acaoMsMax": 60
+  "estritas": [
+    "hoje",
+    "alvos",
+    "mapa",
+    "estudar",
+    "calendario",
+    "voce"
+  ],
+  "acaoMsMax": 60,
+  "estritasTempo": []
 }

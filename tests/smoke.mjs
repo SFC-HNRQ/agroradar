@@ -38,7 +38,7 @@ ok((await page.locator('.card.foco .foco-t b').innerText()) !== focoAntes, 'item
 await page.evaluate(() => window.__agroradar.executa('__desfazer', {})); await page.waitForTimeout(100);
 if (shots) await page.screenshot({ path: path.join(shots, 'hoje-claro.png') });
 
-for (const [k, nome] of [['2', 'Radar'], ['3', 'Mapa'], ['4', 'Estudar'], ['5', 'Cursos'], ['6', 'Calendário'], ['7', 'Você'], ['1', 'Bo']]) {
+for (const [k, nome] of [['2', 'Radar'], ['3', 'Mapa'], ['4', 'Estudar'], ['5', 'Você'], ['6', 'Calendário'], ['1', 'Bo']]) {
   await page.keyboard.press(k);
   await page.waitForTimeout(80);
   ok((await txt('h1')).includes(nome), 'atalho ' + k + ' abre ' + nome);
@@ -112,13 +112,13 @@ await page.keyboard.press('Escape');
 await page.evaluate(() => { window.__agroradar.ui.hojeMais = true; });
 await tecla('1');
 const pctAntes = await txt('section:has-text("Prontidão") b');
-await tecla('4');
+await page.evaluate(() => { window.__agroradar.ui.estudarSub = 'pratica'; }); await tecla('4');
 await page.locator('form[data-form=estudo] select[name=topic]').selectOption(EDITAIS[0].programa[0].topics[0]);
 await page.locator('form[data-form=quiz] select[name=topic]').selectOption(EDITAIS[0].programa[0].topics[0]);
 await page.click('form[data-form=estudo] button');
 await tecla('1');
 ok((await txt('section:has-text("Esta semana")')).includes('h de'), 'semana mostra horas');
-await tecla('4');
+await page.evaluate(() => { window.__agroradar.ui.estudarSub = 'pratica'; }); await tecla('4');
 ok((await txt('body')).includes('Sua horta de tópicos'), 'horta de tópicos aparece');
 const blocos = await page.locator('section:has-text("Plano de hoje") .notas').count();
 if (blocos) { await page.locator('section:has-text("Plano de hoje") .notas button[data-nota="3"]').first().click(); ok(true, 'bloco do plano registrado'); }
@@ -159,7 +159,7 @@ await page.fill('form[data-form=meta] input[name=titulo]', 'Questões de hidrolo
 await page.fill('form[data-form=meta] input[name=qty]', '60'); await page.fill('form[data-form=meta] input[name=unit]', 'questões'); await page.fill('form[data-form=meta] input[name=date]', '2027-02-15');
 await page.click('form[data-form=meta] button[type=submit]');
 ok((await page.locator('.card:has-text("Questões de hidrologia")').count()) === 1, 'meta com quantidade aparece com ritmo');
-await tecla('4');
+await page.evaluate(() => { window.__agroradar.ui.estudarSub = 'pratica'; }); await tecla('4');
 await page.locator('form[data-form=quiz] input[name=total]').fill('10');
 await page.click('form[data-form=quiz] button');
 ok((await page.evaluate(() => window.__agroradar.state.goals.find(g => g.unit === 'questões').feito)) === 10, 'registrar questões soma na meta');
@@ -167,7 +167,7 @@ await tecla('6');
 ok((await page.locator('.ev:has-text("Etapa")').count()) > 0 || (await page.evaluate(() => window.__agroradar.ctx().hoje)) > '', 'etapas da meta entram na agenda');
 
 // Você
-await tecla('7');
+await tecla('5');
 await page.fill('#cap1', '120'); await page.locator('#cap1').dispatchEvent('change');
 ok((await page.evaluate(() => window.__agroradar.state.capacity[1])) === 120, 'capacidade é salva');
 const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Baixar backup')]);
@@ -178,12 +178,12 @@ ok(fs.readFileSync(await dl2.path(), 'utf8').startsWith('BEGIN:VCALENDAR'), 'ics
 await page.click('button:has-text("Escuro")');
 ok((await page.evaluate(() => document.documentElement.dataset.dark)) === '1', 'tema escuro aplica');
 if (shots) { await tecla('1'); await page.screenshot({ path: path.join(shots, 'hoje-escuro.png') }); }
-await tecla('7'); await page.click('button:has-text("Auto")');
+await tecla('5'); await page.click('button:has-text("Auto")');
 
 // Persistência e desfazer
 await page.reload();
 ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, 'alvo persiste após recarregar');
-await tecla('7');
+await tecla('5');
 await page.click('text=Apagar todos os meus dados');
 ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, 'apagar pede confirmação antes de zerar');
 await page.fill('input[name=txt]', 'apagar'); await page.click('button:has-text("Apagar tudo")');
@@ -205,7 +205,7 @@ ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, '
   await page.waitForTimeout(100);
   let dlg = 0; page.on('dialog', d => { dlg++; d.dismiss(); });
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('agroradar_state_v6')); s.blocked = ['"><img src=x onerror=alert(1)>', '2026-12-25']; s.coisaNova = { x: 1 }; localStorage.setItem('agroradar_state_v6', JSON.stringify(s)); });
-  await page.reload(); await page.waitForTimeout(300); await tecla('7');
+  await page.reload(); await page.waitForTimeout(300); await tecla('5');
   ok(dlg === 0 && (await page.evaluate(() => window.__agroradar.state.blocked.length)) === 1, 'data maliciosa em blocked é descartada e não executa script');
   ok((await page.evaluate(() => window.__agroradar.state.coisaNova && window.__agroradar.state.coisaNova.x)) === 1, 'chave desconhecida é preservada');
   await page.evaluate(() => localStorage.setItem('agroradar_state_v6', '{quebrado'));
@@ -222,7 +222,7 @@ ok((await page.evaluate(() => window.__agroradar.state.targets.length)) === 1, '
 
 // Gamificação: XP sobe com animação e a loja gasta ouro
 {
-  await page.evaluate(() => { window.location.hash = '#/estudar'; }); await page.waitForTimeout(200);
+  await page.evaluate(() => { window.__agroradar.ui.estudarSub = 'pratica'; window.location.hash = '#/estudar'; }); await page.waitForTimeout(200);
   const antes = await page.evaluate(() => window.__agroradar.state.studyLog.length);
   await page.evaluate(() => window.__agroradar.executa('revisa', { topic: window.__agroradar.ctx().topics[0].id, nota: '3' }));
   await page.waitForTimeout(150);
@@ -267,7 +267,7 @@ ok((await page.evaluate(i => window.__agroradar.ctx().oppsById[i].labels, cid)).
 await page.click('button[data-act=arquivar]'); await page.waitForTimeout(90);
 ok((await page.evaluate(i => window.__agroradar.ctx().oppsById[i].arquivada, cid)) === true, 'arquivar cartão');
 await page.keyboard.press('Escape');
-await tecla('7'); await page.waitForTimeout(90);
+await tecla('5'); await page.waitForTimeout(90);
 ok((await page.locator('input[data-change=regra]').count()) === 5, 'Você lista as 5 automações');
 await page.uncheck('input[data-change=regra][data-id=modelo]');
 ok((await page.evaluate(() => window.__agroradar.state.rules.modelo)) === false, 'desligar regra persiste no estado');
@@ -308,11 +308,12 @@ if (await page.locator('.mapa-lado button[data-act=rota-plano]').count()) {
   ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Rota:/.test(g.titulo)))), 'rota cria meta');
 }
 // Trilhas e quadro de assuntos
-await page.click('button[data-act=mapa-vista][data-v=trilhas]'); await page.waitForTimeout(120);
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(150);
+await page.click('button[data-act=estudar-sub][data-sub=trilhas]'); await page.waitForTimeout(120);
 ok((await page.locator('article.trilha').count()) === 8 && (await page.locator('.estacao').count()) > 40, 'trilhas desenhadas como metrô');
 await page.click('article.trilha.top button[data-act=trilha-plano]'); await page.waitForTimeout(150);
 ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Trilha:/.test(g.titulo)))), 'trilha no plano cria meta');
-await page.evaluate(() => { location.hash = '#/mapa'; window.__agroradar.executa('mapa-vista', { v: 'assuntos' }); }); await page.waitForTimeout(120);
+await page.click('button[data-act=estudar-sub][data-sub=assuntos]'); await page.waitForTimeout(120);
 ok((await page.locator('.col-ass').count()) === 7 && (await page.locator('.tile-ass').count()) === 109, 'quadro de assuntos: 7 colunas e 109 tópicos');
 await page.click('.tile-ass >> nth=0'); await page.waitForTimeout(120);
 ok((await page.evaluate(() => window.__agroradar.ui.rota)) === 'estudar' && !!(await page.evaluate(() => window.__agroradar.ui.estudoTopic)), 'clicar num assunto leva para Estudar com o tópico escolhido');
@@ -388,7 +389,7 @@ await page.click('input[data-change=jogo-sobrio]'); await page.waitForTimeout(15
 ok(!(await txt('body')).includes('Missões da semana'), 'modo sóbrio esconde as conquistas');
 await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(150);
 ok((await page.locator('.regas').count()) === 0, 'modo sóbrio esconde a rega');
-await page.evaluate(() => { window.__agroradar.state.game.sobrio = false; location.hash = '#/estudar'; }); await page.waitForTimeout(150);
+await page.evaluate(() => { window.__agroradar.state.game.sobrio = false; window.__agroradar.ui.estudarSub = 'pratica'; location.hash = '#/estudar'; }); await page.waitForTimeout(150);
 ok((await page.locator('.horta-l').count()) > 5, 'horta agrupa os tópicos por campo');
 await page.evaluate(() => { location.hash = '#/mapa'; }); await page.waitForTimeout(250);
 ok((await page.locator('#mapa-svg .no.nevoa').count()) > 0, 'névoa cobre campos ainda não estudados');
@@ -413,7 +414,7 @@ await page.mouse.move(col.x + 20, col.y + 48 * 12); await page.mouse.down(); awa
 ok((await txt('body')).includes('Novo evento') && (await page.inputValue('input[name=fim]')) !== (await page.inputValue('input[name=ini]')), 'arrastar numa faixa vazia abre o novo evento com início e fim');
 await page.keyboard.press('Escape');
 // 6.2-E banco de questões e simulado
-await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(200);
+await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.estudarSub = 'pratica'; location.hash = '#/estudar'; }); await page.waitForTimeout(200);
 const tid = await page.evaluate(() => window.__agroradar.ctx().topics[0].id);
 const lote = JSON.stringify([0, 1, 2].map(k => ({ topicId: tid, enunciado: 'Pergunta de teste número ' + k + ' sobre o tópico estudado?', alternativas: ['Certa', 'Errada 1', 'Errada 2', 'Errada 3'], gabarito: 0, comentario: 'Porque sim.' })).concat([{ topicId: 'nao-existe', enunciado: 'Pergunta inválida de teste aqui', alternativas: ['a', 'b'], gabarito: 0 }]));
 await page.fill('#json-questoes', lote); await page.click('button[data-act=qb-importa]'); await page.waitForTimeout(200);

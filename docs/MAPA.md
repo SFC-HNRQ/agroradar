@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 84 módulos, 8160 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 84 módulos, 8200 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -54,27 +54,27 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 
 | Módulo | Linhas | Para quê | Exporta | Usado por |
 | --- | --- | --- | --- | --- |
-| views/alvos.js | 83 | oportunidades, editais e triagem num só lugar. | promptEdital, viewAlvos | 2 |
+| views/alvos.js | 88 | oportunidades, editais e triagem num só lugar. | promptEdital, viewAlvos | 2 |
 | views/assuntos.js | 37 | Quadro de assuntos: uma coluna por área, cada tópico como cartão com a plantinha do estágio. | viewAssuntos | 1 |
 | views/caixa.js | 28 | Caixa de entrada: varredura semanal, fichas novas aguardando conferência e vagas para conferir de novo. | viewCaixa | 1 |
 | views/calendario-grade.js | 66 | grade de horas (dia e semana) estilo Google Agenda: eventos posicionados, arrastar, linha do "agora". | H0, camadaDe, itensVisiveis, gradeHoras | 3 |
 | views/calendario.js | 56 | agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app. | CAMADAS, viewCalendario | 1 |
 | views/categorias.js | 94 | as 3 categorias do radar: concursos, estágios em empresas e universidade. | cartaoRadar, viewCategoria | 1 |
 | views/cursos.js | 94 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
-| views/estudar.js | 63 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
+| views/estudar.js | 76 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
 | views/hoje.js | 121 | tela inicial: o que fazer agora, em ordem, e como estou indo. | viewHoje | 1 |
 | views/jogo.js | 54 | rega diária, horta de tópicos, conquistas e missões. Tudo some com o "modo sóbrio". | viewRegas, viewHorta, viewConquistas | 3 |
 | views/mapa-modos.js | 59 | o painel ao lado do mapa: "você está aqui", destino com rota e o conteúdo de cada lente. | LENTES, horasTxt, lateral | 2 |
 | views/mapa-svg.js | 120 | Mapa 3.0: ilhas por área com ícone, campos com anel de domínio, oportunidades por categoria (forma e cor), | COR_STATUS, COR_CAT, NOME_CAT, rNo, formaCat, desenhaMapa, miniMapa | 3 |
-| views/mapa.js | 74 | Mapa de oportunidades: três vistas (Mapa, Trilhas, Quadro de assuntos), lentes, filtro por categoria e busca. | achadosDaBusca, campoDoVoce, VISTAS_MAPA, viewMapa | 2 |
+| views/mapa.js | 67 | Mapa de oportunidades: três vistas (Mapa, Trilhas, Quadro de assuntos), lentes, filtro por categoria e busca. | achadosDaBusca, campoDoVoce, viewMapa | 2 |
 | views/painel-cal.js | 33 | painéis do calendário: novo evento, evento, bloco de estudo. | painelNovo, painelEvento, painelBloco | 1 |
 | views/painel.js | 97 | painel de contexto à direita: detalhes de vaga, edital, campo do mapa ou dia. | viewPainel | 1 |
 | views/prontidao.js | 24 | painel de prontidão por alvo: cobertura por disciplina e projeção até a prova. | viewProntidao | 1 |
 | views/quadro.js | 52 | quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam. | viewQuadro | 1 |
 | views/revisao.js | 44 | assistente de revisão semanal (domingo, ~10 min), em 5 passos. | viewRevisao | 1 |
 | views/simulado.js | 43 | banco de questões, importação por IA, prova cronometrada e correção. | viewBanco, viewSimulado | 1 |
-| views/trilhas.js | 56 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, viewTrilhas | 1 |
-| views/voce.js | 59 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
+| views/trilhas.js | 68 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, viewTrilhas | 1 |
+| views/voce.js | 60 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
 
 ## Interface com DOM (sprites, gestos, armazenamento do navegador)
 
@@ -106,9 +106,9 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | acoes-cursos.js | 25 | estado dos cursos, tempo, filtros, cursos próprios e bloco para o currículo. | ACOES_CURSOS, FORMS_CURSOS | 1 |
 | acoes-dados.js | 44 | arquivo de dados, cópias automáticas e restauração com conferência. | ACOES_DADOS, MUDANCAS_DADOS | 1 |
 | acoes-jogo.js | 11 | escolhas da gamificação. | ACOES_JOGO, MUDANCAS_JOGO | 1 |
-| acoes-mapa.js | 63 | ações do Mapa 2.0: modos, destino, rota no plano, busca e reposicionamento. | ACOES_MAPA, MUDANCAS_MAPA | 1 |
+| acoes-mapa.js | 64 | ações do Mapa 2.0: modos, destino, rota no plano, busca e reposicionamento. | ACOES_MAPA, MUDANCAS_MAPA | 1 |
 | acoes-quadro.js | 46 | ações do quadro estilo Trello: mover cartões, etiquetas, arquivar, filtros e regras. | moveStatus, ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO | 1 |
 | acoes-revisao.js | 11 | revisão semanal guiada. | ACOES_REVISAO | 1 |
 | acoes-sim.js | 36 | importar questões, montar e corrigir simulados. | ACOES_SIM | 1 |
-| actions.js | 137 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
-| main.js | 283 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |
+| actions.js | 143 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
+| main.js | 292 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |

@@ -5,8 +5,6 @@ import { lacunas, rota, habilidades, tempo, abertas, nosDosAlvos, dominioEfetivo
 import { kBotao } from '../ui/kit.js';
 import { desenhaMapa, miniMapa, formaCat, COR_CAT, NOME_CAT } from './mapa-svg.js';
 import { LENTES, lateral } from './mapa-modos.js';
-import { viewTrilhas } from './trilhas.js';
-import { viewAssuntos } from './assuntos.js';
 
 export function achadosDaBusca(ctx, q) {
   const s = new Set(); const t = (q || '').trim().toLowerCase(); if (t.length < 2) return s;
@@ -62,12 +60,7 @@ function vistaMapa(ctx, ui) {
     + '<p class="mut peq" style="margin-top:6px">Passe o mouse num campo para acender as ligações. Clique para ver detalhes. Arraste para reposicionar (fica salvo).</p>';
 }
 
-export const VISTAS_MAPA = [['mapa', 'Mapa'], ['trilhas', 'Trilhas de estudo'], ['assuntos', 'Quadro de assuntos']];
-
 export function viewMapa(ctx, ui) {
-  const v = ui.mapaVista || 'mapa';
-  const abas = '<div class="abas">' + VISTAS_MAPA.map(a => '<button type="button" data-act="mapa-vista" data-v="' + a[0] + '"' + ' aria-pressed="' + (v === a[0]) + '">' + a[1] + '</button>').join('') + '</div>';
-  const corpo = v === 'trilhas' ? viewTrilhas(ctx, ui) : v === 'assuntos' ? viewAssuntos(ctx, ui) : vistaMapa(ctx, ui);
-  return '<h1 style="margin-bottom:6px">Mapa de oportunidades</h1><p class="mut" style="margin-bottom:12px">Onde estão as vagas, o que você já domina e o caminho de estudo até cada área.</p>' + abas + corpo;
+  return '<h1 style="margin-bottom:6px">Mapa</h1><p class="mut" style="margin-bottom:12px">Onde estão as vagas e o que você já domina. As trilhas de estudo ficam em Estudar.</p>' + vistaMapa(ctx, ui);
 }
 /* EOF:mapa */

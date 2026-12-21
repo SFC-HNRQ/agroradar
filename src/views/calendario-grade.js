@@ -42,7 +42,7 @@ function progressoDoDia(ctx, itens, d) {
 }
 
 export function gradeHoras(ctx, ui, datas, itens) {
-  const colunas = datas.length, modelo = 'grid-template-columns:52px repeat(' + colunas + ',minmax(0,1fr))';
+  const colunas = datas.length, modelo = 'grid-template-columns:var(--gh,52px) repeat(' + colunas + ',minmax(0,1fr))';
   let cab = '<div class="g-cab" style="' + modelo + '"><div></div>' + datas.map(d => '<div class="g-dia' + (d === ctx.hoje ? ' hoje' : '') + '" data-act="cal-ir" data-date="' + d + '" data-modo="dia"><span>' + nomeDia(d).slice(0, 3) + '</span><b>' + Number(d.slice(8)) + '</b>' + progressoDoDia(ctx, itens, d) + '</div>').join('') + '</div>';
   let dia = '<div class="g-todo" style="' + modelo + '"><div class="g-rot">dia todo</div>' + datas.map(d => {
     const lista = itensVisiveis(itens, d, ui).filter(i => i.start == null);

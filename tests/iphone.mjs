@@ -35,9 +35,13 @@ for (const r of orc.rotas) {
     return Math.round(performance.now() - s);
   }, r);
   const m = await p.evaluate(() => { // 390 = largura do iPhone 12 em pontos
-    const vis = e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+    const vis = e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && b.right > 0 && b.bottom > 0; };
+    // Exceção documentada (docs/DECISIONS.md): peças que codificam posição ou duração (nós do mapa/trilha em SVG e blocos de horário) têm lista equivalente com 44 pt (Agenda, Estudar › Trilhas).
+    const espacial = e => !!e.closest('svg') || e.classList.contains('evt');
     const alvos = [...document.querySelectorAll('#app button, #app a, #app [data-act], #app input, #app select, #app textarea')].filter(vis);
-    const peq = alvos.filter(e => { const b = e.getBoundingClientRect(); return b.height < 44 || b.width < 44; });
+    // link no meio de uma frase fica fora da regra de 44 pt (exceção "em linha" da WCAG 2.5.8); links soltos e botões entram
+    const emFrase = e => e.tagName === 'A' && !e.classList.contains('btn') && !e.closest('nav') && [...e.parentElement.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+    const peq = alvos.filter(e => { const b = e.getBoundingClientRect(); return (b.height < 43.5 || b.width < 43.5) && !emFrase(e) && !espacial(e); });
     const campos = [...document.querySelectorAll('#app input:not([type=checkbox]):not([type=radio]):not([type=file]), #app select, #app textarea')].filter(vis);
     // culpado = o elemento mais interno que passa da borda (o pai só passa porque o filho passa)
     const passa = e => e.getBoundingClientRect().right > 391;
@@ -45,12 +49,15 @@ for (const r of orc.rotas) {
     // quem força a largura: elemento com largura mínima própria (tabela, grade, linha sem quebra) maior que a tela
     const folhas = [...document.querySelectorAll('#app main *')].filter(e => { if (!passa(e)) return false; const c = getComputedStyle(e); return c.whiteSpace === 'nowrap' || /grid|table|inline/.test(c.display) || parseFloat(c.minWidth) > 0 || (c.display === 'flex' && c.flexWrap === 'nowrap'); }).filter(e => ![...e.querySelectorAll('*')].some(x => x !== e && passa(x) && getComputedStyle(x).whiteSpace === 'nowrap'));
     const largo = [...new Set(folhas.map(e => (e.parentElement ? nome(e.parentElement) + '>' : '') + nome(e)))].slice(0, 2).join(', ') || null;
-    return { larg: document.documentElement.scrollWidth, peq: peq.length, alvos: alvos.length, fonte: campos.filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length, culpado: largo };
+    const ex = [...new Set(peq.map(e => nome(e) + ' "' + (e.textContent || '').trim().slice(0, 16) + '" ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)))].slice(0, 7);
+    return { ex, larg: document.documentElement.scrollWidth, peq: peq.length, alvos: alvos.length, fonte: campos.filter(e => parseFloat(getComputedStyle(e).fontSize) < 16).length, culpado: largo };
   });
   const okL = m.larg <= orc.larguraMax, okA = m.peq <= orc.alvosPequenosMax, okF = m.fonte === 0, okT = ms <= orc.trocaMsMax;
   const ok = okL && okA && okF && okT;
   linhas.push((ok ? 'OK    ' : 'FALHA ') + r.padEnd(11) + [marca(okL, 'largura ' + m.larg + (okL ? '' : ' (' + m.culpado + ')')), marca(okA, 'toque<44: ' + m.peq + '/' + m.alvos), marca(okF, 'fonte<16: ' + m.fonte), marca(okT, ms + ' ms')].join(' | '));
-  if (!ok && (tudo || orc.estritas.includes(r))) falhas.push(r);
+  if (process.argv.includes('--detalhe') && m.ex.length) linhas.push('       ' + m.ex.join(' · '));
+  if (!(okL && okA && okF) && (tudo || orc.estritas.includes(r))) falhas.push(r + ' (medidas)');
+  if (!okT && (tudo || (orc.estritasTempo || []).includes(r))) falhas.push(r + ' (tempo)');
   if (shots) await p.screenshot({ path: path.join(shots, r + '.png') });
 }
 // Ações dentro da mesma tela (o caso mais comum no dia a dia): alternar "Ver mais" em Hoje e digitar na busca do Radar.

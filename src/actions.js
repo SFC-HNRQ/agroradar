@@ -24,17 +24,23 @@ import { ACOES_DADOS, MUDANCAS_DADOS } from './acoes-dados.js';
 import { ACOES_MAPA, MUDANCAS_MAPA } from './acoes-mapa.js';
 import { ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO } from './acoes-quadro.js';
 
-const ROTAS = ['hoje', 'alvos', 'mapa', 'estudar', 'cursos', 'calendario', 'voce'];
-export { ROTAS };
+// 5 abas na barra; o Calendário é uma tela própria que abre a partir de Hoje; "cursos" é só um apelido de Estudar › Cursos.
+const ABAS = ['hoje', 'alvos', 'mapa', 'estudar', 'voce'];
+const ROTAS = ABAS.concat(['calendario']);
+const PAI = { calendario: 'hoje' };
+function vaiPara(ui, r) { if (r === 'cursos') { ui.estudarSub = 'cursos'; r = 'estudar'; } ui.rota = r; return r; }
+function rotaValida(r) { return ROTAS.indexOf(r) >= 0 || r === 'cursos'; }
+export { ABAS, ROTAS, PAI, vaiPara, rotaValida };
 
 function overlay(state, id, patch) { state.oppOverlay[id] = Object.assign(state.oppOverlay[id] || {}, patch); }
 function alterna(lista, v) { const i = lista.indexOf(v); if (i >= 0) lista.splice(i, 1); else lista.push(v); }
 
 export const ACOES = {
-  ir: (d, e) => { e.ui.rota = d.rota; if (d.sub) e.ui.alvosSub = d.sub; e.ui.painel = null; return { nav: true }; },
+  ir: (d, e) => { vaiPara(e.ui, d.rota); if (d.sub) e.ui.alvosSub = d.sub; e.ui.painel = null; return { nav: true }; },
   painel: (d, e) => { e.ui.painel = { tipo: d.tipo, id: d.id }; },
   fechar: (d, e) => { e.ui.painel = null; },
   'alvos-sub': (d, e) => { e.ui.alvosSub = d.sub; e.ui.radarTudo = false; },
+  'estudar-sub': (d, e) => { e.ui.estudarSub = d.sub; },
   'radar-tudo': (d, e) => { e.ui.radarTudo = true; return {}; },
 
   feito: (d, e) => {

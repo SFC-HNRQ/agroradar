@@ -12,7 +12,7 @@ import { viewEstudar } from './views/estudar.js';
 import { viewCalendario } from './views/calendario.js';
 import { viewVoce } from './views/voce.js';
 import { viewPainel } from './views/painel.js';
-import { ACOES, MUDANCAS, FORMS, ROTAS } from './actions.js';
+import { ACOES, MUDANCAS, FORMS, ABAS, PAI, vaiPara, rotaValida } from './actions.js';
 import { criaDisco } from './ui/disco-app.js';
 import { resumoDoEstado } from './core/arquivo.js';
 import { criaSnaps } from './ui/snaps.js';
@@ -24,13 +24,12 @@ import { buscaPaleta } from './ui/paleta.js';
 import { esc } from './core/util.js';
 import { xpTotal, nivelXp, jogoLigado, registraSelos } from './core/jogo.js';
 import { H0, PX } from './views/calendario-grade.js';
-import { viewCursos } from './views/cursos.js';
 import { criaPonteiro } from './ui/cal-ponteiro.js';
 import { morphHtml } from './ui/morph.js';
 import { criaCacheCtx } from './ui/cache-ctx.js';
 
-const NOMES = { hoje: 'Hoje', alvos: 'Radar', mapa: 'Mapa', estudar: 'Estudar', cursos: 'Cursos', calendario: 'Calendário', voce: 'Você' };
-const VIEWS = { hoje: viewHoje, alvos: viewAlvos, mapa: viewMapa, estudar: viewEstudar, cursos: viewCursos, calendario: viewCalendario, voce: viewVoce };
+const NOMES = { hoje: 'Hoje', alvos: 'Radar', mapa: 'Mapa', estudar: 'Estudar', calendario: 'Calendário', voce: 'Você' };
+const VIEWS = { hoje: viewHoje, alvos: viewAlvos, mapa: viewMapa, estudar: viewEstudar, calendario: viewCalendario, voce: viewVoce };
 
 iniciaDiagnostico();
 const memoria = {}; let soMemoria = false;
@@ -67,9 +66,9 @@ function aviso(msg, desfazer) {
 
 function desenhaTela() {
   const t0Render = performance.now();
-  const c = ctx(); aplicaTema();
+  const c = ctx(); aplicaTema(); c.mobile = ui.mobile = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
   const ativo = document.activeElement, idFoco = ativo && ativo.id, ini = ativo && ativo.selectionStart, fim = ativo && ativo.selectionEnd;
-  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + ROTAS.map((r, i) => '<a href="#/' + r + '"' + (ui.rota === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
+  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
   const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
   if (ui.rota === 'voce') ui.snaps = snaps.lista().map((x, i) => ({ i: i, d: x.d, rotulo: x.rotulo, kb: Math.round(x.json.length / 1024) }));
   const app = document.getElementById('app');
@@ -134,8 +133,10 @@ function vaiPaleta(k) {
 
 function atualizaSalvo() {
   const el = document.getElementById('salvo'); if (!el || !disco) return;
+  const eco = document.querySelector('.salvo-eco');
   const t = disco.texto(diasSemBackup(state, todayISO())); if (ui.soMemoria || ui.falhaSalvar || ui.bloqueio) { t.t = ui.bloqueio ? 'Somente leitura' : 'NÃO está salvo'; t.alerta = true; }
   el.textContent = t.t; el.className = 'salvo' + (t.alerta ? ' alerta' : '');
+  if (eco && eco.textContent !== t.t) eco.textContent = t.t;
 }
 function persiste() {
   if (ui.bloqueio) return;
@@ -252,16 +253,24 @@ document.addEventListener('keydown', ev => {
     if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { executa('cal-nav', { v: ev.key === 'ArrowLeft' ? '-1' : '1' }); return; }
   }
   const n = Number(ev.key);
-  if (n >= 1 && n <= ROTAS.length) { location.hash = '#/' + ROTAS[n - 1]; return; }
+  if (n >= 1 && n <= ABAS.length) { location.hash = '#/' + ABAS[n - 1]; return; }
+  if (n === 6) { location.hash = '#/calendario'; return; }
   if (ev.key === '/') { ev.preventDefault(); ui.rota = 'alvos'; ui.alvosSub = 'opps'; location.hash = '#/alvos'; render(); const b = document.getElementById('busca'); if (b) b.focus(); }
   if (ev.key === 'n') { ev.preventDefault(); ui.rota = 'hoje'; location.hash = '#/hoje'; render(); const f = document.querySelector('form[data-form=meta] input[name=titulo]'); if (f) f.focus(); }
 });
-window.addEventListener('hashchange', () => { const r = location.hash.replace('#/', ''); if (ROTAS.indexOf(r) >= 0 && r !== ui.rota) { ui.rota = r; ui.painel = null; render(); window.scrollTo(0, 0); } });
+window.addEventListener('hashchange', () => {
+  const r0 = location.hash.replace('#/', ''); if (!rotaValida(r0)) return;
+  const antes = ui.rota, subAntes = ui.estudarSub, r = vaiPara(ui, r0);
+  if (r !== r0) history.replaceState(null, '', '#/' + r);
+  if (r === antes && ui.estudarSub === subAntes) return;
+  ui.painel = null; render(); window.scrollTo(0, 0);
+});
 window.addEventListener('error', ev => { aviso('Algo deu errado: ' + (ev.message || 'erro desconhecido')); });
+if (window.matchMedia) window.matchMedia('(max-width:760px)').addEventListener('change', () => render());
 if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (state.theme === 'auto') render(); });
 
 (function iniciar() {
-  const r = location.hash.replace('#/', ''); if (ROTAS.indexOf(r) >= 0) ui.rota = r;
+  const r0 = location.hash.replace('#/', ''); if (rotaValida(r0)) { const r = vaiPara(ui, r0); if (r !== r0) history.replaceState(null, '', '#/' + r); }
   if (state.targets.length) replan();
   if (!ui.bloqueio) registraSelos(state, ctx()); // selos já conquistados ficam guardados sem festa
   disco = criaDisco({ state, ui, render, aviso, atualizaSalvo, propoe });

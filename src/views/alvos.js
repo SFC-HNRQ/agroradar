@@ -15,7 +15,12 @@ const FECHADO = ['Encerrada', 'Descartada'];
 function ctxCaixa(ui) { return ui.nCaixa ? ' (' + ui.nCaixa + ')' : ''; }
 
 function abas(ui, n) {
-  return '<div class="abas abas-radar">' + [['concurso', 'Concursos e provas · ' + n.concurso], ['estagio', 'Estágios em empresas · ' + n.estagio], ['universidade', 'Universidade · ' + n.universidade], ['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + (ctxCaixa(ui))]].map(a => '<button type="button" data-act="alvos-sub" data-sub="' + a[0] + '" aria-pressed="' + (ui.alvosSub === a[0]) + '">' + a[1] + '</button>').join('') + '</div>';
+  const bt = (a, cls) => '<button type="button"' + (cls ? ' class="' + cls + '"' : '') + ' data-act="alvos-sub" data-sub="' + a[0] + '" aria-pressed="' + (ui.alvosSub === a[0]) + '">' + a[1] + '</button>';
+  if (ui.mobile) { // celular: três categorias em seletor grande e, abaixo, os outros modos como chips
+    return '<div class="segs seg-grande" role="group" aria-label="Categoria">' + [['concurso', 'Concursos · ' + n.concurso], ['estagio', 'Estágios · ' + n.estagio], ['universidade', 'Universidade']].map(a => bt(a)).join('') + '</div>'
+      + '<div class="chips-f chips-modo" role="group" aria-label="Modo">' + [['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)]].map(a => bt(a, 'chip-f')).join('') + '</div>';
+  }
+  return '<div class="abas abas-radar">' + [['concurso', 'Concursos e provas · ' + n.concurso], ['estagio', 'Estágios em empresas · ' + n.estagio], ['universidade', 'Universidade · ' + n.universidade], ['opps', 'Todas'], ['quadro', 'Quadro'], ['caixa', 'Caixa' + ctxCaixa(ui)]].map(a => bt(a)).join('') + '</div>';
 }
 
 function listaOpps(ctx, ui) {

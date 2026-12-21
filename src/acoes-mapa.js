@@ -8,16 +8,17 @@ import { TRILHAS } from './data/trilhas.js';
 import { resumoDaTrilha } from './core/trilhas-calc.js';
 
 export const ACOES_MAPA = {
-  'mapa-vista': (d, e) => { e.ui.mapaVista = d.v; e.ui.painel = null; return {}; },
+  // Trilhas e Assuntos moraram no Mapa; agora ficam em Estudar. O link antigo leva para lá.
+  'mapa-vista': (d, e) => { e.ui.painel = null; if (d.v === 'trilhas' || d.v === 'assuntos') { e.ui.estudarSub = d.v; e.ui.rota = 'estudar'; return { nav: true }; } e.ui.mapaVista = 'mapa'; return {}; },
   'mapa-cat': (d, e) => { e.ui.mapaCat = e.ui.mapaCat === d.v ? '' : d.v; return {}; },
   'assuntos-lacunas': (d, e) => { e.ui.assLacunas = !e.ui.assLacunas; return {}; },
   'trilha-estudar': (d, e) => {
     const t = e.ctx().topicsById[d.id]; if (!t) return {};
-    e.ui.estudoTopic = t.id; e.ui.rota = 'estudar'; e.ui.painel = null; return { nav: true, msg: 'Tópico escolhido: ' + t.title + '. Registre o estudo em "Estudo livre".' };
+    e.ui.estudoTopic = t.id; e.ui.rota = 'estudar'; e.ui.estudarSub = 'pratica'; e.ui.painel = null; return { nav: true, msg: 'Tópico escolhido: ' + t.title + '. Registre o estudo em "Estudo livre".' };
   },
   'trilha-mapa': (d, e) => {
     const tr = TRILHAS.find(x => x.id === d.id); if (!tr) return {};
-    e.state.destino = tr.nos[tr.nos.length - 1]; e.ui.mapaVista = 'mapa'; e.ui.mapaSel = null;
+    e.state.destino = tr.nos[tr.nos.length - 1]; e.ui.mapaVista = 'mapa'; e.ui.mapaSel = null; e.ui.rota = 'mapa';
     return { salva: true, msg: 'Destino: ' + e.ctx().nodesById[e.state.destino].short + '. A rota aparece no mapa.' };
   },
   'trilha-plano': (d, e) => {

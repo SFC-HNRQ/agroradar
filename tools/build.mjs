@@ -32,7 +32,8 @@ for (const f of order) {
   js += `\n/* ===== ${path.relative(root, f)} ===== */\n` + s.replace(/\/\* EOF:[^*]*\*\//g, '');
 }
 
-const css = fs.readFileSync(path.join(root, 'src/styles/app.css'), 'utf8');
+const dirCss = path.join(root, 'src/styles');
+const css = ['app.css'].concat(fs.readdirSync(dirCss).filter(f => f.endsWith('.css') && f !== 'app.css').sort()).map(f => fs.readFileSync(path.join(dirCss, f), 'utf8')).join('\n');
 const tpl = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
 const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 const html = tpl.replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => '(function(){"use strict";' + js.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--') + '\n})();').replace(/__VERSION__/g, version);

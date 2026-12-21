@@ -35,6 +35,7 @@ export function viewVoce(ctx, ui) {
   const { state, hoje } = ctx;
   const pf = state.perfil || {};
   let h = '<h1 style="margin-bottom:6px">Você</h1><p class="mut">' + esc([pf.nome, pf.instituicao].filter(Boolean).join(' · ') || 'Seu perfil fica só nos seus dados, nunca no código do app.') + '</p>';
+  h += '<div class="card salvo-card"><div><b>Dados</b><div class="salvo-eco peq mut"></div></div>' + kBotao('Fazer backup', 'backup', {}, 'suave') + '</div>';
   h += kSecao('Seu perfil', '<div class="card filtros"><label class="peq" style="flex:1;min-width:180px">Nome<input data-change="perfil-campo" data-campo="nome" value="' + esc(pf.nome || '') + '" placeholder="Como quer ser chamado" autocomplete="given-name"></label>'
     + '<label class="peq" style="flex:2;min-width:220px">Curso e instituição<input data-change="perfil-campo" data-campo="instituicao" value="' + esc(pf.instituicao || '') + '" placeholder="Ex.: Agronomia, formatura em 2027"></label></div>');
   h += kSecao('Quanto você consegue estudar por dia', '<div class="card"><div class="cols-cap">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<div><label for="cap' + d + '">' + DIAS_CAP[d] + '</label><input id="cap' + d + '" type="number" min="0" max="600" step="15" value="' + state.capacity[d] + '" data-change="capacidade" data-dia="' + d + '"></div>').join('') + '</div><p class="mut peq" style="margin-top:8px">Em minutos. O plano reserva 15% para revisões e nunca passa disso.</p>'

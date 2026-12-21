@@ -85,7 +85,7 @@ function formNovoCurso() {
 }
 
 export function viewCursos(ctx, ui) {
-  let h = '<h1 style="margin-bottom:6px">Cursos e certificados</h1><p class="mut" style="margin-bottom:14px">' + CURSOS.length + ' opções para subir o nível do currículo, do inglês à geotecnologia, de grátis a pago. A nota (0 a 10) é uma avaliação do AgroRadar para o seu perfil de estágio e primeiras vagas: discorde à vontade. Confirme valor, vagas e validade no site antes de pagar ou se inscrever.</p>';
+  let h = '<h2 style="margin-bottom:6px">Cursos e certificados</h2><p class="mut" style="margin-bottom:14px">' + CURSOS.length + ' opções para subir o nível do currículo, do inglês à geotecnologia, de grátis a pago. A nota (0 a 10) é uma avaliação do AgroRadar para o seu perfil de estágio e primeiras vagas: discorde à vontade. Confirme valor, vagas e validade no site antes de pagar ou se inscrever.</p>';
   if (jogoLigado(ctx.state)) h += topoCursos(ctx);
   h += sugeridosCursos(ctx) + trilhaInglesView(ctx) + catalogoCursos(ctx, ui) + portaisCursos() + formNovoCurso();
   return h;

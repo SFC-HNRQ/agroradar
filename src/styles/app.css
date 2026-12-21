@@ -1,6 +1,6 @@
-:root{--bg:#FAF9F5;--sf:#FFFFFF;--sf2:#F3F1EA;--ink:#1F1E1D;--ink2:#5F5C55;--line:#E4E0D6;--ac:#B4532F;--ac-ink:#fff;--ok:#2F7D4F;--warn:#A8660D;--bad:#B3261E;--ac-soft:#F6E7DF;--ok-soft:#E3F1E8;--warn-soft:#F8EBD3;--bad-soft:#F7DEDC;
+:root{--bg:#FAF9F5;--sf:#FFFFFF;--sf2:#F3F1EA;--ink:#1F1E1D;--ink2:#5F5C55;--line:#E4E0D6;--ac:#B4532F;--ac-ink:#fff;--ok:#2F7D4F;--warn:#A8660D;--bad:#B3261E;--ac-soft:#F6E7DF;--ok-soft:#E3F1E8;--warn-soft:#F8EBD3;--bad-soft:#F7DEDC;--okt:#256B41;--wnt:#8A5209;--act:#9C4423;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:ui-serif,Georgia,"Times New Roman",serif}
-:root[data-dark="1"]{--bg:#1A1917;--sf:#232220;--sf2:#2B2926;--ink:#EDEAE3;--ink2:#A29E94;--line:#3A3733;--ac:#E0805C;--ac-ink:#1A1917;--ac-soft:#3A2A22;--ok:#6CC18A;--ok-soft:#1F3328;--warn:#E0A64A;--warn-soft:#3A2F18;--bad:#F0847B;--bad-soft:#3F2220}
+:root[data-dark="1"]{--bg:#1A1917;--sf:#232220;--sf2:#2B2926;--ink:#EDEAE3;--ink2:#A29E94;--line:#3A3733;--ac:#E0805C;--ac-ink:#1A1917;--ac-soft:#3A2A22;--ok:#6CC18A;--ok-soft:#1F3328;--warn:#E0A64A;--warn-soft:#3A2F18;--bad:#F0847B;--bad-soft:#3F2220;--okt:#6CC18A;--wnt:#E0A64A;--act:#E0805C}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em}h1{font-size:28px;line-height:1.2}h2{font-size:19px}h3{font-size:16px}
 p{margin:0}.mut{color:var(--ink2)}.peq{font-size:13px}.num{font-variant-numeric:tabular-nums}
@@ -25,12 +25,12 @@ aside.painel{border-left:1px solid var(--line);padding:24px 22px;background:var(
 .linha+.linha{margin-top:8px}.linha[data-act]{cursor:pointer}.linha[data-act]:hover{border-color:var(--ink2)}
 .l-m{min-width:0}.l-m .t{font-weight:500;overflow:hidden;text-overflow:ellipsis}.l-d{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .chip{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--sf2);color:var(--ink2);font-size:12.5px;white-space:nowrap}
-.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.ac{background:var(--ac-soft);color:var(--ac)}
+.chip.ok{background:var(--ok-soft);color:var(--okt)}.chip.warn{background:var(--warn-soft);color:var(--wnt)}.chip.bad{background:var(--bad-soft);color:var(--bad)}.chip.ac{background:var(--ac-soft);color:var(--act)}
 .btn{border:1px solid var(--line);background:var(--sf);border-radius:8px;padding:6px 12px;cursor:pointer;transition:background 150ms,border-color 150ms}
 .btn:hover{background:var(--sf2);border-color:var(--ink2)}.btn.pri{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}.btn.pri:hover{opacity:.9}
 .btn.suave{border-color:transparent;background:transparent;color:var(--ink2)}.btn.suave:hover{background:var(--sf2);color:var(--ink)}.btn.peq{padding:3px 9px;font-size:13px}.btn.perigo{color:var(--bad)}
 .btn[disabled]{opacity:.5;cursor:default}
-.aviso{padding:10px 14px;border-radius:8px;background:var(--sf2);margin-bottom:8px;font-size:14px}.aviso.warn{background:var(--warn-soft);color:var(--warn)}.aviso.bad{background:var(--bad-soft);color:var(--bad)}.aviso.ok{background:var(--ok-soft);color:var(--ok)}
+.aviso{padding:10px 14px;border-radius:8px;background:var(--sf2);margin-bottom:8px;font-size:14px}.aviso.warn{background:var(--warn-soft);color:var(--wnt)}.aviso.bad{background:var(--bad-soft);color:var(--bad)}.aviso.ok{background:var(--ok-soft);color:var(--ok)}
 .vazio{display:flex;gap:18px;align-items:center;padding:22px;border:1px dashed var(--line);border-radius:12px}.vazio-t{font-family:var(--serif);font-size:18px;margin-bottom:2px}.vazio .btn{margin-top:10px}
 input[type=text],input[type=number],input[type=date],select,textarea{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
 textarea{width:100%;min-height:110px;resize:vertical;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
