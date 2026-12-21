@@ -11,8 +11,19 @@ import { spEstagio, spBarra } from '../ui/sprites.js';
 import { kChip, kBotao, kPct } from '../ui/kit.js';
 import { painelNovo, painelEvento, painelBloco } from './painel-cal.js';
 import { TRILHAS } from '../data/trilhas.js';
+import { cursosDaVaga } from '../core/cursos-vagas.js';
 
 function cab(titulo, sub) { return '<div class="painel-h"><div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p class="mut peq">' + sub + '</p>' : '') + '</div><button class="btn suave peq" data-act="fechar" aria-label="Fechar painel">Fechar</button></div>'; }
+
+// Cursos que ajudam esta vaga: recolhido para não poluir o painel. Ligar ou desligar fica aqui também.
+function cursosDaVagaBloco(ctx, o) {
+  const { manuais, sugeridos } = cursosDaVaga(ctx, o.id, 3);
+  const linha = (c, ligado) => '<li>' + esc(c.titulo) + ' ' + (ligado ? kBotao('Desligar', 'curso-vaga-tira', { id: c.id, vaga: o.id }, 'suave peq') : kBotao('Ligar', 'curso-vaga-liga', { id: c.id, vaga: o.id }, 'peq')) + '</li>';
+  return '<details class="vinc" style="margin-top:16px"><summary>Cursos que ajudam (' + manuais.length + ')</summary><div class="vinc-c">'
+    + (manuais.length ? '<ul class="lim">' + manuais.map(c => linha(c, true)).join('') + '</ul>' : '<p class="mut peq">Nenhum curso ligado a esta vaga.</p>')
+    + (sugeridos.length ? '<p class="mut peq">Sugeridos pelas trilhas:</p><ul class="lim">' + sugeridos.map(c => linha(c, false)).join('') + '</ul>' : '')
+    + '</div></details>';
+}
 
 function painelOpp(ctx, id) {
   const o = ctx.oppsById[id]; if (!o) return cab('Não encontrada');
@@ -35,6 +46,7 @@ function painelOpp(ctx, id) {
   if ((o.history || []).length) h += '<h3 style="margin-top:16px">Atividade</h3><ul class="lim peq">' + o.history.slice().reverse().slice(0, 8).map(x => '<li>' + fmtBR(x.d) + ' · ' + esc(x.t) + '</li>').join('') + '</ul>';
   h += '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + kBotao('Criar meta para esta vaga', 'meta-da-vaga', { id: o.id }) + (o.arquivada ? kBotao('Desarquivar', 'desarquivar', { id: o.id }) : kBotao('Arquivar', 'arquivar', { id: o.id })) + '</p>';
   h += '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Abrir fonte</a>' : '') + (o.mapNodes && o.mapNodes[0] ? kBotao('Ver no mapa', 'mapa-no', { id: o.mapNodes[0] }) : '') + '</p>';
+  h += cursosDaVagaBloco(ctx, o);
   return h;
 }
 

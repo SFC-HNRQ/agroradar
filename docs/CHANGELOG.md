@@ -1,3 +1,12 @@
+# 7.3.0 — Cursos com links, vagas ligadas e mais certificados
+**Meus links por curso.** Em cada curso há um bloco recolhido "Meus links": você guarda o nome e o endereço (só https) de vagas, editais ou certificados seus. Até 20 por curso; ficam sincronizados entre aparelhos.
+**Vagas ligadas.** Cada curso tem um bloco recolhido "Vagas ligadas": você liga uma vaga do radar ao curso, e o app sugere vagas das trilhas que usam a área do curso. O painel da vaga tem o mesmo bloco "Cursos que ajudam", nos dois sentidos.
+**Certificados à vista.** Cursos novos mostram, na lista, o certificado que se ganha e o que ele prova (participação, prova ou credencial).
+**Base ampliada (19 novos, 63 no total)**, todos com página oficial verificada na pesquisa de 21/12/2026 ou marcados como portal: FSA Credential (IFRS), CFA Sustainable Investing, GRI Academy, UN CC:Learn, MBA USP/Esalq em ESG, Rainforest Alliance (norma de agricultura sustentável), FSC (cadeia de custódia), NASA ARSET (sensoriamento remoto), Esri ArcGIS Pro Associate, SENAR EAD (agricultura de precisão), DELE/SIELE (espanhol), Wageningen (água e drenagem; manejo de solo) no edX, PROFÁGUA (mestrado em recursos hídricos), FAO eLearning (solo), Embrapa e-Campo, PMI CAPM, CAAR e CCAA (aviação agrícola, MAPA).
+**Nova área "Solo e produção agrícola"** no filtro do catálogo.
+**Cuidados:** valores, prazos e taxas mudam; o app não mostra preço como garantido. Cursos sem página conferida ficam com a marca "portal".
+**Técnico:** `state.cursoLinks` e `state.cursoVinculos` (saneados, e mesclados como unidades atômicas por curso). Testes novos em `tests/cursos-vagas.test.mjs`.
+
 # 7.2.0 — Mapa com chão de verdade
 **Ilhas de quadradinhos.** Cada área virou uma ilha desenhada em células de 8 unidades: costa recortada, praia, relevo no miolo (com dithering), sombra deslocada e águas rasas em volta, sobre um mar de cor própria (claro e escuro). Saiu a mancha translúcida.
 **Enfeites em pixel art** (3 por área: lago e juncos, pedras e cristal, árvores e flor, casinha e bandeira, frasco e bolhas, moedas, livros e capelo) e ondas e barquinho no mar, sempre longe dos campos, dos rótulos e das vagas.

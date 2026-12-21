@@ -6,6 +6,7 @@ import { jogoLigado } from '../core/jogo.js';
 import { spBarra, spBrotinho } from '../ui/sprites.js';
 import { spSelo } from '../ui/sprites-jogo.js';
 import { kSecao, kBotao, kChip, kVazio } from '../ui/kit.js';
+import { linksDoCurso, vinculosDoCurso, vagasSugeridasDoCurso } from '../core/cursos-vagas.js';
 
 const CUSTO_CURSO = { gratis: ['Grátis', 'ok'], pago: ['Pago', 'warn'], misto: ['Parte grátis', ''] };
 const QUANDO_CURSO = { agora: 'Fazer agora', 'ate-formar': 'Até se formar', depois: 'Mais adiante' };
@@ -30,14 +31,29 @@ function botoesCurso(state, c) {
   return b;
 }
 
+// Dois blocos recolhidos por curso: links externos seus, e vagas ligadas (manual ou sugerida). Recolhidos para não poluir a lista.
+function extrasCurso(ctx, c) {
+  const { state } = ctx, links = linksDoCurso(state, c.id), vinc = vinculosDoCurso(state, c.id);
+  const lista = links.map((l, i) => '<li><a href="' + esc(safeUrl(l.u)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.t) + '</a> ' + kBotao('Remover', 'curso-link-del', { id: c.id, i: i }, 'suave peq') + '</li>').join('');
+  const formLink = '<form class="filtros" data-form="curso-link-novo"><input type="hidden" name="id" value="' + esc(c.id) + '"><input type="text" name="titulo" placeholder="Nome do link" required maxlength="120" style="flex:1;min-width:160px"><input type="url" name="url" placeholder="https://..." required style="flex:1;min-width:180px"><button type="submit" class="btn peq">Guardar link</button></form>';
+  const linhaVaga = (o, ligada) => '<li>' + esc(o.org + ' · ' + o.role) + ' ' + kBotao('Abrir', 'painel', { tipo: 'opp', id: o.id }, 'peq') + ' ' + (ligada ? kBotao('Desligar', 'curso-vaga-tira', { id: c.id, vaga: o.id }, 'suave peq') : kBotao('Ligar', 'curso-vaga-liga', { id: c.id, vaga: o.id }, 'peq')) + '</li>';
+  const ligadas = vinc.map(id => ctx.oppsById[id]).filter(Boolean);
+  const sugeridas = vagasSugeridasDoCurso(ctx, c, 3);
+  return '<details class="vinc"><summary>Meus links (' + links.length + ')</summary><div class="vinc-c">' + (lista ? '<ul class="lim">' + lista + '</ul>' : '<p class="mut peq">Guarde aqui o link da vaga, do edital ou do certificado deste curso.</p>') + formLink + '</div></details>'
+    + '<details class="vinc"><summary>Vagas ligadas (' + ligadas.length + ')</summary><div class="vinc-c">'
+    + (ligadas.length ? '<ul class="lim">' + ligadas.map(o => linhaVaga(o, true)).join('') + '</ul>' : '<p class="mut peq">Nenhuma vaga ligada a este curso.</p>')
+    + (sugeridas.length ? '<p class="mut peq">Sugeridas pelas trilhas:</p><ul class="lim">' + sugeridas.map(o => linhaVaga(o, false)).join('') + '</ul>' : '')
+    + '</div></details>';
+}
+
 function cartaoCurso(ctx, c) {
   const { state } = ctx, e = estadoDoCurso(state, c.id), cu = CUSTO_CURSO[c.custo] || CUSTO_CURSO.misto, lig = jogoLigado(state);
   const reg = state.cursos[c.id] || {}, min = minutosNoCurso(state, c.id);
   let h = '<div class="card curso' + (e === 'feito' ? ' feito' : '') + '" data-curso="' + esc(c.id) + '"><div class="barra-l"><div style="flex:1"><div style="font-weight:500">' + esc(c.titulo) + '</div><div class="mut peq">' + esc(c.org) + (c.horas ? ' · ' + esc(c.horas) : '') + '</div></div>'
     + '<div class="nota" title="Avaliação do AgroRadar para o seu perfil"><b>' + notaFmt(c.nota) + '</b>' + spBarra(c.nota / 10, 10) + '</div></div>';
-  h += '<p class="agrega">' + esc(c.agrega) + '</p><p class="chips">' + kChip(cu[0], cu[1]) + kChip(QUANDO_CURSO[c.quando] || '') + (lig ? kChip('+' + pontosDoCurso(c) + ' pts no currículo', 'ac') : '') + (e ? kChip(ROTULO_ESTADO[e], e === 'feito' ? 'ok' : 'ac') : '') + (min ? kChip(min + ' min dedicados') : '') + seloFonte(c) + '</p>';
+  h += '<p class="agrega">' + esc(c.agrega) + '</p>' + (c.cert ? '<p class="mut peq cert">Certificado: ' + esc(c.cert) + '</p>' : '') + '<p class="chips">' + kChip(cu[0], cu[1]) + kChip(QUANDO_CURSO[c.quando] || '') + (lig ? kChip('+' + pontosDoCurso(c) + ' pts no currículo', 'ac') : '') + (e ? kChip(ROTULO_ESTADO[e], e === 'feito' ? 'ok' : 'ac') : '') + (min ? kChip(min + ' min dedicados') : '') + seloFonte(c) + '</p>';
   if (e === 'feito') h += '<p class="mut peq">Concluído em ' + fmtBR(reg.fim) + (reg.link ? ' · <a href="' + esc(reg.link) + '" target="_blank" rel="noopener noreferrer">ver certificado</a>' : '') + '</p><form class="filtros" data-form="curso-link"><input type="hidden" name="id" value="' + esc(c.id) + '"><input type="url" name="url" placeholder="Link do certificado (opcional)" value="' + esc(reg.link || '') + '" style="flex:1;min-width:200px" aria-label="Link do certificado"><button class="btn peq" type="submit">Guardar</button></form>';
-  return h + '<p class="acoes">' + botoesCurso(state, c) + '</p></div>';
+  return h + '<p class="acoes">' + botoesCurso(state, c) + '</p>' + extrasCurso(ctx, c) + '</div>';
 }
 
 function topoCursos(ctx) {

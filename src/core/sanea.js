@@ -42,6 +42,26 @@ export function saneiaColecao(nome, valor) {
     });
     return { ok: ok, descartados: d };
   }
+  if (nome === 'cursoLinks') { // { cursoId: [{ t, u }] }: links externos do próprio usuário por curso (só https)
+    const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
+    Object.keys(o).forEach(k => {
+      const l = Array.isArray(o[k]) ? o[k] : [];
+      const bons = l.filter(x => ehObj(x) && ehTxt(x.t, 120) && ehTxt(x.u, 500) && /^https:\/\//.test(x.u)).slice(0, 20).map(x => ({ t: x.t, u: x.u }));
+      d += l.length - bons.length;
+      if (k !== '__proto__' && bons.length) ok[k] = bons; else if (k === '__proto__') d++;
+    });
+    return { ok: ok, descartados: d };
+  }
+  if (nome === 'cursoVinculos') { // { cursoId: [oppId] }: vagas que o usuário ligou ao curso
+    const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
+    Object.keys(o).forEach(k => {
+      const l = Array.isArray(o[k]) ? o[k] : [];
+      const bons = l.filter(x => ehTxt(x, 200)).slice(0, 30);
+      d += l.length - bons.length;
+      if (k !== '__proto__' && bons.length) ok[k] = bons; else if (k === '__proto__') d++;
+    });
+    return { ok: ok, descartados: d };
+  }
   if (nome === 'mastery') {
     const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
     Object.keys(o).forEach(k => { if (k !== '__proto__' && ehObj(o[k])) ok[k] = o[k]; else d++; });
@@ -49,5 +69,5 @@ export function saneiaColecao(nome, valor) {
   }
   return { ok: valor, descartados: 0 };
 }
-export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery']);
+export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos']);
 /* EOF:sanea */
