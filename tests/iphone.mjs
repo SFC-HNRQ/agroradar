@@ -26,7 +26,14 @@ await p.evaluate(() => { const a = window.__agroradar; if (!a.state.targets.leng
 const linhas = [], falhas = [];
 const marca = (ok, txt) => (ok ? '  ' : '✗ ') + txt;
 for (const r of orc.rotas) {
-  const ms = await p.evaluate(async r => { const s = performance.now(); location.hash = '#/' + r; await new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q))); return Math.round(performance.now() - s); }, r);
+  // tempo até a tela nova estar no DOM e pintada (a transição de vista, se houver, é só enfeite por cima)
+  const ms = await p.evaluate(async r => {
+    const alvo = document.getElementById('conteudo'); if (alvo && alvo.dataset.rota === r) return 0;
+    const s = performance.now();
+    await new Promise(fim => { const mo = new MutationObserver(() => { const c = document.getElementById('conteudo'); if (c && c.dataset.rota === r) { mo.disconnect(); fim(); } }); mo.observe(document.getElementById('app'), { childList: true, subtree: true, attributes: true }); location.hash = '#/' + r; setTimeout(fim, 3000); });
+    await new Promise(q => requestAnimationFrame(() => requestAnimationFrame(q)));
+    return Math.round(performance.now() - s);
+  }, r);
   const m = await p.evaluate(() => { // 390 = largura do iPhone 12 em pontos
     const vis = e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
     const alvos = [...document.querySelectorAll('#app button, #app a, #app [data-act], #app input, #app select, #app textarea')].filter(vis);
@@ -46,6 +53,15 @@ for (const r of orc.rotas) {
   if (!ok && (tudo || orc.estritas.includes(r))) falhas.push(r);
   if (shots) await p.screenshot({ path: path.join(shots, r + '.png') });
 }
+// Ações dentro da mesma tela (o caso mais comum no dia a dia): alternar "Ver mais" em Hoje e digitar na busca do Radar.
+const acao = {};
+await p.evaluate(() => { location.hash = '#/hoje'; }); await p.waitForTimeout(400);
+acao.hoje = await p.evaluate(async () => { const a = window.__agroradar, v = []; for (let i = 0; i < 4; i++) { const s = performance.now(); a.executa('hoje-mais', {}); await new Promise(q => requestAnimationFrame(q)); v.push(performance.now() - s); } return Math.round(v.sort((x, y) => x - y)[1]); });
+await p.evaluate(() => { const a = window.__agroradar; a.ui.alvosSub = 'opps'; location.hash = '#/alvos'; }); await p.waitForTimeout(500);
+acao.busca = await p.evaluate(async () => { const el = document.getElementById('busca'); if (!el) return -1; const v = []; for (const q of ['c', 'ce', 'cet', 'cetes']) { const s = performance.now(); el.value = q; el.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(r => requestAnimationFrame(r)); v.push(performance.now() - s); } return Math.round(v.sort((x, y) => x - y)[1]); });
+const okAcao = a => a >= 0 && a <= orc.acaoMsMax;
+linhas.push((okAcao(acao.hoje) && okAcao(acao.busca) ? 'OK    ' : 'FALHA ') + 'mesma tela '.padEnd(11) + [marca(okAcao(acao.hoje), 'hoje ' + acao.hoje + ' ms'), marca(okAcao(acao.busca), 'busca ' + acao.busca + ' ms')].join(' | '));
+if (!(okAcao(acao.hoje) && okAcao(acao.busca)) && (tudo || orc.estritas.includes('mesma-tela'))) falhas.push('mesma-tela');
 linhas.unshift('iPhone 12 (' + nav + (nav === 'chromium' ? ', CPU 4×' : '') + ') · abertura ' + abertura + ' ms' + (abertura > orc.aberturaMsMax ? ' ✗' : '') + ' · erros JS: ' + erros.length);
 erros.slice(0, 5).forEach(e => linhas.push('  erro: ' + e.slice(0, 160)));
 const txt = linhas.join('\n');

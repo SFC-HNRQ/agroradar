@@ -288,3 +288,6 @@ g.opp.pulso>*{animation:pulsa 1.6s steps(4) infinite}svg.foco g.opp{opacity:.45}
 .mapa-layout{grid-template-columns:minmax(0,1fr) 250px}
 .no.nevoa{opacity:.85;filter:none}.no.nevoa .corpo{filter:saturate(.35)}.no.nevoa .rot{fill:var(--ink2)}
 .diag{width:100%;min-height:180px;margin-top:10px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sf2);color:var(--ink)}
+/* Troca de tela: fusão curta (só aparece onde o navegador suporta e a pessoa não pediu menos movimento) */
+::view-transition-old(root),::view-transition-new(root){animation-duration:120ms;animation-timing-function:ease-out}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

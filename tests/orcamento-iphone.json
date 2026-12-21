@@ -4,6 +4,15 @@
   "fonteCampoMin": 16,
   "trocaMsMax": 50,
   "aberturaMsMax": 1500,
-  "rotas": ["hoje", "alvos", "mapa", "estudar", "cursos", "calendario", "voce"],
-  "estritas": []
+  "rotas": [
+    "hoje",
+    "alvos",
+    "mapa",
+    "estudar",
+    "cursos",
+    "calendario",
+    "voce"
+  ],
+  "estritas": [],
+  "acaoMsMax": 60
 }

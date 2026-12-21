@@ -1,3 +1,11 @@
+# 6.7.0 — Fase 1 do AgroRadar 7: motor fluido
+**Atualização incremental da tela.** Em vez de apagar e refazer a tela inteira a cada ação, o app compara com o que já está na tela e muda só o que mudou (`src/ui/morph.js`, sem biblioteca). O campo em que você digita, o foco, a rolagem interna e o resto continuam no lugar. Na troca de aba a tela nova ainda é montada do zero; o mapa também.
+**Contexto em cache.** Os cálculos do dia (`montarContexto`) só rodam de novo quando os dados mudam (`src/ui/cache-ctx.js`; chave = carimbo dos dados + dia + minuto). Digitar na busca não recalcula nada.
+**Transição entre abas.** Fusão curta de 120 ms onde o navegador suporta (View Transitions) e a pessoa não pediu menos movimento; no resto, troca direta.
+**Trava entre abas com Web Locks.** O navegador garante uma só aba dona, sem a janela de 2 s do batimento antigo (que deixava duas abas abertas ao mesmo tempo se passassem juntas). "Editar por aqui" toma a trava e avisa a aba antiga na hora. Onde não há Web Locks, continua o batimento no localStorage.
+**Correções.** Atalhos numéricos (1 a 7) funcionam também com uma caixa de seleção em foco (antes só funcionavam porque a tela era recriada). Campos que já existiam voltam ao valor do HTML a cada tela, como antes, exceto o que você está digitando.
+**Medição.** `npm run iphone` mede a troca até a tela nova estar no DOM e pintada, e as ações dentro da mesma tela ("Ver mais" em Hoje, digitar na busca do Radar; limite 60 ms em CPU 4× mais lenta). Medido: Hoje "Ver mais" caiu de ~65 ms para ~30 ms; busca ~17 ms (já era leve). A troca de aba continua entre 30 e 200 ms nas telas pesadas (Estudar, Cursos): o gargalo é o tamanho da tela (layout), não o redesenho; isso entra na Fase 3 (telas menores, listas sob demanda).
+
 # 6.6.0 — Fase 0 do AgroRadar 7: fundação
 **Versão web instalável.** O build gera também `dist/web/` (página, manifesto e ícones do Brotinho para iPhone e PC). O Chrome a considera instalável. O arquivo único `dist/agroradar.html` continua.
 **Portões de iPhone.** `npm run iphone` mede cada tela no tamanho do iPhone 12 (largura, alvos de toque, fonte de campos, tempo de troca, erros) e aponta o elemento que estoura a largura. No modo estrito, reprova o envio.

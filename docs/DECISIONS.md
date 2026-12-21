@@ -39,3 +39,11 @@
 - Programas recorrentes têm `ciclo {abre, fecha}` (meses) e `formatura {de, ate}`: o app mostra "costuma abrir", nunca inventa data.
 - Mapa: anel = domínio estudado (não o crédito de base); a base aparece como preenchimento. Névoa do jogo ficou mais sutil para não apagar o mapa.
 - Trilhas usam a mesma meta de rota (`rotaId = 'trilha:<id>'`), então concluir bloco avança a meta.
+
+## 6.7.0
+- Morph próprio (~70 linhas) em vez de Idiomorph: o HTML do app é simples, os ids são estáveis nas partes que importam e não há dependência nova. Regra: pareia por `id`, depois por posição; `data-morph="troca"` força recriar (mapa, troca de aba). Campos que já existiam voltam ao valor do HTML, menos o que está em foco.
+- O mapa e a troca de aba sempre recriam a tela: o `<svg>` tem ouvintes de arrastar presos nele, e telas diferentes não têm o que aproveitar.
+- Cache do contexto por carimbo dos dados (JSON do estado) em vez de "invalidar" em cada ação: nenhuma ação precisa lembrar de nada, e o custo (≈1 ms) é bem menor que recalcular.
+- Web Locks é a autoridade da trava quando existe; o batimento no localStorage fica como reserva. Aba que perdeu a trava não retoma o batimento sozinha: só "Editar por aqui" (que toma o lock com `steal`).
+- View Transitions só na troca de aba, e só sem `prefers-reduced-motion`.
+- Testado e descartado: `content-visibility:auto` nas seções (sem ganho medido).

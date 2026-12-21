@@ -26,6 +26,8 @@ import { xpTotal, nivelXp, jogoLigado, registraSelos } from './core/jogo.js';
 import { H0, PX } from './views/calendario-grade.js';
 import { viewCursos } from './views/cursos.js';
 import { criaPonteiro } from './ui/cal-ponteiro.js';
+import { morphHtml } from './ui/morph.js';
+import { criaCacheCtx } from './ui/cache-ctx.js';
 
 const NOMES = { hoje: 'Hoje', alvos: 'Radar', mapa: 'Mapa', estudar: 'Estudar', cursos: 'Cursos', calendario: 'Calendário', voce: 'Você' };
 const VIEWS = { hoje: viewHoje, alvos: viewAlvos, mapa: viewMapa, estudar: viewEstudar, cursos: viewCursos, calendario: viewCalendario, voce: viewVoce };
@@ -44,8 +46,9 @@ const snaps = criaSnaps(armazenamento, () => { if (ui.rota === 'voce') render();
 const trava = criaTrava(armazenamento, () => { if (!ui.bloqueio) { ui.bloqueio = 'outra-aba'; render(); } });
 const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: 'semana', calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
 ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
-let ctxAtual = null, pz = null, timerToast = null, disco = null;
-const ctx = () => { ctxAtual = ctxAtual || montarContexto(state, todayISO()); return ctxAtual; };
+let pz = null, timerToast = null, disco = null, rotaDesenhada = null;
+const cacheCtx = criaCacheCtx(state, montarContexto, todayISO);
+const ctx = () => cacheCtx.obter();
 
 function aplicaTema() {
   const escuro = state.theme === 'escuro' || (state.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -53,7 +56,7 @@ function aplicaTema() {
   document.documentElement.setAttribute('data-compacto', state.compact ? '1' : '0');
 }
 
-function replan() { ctxAtual = null; ui.avisos = replanejar(ctx()); ctxAtual = null; }
+function replan() { cacheCtx.solta(); ui.avisos = replanejar(ctx()); cacheCtx.solta(); }
 
 function aviso(msg, desfazer) {
   const t = document.getElementById('toast'); clearTimeout(timerToast);
@@ -62,28 +65,36 @@ function aviso(msg, desfazer) {
   timerToast = setTimeout(() => { t.className = ''; }, 7000);
 }
 
-function render() {
+function desenhaTela() {
   const t0Render = performance.now();
-  ctxAtual = null; const c = ctx(); aplicaTema();
+  const c = ctx(); aplicaTema();
   const ativo = document.activeElement, idFoco = ativo && ativo.id, ini = ativo && ativo.selectionStart, fim = ativo && ativo.selectionEnd;
   const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + ROTAS.map((r, i) => '<a href="#/' + r + '"' + (ui.rota === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
-  const painel = ui.painel ? '<aside class="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
+  const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
   if (ui.rota === 'voce') ui.snaps = snaps.lista().map((x, i) => ({ i: i, d: x.d, rotulo: x.rotulo, kb: Math.round(x.json.length / 1024) }));
   const app = document.getElementById('app');
   const gc0 = document.querySelector('.g-corpo'); if (gc0) ui.calScroll = gc0.scrollTop;
+  const troca = rotaDesenhada !== ui.rota || ui.rota === 'mapa';
   app.className = ui.painel ? 'com-painel' : '';
-  app.innerHTML = nav + '<main id="conteudo">' + VIEWS[ui.rota](c, ui) + '</main>' + painel;
-  if (ui.paleta) app.insertAdjacentHTML('beforeend', htmlPaleta(c));
+  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlPaleta(c) : ''));
+  rotaDesenhada = ui.rota;
   if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
-  if (idFoco) { const el = document.getElementById(idFoco); if (el) { el.focus(); try { el.setSelectionRange(ini, fim); } catch (e) { /* campo sem seleção */ } } }
+  if (idFoco && document.activeElement !== ativo) { const el = document.getElementById(idFoco); if (el) { el.focus(); try { el.setSelectionRange(ini, fim); } catch (e) { /* campo sem seleção */ } } }
   if (ui.paleta && !idFoco) { const pi = document.getElementById('paleta-q'); if (pi) { pi.focus(); pi.setSelectionRange(pi.value.length, pi.value.length); } }
   if (ui.rota === 'calendario') { const gc = document.querySelector('.g-corpo'); if (gc) { gc.scrollTop = ui.calScroll != null ? ui.calScroll : Math.max(0, (c.agora.getHours() - 1 - H0) * PX); ponteiro.tique(); } }
   ui.calAnim = null;
   medeGanho();
   atualizaSalvo();
-  const fx = document.getElementById('faixa'); if (fx) { fx.innerHTML = htmlFaixa(ui, snaps.lista().length); fx.className = fx.innerHTML ? 'on' : ''; }
+  const fx = document.getElementById('faixa'); if (fx) { const h = htmlFaixa(ui, snaps.lista().length); if (fx.innerHTML !== h) fx.innerHTML = h; fx.className = h ? 'on' : ''; }
   document.title = NOMES[ui.rota] + ' · AgroRadar';
+}
+
+// Troca de tela com transição curta (só onde o navegador sabe e a pessoa não pediu menos movimento).
+function render() {
+  const muda = rotaDesenhada && rotaDesenhada !== ui.rota && document.startViewTransition && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!muda) { desenhaTela(); return; }
+  try { const t = document.startViewTransition(() => desenhaTela()); [t.ready, t.finished].forEach(pr => pr && pr.catch && pr.catch(() => { /* transição cancelada: a tela já foi desenhada */ })); } catch (e) { desenhaTela(); }
 }
 
 // Animação simples de ganho: sobe "+N XP" (e nível novo) quando o XP aumenta depois de uma ação.
@@ -129,7 +140,7 @@ function atualizaSalvo() {
 function persiste() {
   if (ui.bloqueio) return;
   if (!trava.confere()) { ui.bloqueio = 'outra-aba'; return; }
-  ctxAtual = null; const novos = registraSelos(state, ctx()); if (novos.length && jogoLigado(state)) ui.seloNovo = novos[0];
+  const novos = registraSelos(state, ctx()); if (novos.length && jogoLigado(state)) ui.seloNovo = novos[0];
   const ok = salvar(armazenamento, state), mudou = ui.falhaSalvar === ok;
   ui.falhaSalvar = !ok; if (mudou) render();
   ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo();
@@ -164,7 +175,7 @@ const env = {
     try { navigator.clipboard.writeText(txt).then(() => aviso('Copiado.'), falha); } catch (e) { falha(); }
   },
   diagnostico: () => relatorioDiagnostico(state, { rota: ui.rota, bloqueio: ui.bloqueio, soMemoria: ui.soMemoria, copias: snaps.lista().length }),
-  snaps, assume: () => { trava.forca(); location.reload(); },
+  snaps, assume: () => { trava.forca().then(() => location.reload()); },
   baixar: (nome, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
   aviso: msg => aviso(msg),
   importado: n => { persiste(); replan(); render(); aviso(n ? n + ' eventos importados.' : 'Nenhum evento novo encontrado nesse arquivo.'); },
@@ -223,7 +234,7 @@ document.addEventListener('submit', ev => {
   aplicaResultado(r, !!r.undo);
 });
 document.addEventListener('keydown', ev => {
-  const alvo = ev.target, digitando = alvo && /^(INPUT|TEXTAREA|SELECT)$/.test(alvo.tagName);
+  const alvo = ev.target, digitando = !!alvo && (/^(TEXTAREA|SELECT)$/.test(alvo.tagName) || (alvo.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range)$/.test(alvo.type)));
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); ui.paleta = ui.paleta ? null : { q: '', i: 0 }; render(); return; }
   if (ui.paleta) {
     if (ev.key === 'Escape') { ui.paleta = null; render(); } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
@@ -266,6 +277,6 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
-  window.__agroradar = { state, ui, ctx, executa };
+  window.__agroradar = { state, ui, ctx, executa, morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();
 /* EOF:main */

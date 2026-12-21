@@ -453,6 +453,55 @@ await p2.addInitScript(() => { localStorage.setItem('agroradar_state_v5', JSON.s
 await p2.goto(url);
 ok((await p2.evaluate(() => window.__agroradar.state.exploredNodes[0])) === 'gestao-bacias', 'migra dados da v5');
 
+
+// Fase 1 — motor fluido: atualização incremental do DOM
+await tecla('2'); await page.click('.abas-radar button[data-sub="opps"]');
+await page.evaluate(() => { document.getElementById('busca').__marca = 'mesmo'; });
+await page.focus('#busca'); await page.keyboard.type('cet'); await page.waitForTimeout(80);
+ok(await page.evaluate(() => document.activeElement.id === 'busca' && document.getElementById('busca').__marca === 'mesmo'), 'digitar na busca mantém o mesmo campo e o foco (sem recriar a tela)');
+ok((await page.locator('.linha[data-tipo=opp]').count()) >= 1 && (await page.evaluate(() => document.getElementById('busca').value)) === 'cet', 'busca filtra e mantém o texto digitado');
+await page.fill('#busca', ''); await page.waitForTimeout(60);
+const mr = await page.evaluate(() => {
+  const m = window.__agroradar.morph, r = {}, d = document.createElement('div'); document.body.appendChild(d);
+  m(d, '<p id="a">um</p><p id="b">dois</p><p id="c">tres</p>'); const b0 = d.querySelector('#b'), c0 = d.querySelector('#c');
+  m(d, '<p id="c">tres</p><p id="x">novo</p><p id="b">dois!</p>');
+  r.chave = d.querySelector('#b') === b0 && d.querySelector('#c') === c0 && [...d.children].map(e => e.id).join() === 'c,x,b' && b0.textContent === 'dois!';
+  m(d, '<p id="c">tres</p>'); r.remove = d.children.length === 1;
+  m(d, '<input id="i" value="a"><input id="j" value="b"><textarea id="t">z</textarea><select id="s"><option>1</option><option selected>2</option></select><input id="k" type="checkbox">');
+  const i = d.querySelector('#i'), j = d.querySelector('#j'), t = d.querySelector('#t'), s = d.querySelector('#s'), k = d.querySelector('#k');
+  i.value = 'digitado'; j.value = 'outro'; t.value = 'sujo'; s.value = '1'; k.checked = true; j.focus();
+  m(d, '<input id="i" value="a"><input id="j" value="b"><textarea id="t">z</textarea><select id="s"><option>1</option><option selected>2</option></select><input id="k" type="checkbox">');
+  r.camposVoltam = i.value === 'a' && t.value === 'z' && s.value === '2' && k.checked === false;
+  r.focoIntacto = j.value === 'outro' && document.activeElement === j;
+  m(d, '<div id="z" data-morph="troca"><i>1</i></div>'); const z0 = d.querySelector('#z'); m(d, '<div id="z" data-morph="troca"><i>1</i></div>');
+  r.troca = d.querySelector('#z') !== z0;
+  m(d, '<svg viewBox="0 0 10 10"><g id="g"><circle cx="1" cy="1" r="1"></circle></g></svg>'); const g0 = d.querySelector('#g');
+  m(d, '<svg viewBox="0 0 10 10"><g id="g"><circle cx="2" cy="1" r="1"></circle><rect width="1" height="1"></rect></g></svg>');
+  r.svg = d.querySelector('#g') === g0 && g0.children.length === 2 && g0.firstChild.getAttribute('cx') === '2' && g0.firstChild.namespaceURI.includes('svg');
+  d.remove(); return r;
+});
+ok(mr.chave, 'morph: itens com id mudam de ordem sem serem recriados'); ok(mr.remove, 'morph: remove o que sobrou');
+ok(mr.camposVoltam, 'morph: campos voltam ao valor do HTML'); ok(mr.focoIntacto, 'morph: campo em edição não é sobrescrito');
+ok(mr.troca, 'morph: data-morph="troca" recria o elemento'); ok(mr.svg, 'morph: atualiza SVG mantendo o namespace');
+const cc = await page.evaluate(() => window.__agroradar.cache());
+ok(cc.acertos > cc.erros, 'contexto em cache: mais acertos (' + cc.acertos + ') que recálculos (' + cc.erros + ')');
+
+// Fase 1 — trava com Web Locks (duas abas do mesmo navegador)
+{
+  const cl = await browser.newContext(); const A = await cl.newPage(), B = await cl.newPage();
+  await A.goto(url); await A.waitForTimeout(400);
+  await B.goto(url); await B.waitForTimeout(500);
+  const sup = await A.evaluate(() => !!navigator.locks);
+  if (sup) {
+    ok((await A.evaluate(() => window.__agroradar.lock())) === 'meu', 'Web Locks: a primeira aba fica com a trava');
+    ok((await B.evaluate(() => window.__agroradar.lock())) === 'negado' && (await B.evaluate(() => window.__agroradar.ui.bloqueio)) === 'outra-aba', 'Web Locks: a segunda aba vira só leitura na hora');
+    await B.evaluate(() => window.__agroradar.executa('trava-assume', {})); await B.waitForLoadState('load'); await B.waitForTimeout(600);
+    ok((await B.evaluate(() => window.__agroradar.lock())) === 'meu' && !(await B.evaluate(() => window.__agroradar.ui.bloqueio)), 'Web Locks: "Editar por aqui" toma a trava');
+    ok((await A.evaluate(() => window.__agroradar.ui.bloqueio)) === 'outra-aba', 'Web Locks: a aba antiga é avisada na hora');
+  } else console.log('ok    (sem Web Locks neste navegador: trava por batimento)');
+  await cl.close();
+}
+
 // Mobile
 const mob = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2 });
 const pm = await mob.newPage(); pm.on('pageerror', e => erros.push('mobile: ' + e.message));

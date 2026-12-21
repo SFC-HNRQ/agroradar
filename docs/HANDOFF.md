@@ -3,7 +3,7 @@
 Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de arquitetura e design para iPhone".
 
 ## Onde estamos
-- Versão 6.6.0. **Fase 0 (fundação) concluída**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
+- Versão 6.7.0. **Fases 0 e 1 concluídas**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
 - Decisões do usuário: Windows; GitHub sim; web app instalado também no PC; demais decisões seguem as recomendações do plano (5 abas, notificações depois, fonte pixel só nos números do jogo).
 
 ## Como começar uma sessão sem gastar tokens
@@ -17,11 +17,12 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 - Na Fase 3, cada tela corrigida entra em `estritas` e passa a reprovar o envio se piorar.
 - No GitHub Actions o mesmo teste roda também com WebKit (motor do Safari).
 
-## Próximo passo: Fase 1 (motor fluido)
-- Trocar `app.innerHTML = ...` em `src/main.js` (render) por atualização só do que mudou (Idiomorph copiado para `src/ui/` ou morph próprio; decidir por teste de tempo).
-- Guardar o contexto calculado por versão do estado (hoje `ctxAtual = null` a cada render).
-- Transição de vista nas trocas de aba; trava entre abas com Web Locks.
-- Portão: troca de tela < 50 ms no `npm run iphone` em todas as rotas.
+## Fase 1 (motor fluido) — concluída em 6.7.0
+- `src/ui/morph.js` (atualização incremental), `src/ui/cache-ctx.js` (contexto em cache), View Transitions na troca de aba, Web Locks em `src/ui/trava.js`. Testes novos no `tests/smoke.mjs`.
+- Troca de aba nas telas pesadas (Estudar, Cursos, Mapa) segue acima de 50 ms em CPU 4×: é peso de DOM, não de redesenho. Resolver na Fase 3 (telas menores, listas sob demanda).
+
+## Próximo passo: Fase 2 (maquetes)
+- Maquetes estáticas das 5 telas no tamanho do iPhone 12, claro e escuro, com tokens (cores, tipo, espaçamento) e ícones em pixel art. Precisa da aprovação do usuário antes da Fase 3 (casca mobile: 5 abas, folhas inferiores, alvos de 44 pt, áreas seguras).
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.
