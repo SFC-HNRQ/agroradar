@@ -27,7 +27,7 @@ let diarios = { rascunhos: [], consultas: 0, falhas: 0, formatoInesperado: 0 };
 
 if (tem('--demo')) {
   const falso = async url => ({ ok: true, status: 200, url: url, headers: { get: () => 'text/html' }, text: async () => '<html><body>Edital aberto ' + url.length + '</body></html>' });
-  links = await verificaLinks(consultaveis.slice(0, 6), antes.links, hoje, { fetch: falso, esperaMs: 0, esperaRetryMs: 0 });
+  links = await verificaLinks(consultaveis.slice(0, 6), {}, hoje, { fetch: falso, esperaMs: 0, esperaRetryMs: 0 });
   links.resumo.foraDaLista = puladas;
   diarios = { rascunhos: [{ org: 'Diário Oficial de Piracicaba (' + hoje + ')', role: 'A conferir: processo seletivo para estágio', kind: 'vaga-aberta', sourceUrl: 'https://exemplo.invalid/diario.pdf', city: 'Piracicaba', foundVia: 'diario', foundAt: hoje, rascunho: true }], consultas: 1, falhas: 0, formatoInesperado: 0 };
 } else {
@@ -42,7 +42,7 @@ if (tem('--demo')) {
 const relatorio = {
   versao: 1, geradoEm: hoje,
   links: links.resumo,
-  diarios: { consultas: diarios.consultas, falhas: diarios.falhas, formatoInesperado: diarios.formatoInesperado, janelaDias: 14 },
+  diarios: { consultas: diarios.consultas, falhas: diarios.falhas, formatoInesperado: diarios.formatoInesperado, janelaDias: 14, parou: !!diarios.parou, erro: diarios.amostraErro || '' },
   avisos: links.avisos.slice(0, 60),
   candidatos: diarios.rascunhos.slice(0, 40).map(r => ({ org: r.org, role: r.role, kind: r.kind, sourceUrl: r.sourceUrl, city: r.city, foundAt: r.foundAt }))
 };
@@ -57,7 +57,7 @@ if (!tem('--seco') && !tem('--demo')) {
 const r = links.resumo;
 log('\nRadar de ' + hoje + (tem('--demo') ? ' (demonstração, nada gravado)' : tem('--seco') ? ' (modo seco, nada gravado)' : '') + ':');
 log('  Links: ' + r.verificados + ' conferidos · ' + r.ok + ' abrem · ' + r.quebrados + ' quebrados · ' + r.mudaram + ' mudaram hoje · ' + r.bloqueados + ' não deixam robô (conferir à mão) · ' + r.foraDaLista + ' de sites que proíbem robô, não consultados');
-log('  Diários: ' + diarios.consultas + ' consultas, ' + diarios.falhas + ' falhas, ' + relatorio.candidatos.length + ' candidatas' + (diarios.formatoInesperado ? ' · ATENÇÃO: ' + diarios.formatoInesperado + ' respostas em formato inesperado' : ''));
+log('  Diários: ' + diarios.consultas + ' consultas, ' + diarios.falhas + ' falhas' + (diarios.amostraErro ? ' (' + diarios.amostraErro + ')' : '') + (diarios.parou ? ', parou cedo' : '') + ', ' + relatorio.candidatos.length + ' candidatas' + (diarios.formatoInesperado ? ' · ATENÇÃO: ' + diarios.formatoInesperado + ' respostas em formato inesperado' : ''));
 links.avisos.filter(a => a.tipo === 'quebrado').slice(0, 15).forEach(a => log('  Quebrado: ' + a.nome.slice(0, 70) + ' (' + (a.http || 'sem resposta') + ') ' + a.url));
 links.avisos.filter(a => a.tipo === 'mudou').slice(0, 15).forEach(a => log('  Mudou: ' + a.nome.slice(0, 70) + ' ' + a.url));
 if (!tem('--demo') && !tem('--seco')) log('\nGravado: ' + ARQ_RELATORIO + ' e ' + ARQ_ESTADO + '. Próximo passo: npm run build (o app já mostra o relatório).');

@@ -7,6 +7,7 @@ import { montarContexto } from '../src/core/ctx.js';
 import { resumoRadar, chaveDispensa, dispensaChave, situacaoDoRelatorio } from '../src/core/radar-saude.js';
 import { ACOES_RADAR } from '../src/acoes-radar.js';
 import { mescla3 } from '../src/core/merge3.js';
+import { buscaDiarios } from '../tools/diarios-rede.mjs';
 import { viewAtualizacoes } from '../src/views/radar-painel.js';
 
 const H = '2026-12-21';
@@ -139,4 +140,13 @@ test('painel: textos escapados, sem relatório mostra aguardando, com relatório
   h = viewAtualizacoes(ctxCom(rel, st), {});
   assert.match(h, /Novidades nos diários oficiais \(1\)/); assert.ok(!h.includes('<img src=x'), 'HTML do relatório não pode virar marcação');
   assert.match(h, /Levar para a Caixa/); assert.match(h, /28 consultas/);
+});
+
+test('diários: se a API está fora do alcance, para cedo e diz o motivo', async () => {
+  let n = 0;
+  const f = async () => { n++; const e = new TypeError('fetch failed'); e.cause = { code: 'ENOTFOUND' }; throw e; };
+  const r = await buscaDiarios({ fetch: f, hoje: H, esperaMs: 0 });
+  assert.equal(r.parou, true); assert.equal(n, 6); assert.equal(r.amostraErro, 'ENOTFOUND'); assert.equal(r.rascunhos.length, 0);
+  const ok = await buscaDiarios({ fetch: async () => ({ ok: true, status: 200, json: async () => ({ gazettes: [{ territory_name: 'Piracicaba', date: H, url: 'https://d.exemplo.org/1', excerpts: ['estágio'] }] }) }), hoje: H, esperaMs: 0, cidades: { Piracicaba: '3538709' }, palavras: ['estágio'] });
+  assert.equal(ok.rascunhos.length, 1); assert.equal(ok.parou, false);
 });
