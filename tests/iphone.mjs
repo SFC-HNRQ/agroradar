@@ -57,7 +57,8 @@ for (const r of orc.rotas) {
   linhas.push((ok ? 'OK    ' : 'FALHA ') + r.padEnd(11) + [marca(okL, 'largura ' + m.larg + (okL ? '' : ' (' + m.culpado + ')')), marca(okA, 'toque<44: ' + m.peq + '/' + m.alvos), marca(okF, 'fonte<16: ' + m.fonte), marca(okT, ms + ' ms')].join(' | '));
   if (process.argv.includes('--detalhe') && m.ex.length) linhas.push('       ' + m.ex.join(' · '));
   if (!(okL && okA && okF) && (tudo || orc.estritas.includes(r))) falhas.push(r + ' (medidas)');
-  if (!okT && (tudo || (orc.estritasTempo || []).includes(r))) falhas.push(r + ' (tempo)');
+  // O WebKit do Linux (CI) desenha por software e é de 5 a 20 vezes mais lento que o Safari do iPhone: lá o tempo só é relatado.
+  if (!okT && nav === 'chromium' && (tudo || (orc.estritasTempo || []).includes(r))) falhas.push(r + ' (tempo)');
   if (shots) await p.screenshot({ path: path.join(shots, r + '.png') });
 }
 // Ações dentro da mesma tela (o caso mais comum no dia a dia): alternar "Ver mais" em Hoje e digitar na busca do Radar.
