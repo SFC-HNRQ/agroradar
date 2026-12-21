@@ -25,6 +25,9 @@ export function criaSnaps(armazem, aoMudar) {
     noDisco: () => noDisco,
     // Espelho: cópia contínua do estado atual, para recuperar se o navegador apagar o localStorage (o iPhone faz isso com sites que ficam sem uso).
     async espelha(json) { if (!bd) return false; try { const tx = bd.transaction(LOJA_ESP, 'readwrite'); tx.objectStore(LOJA_ESP).put({ k: 'atual', t: new Date().toISOString(), json: json }); await new Promise((ok, falha) => { tx.oncomplete = ok; tx.onerror = () => falha(tx.error); }); return true; } catch (e) { return false; } },
+    // Guarda valores pequenos de apoio (ex.: última versão sincronizada) no mesmo banco.
+    async guardaKv(k, v) { if (!bd) return false; try { const tx = bd.transaction(LOJA_ESP, 'readwrite'); tx.objectStore(LOJA_ESP).put({ k: 'kv:' + k, json: JSON.stringify(v) }); await new Promise((ok, falha) => { tx.oncomplete = ok; tx.onerror = () => falha(tx.error); }); return true; } catch (e) { return false; } },
+    async lerKv(k) { if (!bd) return null; try { const x = await pedeIdb(bd.transaction(LOJA_ESP).objectStore(LOJA_ESP).get('kv:' + k)); return x && typeof x.json === 'string' ? JSON.parse(x.json) : null; } catch (e) { return null; } },
     async lerEspelho() { if (!bd) return null; try { const x = await pedeIdb(bd.transaction(LOJA_ESP).objectStore(LOJA_ESP).get('atual')); return x && typeof x.json === 'string' ? x : null; } catch (e) { return null; } },
     async inicia() {
       try {

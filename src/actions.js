@@ -20,6 +20,7 @@ import { ACOES_JOGO, MUDANCAS_JOGO } from './acoes-jogo.js';
 import { ACOES_CALMO } from './acoes-calmo.js';
 import { ACOES_SIM } from './acoes-sim.js';
 import { ACOES_CURSOS, FORMS_CURSOS } from './acoes-cursos.js';
+import { ACOES_SYNC, FORMS_SYNC } from './acoes-sync.js';
 import { ACOES_DADOS, MUDANCAS_DADOS } from './acoes-dados.js';
 import { ACOES_MAPA, MUDANCAS_MAPA } from './acoes-mapa.js';
 import { ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO } from './acoes-quadro.js';
@@ -117,7 +118,7 @@ export const ACOES = {
   'reset-cancela': (d, e) => { e.ui.pedeReset = false; return {}; }
 };
 
-Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO);
+Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO, ACOES_SYNC);
 
 // Mudanças de campos (select, checkbox, range, number, arquivo)
 export const MUDANCAS = {
@@ -143,6 +144,6 @@ export const FORMS = {
   quiz: (f, e) => { const ok = registrarQuestoes(e.state, f.topic, Number(f.acertos), Number(f.total), e.ctx().hoje); if (ok) somarProgresso(e.state.goals, /quest/i, Math.round(Number(f.total))); return ok ? { salva: true, msg: 'Questões registradas.' } : { msg: 'Informe o total de questões.' }; },
   bloqueio: (f, e) => { if (!isISO(f.date)) return {}; if (e.state.blocked.indexOf(f.date) < 0) e.state.blocked.push(f.date); return { salva: true, replan: true, msg: 'Dia marcado como indisponível.' }; }
 };
-Object.assign(FORMS, FORMS_CAL, FORMS_QUADRO, FORMS_CURSOS);
+Object.assign(FORMS, FORMS_CAL, FORMS_QUADRO, FORMS_CURSOS, FORMS_SYNC);
 Object.assign(MUDANCAS, MUDANCAS_CAL, MUDANCAS_QUADRO, MUDANCAS_MAPA, MUDANCAS_DADOS, MUDANCAS_JOGO);
 /* EOF:actions */

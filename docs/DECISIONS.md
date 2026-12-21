@@ -61,3 +61,9 @@
 - **Service worker: rede primeiro para a página.** Garante que a versão nova chega ao abrir com internet, sem aviso de atualização. O custo é no máximo 3 s de espera com rede ruim, antes de usar a cópia.
 - **Compartilhar só conta como backup se concluído.** Cancelar o menu não muda `lastBackupAt`.
 - **Selo: sem pedir notificações ainda.** O selo é chamado e falha em silêncio onde não há permissão.
+
+## 7.0.0
+- **Sincronização por Gist cifrado, não iCloud.** Decisão do usuário (não usa iCloud). Sem servidor próprio e sem custo. Alternativas descartadas: arquivo no iCloud; Cloudflare/Supabase (conta e manutenção a mais).
+- **Mescla em 3 vias em vez de relógio por item.** Os registros não têm data própria; a última versão sincronizada (base, no IndexedDB) diz quem mudou o quê. Sem a base, a mescla só soma.
+- **Chave e senha em texto no localStorage deste aparelho.** Necessário para sincronizar sem pedir a toda hora. O app não carrega scripts de terceiros. A chave só tem a permissão "gist" (não acessa repositórios). Para revogar: github.com/settings/tokens.
+- **Histórico no GitHub.** Todo Gist guarda as revisões anteriores: se algo der errado na nuvem, dá para voltar uma versão pela página do Gist.

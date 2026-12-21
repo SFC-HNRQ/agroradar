@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 86 módulos, 8273 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 91 módulos, 8512 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -9,8 +9,9 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | Módulo | Linhas | Para quê | Exporta | Usado por |
 | --- | --- | --- | --- | --- |
 | core/agenda.js | 100 | junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única. | TIPOS, itensDaAgenda, itensDoDia, conflitos, filaDoDia, resumoSemana | 5 |
-| core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 4 |
+| core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 5 |
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 3 |
+| core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
 | core/ctx.js | 34 | monta o "contexto" que as telas e os motores leem: catálogo + edições do usuário, já mesclados. | oppsMescladas, montarContexto, oppsDoNo, topicosDoNo | 2 |
 | core/cursos.js | 83 | estado dos cursos (quero, fazendo, feito), tempo dedicado, nível do currículo e bloco pronto para o currículo. | ESTADOS_CURSO, ROTULO_ESTADO, NIVEIS_CV, NOMES_CV, todosCursos, pontosDoCurso, estadoDoCurso, marcaCurso, guardaLinkCertificado, registraMinutosCurso, cursosFeitos, minutosNoCurso (+8) | 4 |
 | core/diarios.js | 31 | monta a busca no Querido Diário (API pública) e converte a resposta em rascunhos de ficha. | API_DIARIOS, CIDADES_IBGE, PALAVRAS_DIARIOS, urlBusca, rascunhosDeResposta, semRepetidos, ehRascunhoValido | 1 |
@@ -22,6 +23,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/layout.js | 64 | posições do mapa: pontos-satélite (vagas e tópicos) ao redor dos campos e contorno das nuvens. | hashMapa, posicoesDosNos, raioDoNo, espalhar, nuvem | 2 |
 | core/mapa-calc.js | 100 | o "cérebro" do mapa: demanda do mercado, lacunas, rota com custo em horas, habilidades e tempo. | abertas, oppsAbertasDoNo, nosDosAlvos, dominioEfetivo, minutosFaltando, demandaPorNo, lacunas, rota, forcaHabilidade, habilidades, tempo | 3 |
 | core/mastery.js | 72 | domínio de cada tópico: registra estudo/questões e calcula o estágio (0 a 4) usado no mapa. | ESTAGIOS, dominio, estagio, registrarEstudo, registrarQuestoes, revisoesVencidas, minutosEstudados, dominioDoNo | 20 |
+| core/merge3.js | 51 | mescla duas versões dos dados (deste aparelho e da nuvem) a partir da última versão em comum. | mescla3 | 1 |
 | core/metas.js | 36 | metas com quantidade e prazo: divide em etapas semanais e diz se você está no ritmo. | novaMeta, etapasDaMeta, ritmoDaMeta, somarProgresso | 6 |
 | core/planner.js | 142 | planejamento reverso: da data da prova para trás, respeitando a capacidade diária. | MARCOS, marcosDoEdital, gerarPlano, replanejar, concluiBloco, blocosDoDia, sobrecargaDoDia, agendarTopicos | 5 |
 | core/prontidao.js | 36 | "onde estou e onde chego": cobertura por disciplina, ritmo real e projeção até a prova. | ritmoReal, minutosPossiveis, prontidaoDoAlvo, textoSituacao | 1 |
@@ -33,9 +35,9 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/sanea.js | 54 | limpa o estado vindo de fora (disco, backup, localStorage): descarta o que não tem o formato esperado. | saneiaColecao, COLECOES_SANEADAS | 1 |
 | core/score.js | 58 | aderência das vagas (0 a 100), prontidão por edital e urgência de prazos. | aderencia, urgencia, prontidaoEdital, diasAte, validaEdital | 11 |
 | core/srs.js | 51 | agendador de revisão espaçada no estilo FSRS 4.5 (implementação própria, simplificada). | SRS_W, RETENCAO_ALVO, newCard, retrievability, intervalo, review | 2 |
-| core/store.js | 101 | estado do usuário (só o que ele alterou), salvamento, migração, backup e desfazer. | CHAVE_V6, FORMATO, SCHEMA, estadoInicial, normalizaEstado, carregar, salvar, exportarJSON, importarJSON, MAX_DESFAZER, criarHistorico, capturar (+2) | 7 |
+| core/store.js | 101 | estado do usuário (só o que ele alterou), salvamento, migração, backup e desfazer. | CHAVE_V6, FORMATO, SCHEMA, estadoInicial, normalizaEstado, carregar, salvar, exportarJSON, importarJSON, MAX_DESFAZER, criarHistorico, capturar (+2) | 8 |
 | core/trilhas-calc.js | 56 | estações de cada trilha (tópicos em ordem de pré-requisito), progresso, próxima estação e relevância. | DOMINIO_FIRME, ordenaPorPrereq, estacoesDaTrilha, resumoDaTrilha, trilhasOrdenadas | 3 |
-| core/util.js | 45 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+8) | 53 |
+| core/util.js | 45 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+8) | 54 |
 
 ## Dados estáticos (catálogos e pesquisas)
 
@@ -73,8 +75,9 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/quadro.js | 52 | quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam. | viewQuadro | 1 |
 | views/revisao.js | 44 | assistente de revisão semanal (domingo, ~10 min), em 5 passos. | viewRevisao | 1 |
 | views/simulado.js | 43 | banco de questões, importação por IA, prova cronometrada e correção. | viewBanco, viewSimulado | 1 |
+| views/sync-card.js | 29 | seção "Sincronizar com outros aparelhos" (Gist privado do GitHub, cifrado). Mostrada em Você. | viewSync | 1 |
 | views/trilhas.js | 68 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, viewTrilhas | 1 |
-| views/voce.js | 61 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
+| views/voce.js | 63 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
 
 ## Interface com DOM (sprites, gestos, armazenamento do navegador)
 
@@ -86,15 +89,16 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | ui/disco-app.js | 59 | liga o salvamento em arquivo ao app: gravação automática, reconexão e o texto do indicador. | criaDisco | 1 |
 | ui/disco.js | 38 | salvar direto num arquivo .json da sua pasta (Chrome e Edge). Em outros navegadores, só backup baixado. | discoSuportado, guardaHandle, lerHandle, esqueceHandle, escolheNovo, escolheExistente, permissao, grava, le | 1 |
 | ui/faixa.js | 14 | aviso fixo no topo quando algo ameaça os dados (não some sozinho como o toast). | htmlFaixa | 1 |
-| ui/kit.js | 20 | peças pequenas de HTML reutilizadas pelas telas (todas devolvem strings já escapadas). | kChip, kVazio, kSecao, kBotao, kAviso, kLinha, kPct | 19 |
+| ui/kit.js | 20 | peças pequenas de HTML reutilizadas pelas telas (todas devolvem strings já escapadas). | kChip, kVazio, kSecao, kBotao, kAviso, kLinha, kPct | 20 |
 | ui/morph.js | 63 | deixa o DOM existente igual ao HTML novo mexendo só no que mudou. | morphHtml | 1 |
 | ui/paleta.js | 32 | busca rápida (Ctrl+K): vai para telas, vagas, campos e tópicos. Busca difusa própria, sem biblioteca. | pontua, itensPaleta, buscaPaleta | 1 |
 | ui/panzoom.js | 44 | arrastar e dar zoom no mapa (roda do mouse, botões e toque), sem biblioteca. | criarPanZoom | 1 |
 | ui/selo.js | 19 | número no ícone do app instalado (revisões e blocos de estudo que vencem hoje). Só onde o sistema permite; sen | pendentesDeHoje, atualizaSelo | 1 |
-| ui/snaps.js | 50 | cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais). | criaSnaps | 1 |
+| ui/snaps.js | 53 | cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais). | criaSnaps | 1 |
 | ui/sprites-jogo.js | 28 | pixel art da gamificação: planta murcha, gota de rega, guarda-chuva, bandeira, acessórios do Brotinho e selos. | spMoeda, spMurcho, spGota, spGuardaChuva, spBandeira, spSelo | 2 |
 | ui/sprites-mapa.js | 19 | ícones em pixel art (8×8) das áreas do mapa e das trilhas, e o jeito de pôr um sprite dentro do SVG do mapa. | spArea, pxEm | 4 |
 | ui/sprites.js | 72 | todo o pixel art do app (lista fechada): Brotinho, ícones do menu, estágios de domínio e barra de blocos. | desenha, spBrotinho, spIcone, spEstagio, spBarra, NOMES_ESTAGIOS, COR_ESTAGIO | 16 |
+| ui/sync.js | 88 | sincroniza os dados entre aparelhos por um Gist privado do GitHub, cifrado com uma senha que só a pessoa conhe | criaSync | 1 |
 | ui/trava.js | 52 | só uma aba escreve por vez (evita uma aba antiga apagar o que a outra salvou). Batimento no localStorage. | criaTrava | 1 |
 
 ## Raiz: entrada e tabelas de ações
@@ -111,5 +115,6 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | acoes-quadro.js | 46 | ações do quadro estilo Trello: mover cartões, etiquetas, arquivar, filtros e regras. | moveStatus, ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO | 1 |
 | acoes-revisao.js | 11 | revisão semanal guiada. | ACOES_REVISAO | 1 |
 | acoes-sim.js | 36 | importar questões, montar e corrigir simulados. | ACOES_SIM | 1 |
-| actions.js | 149 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
-| main.js | 308 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |
+| acoes-sync.js | 14 | ações da sincronização (ligar, sincronizar agora, desligar). O trabalho pesado fica em ui/sync.js. | ACOES_SYNC, FORMS_SYNC | 1 |
+| actions.js | 150 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
+| main.js | 334 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |

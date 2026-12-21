@@ -1,5 +1,5 @@
 // main.js — liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento.
-import { carregar, salvar, criarHistorico, capturar, restaurar, importarJSON } from './core/store.js';
+import { carregar, salvar, criarHistorico, capturar, restaurar, importarJSON, normalizaEstado } from './core/store.js';
 import { montarContexto } from './core/ctx.js';
 import { replanejar } from './core/planner.js';
 import { todayISO, addDays, monthStart } from './core/util.js';
@@ -28,6 +28,7 @@ import { criaPonteiro } from './ui/cal-ponteiro.js';
 import { morphHtml } from './ui/morph.js';
 import { criaCacheCtx } from './ui/cache-ctx.js';
 import { atualizaSelo } from './ui/selo.js';
+import { criaSync } from './ui/sync.js';
 
 const NOMES = { hoje: 'Hoje', alvos: 'Radar', mapa: 'Mapa', estudar: 'Estudar', calendario: 'Calendário', voce: 'Você' };
 const VIEWS = { hoje: viewHoje, alvos: viewAlvos, mapa: viewMapa, estudar: viewEstudar, calendario: viewCalendario, voce: viewVoce };
@@ -49,6 +50,25 @@ ui.podeCompartilhar = !!(navigator.share && navigator.canShare); ui.bloqueio = c
 let pz = null, timerToast = null, disco = null, rotaDesenhada = null;
 const cacheCtx = criaCacheCtx(state, montarContexto, todayISO);
 const ctx = () => cacheCtx.obter();
+// Sincronização entre aparelhos (Gist cifrado): a base da última sincronização fica no IndexedDB; sem ele, começa do zero e só soma.
+const memKv = {};
+const sync = criaSync({
+  armazem: armazenamento, fetch: (...a) => window.fetch(...a), estado: () => state, agora: () => Date.now(),
+  antes: () => snaps.guarda(state, todayISO(), 'antes de sincronizar'),
+  aplica: novo => { Object.keys(state).forEach(k => delete state[k]); Object.assign(state, normalizaEstado(novo)); ui.xpVisto = null; replan(); persiste(); render(); },
+  kv: { get: async k => (snaps.noDisco() ? await snaps.lerKv(k) : memKv[k]) || null, set: async (k, v) => { if (snaps.noDisco()) await snaps.guardaKv(k, v); else memKv[k] = v; } }
+});
+let timerSync = null;
+function agendaSync() { if (!sync.configurado()) return; clearTimeout(timerSync); timerSync = setTimeout(() => roda('mudou'), 20000); }
+async function roda(motivo) {
+  if (!sync.configurado() || ui.bloqueio) return;
+  ui.sync = Object.assign(ui.sync || {}, sync.info(), { estado: 'sincronizando', msg: '' }); if (ui.rota === 'voce') render();
+  const r = await sync.sincroniza();
+  ui.sync = Object.assign(ui.sync, sync.info());
+  if (r.ok) { ui.sync.estado = 'ok'; ui.sync.msg = r.conflitos ? 'Sincronizado. ' + r.conflitos + ' item(ns) mudaram nos dois aparelhos e ficou o mais recente.' : ''; if (r.mudouAqui) aviso('Dados atualizados com os de outro aparelho. A cópia anterior ficou guardada.'); if (r.adiado) setTimeout(() => roda('adiado'), 3000); }
+  else if (r.erro !== 'ocupado') { ui.sync.estado = 'erro'; ui.sync.msg = r.msg; if (motivo === 'agora') aviso(r.msg); }
+  if (ui.rota === 'voce') render();
+}
 
 function aplicaTema() {
   const escuro = state.theme === 'escuro' || (state.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -71,6 +91,7 @@ function desenhaTela() {
   const ativo = document.activeElement, idFoco = ativo && ativo.id, ini = ativo && ativo.selectionStart, fim = ativo && ativo.selectionEnd;
   const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
   const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
+  if (ui.rota === 'voce') ui.sync = Object.assign({}, ui.sync, sync.info());
   if (ui.rota === 'voce') ui.snaps = snaps.lista().map((x, i) => ({ i: i, d: x.d, rotulo: x.rotulo, kb: Math.round(x.json.length / 1024) }));
   const app = document.getElementById('app');
   const gc0 = document.querySelector('.g-corpo'); if (gc0) ui.calScroll = gc0.scrollTop;
@@ -145,7 +166,7 @@ function persiste() {
   const novos = registraSelos(state, ctx()); if (novos.length && jogoLigado(state)) ui.seloNovo = novos[0];
   const ok = salvar(armazenamento, state), mudou = ui.falhaSalvar === ok;
   ui.falhaSalvar = !ok; if (mudou) render();
-  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo(); agendaEspelho();
+  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo(); agendaEspelho(); agendaSync();
 }
 let timerEspelho = null;
 function agendaEspelho() { clearTimeout(timerEspelho); timerEspelho = setTimeout(() => { if (!ui.bloqueio) snaps.espelha(JSON.stringify(state)); }, 2500); }
@@ -183,6 +204,9 @@ const env = {
   // Compartilhar (iPhone): devolve null se o aparelho não abre o menu com arquivo; senão uma promessa que diz se a pessoa concluiu.
   compartilha: (nome, texto) => { try { const f = new File([texto], nome, { type: 'application/json' }); if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] }))) return null; return navigator.share({ files: [f], title: 'Backup do AgroRadar' }).then(() => true, () => false); } catch (e) { return null; } },
   salva: () => { persiste(); }, aviso,
+  syncLiga: (t, sn) => { sync.liga(t, sn); ui.sync = Object.assign(ui.sync || {}, sync.info(), { estado: 'ok', msg: '' }); },
+  syncDesliga: () => { clearTimeout(timerSync); sync.desliga().then(() => { ui.sync = { ligado: false, ultimo: 0 }; if (ui.rota === 'voce') render(); }); },
+  syncAgora: manual => { roda(manual ? 'agora' : 'auto'); },
   baixar: (nome, texto, tipo) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: tipo })); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
   aviso: msg => aviso(msg),
   importado: n => { persiste(); replan(); render(); aviso(n ? n + ' eventos importados.' : 'Nenhum evento novo encontrado nesse arquivo.'); },
@@ -266,6 +290,7 @@ document.addEventListener('keydown', ev => {
 });
 // Folha inferior: tocar fora dela (no fundo escurecido) fecha.
 document.addEventListener('click', ev => { if (ev.target.id === 'app' && ui.painel && ui.mobile) { ui.painel = null; render(); } });
+document.addEventListener('visibilitychange', () => { if (!sync.configurado()) return; if (document.visibilityState === 'hidden') roda('saindo'); else if (Date.now() - (sync.info().ultimo || 0) > 60000) roda('voltou'); });
 window.addEventListener('hashchange', () => {
   const r0 = location.hash.replace('#/', ''); if (!rotaValida(r0)) return;
   const antes = ui.rota, subAntes = ui.estudarSub, r = vaiPara(ui, r0);
@@ -296,12 +321,13 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
       if (r && r.ok && !r.futuro) { await snaps.guarda(r.state, esp.t.slice(0, 10), 'cópia contínua'); propoe(r.state, 'a cópia automática de ' + esp.t.slice(8, 10) + '/' + esp.t.slice(5, 7)); aviso('Encontrei uma cópia dos seus dados. Confira e restaure em Você.'); return; }
     }
     if (!ui.bloqueio) snaps.guarda(state, todayISO());
+    roda('abrir');
   });
   if (carga.descartados) aviso(carga.descartados + ' item(ns) com formato inválido foram descartados ao abrir os dados.');
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* sem service worker: o app segue normal */ }); } catch (e) { /* sem suporte */ }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
-  window.__agroradar = { state, ui, ctx, executa, morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
+  window.__agroradar = { state, ui, ctx, executa, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();
 /* EOF:main */

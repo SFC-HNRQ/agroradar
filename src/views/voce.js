@@ -7,6 +7,7 @@ import { REGRAS, ativa } from '../core/regras.js';
 import { textoResumo } from '../core/arquivo.js';
 import { kSecao, kBotao, kChip } from '../ui/kit.js';
 import { viewConquistas } from './jogo.js';
+import { viewSync } from './sync-card.js';
 
 const DIAS_CAP = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -46,6 +47,7 @@ export function viewVoce(ctx, ui) {
   h += kSecao('O que pesa na aderência das vagas', '<div class="card">' + Object.keys(state.weights).map(k => '<div class="peso"><label for="w' + k + '">' + esc(WEIGHT_LABELS[k] || k) + '</label><input id="w' + k + '" type="range" min="0" max="50" value="' + state.weights[k] + '" data-change="peso" data-k="' + k + '"><b class="num">' + state.weights[k] + '</b></div>').join('') + '<p style="margin-top:8px">' + kBotao('Restaurar padrão', 'pesos-padrao', {}, 'suave') + '</p></div>');
   h += viewConquistas(ctx);
   h += viewDados(ctx, ui);
+  h += viewSync(ui);
   h += kSecao('Automações do quadro', '<div class="card">' + REGRAS.map(r => '<label class="check"><input type="checkbox" data-change="regra" data-id="' + r.id + '"' + (ativa(state, r.id) ? ' checked' : '') + '><span>' + esc(r.nome) + '</span></label>').join('') + '<p class="mut peq" style="margin-top:8px">Sempre ligada: meta com data aparece no Calendário.</p></div>');
   h += kSecao('Aparência', '<p>' + ['auto', 'claro', 'escuro'].map(t => kBotao(t[0].toUpperCase() + t.slice(1), 'tema', { v: t }, state.theme === t ? 'pri' : '')).join(' ') + ' ' + kBotao(state.compact ? 'Densidade: compacta' : 'Densidade: confortável', 'compacto', {}) + '</p>');
   const verif = ctx.opps.filter(o => o.verificationStatus === 'verificado'), hip = ctx.opps.filter(o => o.verificationStatus !== 'verificado');

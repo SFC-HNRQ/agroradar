@@ -41,6 +41,39 @@ ok(sh.length === 1 && /^agroradar-backup-\d{4}-\d{2}-\d{2}\.json\|application\/j
 ok(await p.evaluate(() => window.__agroradar.state.lastBackupAt !== null), 'concluir o Compartilhar conta como backup feito');
 await p.evaluate(() => { const a = window.__agroradar; a.executa('alvo-modelo', {}); location.hash = '#/hoje'; }); await p.waitForTimeout(400);
 ok(await p.evaluate(() => window.__chamadas.selo.length >= 1), 'selo do ícone é atualizado com as pendências do dia');
-ok(erros.length === 0, 'sem erros de JavaScript' + (erros.length ? ': ' + erros[0] : ''));
+
+// Sincronização entre dois aparelhos (dois contextos isolados) com um GitHub simulado
+{
+  const gists = {}; let nId = 0;
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  const TOKEN = 'ghp_' + 'b'.repeat(30);
+  const rota = async r => {
+    const q = r.request(), u = new URL(q.url()).pathname + new URL(q.url()).search, m = q.method();
+    if (m === 'OPTIONS') return r.fulfill({ status: 204, headers: cors });
+    if (q.headers().authorization !== 'Bearer ' + TOKEN) return r.fulfill({ status: 401, headers: cors, body: '{}' });
+    const id = (u.match(/^\/gists\/(\w+)/) || [])[1], js = b => r.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(b) });
+    if (m === 'GET' && u.startsWith('/gists?')) return js(Object.values(gists));
+    if (m === 'GET' && id) return js(gists[id]);
+    if (m === 'POST') { const g = { id: 'g' + (++nId), files: {} }; const f = q.postDataJSON().files; for (const k in f) g.files[k] = { content: f[k].content }; gists[g.id] = g; return js(g); }
+    if (m === 'PATCH') { const f = q.postDataJSON().files; for (const k in f) gists[id].files[k] = { content: f[k].content }; return js(gists[id]); }
+    return r.fulfill({ status: 400, headers: cors, body: '{}' });
+  };
+  const abre = async () => { const cx = await b.newContext(); await cx.route('https://api.github.com/**', rota); const pg = await cx.newPage(); pg.on('pageerror', e => erros.push('sync: ' + e.message)); await pg.goto(url); await pg.waitForSelector('#app *'); return { cx, pg }; };
+  const liga = async pg => { await pg.evaluate(() => { location.hash = '#/voce'; }); await pg.waitForSelector('form[data-form=sync-liga]'); await pg.fill('input[name=token]', TOKEN); await pg.fill('input[name=senha]', 'senha-teste-123'); await pg.fill('input[name=senha2]', 'senha-teste-123'); await pg.click('form[data-form=sync-liga] button[type=submit]'); await pg.waitForFunction(() => window.__agroradar.ui.sync && window.__agroradar.ui.sync.ultimo > 0, null, { timeout: 15000 }); };
+  const A = await abre(), B = await abre();
+  await A.pg.evaluate(() => { window.__agroradar.state.perfil.nome = 'Da nuvem'; window.__agroradar.executa('alvo-modelo', {}); });
+  await liga(A.pg);
+  ok(Object.keys(gists).length === 1 && !JSON.stringify(gists).includes('Da nuvem'), 'sincronização cria um gist e o conteúdo está cifrado');
+  await liga(B.pg);
+  ok(await B.pg.evaluate(() => window.__agroradar.state.perfil.nome === 'Da nuvem' && window.__agroradar.state.targets.length > 0), 'segundo aparelho recebe os dados do primeiro');
+  ok(await B.pg.evaluate(() => window.__agroradar.copias().includes('antes de sincronizar')), 'antes de aceitar dados de fora, guarda uma cópia');
+  await B.pg.evaluate(() => { window.__agroradar.state.destino = 'agtech-digital'; window.__agroradar.executa('compacto', {}); });
+  await B.pg.evaluate(() => window.__agroradar.executa('sync-agora', {})); await B.pg.waitForTimeout(1500);
+  await A.pg.evaluate(() => window.__agroradar.executa('sync-agora', {})); await A.pg.waitForTimeout(1500);
+  ok(await A.pg.evaluate(() => window.__agroradar.state.destino === 'agtech-digital' && window.__agroradar.state.compact === true), 'mudança feita no segundo aparelho chega ao primeiro');
+  ok(!(await A.pg.evaluate(() => JSON.stringify(window.__agroradar.state)).then(t => /ghp_b/.test(t))), 'a chave do GitHub não entra nos dados do app');
+  await A.cx.close(); await B.cx.close();
+}
 await b.close(); srv.close();
+ok(erros.length === 0, 'sem erros de JavaScript' + (erros.length ? ': ' + erros[0] : ''));
 console.log(falhas ? falhas + ' falha(s).' : 'Web: tudo certo.'); process.exit(falhas ? 1 : 0);

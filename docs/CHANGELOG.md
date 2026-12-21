@@ -1,3 +1,10 @@
+# 7.0.0 — Fase 5 do AgroRadar 7: sincronização entre aparelhos
+**Gist privado do GitHub, cifrado.** Em Você → "Sincronizar com outros aparelhos": cola uma chave do GitHub (só com a permissão "gist") e uma senha. Os dados são cifrados no aparelho (PBKDF2 + AES-256-GCM, do próprio navegador) antes de subir; o GitHub guarda só texto ilegível. A mesma chave e a mesma senha nos outros aparelhos.
+**Mescla em três vias** (`src/core/merge3.js`): compara este aparelho, a nuvem e a última versão em comum. Mudanças em itens diferentes se juntam; apagar vale, a menos que o outro lado tenha mudado o item; no mesmo ponto vale o lado mais recente. Cartões de repetição espaçada são tratados como unidade (campos de dois aparelhos não se misturam).
+**Segurança contra perda.** Antes de aceitar dados de fora, guarda uma cópia ("antes de sincronizar"). Aparelho vazio (instalou agora ou o navegador apagou tudo) recebe a nuvem e nunca propaga "apagar". Se a pessoa mexer durante a espera da rede, a sincronização adia e refaz. Dados da nuvem de versão mais nova do app são recusados.
+**Quando sincroniza.** Ao abrir, ao voltar para o app (se passou mais de 1 min), ao sair, 20 s depois de cada mudança e no botão "Sincronizar agora". A chave e a senha ficam só neste aparelho (nunca nos dados, backups ou diagnóstico).
+**Testes.** `tests/merge3.test.mjs`, `tests/sync.test.mjs` (GitHub simulado, dois aparelhos) e, em `tests/web.mjs`, o caminho completo no navegador.
+
 # 6.9.0 — Fase 4 do AgroRadar 7: web app de verdade
 **Funciona sem internet.** A versão web (`dist/web`) ganhou um service worker (`sw.js`): guarda o app, abre sem rede e, com rede, busca a versão nova (espera até 3 s, depois usa a guardada). Não existe no arquivo único aberto por duplo clique.
 **Cópia contínua dos dados.** Além das cópias diárias, o estado atual é espelhado no IndexedDB 2,5 s depois de cada mudança. Se o navegador apagar o localStorage (o iPhone faz isso com sites sem uso), o app abre vazio, acha o espelho e leva para a tela "Conferir antes de restaurar"; nada é trocado sem confirmação.

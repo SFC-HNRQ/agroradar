@@ -3,7 +3,7 @@
 Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de arquitetura e design para iPhone".
 
 ## Onde estamos
-- Versão 6.9.0. **Fases 0 a 4 concluídas; falta conferir a Fase 3 e a 4 no iPhone real**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
+- Versão 7.0.0. **Fases 0 a 5 concluídas; falta conferir no iPhone real (Fases 3, 4 e 5)**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
 - Decisões do usuário: Windows; GitHub sim; web app instalado também no PC; demais decisões seguem as recomendações do plano (5 abas, notificações depois, fonte pixel só nos números do jogo).
 
 ## Como começar uma sessão sem gastar tokens
@@ -26,7 +26,9 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 - Pendente: tempo de troca ainda acima de 50 ms em CPU 4× (≈120–230 ms na sandbox, ≈90–130 ms no GitHub). Medir no iPhone 12 de verdade antes de investir mais.
 ## Fase 4 (web app) — feita em 6.9.0
 - `src/web/sw.js` (sem internet), espelho no IndexedDB (`src/ui/snaps.js`, recuperação em `main.js`), `storage.persist`, backup pelo Compartilhar (`backup-compartilha`), selo (`src/ui/selo.js`). `tests/web.mjs` cobre.
-- Próximo: Fase 5 (sincronização: registros com data e aparelho, mesclar por arquivo via iCloud; depois Gist criptografado).
+## Fase 5 (sincronização) — feita em 7.0.0
+- Gist privado cifrado (usuário não usa iCloud). `src/core/merge3.js`, `src/core/cripto-sync.js`, `src/ui/sync.js`, `src/views/sync-card.js`, `src/acoes-sync.js`. Detalhes em `docs/DECISIONS.md`.
+- Próximo: Fase 6 (acabamento: textura de papel, dithering, sprites, fonte pixel só nos números do jogo, acessibilidade com axe-core).
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.
