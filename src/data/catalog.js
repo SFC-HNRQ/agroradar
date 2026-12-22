@@ -67,7 +67,8 @@ export const MAP_NODE_IDS = [
   "sig-car", "sensoriamento-gee", "dados-ambientais", "agtech-digital",
   "licenciamento-fiscal", "regulacao-publica", "pericia-ambiental",
   "credito-esg", "seguro-risco", "governanca-esg",
-  "mestrado-pesquisa", "pos-executiva", "ongs-internacional", "consultoria-propria"
+  "mestrado-pesquisa", "pos-executiva", "ongs-internacional", "consultoria-propria",
+  "fisco-aduana", "policia-defesa", "terras-povos", "controle-publico", "diplomacia-agro", "trading-originacao", "vendas-tecnicas", "qualidade-cafe", "georref-avaliacao", "docencia-tecnica", "verde-urbano", "comunicacao-agro"
 ];
 
 /* Perfil do usuário */
@@ -2214,7 +2215,7 @@ export const TECHNICAL_DECISIONS = [
   {
     id: "DEC-02",
     topic: "Contratos fechados e vínculo Mapa <-> Radar",
-    decision: "Padronizar ENUMS fechados (modality, kind, verificationStatus, tracks) e mapNodes vinculados aos 26 IDs canônicos de MAP_NODE_IDS.",
+    decision: "Padronizar ENUMS fechados (modality, kind, verificationStatus, tracks) e mapNodes vinculados aos IDs canônicos de MAP_NODE_IDS.",
     benefit: "Elimina bugs de filtro (como Home Office vs. Remoto) e garante navegação direta entre o Mapa e as vagas do Radar."
   },
   {

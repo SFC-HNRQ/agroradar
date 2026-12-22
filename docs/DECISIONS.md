@@ -87,3 +87,10 @@
 - **Limite conhecido:** no teste de iPhone com CPU 4× o Mapa está em ~170 a 200 ms (teto 250). Se passar, o próximo corte é tirar a sombra e o relevo do miolo.
 
 - 7.5.0: "quebrado" no radar exige 404/410, domínio inexistente ou página que já abriu para o robô e parou por duas semanas. Timeout de quem nunca respondeu é "conferir à mão": gov.br barra servidores fora do Brasil.
+
+## 7.6.0 — Carreiras fora do óbvio e notícias
+- **Notícia não vira vaga.** O robô guarda só título, link, data e fonte de feeds públicos (RSS), no máximo 15 por semana e 2 por órgão. Quem decide cadastrar é uma pessoa, depois de ler o edital.
+- **Campo `base` (0 a 1)** na vaga: quanto do conteúdo já é da área. Limita as notas de "trilha" e "requisitos" da aderência. Só usar quando a prova é de outra área; sem o campo, nada muda.
+- **Pontos das vagas num arco de 240°**, com a parte de baixo livre para o rótulo.
+- **O mapa não sai da janela** (`limites` em `criarPanZoom`): se cabe inteiro, fica no centro.
+- **Mapa cresce para baixo** (viewBox 1120 × 1030), mantendo o tamanho das letras no PC, em vez de espremer 10 ilhas na altura antiga.

@@ -1,13 +1,15 @@
+import { ILHAS_NOVAS, CAMPOS_NOVOS, LIGACOES_NOVAS } from './map-novos.js';
+
 /* =====================================================================
    AgroRadar v5.0 — map.js
-   Mapa de Possibilidades de Carreira (7 Nuvens · 26 Nós · 47 Conexões)
+   Mapa de Possibilidades de Carreira (10 ilhas · 38 campos; as 3 ilhas novas ficam em map-novos.js)
    Carregar APÓS catalog.js e ANTES do script principal em agroradar.html.
    Funciona 100% offline via file:// (SVG nativo, zero dependências).
    ===================================================================== */
 
 export const CAREER_MAP = {
   version: "v5.0",
-  viewBox: { w: 1120, h: 760 },
+  viewBox: { w: 1120, h: 1030 },
   clusters: [
     {
       id: "agua",
@@ -99,7 +101,7 @@ export const CAREER_MAP = {
       short: "Gestão de Bacias",
       readiness: "base",
       size: 2,
-      x: 140, y: 115,
+      x: 132, y: 115,
       skills: ["hidro", "qgis", "legis"],
       tracks: ["T1", "T2"],
       whatYouDo: "Planejamento hídrico territorial, planos de bacia, análise de projetos FEHIDRO, cobrança pelo uso da água e articulação entre municípios, indústrias e produtores rurais.",
@@ -116,7 +118,7 @@ export const CAREER_MAP = {
       short: "Outorga & Hidrologia",
       readiness: "base",
       size: 3,
-      x: 292, y: 115,
+      x: 298, y: 115,
       skills: ["hidro", "dados", "qgis", "legis"],
       tracks: ["T2", "T4", "T1"],
       whatYouDo: "Cálculo de disponibilidade hídrica (Q7,10), balanço hídrico, estudos de captação/lançamento, processos de outorga (SP Águas/ANA) e modelagem chuva-vazão.",
@@ -133,7 +135,7 @@ export const CAREER_MAP = {
       short: "Saneamento & Água",
       readiness: "base",
       size: 3,
-      x: 140, y: 212,
+      x: 132, y: 212,
       skills: ["hidro", "lab", "legis"],
       tracks: ["T2", "T5"],
       whatYouDo: "Controle de ETAs e ETEs, monitoramento de efluentes industriais/urbanos, conformidade com CONAMA 357/430, planos municipais e metas do Novo Marco do Saneamento.",
@@ -150,7 +152,7 @@ export const CAREER_MAP = {
       short: "Limnologia",
       readiness: "base",
       size: 2,
-      x: 292, y: 212,
+      x: 298, y: 212,
       skills: ["hidro", "lab", "dados", "pesq"],
       tracks: ["T4", "T5", "T10"],
       whatYouDo: "Coleta de campo, biogeoquímica aquática, biomonitoramento, análise estatística de qualidade de rios/reservatórios e diagnóstico de impactos em ecossistemas aquáticos.",
@@ -354,7 +356,7 @@ export const CAREER_MAP = {
       short: "Ecotox & BPL",
       readiness: "base",
       size: 3,
-      x: 484, y: 374,
+      x: 481, y: 374,
       skills: ["lab", "pesq", "dados"],
       tracks: ["T3", "T5"],
       whatYouDo: "Ensaios ecotoxicológicos (aquáticos/terrestres), análise de resíduos químicos, validação de métodos sob Boas Práticas de Laboratório (BPL) e acreditação ISO/IEC 17025.",
@@ -371,7 +373,7 @@ export const CAREER_MAP = {
       short: "Regulatório Agro",
       readiness: "adjacente",
       size: 3,
-      x: 636, y: 374,
+      x: 640, y: 374,
       skills: ["lab", "legis", "pesq"],
       tracks: ["T3"],
       whatYouDo: "Montagem de dossiês técnicos e avaliação de risco ambiental para registro de defensivos, bioinsumos e fertilizantes junto a MAPA, IBAMA e ANVISA (Lei 14.785/2023).",
@@ -388,7 +390,7 @@ export const CAREER_MAP = {
       short: "Áreas Contaminadas",
       readiness: "adjacente",
       size: 2,
-      x: 484, y: 472,
+      x: 481, y: 472,
       skills: ["lab", "hidro", "legis", "laudo"],
       tracks: ["T5", "T6"],
       whatYouDo: "Investigação de passivos em solo e água subterrânea (avaliação preliminar, confirmatória, detalhada), análise de risco à saúde humana e projetos de remediação ambiental.",
@@ -405,7 +407,7 @@ export const CAREER_MAP = {
       short: "Defesa Sanitária",
       readiness: "adjacente",
       size: 2,
-      x: 636, y: 472,
+      x: 640, y: 472,
       skills: ["legis", "lab", "laudo"],
       tracks: ["T3", "T8"],
       whatYouDo: "Fiscalização fitossanitária, controle de pragas quarentenárias, certificação de produtos vegetais, auditoria de laboratórios credenciados e inspeção de insumos agropecuários.",
@@ -473,7 +475,7 @@ export const CAREER_MAP = {
       short: "Mestrado & Pesquisa",
       readiness: "base",
       size: 3,
-      x: 345, y: 646,
+      x: 318, y: 646,
       skills: ["pesq", "dados", "lab", "hidro"],
       tracks: ["T10", "T4"],
       whatYouDo: "Pesquisa de fronteira (24 meses) com bolsa isenta de IR, publicações científicas, possível intercâmbio (BEPE/FAPESP), base para Doutorado, Embrapa e bônus de GQ em concursos federais.",
@@ -490,7 +492,7 @@ export const CAREER_MAP = {
       short: "MBA & PROFÁGUA",
       readiness: "adjacente",
       size: 2,
-      x: 490, y: 646,
+      x: 478, y: 646,
       skills: ["pesq", "esg", "dados", "hidro"],
       tracks: ["T10", "T4", "T9"],
       whatYouDo: "Pós-graduação aplicada conciliada com trabalho CLT ou estudo para concursos: PROFÁGUA (rede nacional gratuita ANA/UNESP/USP), MBA USP/Esalq (PECEGE EAD) ou especialização em Perícia/SIG.",
@@ -507,7 +509,7 @@ export const CAREER_MAP = {
       short: "ONGs & Clima Global",
       readiness: "adjacente",
       size: 2,
-      x: 635, y: 646,
+      x: 638, y: 646,
       skills: ["pesq", "esg", "hidro", "legis"],
       tracks: ["T10", "T7"],
       whatYouDo: "Projetos de impacto socioambiental, segurança hídrica, políticas climáticas, financiamento internacional (GEF/BID/Banco Mundial) e advocacia baseada em ciência.",
@@ -524,7 +526,7 @@ export const CAREER_MAP = {
       short: "Consultoria Própria",
       readiness: "novo",
       size: 2,
-      x: 780, y: 646,
+      x: 812, y: 646,
       skills: ["laudo", "qgis", "legis", "hidro"],
       tracks: ["T1", "T6"],
       whatYouDo: "Prestação de serviços autônomos com ART/CREA: regularização de CAR/PRA, licenciamento simplificado, outorga rural, PRAD, projetos agroflorestais e laudos para propriedades e empresas do interior.",
@@ -594,8 +596,11 @@ export const CAREER_MAP = {
 
 /* =====================================================================
    Motor Visual SVG Interativo (AgroRadarMap)
-   - Modo "nuvens": 7 ecossistemas coloridos estilo Connected Papers
+   - Modo "nuvens": 10 ecossistemas coloridos estilo Connected Papers
    - Modo "aneis": 3 anéis concêntricos de distância da sua base atual
    - Zoom/Pan suave, filtros por habilidade-ponte e painel explicativo
    ===================================================================== */
+CAREER_MAP.clusters.push(...ILHAS_NOVAS);
+CAREER_MAP.nodes.push(...CAMPOS_NOVOS);
+CAREER_MAP.edges.push(...LIGACOES_NOVAS);
 /* EOF:map-data */

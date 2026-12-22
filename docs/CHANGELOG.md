@@ -1,3 +1,12 @@
+# 7.6.0 — Mapa maior: carreiras fora do óbvio e notícias no Radar
+**Mapa de 26 para 38 campos, de 7 para 10 áreas.** Três ilhas novas: Carreiras de Estado (Fisco & Aduana, Polícia & Defesa, Terras & Povos, Controle & MP, Diplomacia Agro), Mercado & Comercial (Trading & Grãos, Vendas Técnicas, Café & Alimentos) e Ofício & Ensino (Georref & Avaliação, Docência Técnica, Verde Urbano, Comunicação Agro). Com ícones, enfeites, 23 ligações e 48 tópicos de estudo.
+**Radar com 13 oportunidades novas**, entre elas a Receita Federal (aberta até 04/02/2027 às 16h), PF perito, TCU, diplomacia, Sefaz-SP, Funai, FAB, Etec, perito do TJSP, trainees da Cargill e da Amaggi e estágio nos EUA. MP-SP e MPU com dados atualizados.
+**Notícias da sua área.** O robô semanal lê manchetes públicas de sites de concurso e agro e mostra, no Radar, só as que batem com o seu perfil, com link para a fonte. Nada vira vaga sozinho. Antes, o robô só conferia o que já estava cadastrado, e por isso não viu o edital da Receita.
+**Aderência mais honesta.** Prova que começa do zero (fisco, diplomacia, controle externo) baixa a nota, mesmo com salário alto.
+**Mapa mais legível.** Os pontos das vagas não cobrem mais os nomes; botões numa faixa própria no PC; o mini-mapa só aparece com zoom; nomes das áreas legíveis no escuro; no celular, o "−" chega até o mapa inteiro, centralizado, e a busca centraliza no lugar certo.
+**Desempenho.** O posicionamento dos pontos ficou de 4 a 7 vezes mais rápido.
+**3 trilhas novas** (11 no total) e o curso Q Grader (64 no total).
+
 # 7.5.0 — Prazo com hora, Cursos enxuto e radar sem alarme falso
 **Prazo com hora.** Vagas podem ter `deadlineHora` (hora de Brasília). Passou da hora, a vaga sai da fila de Hoje e o painel mostra "encerrou hoje". Antes, a SP Águas (18h) seguia como "o prazo é hoje" às 22h. Sem hora conhecida, o app pede para conferir no edital.
 **CETESB corrigida.** O texto dizia "inscrições encerradas", mas o prazo foi prorrogado: inscrição até 11/01/2027 às 23h59, prova em 07/03/2027.

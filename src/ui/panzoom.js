@@ -3,10 +3,14 @@ let anterior = null;
 export function criarPanZoom(g, svg, estado, opcoes) {
   const op = opcoes || {};
   if (anterior) anterior();
-  const aplicar = () => { g.setAttribute('transform', 'translate(' + estado.x + ' ' + estado.y + ') scale(' + estado.k + ')'); if (op.aoMover) op.aoMover(estado); };
+  // O mapa nunca some da janela: cabe inteiro = fica no centro (na vertical pode descer um pouco); maior que a janela = para na borda.
+  const prende = (v, janela, mapa, desce) => { const f = op.folga || 0, livre = janela - mapa; return livre >= 0 ? Math.min(livre / 2 + desce, Math.max(livre / 2, v)) : Math.min(f, Math.max(livre - f, v)); };
+  const limita = () => { const m = op.limites, vb = svg.viewBox.baseVal; if (!m) return; estado.x = prende(estado.x, vb.width, m.w * estado.k, 0); estado.y = prende(estado.y, vb.height, m.h * estado.k, op.folga || 0); };
+  const kMin = () => { const m = op.limites, vb = svg.viewBox.baseVal; return m ? Math.min(0.6, vb.width / m.w, vb.height / m.h) : 0.6; };
+  const aplicar = () => { limita(); g.setAttribute('transform', 'translate(' + estado.x + ' ' + estado.y + ') scale(' + estado.k + ')'); if (op.aoMover) op.aoMover(estado); };
   const ponto = (ev) => { const r = svg.getBoundingClientRect(); const vb = svg.viewBox.baseVal; return { x: (ev.clientX - r.left) * vb.width / r.width, y: (ev.clientY - r.top) * vb.height / r.height }; };
   const zoom = (fator, c) => {
-    const k = Math.min(4, Math.max(0.6, estado.k * fator)); const f = k / estado.k;
+    const k = Math.min(4, Math.max(kMin(), estado.k * fator)); const f = k / estado.k;
     const cx = c ? c.x : svg.viewBox.baseVal.width / 2, cy = c ? c.y : svg.viewBox.baseVal.height / 2;
     estado.x = cx - (cx - estado.x) * f; estado.y = cy - (cy - estado.y) * f; estado.k = k; aplicar();
   };

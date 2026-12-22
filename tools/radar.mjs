@@ -1,7 +1,7 @@
 // tools/radar.mjs — o comando semanal do Radar: confere os links das vagas e dos portais, busca novidades nos diários oficiais
 // e grava o relatório que o app mostra em Radar → Atualizações.
 // Uso: npm run radar                 (tudo)
-//      npm run radar -- --sem-diarios | --sem-links | --demo (sem internet) | --seco (não grava arquivos)
+//      npm run radar -- --sem-diarios | --sem-noticias | --sem-links | --demo (sem internet) | --seco (não grava arquivos)
 import fs from 'node:fs';
 import { oppsMescladas } from '../src/core/ctx.js';
 import { estadoInicial } from '../src/core/store.js';
@@ -9,6 +9,7 @@ import { DEFAULT_MONDAY_PORTALS } from '../src/data/catalog.js';
 import { CURSOS } from '../src/data/cursos.js';
 import { verificaLinks, hostForaDaLista } from './radar-lib.mjs';
 import { buscaDiarios } from './diarios-rede.mjs';
+import { buscaNoticias } from './noticias-rede.mjs';
 
 const args = process.argv.slice(2), tem = a => args.indexOf(a) >= 0;
 const hoje = process.env.RADAR_HOJE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
@@ -29,6 +30,8 @@ const cursosAlvo = CURSOS.filter(c => c.fonte !== 'busca' && /^https:\/\//.test(
 let cursosLinks = { estado: {}, avisos: [], resumo: { verificados: 0, ok: 0, quebrados: 0, bloqueados: 0 } };
 let diarios = { rascunhos: [], consultas: 0, falhas: 0, formatoInesperado: 0 };
 
+let noticias = { itens: [], fontes: 0, lidas: 0, manchetes: 0, falhas: [] };
+
 if (tem('--demo')) {
   const falso = async url => ({ ok: true, status: 200, url: url, headers: { get: () => 'text/html' }, text: async () => '<html><body>Edital aberto ' + url.length + '</body></html>' });
   links = await verificaLinks(consultaveis.slice(0, 6), {}, hoje, { fetch: falso, esperaMs: 0, esperaRetryMs: 0 });
@@ -42,6 +45,7 @@ if (tem('--demo')) {
     log('Conferindo ' + cursosAlvo.length + ' links de cursos...');
     cursosLinks = await verificaLinks(cursosAlvo, antes.links, hoje, { fetch: fetch, log: log });
   } else log('Links: pulado (--sem-links).');
+  if (!tem('--sem-noticias')) { log('Lendo notícias de concurso e carreira...'); noticias = await buscaNoticias({ fetch: fetch, hoje: hoje, log: log }); } else log('Notícias: pulado (--sem-noticias).');
   if (!tem('--sem-diarios')) { log('Buscando nos diários oficiais...'); diarios = await buscaDiarios({ fetch: fetch, hoje: hoje, log: log }); } else log('Diários: pulado (--sem-diarios).');
 }
 
@@ -57,6 +61,7 @@ const relatorio = {
   diarios: { consultas: diarios.consultas, falhas: diarios.falhas, formatoInesperado: diarios.formatoInesperado, janelaDias: 14, parou: !!diarios.parou, erro: diarios.amostraErro || '' },
   avisos: links.avisos.slice(0, 60),
   cursos: cursosDoRelatorio(),
+  noticias: { fontes: noticias.fontes, lidas: noticias.lidas, manchetes: noticias.manchetes, falhas: noticias.falhas, itens: noticias.itens },
   candidatos: diarios.rascunhos.slice(0, 40).map(r => ({ org: r.org, role: r.role, kind: r.kind, sourceUrl: r.sourceUrl, city: r.city, foundAt: r.foundAt }))
 };
 const texto = '// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve.\n'
@@ -71,6 +76,8 @@ const r = links.resumo;
 log('\nRadar de ' + hoje + (tem('--demo') ? ' (demonstração, nada gravado)' : tem('--seco') ? ' (modo seco, nada gravado)' : '') + ':');
 log('  Links: ' + r.verificados + ' conferidos · ' + r.ok + ' abrem · ' + r.quebrados + ' quebrados · ' + r.mudaram + ' mudaram hoje · ' + r.bloqueados + ' não deixam robô (conferir à mão) · ' + r.foraDaLista + ' de sites que proíbem robô, não consultados');
 log('  Diários: ' + diarios.consultas + ' consultas, ' + diarios.falhas + ' falhas' + (diarios.amostraErro ? ' (' + diarios.amostraErro + ')' : '') + (diarios.parou ? ', parou cedo' : '') + ', ' + relatorio.candidatos.length + ' candidatas' + (diarios.formatoInesperado ? ' · ATENÇÃO: ' + diarios.formatoInesperado + ' respostas em formato inesperado' : ''));
+log('  Notícias: ' + noticias.lidas + ' de ' + noticias.fontes + ' fontes, ' + noticias.manchetes + ' manchetes, ' + noticias.itens.length + ' escolhidas');
+noticias.itens.forEach(n => log('    [' + n.alvo + '] ' + n.data + ' ' + n.titulo.slice(0, 110) + ' (' + n.fonte + ')'));
 log('  Cursos: ' + cursosLinks.resumo.verificados + ' links · ' + cursosLinks.resumo.ok + ' abrem · ' + cursosLinks.resumo.quebrados + ' quebrados · ' + cursosLinks.resumo.bloqueados + ' não deixam robô');
 cursosLinks.avisos.filter(a => a.tipo === 'quebrado').forEach(a => log('  Curso com link quebrado: ' + a.nome.slice(0, 70) + ' (' + (a.http || 'sem resposta') + ') ' + a.url));
 Object.keys(cursosLinks.estado).forEach(u => { const e = cursosLinks.estado[u]; if (e.bloqueado || e.falhas > 0) log('  Curso sem conferir: ' + u + ' (' + (e.motivo || e.http || 'falha passageira') + ')'); });

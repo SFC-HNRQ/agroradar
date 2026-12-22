@@ -1,6 +1,6 @@
 // mapa.js — Mapa de oportunidades: três vistas (Mapa, Trilhas, Quadro de assuntos), lentes, filtro por categoria e busca.
 import { esc } from '../core/util.js';
-import { posicoesDosNos, espalhar, raioDoNo } from '../core/layout.js';
+import { posicoesDosNos, espalhar, raioDoNo, janelaDoMapa } from '../core/layout.js';
 import { lacunas, rota, habilidades, tempo, abertas, nosDosAlvos, dominioEfetivo } from '../core/mapa-calc.js';
 import { kBotao } from '../ui/kit.js';
 import { desenhaMapa, miniMapa, formaCat, COR_CAT, NOME_CAT } from './mapa-svg.js';
@@ -48,7 +48,7 @@ function legenda() {
 
 function vistaMapa(ctx, ui) {
   ui.mapaModo = ui.mapaModo === 'rota' ? 'explorar' : (ui.mapaModo || 'explorar');
-  const vb = ctx.mobile ? { w: 620, h: 760 } : ctx.map.viewBox, d = dadosDoMapa(ctx, ui); // celular: janela mais alta, já aproximada no seu campo
+  const vb = janelaDoMapa(ctx), d = dadosDoMapa(ctx, ui); // celular: janela mais alta, já aproximada no seu campo
   const lentes = LENTES.map(m => '<button type="button" class="seg' + (ui.mapaModo === m[0] ? ' on' : '') + '" data-act="mapa-modo" data-v="' + m[0] + '" title="' + esc(m[2]) + '">' + esc(m[1]) + '</button>').join('');
   const cats = [['', 'Tudo']].concat(Object.keys(NOME_CAT).map(k => [k, NOME_CAT[k]])).map(c => '<button type="button" class="chip-f' + ((ui.mapaCat || '') === c[0] ? ' on' : '') + '" data-act="mapa-cat" data-v="' + c[0] + '"' + (c[0] ? ' style="--c:' + COR_CAT[c[0]] + '"' : '') + '>' + (c[0] ? '<i></i>' : '') + esc(c[1]) + '</button>').join('');
   return '<div class="mp-barra"><div class="segs" role="group" aria-label="Lente">' + lentes + '</div><div class="chips-f" role="group" aria-label="Categoria">' + cats + '</div>'

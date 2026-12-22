@@ -9,5 +9,8 @@ svg.mapa .mar,svg.mini .mar{fill:var(--mar)}.mar-raso1{fill:var(--raso1)}.mar-ra
 @media (prefers-reduced-motion:reduce){.terra{transition:none}}
 /* Longe: só as ilhas e os números; perto: tudo, com enfeites nítidos. */
 svg.mapa[data-z=lo] .no .rot,svg.mapa[data-z=lo] .no .rot-bg,svg.mapa[data-z=lo] rect.top,svg.mapa[data-z=lo] .dc{display:none}
-svg.mapa[data-z=lo] .ilha-rot text{font-size:18px}
+svg.mapa[data-z=lo] .ilha-rot{transform-box:fill-box;transform-origin:50% 100%;transform:scale(1.3)}svg.mapa[data-z=lo] .ilha-rot.com-voce{transform-origin:0 100%}
+.ilha-rot text{fill:var(--c)}:root[data-dark="1"] .ilha-rot text{fill:color-mix(in srgb,var(--c) 45%,#fff)}
+/* No PC os botões ficam numa faixa acima do mapa, sem cobrir nenhum campo. */
+@media (min-width:761px){.mapa-box{display:flex;flex-direction:column}.mapa-box .mapa-ctl{position:static;justify-content:flex-end;padding:8px 10px;border-bottom:1px solid var(--line)}}
 svg.mapa[data-z=hi] .dc{opacity:1}
