@@ -3,7 +3,7 @@
  "links": {
   "https://www.ef.com/wwpt/certificados-ingles/efset/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -16,7 +16,7 @@
   },
   "https://www.ets.org/toefl": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -29,7 +29,7 @@
   },
   "https://ielts.org": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "edb00d680704",
    "falhas": 0,
    "desde": null,
@@ -42,7 +42,7 @@
   },
   "https://www.cambridgeenglish.org/br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "70dce844726d",
    "falhas": 0,
    "desde": null,
@@ -55,7 +55,7 @@
   },
   "https://www.cambridgeenglish.org/br/exams-and-tests/linguaskill/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "f012c478e74a",
    "falhas": 0,
    "desde": null,
@@ -68,7 +68,7 @@
   },
   "https://englishtest.duolingo.com": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "5ef5d02e6ce2",
    "falhas": 0,
    "desde": null,
@@ -81,7 +81,7 @@
   },
   "https://learnenglish.britishcouncil.org": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -94,7 +94,7 @@
   },
   "https://www.bbc.co.uk/learningenglish": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "5053a6b03351",
    "falhas": 0,
    "desde": null,
@@ -107,7 +107,7 @@
   },
   "https://preply.com": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -120,7 +120,7 @@
   },
   "https://esri.com/training/mooc": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -133,7 +133,7 @@
   },
   "https://docs.qgis.org/latest/pt_BR/docs/training_manual/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "551803dff6d2",
    "falhas": 0,
    "desde": null,
@@ -146,7 +146,7 @@
   },
   "https://brasil.mapbiomas.org": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "ecc16b823f08",
    "falhas": 0,
    "desde": null,
@@ -159,7 +159,7 @@
   },
   "https://www.coursera.org/learn/geo-aplicado": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "c856f64239d6",
    "falhas": 0,
    "desde": null,
@@ -172,11 +172,11 @@
   },
   "https://www.coursera.org/learn/analise-de-dados-com-programacao-em-r": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1f4d8b2f35cc",
    "falhas": 0,
    "desde": null,
-   "mudouEm": "2026-12-22",
+   "mudouEm": "2026-12-21",
    "mudancas": 1,
    "ok": true,
    "bloqueado": false,
@@ -185,7 +185,7 @@
   },
   "https://curso-r.com": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "49847dd67053",
    "falhas": 0,
    "desde": null,
@@ -198,7 +198,7 @@
   },
   "https://learn.microsoft.com/pt-br/training/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -211,7 +211,7 @@
   },
   "https://learn.microsoft.com/pt-br/credentials/certifications/data-analyst-associate/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -224,7 +224,7 @@
   },
   "https://www.datacamp.com/pt/category/r": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -237,7 +237,7 @@
   },
   "https://www.bsigroup.com/siteassets/pdf/pt-br/products-and-services/catalogo-de-treinamento---bsi-brasil-1.pdf": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -250,7 +250,7 @@
   },
   "https://www.cnabrasil.org.br/senar": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "18de86b89423",
    "falhas": 0,
    "desde": null,
@@ -263,7 +263,7 @@
   },
   "https://capacitacao.ana.gov.br": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -276,7 +276,7 @@
   },
   "https://escolavirtual.ibama.gov.br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "78e540b507e7",
    "falhas": 0,
    "desde": null,
@@ -289,7 +289,7 @@
   },
   "https://www.gov.br/ana/pt-br/assuntos/noticias-e-eventos/noticias/estao-abertas-as-inscricoes-para-o-curso-gratuito-sobre-residuos-solidos": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "2f02d07b6fba",
    "falhas": 0,
    "desde": null,
@@ -302,7 +302,7 @@
   },
   "https://www.escolavirtual.gov.br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "46071f09ecb9",
    "falhas": 0,
    "desde": null,
@@ -315,7 +315,7 @@
   },
   "https://saberes.florestal.gov.br": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -328,7 +328,7 @@
   },
   "https://unieducar.org.br/catalogo/curso-gratis/atualizacao-juridica-direito-ambiental-e-o-novo-codigo-florestal-gratuito": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -341,7 +341,7 @@
   },
   "https://eaesp.fgv.br/centros/centro-estudos-sustentabilidade/projetos/programa-brasileiro-ghg-protocol": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -354,7 +354,7 @@
   },
   "https://cetesb.sp.gov.br": {
    "http": 202,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "e3b0c44298fc",
    "falhas": 0,
    "desde": null,
@@ -367,7 +367,7 @@
   },
   "https://www.sebrae.com.br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "eb38d74e35f7",
    "falhas": 0,
    "desde": null,
@@ -380,7 +380,7 @@
   },
   "https://www.ifrs.org/fsacredential": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -393,7 +393,7 @@
   },
   "https://cfainstitute.org/en/programs/esg-investing": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "33fbf4794e58",
    "falhas": 0,
    "desde": null,
@@ -406,7 +406,7 @@
   },
   "https://www.globalreporting.org/academy/course": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "359fa12da93d",
    "falhas": 0,
    "desde": null,
@@ -419,7 +419,7 @@
   },
   "https://www.uncclearn.org/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1487470d9a48",
    "falhas": 0,
    "desde": null,
@@ -432,7 +432,7 @@
   },
   "https://mbauspesalq.com": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -445,7 +445,7 @@
   },
   "https://learn.ra.org/course/view.php?id=4647": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "9ee2e98bfed7",
    "falhas": 0,
    "desde": null,
@@ -458,7 +458,7 @@
   },
   "https://fsc.org": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -471,7 +471,7 @@
   },
   "https://appliedsciences.nasa.gov/get-involved/training/english/arset-fundamentals-remote-sensing": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -484,7 +484,7 @@
   },
   "https://www.esri.com/en-us/training/certification/exams": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -497,7 +497,7 @@
   },
   "https://ead.senar.org.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "0f3f1985f2ed",
    "falhas": 0,
    "desde": null,
@@ -510,7 +510,7 @@
   },
   "https://examenes.cervantes.es/es/siele/que-es": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "3fe60bbd5cd2",
    "falhas": 0,
    "desde": null,
@@ -523,7 +523,7 @@
   },
   "https://www.wur.nl/en/education/for-professionals/programmes-and-courses/water-and-drainage-agriculture": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -536,7 +536,7 @@
   },
   "https://www.feis.unesp.br/Home/Pos-Graduacao/profagua/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -549,7 +549,7 @@
   },
   "https://www.wur.nl/en/education/for-professionals/programmes-and-courses/soil4life-sustainable-soil-management": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -562,7 +562,7 @@
   },
   "https://elearning.fao.org/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "e9a043784e8f",
    "falhas": 0,
    "desde": null,
@@ -575,7 +575,7 @@
   },
   "https://www.gov.br/pt-br/servicos/matricular-se-em-curso-do-e-campo": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "8c5d3c60e934",
    "falhas": 0,
    "desde": null,
@@ -588,7 +588,7 @@
   },
   "https://www.pmi.org/certifications/certified-associate-capm": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -601,7 +601,7 @@
   },
   "https://www.gov.br/agricultura/pt-br/assuntos/insumos-agropecuarios/aviacao-agricola": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "774e3a7f45d8",
    "falhas": 0,
    "desde": null,
@@ -614,7 +614,7 @@
   },
   "https://conhecimento.fgv.br/concursos/spaguas26": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -627,7 +627,7 @@
   },
   "https://fealq.org.br/rh/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "8cee25d9f887",
    "falhas": 0,
    "desde": null,
@@ -640,7 +640,7 @@
   },
   "https://prip.usp.br/pub/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "ba2df534802b",
    "falhas": 0,
    "desde": null,
@@ -653,7 +653,7 @@
   },
   "https://pp.ciee.org.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "fd4339a287f6",
    "falhas": 0,
    "desde": null,
@@ -666,11 +666,11 @@
   },
   "https://trabalheconosco.vagas.com.br/merieux-nutrisciences": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1cd7d83fa70d",
    "falhas": 0,
    "desde": null,
-   "mudouEm": "2026-12-22",
+   "mudouEm": "2026-12-21",
    "mudancas": 2,
    "ok": true,
    "bloqueado": false,
@@ -679,7 +679,7 @@
   },
   "https://www.semaepiracicaba.sp.gov.br/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -692,7 +692,7 @@
   },
   "https://agenciapcj.org.br/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 4,
    "desde": "2026-12-21",
@@ -701,12 +701,12 @@
    "ok": false,
    "bloqueado": false,
    "instavel": false,
-   "falhaEm": "2026-12-22",
+   "falhaEm": "2026-12-21",
    "erro": "ENOTFOUND"
   },
   "https://agua.org.br/editais/": {
    "http": 307,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "f43d03009807",
    "falhas": 0,
    "desde": null,
@@ -719,7 +719,7 @@
   },
   "https://www.imaflora.org/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "7480c90c3eaa",
    "falhas": 0,
    "desde": null,
@@ -732,7 +732,7 @@
   },
   "https://www.embrapa.br/meio-ambiente/estagios": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -745,7 +745,7 @@
   },
   "https://www.cpqba.unicamp.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "143c230292fd",
    "falhas": 0,
    "desde": null,
@@ -758,7 +758,7 @@
   },
   "https://www.raizen.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "18adce383126",
    "falhas": 0,
    "desde": null,
@@ -771,7 +771,7 @@
   },
   "https://geopixel.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "db0036fa1391",
    "falhas": 0,
    "desde": null,
@@ -784,7 +784,7 @@
   },
   "https://www.tetratech.com/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1b8b69d0325c",
    "falhas": 0,
    "desde": null,
@@ -797,7 +797,7 @@
   },
   "https://www.ge21.com.br/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 4,
    "desde": "2026-12-21",
@@ -806,12 +806,12 @@
    "ok": false,
    "bloqueado": false,
    "instavel": false,
-   "falhaEm": "2026-12-22",
+   "falhaEm": "2026-12-21",
    "erro": "ENOTFOUND"
   },
   "https://www.waycarbon.com/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "ccf9028028cb",
    "falhas": 0,
    "desde": null,
@@ -824,7 +824,7 @@
   },
   "https://www.ipef.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1ace5ab48a76",
    "falhas": 0,
    "desde": null,
@@ -837,7 +837,7 @@
   },
   "https://www.eurofins.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "b77a3cbb6aab",
    "falhas": 0,
    "desde": null,
@@ -850,7 +850,7 @@
   },
   "https://www.gov.br/agricultura/pt-br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "3f27baf2678f",
    "falhas": 0,
    "desde": null,
@@ -863,7 +863,7 @@
   },
   "https://www.gov.br/ibama/pt-br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "9f9e1475fab5",
    "falhas": 0,
    "desde": null,
@@ -876,7 +876,7 @@
   },
   "https://www.gov.br/icmbio/pt-br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "94fa61cfa9ef",
    "falhas": 0,
    "desde": null,
@@ -889,7 +889,7 @@
   },
   "https://www.gov.br/ana/pt-br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "bd444fc4649b",
    "falhas": 0,
    "desde": null,
@@ -902,7 +902,7 @@
   },
   "https://cetesb.sp.gov.br/": {
    "http": 202,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "e3b0c44298fc",
    "falhas": 0,
    "desde": null,
@@ -915,7 +915,7 @@
   },
   "https://www.infraestruturameioambiente.sp.gov.br/ipa/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "2614811e2acd",
    "falhas": 0,
    "desde": null,
@@ -928,7 +928,7 @@
   },
   "https://www.pciconcursos.com.br/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -941,7 +941,7 @@
   },
   "https://www.mpsp.mp.br/": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -954,7 +954,7 @@
   },
   "https://www.gov.br/incra/pt-br": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "49dfc5ae9d27",
    "falhas": 0,
    "desde": null,
@@ -967,7 +967,7 @@
   },
   "https://www.vunesp.com.br/": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -980,11 +980,11 @@
   },
   "https://www.ciadetalentos.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "8d8c627c7b89",
    "falhas": 0,
    "desde": null,
-   "mudouEm": "2026-12-22",
+   "mudouEm": "2026-12-21",
    "mudancas": 0,
    "ok": true,
    "bloqueado": false,
@@ -993,7 +993,7 @@
   },
   "https://www.cena.usp.br/pos-graduacao": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1006,7 +1006,7 @@
   },
   "https://carreiras.klabin.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "ac8d9e2119ec",
    "falhas": 0,
    "desde": null,
@@ -1019,7 +1019,7 @@
   },
   "https://www.syngenta.com.br/carreiras": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1032,7 +1032,7 @@
   },
   "https://www.rabobank.com.br/carreiras/": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1045,7 +1045,7 @@
   },
   "https://www.erm.com/careers/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "560db4a272be",
    "falhas": 0,
    "desde": null,
@@ -1058,7 +1058,7 @@
   },
   "https://www.wribrasil.org.br/trabalhe-conosco": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1071,7 +1071,7 @@
   },
   "https://www.sanasa.com.br/": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1084,7 +1084,7 @@
   },
   "https://www.embrapa.br/concurso": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1097,7 +1097,7 @@
   },
   "https://www.arsesp.sp.gov.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "40aca1d3dc86",
    "falhas": 0,
    "desde": null,
@@ -1110,7 +1110,7 @@
   },
   "https://www.sabesp.com.br/": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1123,7 +1123,7 @@
   },
   "https://www.esalq.usp.br/pg/programas/solos-e-nutricao-de-plantas": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "2e3864c0b77c",
    "falhas": 0,
    "desde": null,
@@ -1136,7 +1136,7 @@
   },
   "https://www.esalq.usp.br/pg/programas/recursos-florestais": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "c2cb1a35f03b",
    "falhas": 0,
    "desde": null,
@@ -1149,7 +1149,7 @@
   },
   "https://www.esalq.usp.br/pg/programas/engenharia-de-sistemas-agricolas": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "2e3864c0b77c",
    "falhas": 0,
    "desde": null,
@@ -1162,7 +1162,7 @@
   },
   "https://www.ppgsea.eesc.usp.br/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 4,
    "desde": "2026-12-21",
@@ -1171,12 +1171,12 @@
    "ok": false,
    "bloqueado": false,
    "instavel": false,
-   "falhaEm": "2026-12-22",
+   "falhaEm": "2026-12-21",
    "erro": "ENOTFOUND"
   },
   "https://www.feagri.unicamp.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "ee08d4fe05bd",
    "falhas": 0,
    "desde": null,
@@ -1189,7 +1189,7 @@
   },
   "https://igce.rc.unesp.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "e2721106fc01",
    "falhas": 0,
    "desde": null,
@@ -1202,7 +1202,7 @@
   },
   "https://fapesp.br/bolsas/ms": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "4991f7bf7ffe",
    "falhas": 0,
    "desde": null,
@@ -1215,7 +1215,7 @@
   },
   "https://mbauspesalq.com/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1228,7 +1228,7 @@
   },
   "https://www.feis.unesp.br/#!/pos-graduacao/profagua/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "1e7b6d88decc",
    "falhas": 0,
    "desde": null,
@@ -1241,7 +1241,7 @@
   },
   "https://www.concursosfcc.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "7ff8875dc89a",
    "falhas": 0,
    "desde": null,
@@ -1254,7 +1254,7 @@
   },
   "https://folha.qconcursos.com/n/concurso-cientifica-sp-comissoes-escolha-da-banca": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1267,7 +1267,7 @@
   },
   "https://cdn.cebraspe.org.br/concursos/PC_TO_26_PERITO/arquivos/6BD799F3624F0A60B59873FC1C2865080DB1E698A6038F25831F5775C44EFD89.pdf": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "278e234ee169",
    "falhas": 0,
    "desde": null,
@@ -1280,7 +1280,7 @@
   },
   "https://www.agrobase.com.br/concursos/2026/prefeitura-itu-sp-concurso-002-2026/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "22e0606a773b",
    "falhas": 0,
    "desde": null,
@@ -1293,7 +1293,7 @@
   },
   "https://www.monsterconcursos.com.br/blog/concurso-aged-ma-ma-2027-p17328": {
    "http": 429,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1306,7 +1306,7 @@
   },
   "https://folha.qconcursos.com/n/concursos-federais-2027-pedidos": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1319,7 +1319,7 @@
   },
   "https://www.novaconcursos.com.br/portal/noticias/cnu-2027-decisao-inicio-do-ano/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1332,7 +1332,7 @@
   },
   "https://jcconcursos.com.br/noticia/concursos/concurso-secretaria-da-agricultura-sp-emenda-ao-projeto-de-lei-do-orcamento-preve-novas-selecoes-138220": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1345,7 +1345,7 @@
   },
   "https://www.ciadeestagios.com.br/vagas/corteva/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "0d5d24459447",
    "falhas": 0,
    "desde": null,
@@ -1358,7 +1358,7 @@
   },
   "https://www.estagiotrainee.com/post/programa-estagio-acelerar-raizen-2027": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1371,7 +1371,7 @@
   },
   "https://www.agrobase.com.br/estagios/02-vagas-de-estagio-custos-pecuarios-e-insumos-pecuarios-piracicaba-sp/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "f2ca1052a04a",
    "falhas": 0,
    "desde": null,
@@ -1384,21 +1384,21 @@
   },
   "https://www5.iqsc.usp.br/2026/programa-de-estagio-2027-na-bayer/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "abee0b5896ae",
-   "falhas": 2,
-   "desde": "2026-12-22",
+   "falhas": 1,
+   "desde": null,
    "mudouEm": null,
    "mudancas": 0,
-   "ok": false,
+   "ok": true,
    "bloqueado": false,
    "instavel": false,
-   "falhaEm": "2026-12-22",
+   "falhaEm": "2026-12-21",
    "erro": "UND_ERR_CONNECT_TIMEOUT"
   },
   "https://www.canalrural.com.br/vagas-de-emprego/bayer-abre-inscricoes-para-trainee-com-salario-de-quase-r-19-mil-veja-como-se-inscrever": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1411,7 +1411,7 @@
   },
   "https://www.syngenta.com.br/syngenta-abre-30-vagas-de-estagio-no-brasil-0": {
    "http": 403,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1424,7 +1424,7 @@
   },
   "https://www.canalrural.com.br/vagas-de-emprego/slc-agricola-abre-inscricoes-para-programa-de-estagio-2027-veja-como-se-candidatar/": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1437,7 +1437,7 @@
   },
   "https://www.ciadeestagios.com.br/vagas/vylor/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "276380e2c99d",
    "falhas": 0,
    "desde": null,
@@ -1450,7 +1450,7 @@
   },
   "https://www.ciadeestagios.com.br/programas/johndeere": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "478c4f81130b",
    "falhas": 0,
    "desde": null,
@@ -1463,7 +1463,7 @@
   },
   "https://www.estagiotrainee.com/post/programa-estagio-bunge-2027": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": null,
    "falhas": 0,
    "desde": null,
@@ -1476,7 +1476,7 @@
   },
   "https://www.suzano.com.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "5599504849f1",
    "falhas": 0,
    "desde": null,
@@ -1489,21 +1489,21 @@
   },
   "https://prpi.usp.br/wp-content/uploads/sites/1239/2026/04/Edital-PIBIC-2026_2027_final.pdf": {
    "http": null,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "565d240f5343",
-   "falhas": 2,
-   "desde": "2026-12-22",
+   "falhas": 1,
+   "desde": null,
    "mudouEm": null,
    "mudancas": 0,
-   "ok": false,
+   "ok": true,
    "bloqueado": false,
    "instavel": false,
-   "falhaEm": "2026-12-22",
+   "falhaEm": "2026-12-21",
    "erro": "UND_ERR_CONNECT_TIMEOUT"
   },
   "https://agencia.fapesp.br/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "123e472f23c7",
    "falhas": 0,
    "desde": null,
@@ -1516,11 +1516,11 @@
   },
   "https://jornal.usp.br/?p=787614": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "14d0a620fee0",
    "falhas": 0,
    "desde": null,
-   "mudouEm": "2026-12-22",
+   "mudouEm": "2026-12-21",
    "mudancas": 0,
    "ok": true,
    "bloqueado": false,
@@ -1529,7 +1529,7 @@
   },
   "https://www.esalq.usp.br/esalqshow/wp-content/uploads/2026/02/Lista-Grupos-v20-02-26-1.pdf": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "4dc0bc225fb3",
    "falhas": 0,
    "desde": null,
@@ -1542,7 +1542,7 @@
   },
   "https://www.esalq.usp.br/boletim/sites/default/files/clipping/Convite-Esalq-Fellowship-AgTechGarage.pdf": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "70284e410587",
    "falhas": 0,
    "desde": null,
@@ -1555,7 +1555,7 @@
   },
   "https://www.esalq.usp.br/pg/": {
    "http": 200,
-   "vistoEm": "2026-12-22",
+   "vistoEm": "2026-12-21",
    "hash": "4b0433016c73",
    "falhas": 0,
    "desde": null,

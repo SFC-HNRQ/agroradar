@@ -2,16 +2,16 @@
 // Só contém dados públicos: situação dos links das vagas e trechos de diários oficiais. Nada pessoal.
 export const RADAR_RELATORIO = {
  "versao": 1,
- "geradoEm": "2026-12-22",
+ "geradoEm": "2026-12-21",
  "links": {
   "verificados": 73,
   "ok": 44,
-  "quebrados": 5,
+  "quebrados": 3,
   "mudaram": 3,
   "bloqueados": 24,
   "foraDaLista": 4,
   "robots": 13,
-  "falhasPassageiras": 0
+  "falhasPassageiras": 2
  },
  "diarios": {
   "consultas": 6,
@@ -27,14 +27,14 @@ export const RADAR_RELATORIO = {
    "id": "2027-merieux",
    "nome": "Mérieux NutriSciences (antiga Bioagri) – Piracicaba/SP — Estágio em Ecotoxicologia / Química Ambiental ou Analista Jr (Téc. Meio Ambiente)",
    "url": "https://trabalheconosco.vagas.com.br/merieux-nutrisciences",
-   "mudouEm": "2026-12-22"
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "mudou",
    "id": "portal:mon-lab-ong",
    "nome": "Mérieux NutriSciences (Piracicaba), Imaflora & Embrapa",
    "url": "https://trabalheconosco.vagas.com.br/merieux-nutrisciences",
-   "mudouEm": "2026-12-22"
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "quebrado",
@@ -57,14 +57,14 @@ export const RADAR_RELATORIO = {
    "id": "2028-11",
    "nome": "Programas de Trainee Florestal, Agro & ESG (Suzano, Klabin, Raízen, Cargill, Bunge) — Trainee Agronômico / Sustentabilidade / Operações Florestais",
    "url": "https://www.ciadetalentos.com.br/",
-   "mudouEm": "2026-12-22"
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "mudou",
    "id": "2028-trainee-financas-esg",
    "nome": "Trainee Finanças Verdes, Bancos Agro & Consultoria ESG (Rabobank, Itaú BBA, ERM, WayCarbon) — Trainee / Analista Jr em Sustentabilidade, Crédito Agro ESG ou Risco Climático",
    "url": "https://www.ciadetalentos.com.br/",
-   "mudouEm": "2026-12-22"
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "quebrado",
@@ -75,31 +75,15 @@ export const RADAR_RELATORIO = {
    "desde": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2027-bayer-ciclo",
-   "nome": "Bayer — Programa de Estágio (ciclo anual) — Estágio em vagas Agro e de laboratório (SP, São José dos Campos, Santa Cruz das Palmeiras)",
-   "url": "https://www5.iqsc.usp.br/2026/programa-de-estagio-2027-na-bayer/",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-pibic-usp",
-   "nome": "USP — PIBIC e PIBITI (iniciação científica CNPq) — Bolsa de iniciação científica ou tecnológica com um orientador da ESALQ",
-   "url": "https://prpi.usp.br/wp-content/uploads/sites/1239/2026/04/Edital-PIBIC-2026_2027_final.pdf",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
    "tipo": "mudou",
    "id": "2027-intercambio-usp",
    "nome": "USP — Intercâmbio internacional de graduação (PRIP / Mundus) — Semestre em universidade parceira; bolsas USP e Santander em editais separados",
    "url": "https://jornal.usp.br/?p=787614",
-   "mudouEm": "2026-12-22"
+   "mudouEm": "2026-12-21"
   }
  ],
  "cursos": {
-  "quando": "2026-12-22",
+  "quando": "2026-12-21",
   "verificados": 47,
   "ok": 25,
   "quebrados": 0,

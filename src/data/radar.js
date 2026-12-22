@@ -133,7 +133,8 @@ export const RADAR_OPPS = [
 export const RADAR_PATCH = {
   // Páginas de carreira que saíram do ar (404 em 21/12/2026): o link passa a ser a página inicial da instituição.
   '2027-06': { sourceUrl: 'https://www.imaflora.org/' }, '2027-08': { sourceUrl: 'https://www.tetratech.com/' }, '2027-10-12-esg': { sourceUrl: 'https://www.waycarbon.com/' },
-  '2027-cro-iso17025': { sourceUrl: 'https://www.eurofins.com.br/' }, '2028-pos-unicamp-feagri': { sourceUrl: 'https://www.feagri.unicamp.br/' },
+  '2027-03': { sourceUrl: 'https://www.comitespcj.org.br/' }, // o endereço antigo da Agência PCJ não existe mais; este é o site oficial dos Comitês PCJ
+  '2028-pos-eesc-ambiental': { sourceUrl: 'https://ppg-sea.eesc.usp.br/' }, '2027-cro-iso17025': { sourceUrl: 'https://www.eurofins.com.br/' }, '2028-pos-unicamp-feagri': { sourceUrl: 'https://www.feagri.unicamp.br/' },
   '2026-spaguas-edital': { deadlineHora: '18:00' }, // hora publicada no edital (inscrição até 21/12/2026 às 18h)
   '2026-cetesb-edital-01-2026-fc-analista-ambiental-engen': { verificationStatus: 'verificado', lastVerified: '2026-12-21', etapa: 'aberto', status: 'No Radar', sourceUrl: 'https://www.concursosfcc.com.br/', deadline: '2027-01-11', deadlineHora: '23:59', examDate: '2027-03-07', payMin: 12023, payMax: 12023, payConfidence: 'a-confirmar', payDisplay: 'R$ 12.023,52 (Analista Ambiental – Eng. Agronômica)', banca: 'FCC', requiresCREA: true,
     pitch: 'Inscrições reabertas: vão até 11/01/2027, às 23h59, no site da FCC (o prazo antigo era 14/12). Prova em 07/03/2027. São 3 vagas para Engenharia Agronômica: confira no edital em quais cidades.',

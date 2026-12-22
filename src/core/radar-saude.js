@@ -12,7 +12,7 @@ export function chaveDispensa(tipo, id, ref) { return tipo + ':' + chaveCurta(id
 
 export function situacaoDoRelatorio(rel, hoje) {
   if (!rel || !rel.geradoEm) return { quando: null, idade: null, tom: 'nunca' };
-  const idade = daysBetween(rel.geradoEm, hoje);
+  const idade = Math.max(0, daysBetween(rel.geradoEm, hoje));
   return { quando: rel.geradoEm, idade: idade, tom: idade > DIAS_ATRASO_RADAR ? 'atrasado' : 'em-dia' };
 }
 
@@ -22,7 +22,7 @@ export function resumoRadar(ctx, hoje) {
   const vencidas = abertas.filter(o => o.status === 'No Radar' && o.deadline && prazoFechou(o, hoje, ctx.agora) && !disp.has(chaveDispensa('venc', o.id, o.deadline)))
     .sort((a, b) => a.deadline < b.deadline ? -1 : 1);
   const conferir = vencidasParaConferir(abertas, hoje, 30).filter(o => !disp.has(chaveDispensa('conf', o.id, o.lastVerified))).sort((a, b) => a.lastVerified < b.lastVerified ? -1 : 1);
-  const vivo = a => { const o = ctx.oppsById[a.id]; return a.id.indexOf('portal:') === 0 || (o && !o.arquivada && ENCERRADO.indexOf(o.status) < 0); };
+  const vivo = a => { const o = ctx.oppsById[a.id]; return a.id.indexOf('portal:') === 0 || (o && (!a.url || !o.sourceUrl || o.sourceUrl === a.url) && !o.arquivada && ENCERRADO.indexOf(o.status) < 0); };
   const quebrados = (rel.avisos || []).filter(a => a.tipo === 'quebrado' && vivo(a) && !disp.has(chaveDispensa('link', a.id, a.desde)));
   const mudaram = (rel.avisos || []).filter(a => { if (a.tipo !== 'mudou' || !vivo(a) || disp.has(chaveDispensa('mud', a.id, a.mudouEm))) return false; const o = ctx.oppsById[a.id]; return !(o && o.lastVerified && o.lastVerified >= a.mudouEm); });
   const jaTenho = new Set(st.inbox.map(f => f.sourceUrl).concat(ctx.opps.map(o => o.sourceUrl)));

@@ -11,7 +11,7 @@ import { verificaLinks, hostForaDaLista } from './radar-lib.mjs';
 import { buscaDiarios } from './diarios-rede.mjs';
 
 const args = process.argv.slice(2), tem = a => args.indexOf(a) >= 0;
-const hoje = process.env.RADAR_HOJE || new Date().toISOString().slice(0, 10);
+const hoje = process.env.RADAR_HOJE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const ARQ_ESTADO = 'tools/radar-estado.json', ARQ_RELATORIO = 'src/data/radar-relatorio.js';
 const FECHADO = ['Encerrada', 'Descartada'];
 const log = t => console.log(t);

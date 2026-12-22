@@ -5,7 +5,7 @@
 **Blocos que não fecham.** "Meus links", "Vagas ligadas" e "Cursos que ajudam" continuam abertos depois de guardar ou ligar algo (defeito da 7.3.0).
 **Sugestões melhores** entre curso e vaga: contam os campos do mapa em comum, e a vaga recebe cursos de áreas diferentes (antes vinham sempre os testes de inglês).
 **Radar confere links de cursos** toda semana; o resultado aparece no selo de cada curso.
-**Radar sem alarme falso.** Site que nunca respondeu ao robô (gov.br e outros) vai para "conferir à mão", não para "quebrado". Duas rodadas na mesma semana contam uma vez. Sete páginas de carreira com erro 404 agora apontam para a página inicial da instituição.
+**Radar sem alarme falso.** Site que nunca respondeu ao robô (gov.br e outros) vai para "conferir à mão", não para "quebrado". Duas rodadas na mesma semana contam uma vez. Sete páginas de carreira com erro 404 agora apontam para a página inicial da instituição; a pós da EESC/USP e a Agência PCJ ganharam o endereço certo. A data do relatório segue o horário de Brasília.
 **Legibilidade.** O aviso de XP no escuro ficou legível; o aviso do rodapé não cobre mais as abas no celular. A auditoria de acessibilidade passou de 44 para 56 combinações (painel da vaga, blocos abertos e aviso de XP).
 
 # 7.4.0 — Fase 6: acabamento e acessibilidade
