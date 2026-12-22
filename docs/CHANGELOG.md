@@ -1,3 +1,11 @@
+# 7.4.0 — Fase 6: acabamento e acessibilidade
+**Acessibilidade conferida com axe-core** em 44 combinações (11 telas × PC e iPhone × claro e escuro), sem nenhum problema grave. Corrigido: campos sem nome (filtros, status da vaga, tópico, área, custo, data), cores com pouco contraste (dias fora do mês, selos bloqueados, etiquetas de prazo e estudo), a tabela de ciclos com papéis corretos de linha e célula, áreas roláveis que agora recebem o foco do teclado (quadro e grade de horários), nomes dos campos do mapa e das estações da trilha que batem com o texto visível, e a trilha que não esconde mais os botões dentro de uma imagem. A auditoria roda no CI (`npm run a11y`).
+**Números do jogo em pixel.** Nível, XP, ouro e pontos do currículo usam dígitos desenhados em pixel art (3 × 5). A fonte Pixelify Sans foi testada e descartada: nela o 5 parece um S.
+**Papel.** Fundo com grão leve de papel (ladrilho de 96 px, claro e escuro). Some se o sistema pedir mais contraste.
+**Dithering.** A barra de blocos mostra o bloco incompleto em xadrez de pixels, em vez de arredondar.
+**Brotinho pisca** na tela Hoje de vez em quando (desligado se o sistema pedir menos movimento).
+**Campos** sem tipo e de hora e link ganharam o mesmo estilo dos demais (no escuro, ficavam brancos).
+
 # 7.3.0 — Cursos com links, vagas ligadas e mais certificados
 **Meus links por curso.** Em cada curso há um bloco recolhido "Meus links": você guarda o nome e o endereço (só https) de vagas, editais ou certificados seus. Até 20 por curso; ficam sincronizados entre aparelhos.
 **Vagas ligadas.** Cada curso tem um bloco recolhido "Vagas ligadas": você liga uma vaga do radar ao curso, e o app sugere vagas das trilhas que usam a área do curso. O painel da vaga tem o mesmo bloco "Cursos que ajudam", nos dois sentidos.

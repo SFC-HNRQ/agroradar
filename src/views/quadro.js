@@ -40,7 +40,7 @@ export function viewQuadro(ctx, ui) {
     + (Object.keys(qf).some(k => qf[k]) ? kBotao('Limpar', 'quadro-limpa', {}) : '') + '</div>';
   const sug = qf.arquivadas ? [] : sugestoesEncerrar(ctx);
   sug.slice(0, 3).forEach(o => { h += '<div class="aviso warn" style="margin-bottom:8px">O prazo de <b>' + esc(o.org) + '</b> passou há mais de 7 dias. ' + kBotao('Encerrar', 'sug-encerrar', { id: o.id }) + ' ' + kBotao('Arquivar', 'arquivar', { id: o.id }) + '</div>'; });
-  h += '<div class="quadro">' + COLUNAS.map(col => {
+  h += '<div class="quadro" tabindex="0" role="region" aria-label="Quadro de vagas por etapa">' + COLUNAS.map(col => {
     const cs = lista.filter(o => colunaDe(o.status) === col).sort((a, b) => (a.deadline || '9') < (b.deadline || '9') ? -1 : 1);
     const lim = LIMITES[col], estoura = lim && cs.length > lim;
     return '<section class="coluna" data-drop="coluna" data-col="' + esc(col) + '" aria-label="' + esc(col) + '"><h3>' + esc(col) + ' <span class="mut peq' + (estoura ? ' bad-t' : '') + '">' + cs.length + (lim ? '/' + lim : '') + '</span></h3>'

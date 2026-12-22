@@ -1,0 +1,48 @@
+// tests/a11y.mjs — auditoria de acessibilidade com axe-core em todas as telas, no claro e no escuro, no PC e no iPhone 12.
+// Falha se houver violação "serious" ou "critical". Uso: node tests/a11y.mjs [--detalhes]
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+const require = createRequire(import.meta.url);
+const pw = require('playwright');
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const detalhes = process.argv.includes('--detalhes');
+
+// Telas a auditar: rota do hash e, quando houver, a subtela (clique em data-act/data-sub).
+const TELAS = [
+  ['hoje'], ['alvos'], ['alvos', 'radar'], ['alvos', 'quadro'], ['mapa'], ['estudar'], ['estudar', 'cursos'], ['estudar', 'assuntos'], ['estudar', 'pratica'], ['voce'], ['calendario']
+];
+const DISPOSITIVOS = [['pc', { viewport: { width: 1280, height: 860 } }], ['iphone', (() => { const d = { ...pw.devices['iPhone 12'] }; delete d.defaultBrowserType; return d; })()]];
+
+const b = await pw.chromium.launch();
+const falhas = []; let total = 0;
+for (const [nomeDisp, opc] of DISPOSITIVOS) {
+  for (const escuro of [false, true]) {
+    const ctx = await b.newContext({ ...opc, colorScheme: escuro ? 'dark' : 'light' }); const p = await ctx.newPage();
+    await p.goto('file://' + path.join(root, 'dist/agroradar.html')); await p.waitForSelector('#app *');
+    await p.evaluate(e => { document.documentElement.dataset.dark = e ? '1' : ''; const a = window.__agroradar; if (!a.state.targets.length) a.executa('alvo-modelo', {}); }, escuro);
+    for (const [rota, sub] of TELAS) {
+      await p.evaluate(r => { location.hash = '#/' + r; }, rota); await p.waitForTimeout(350);
+      if (sub) {
+        const ok = await p.evaluate(s => { const el = document.querySelector('[data-sub="' + s + '"]'); if (el) { el.click(); return true; } return false; }, sub);
+        if (!ok) continue; await p.waitForTimeout(350);
+      }
+      await p.addScriptTag({ content: axe });
+      const r = await p.evaluate(async () => {
+        const res = await window.axe.run(document, { resultTypes: ['violations'], rules: { 'region': { enabled: false } } });
+        return res.violations.map(v => ({ id: v.id, impact: v.impact, help: v.help, n: v.nodes.length, alvos: v.nodes.slice(0, 3).map(x => x.target.join(' ') + ' :: ' + (x.failureSummary || '').split('\n')[1]) }));
+      });
+      total++;
+      const graves = r.filter(v => v.impact === 'serious' || v.impact === 'critical');
+      const nome = nomeDisp + ' ' + (escuro ? 'escuro' : 'claro') + ' ' + rota + (sub ? '/' + sub : '');
+      console.log((graves.length ? '✗ ' : 'OK ') + nome.padEnd(34) + (r.length ? r.map(v => v.id + '(' + v.impact + ',' + v.n + ')').join(' ') : 'sem violações'));
+      if (detalhes) r.forEach(v => v.alvos.forEach(a => console.log('     ' + v.id + ': ' + a)));
+      if (graves.length) falhas.push(nome);
+    }
+    await ctx.close();
+  }
+}
+await b.close();
+console.log(falhas.length ? '\nAcessibilidade: ' + falhas.length + ' de ' + total + ' telas com problemas graves.' : '\nAcessibilidade: tudo certo (' + total + ' telas).');
+process.exit(falhas.length ? 1 : 0);

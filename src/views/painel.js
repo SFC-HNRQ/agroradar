@@ -30,7 +30,7 @@ function painelOpp(ctx, id) {
   const ad = aderencia(o, ctx.state.weights);
   const chk = (o.checklist || []).map((c, i) => '<label class="check' + (c.done ? ' feito' : '') + '"><input type="checkbox" data-act="opp-check" data-id="' + esc(o.id) + '" data-i="' + i + '"' + (c.done ? ' checked' : '') + '><span>' + esc(c.text) + '</span></label>').join('');
   const url = safeUrl(o.sourceUrl);
-  const stat = '<select data-change="opp-status" data-id="' + esc(o.id) + '">' + STATUSES.map(s => '<option' + (s === o.status ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select>';
+  const stat = '<select aria-label="Status da vaga" data-change="opp-status" data-id="' + esc(o.id) + '">' + STATUSES.map(s => '<option' + (s === o.status ? ' selected' : '') + '>' + esc(s) + '</option>').join('') + '</select>';
   let h = cab(o.org, esc(o.role));
   h += '<p>' + kChip(ENUMS.kindLabels[o.kind] || o.kind) + ' ' + (o.verificationStatus === 'verificado' ? kChip('verificado', 'ok') : kChip(o.verificationStatus === 'hipotese' ? 'hipótese: confirme na fonte' : o.verificationStatus, 'warn')) + '</p>';
   h += '<dl class="kv" style="margin-top:12px"><dt>Aderência</dt><dd>' + spBarra(ad.total / 100) + ' ' + ad.total + '/100</dd><dt>Pagamento</dt><dd>' + esc(o.payDisplay || 'não informado') + '</dd><dt>Local</dt><dd>' + esc(o.city || '') + ' · ' + esc(o.modality || '') + '</dd><dt>Turno</dt><dd>' + esc(o.shift || '') + '</dd>';

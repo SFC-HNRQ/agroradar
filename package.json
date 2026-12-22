@@ -1,6 +1,6 @@
 {
   "name": "agroradar6",
-  "version": "7.3.0",
+  "version": "7.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,9 +16,11 @@
     "mapa": "node tools/mapa-codigo.mjs",
     "icones": "node tools/icones.mjs",
     "web": "node tests/web.mjs",
-    "radar": "node tools/radar.mjs"
+    "radar": "node tools/radar.mjs",
+    "a11y": "node tests/a11y.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright": "1.63.0"
   },
   "engines": {

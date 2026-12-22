@@ -35,8 +35,8 @@ function listaOpps(ctx, ui) {
   if (q) lista = lista.filter(x => semAcento(x.o.org + ' ' + x.o.role + ' ' + x.o.track + ' ' + x.o.city).indexOf(q) >= 0);
   lista.sort((a, b) => ui.ordem === 'prazo' ? ((a.o.deadline || '9') < (b.o.deadline || '9') ? -1 : 1) : b.ad - a.ad);
   let h = '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="Buscar (atalho: /)" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'
-    + '<select data-change="filtro-tipo"><option value="">Todos os tipos</option>' + ENUMS.kinds.map(k => '<option value="' + k + '"' + (ui.filtroTipo === k ? ' selected' : '') + '>' + esc(ENUMS.kindLabels[k]) + '</option>').join('') + '</select>'
-    + '<select data-change="ordem"><option value="ad">Maior aderência</option><option value="prazo"' + (ui.ordem === 'prazo' ? ' selected' : '') + '>Prazo mais próximo</option></select>'
+    + '<select data-change="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>' + ENUMS.kinds.map(k => '<option value="' + k + '"' + (ui.filtroTipo === k ? ' selected' : '') + '>' + esc(ENUMS.kindLabels[k]) + '</option>').join('') + '</select>'
+    + '<select data-change="ordem" aria-label="Ordenar por"><option value="ad">Maior aderência</option><option value="prazo"' + (ui.ordem === 'prazo' ? ' selected' : '') + '>Prazo mais próximo</option></select>'
     + '<label class="peq mut"><input type="checkbox" data-change="mostrar-fechadas"' + (ui.mostrarFechadas ? ' checked' : '') + '> Encerradas</label></div>';
   h += '<p class="mut peq" style="margin-bottom:10px">' + lista.length + ' oportunidades</p>';
   h += lista.map(x => {
@@ -73,7 +73,7 @@ function triagem(ctx, ui) {
   const pts = perg.reduce((s, p) => s + (t[p[0]] === 'sim' ? 1 : t[p[0]] === 'nao' ? -1 : 0), 0);
   const resp = perg.every(p => t[p[0]]);
   const rec = !resp ? '' : pts >= 2 ? ['Priorizar', 'ok', 'Preparando'] : pts >= 0 ? ['Guardar para depois', 'warn', 'No Radar'] : ['Descartar', 'bad', 'Descartada'];
-  return '<div class="filtros"><select data-change="triagem-id" style="flex:1">' + abertas.map(a => '<option value="' + esc(a.id) + '"' + (a.id === id ? ' selected' : '') + '>' + esc(a.org + ' — ' + a.role).slice(0, 90) + '</option>').join('') + '</select></div>'
+  return '<div class="filtros"><select data-change="triagem-id" style="flex:1" aria-label="Vaga em triagem">' + abertas.map(a => '<option value="' + esc(a.id) + '"' + (a.id === id ? ' selected' : '') + '>' + esc(a.org + ' — ' + a.role).slice(0, 90) + '</option>').join('') + '</select></div>'
     + '<div class="card"><h3>' + esc(o.org) + '</h3><p class="mut peq">' + esc(o.role) + '</p>' + perg.map(p => '<div class="linha" style="margin-top:8px"><div></div><div class="l-m">' + p[1] + '</div><div class="l-d">' + op(p[0], 'sim', 'Sim') + op(p[0], 'talvez', 'Talvez') + op(p[0], 'nao', 'Não') + '</div></div>').join('')
     + (rec ? '<p style="margin-top:14px">' + kChip(rec[0], rec[1]) + ' ' + kBotao('Aplicar: ' + rec[2], 'opp-status', { id: id, v: rec[2] }) + '</p>' : '<p class="mut peq" style="margin-top:12px">Responda as três perguntas para ver a sugestão.</p>') + '</div>';
 }

@@ -2,7 +2,7 @@
 import { esc, nomeDia } from '../core/util.js';
 import { estagio, revisoesVencidas } from '../core/mastery.js';
 import { regasDaSemana, sequencia, nivelDoBrotinho, acessoriosLiberados, acessorioEscolhido, missoesDaSemana, selosDoUsuario, nivelXp, ouroDisponivel, itensComprados, LOJA_OURO, bandeiras, jogoLigado, META_REGA_MIN, ACESSORIOS, NIVEIS_H } from '../core/jogo.js';
-import { spEstagio, spBarra, NOMES_ESTAGIOS } from '../ui/sprites.js';
+import { spEstagio, spBarra, NOMES_ESTAGIOS, spNum } from '../ui/sprites.js';
 import { spMoeda, spMurcho, spGota, spGuardaChuva, spBandeira, spSelo } from '../ui/sprites-jogo.js';
 import { kSecao, kBotao, kChip } from '../ui/kit.js';
 
@@ -13,7 +13,7 @@ export function viewRegas(ctx) {
   const dias = r.map(x => '<div class="rega' + (x.data === ctx.hoje ? ' hoje' : '') + '" title="' + x.min + ' min">' + (gs.has(x.data) ? spGuardaChuva(2) : spGota(x.gota, 2)) + '<span class="peq mut">' + nomeDia(x.data).slice(0, 3) + '</span></div>').join('');
   const falta = Math.max(0, META_REGA_MIN - r[6].min);
   const nx = nivelXp(ctx.state), ouro = ouroDisponivel(ctx.state);
-  const xpLinha = '<div class="xp-linha"><b>Nível ' + nx.nivel + '</b>' + spBarra(nx.frac, 8) + '<span class="peq mut">' + nx.xp + ' XP · faltam ' + (nx.fim - nx.xp) + ' para o nível ' + (nx.nivel + 1) + '</span><span class="ouro">' + spMoeda(2) + ' ' + ouro + '</span></div>';
+  const xpLinha = '<div class="xp-linha"><b>Nível ' + spNum(nx.nivel) + '</b>' + spBarra(nx.frac, 8) + '<span class="peq mut">' + spNum(nx.xp) + ' XP · faltam ' + spNum(nx.fim - nx.xp) + ' para o nível ' + spNum(nx.nivel + 1) + '</span><span class="ouro">' + spMoeda(2) + ' ' + spNum(ouro) + '</span></div>';
   return '<div class="card regas">' + xpLinha + '<div class="regas-d">' + dias + '</div><p class="mut peq" style="margin-top:6px">' + (seq.dias ? seq.dias + (seq.dias === 1 ? ' dia' : ' dias') + ' regando' : 'Sem sequência ainda')
     + (falta ? ' · faltam ' + falta + ' min de estudo hoje para regar' : ' · hoje já foi regado') + (gs.size ? ' · guarda-chuva protegeu ' + gs.size + (gs.size === 1 ? ' dia' : ' dias') : '') + '</p></div>';
 }
@@ -43,7 +43,7 @@ export function viewConquistas(ctx) {
   h += '<p class="mut peq" style="margin:10px 0 4px">Acessórios (só visual; você escolhe)</p><p style="display:flex;gap:8px;flex-wrap:wrap">'
     + kBotao('Nenhum', 'jogo-acessorio', { id: '' }, esc1 === '' ? 'pri' : 'suave') + ACESSORIOS.map(a => lib.has(a.id) ? kBotao(a.nome, 'jogo-acessorio', { id: a.id }, esc1 === a.id ? 'pri' : 'suave') : '<span class="chip" title="Libera com ' + NIVEIS_H[a.nivel - 1] + ' h de estudo">' + esc(a.nome) + ' · ' + NIVEIS_H[a.nivel - 1] + ' h</span>').join('') + '</p>';
   const ci = itensComprados(state), ouro = ouroDisponivel(state);
-  h += '<p class="mut peq" style="margin:10px 0 4px">Loja de ouro: você tem ' + spMoeda(1) + ' <b>' + ouro + '</b> (1 ouro a cada 10 XP; XP vem de minutos de estudo, questões acertadas, cursos e metas concluídas)</p><p style="display:flex;gap:8px;flex-wrap:wrap">'
+  h += '<p class="mut peq" style="margin:10px 0 4px">Loja de ouro: você tem ' + spMoeda(1) + ' ' + spNum(ouro) + ' (1 ouro a cada 10 XP; XP vem de minutos de estudo, questões acertadas, cursos e metas concluídas)</p><p style="display:flex;gap:8px;flex-wrap:wrap">'
     + LOJA_OURO.map(i => ci.indexOf(i.id) >= 0 ? kBotao(i.nome, 'jogo-acessorio', { id: i.id }, esc1 === i.id ? 'pri' : 'suave') : kBotao(i.nome + ' · ' + i.preco + ' ouro', 'jogo-compra', { id: i.id }, ouro >= i.preco ? '' : 'suave')).join('') + '</p>';
   h += '<h3 style="margin-top:14px">Missões da semana</h3>' + missoesDaSemana(state, ctx.hoje).map(m => '<div class="barra-l" style="margin:4px 0"><span style="flex:1">' + esc(m.titulo) + '</span>' + spBarra(m.atual / m.meta, 8) + '<span class="peq mut" style="width:44px;text-align:right">' + m.atual + '/' + m.meta + '</span></div>').join('');
   const selos = selosDoUsuario(ctx);

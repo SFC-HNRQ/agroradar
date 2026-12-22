@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 98 módulos, 9134 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 98 módulos, 9164 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -103,7 +103,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | ui/snaps.js | 53 | cópias automáticas no IndexedDB (fora do limite do localStorage, que guarda os dados principais). | criaSnaps | 1 |
 | ui/sprites-jogo.js | 28 | pixel art da gamificação: planta murcha, gota de rega, guarda-chuva, bandeira, acessórios do Brotinho e selos. | spMoeda, spMurcho, spGota, spGuardaChuva, spBandeira, spSelo | 2 |
 | ui/sprites-mapa.js | 42 | ícones em pixel art (8×8) das áreas do mapa e das trilhas, e o jeito de pôr um sprite dentro do SVG do mapa. | spArea, pxEm, DECOR_MAPA, simbolosMapa, tamanhoDecor | 5 |
-| ui/sprites.js | 77 | todo o pixel art do app (lista fechada): Brotinho, ícones do menu, estágios de domínio e barra de blocos. | retangulos, desenha, spBrotinho, spIcone, spEstagio, spBarra, NOMES_ESTAGIOS, COR_ESTAGIO | 16 |
+| ui/sprites.js | 107 | todo o pixel art do app (lista fechada): Brotinho, ícones do menu, estágios de domínio e barra de blocos. | retangulos, desenha, spBrotinho, spBrotinhoVivo, spNum, spIcone, spEstagio, spBarra, NOMES_ESTAGIOS, COR_ESTAGIO | 16 |
 | ui/sync.js | 88 | sincroniza os dados entre aparelhos por um Gist privado do GitHub, cifrado com uma senha que só a pessoa conhe | criaSync | 1 |
 | ui/trava.js | 52 | só uma aba escreve por vez (evita uma aba antiga apagar o que a outra salvou). Batimento no localStorage. | criaTrava | 1 |
 
