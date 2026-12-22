@@ -108,7 +108,7 @@ export const RADAR_RELATORIO = {
   "em": "2026-12-22",
   "fontes": 9,
   "lidas": 9,
-  "manchetes": 322,
+  "manchetes": 331,
   "falhas": [],
   "itens": [
    {
@@ -117,6 +117,20 @@ export const RADAR_RELATORIO = {
     "data": "2026-12-16",
     "fonte": "Agrobase Estágios",
     "alvo": "Região"
+   },
+   {
+    "titulo": "02 vagas de estágio em biologia e meio ambiente – São Paulo/SP [Mooca]",
+    "url": "https://www.agrobase.com.br/estagios/02-vagas-de-estagio-em-biologia-e-meio-ambiente-sao-paulo-sp-mooca/",
+    "data": "2026-12-22",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio saneamento ambiental – São Paulo/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-saneamento-ambiental-sao-paulo-sp/",
+    "data": "2026-12-22",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
    },
    {
     "titulo": "Estágio florestas – Itapeva/SP",
@@ -133,22 +147,29 @@ export const RADAR_RELATORIO = {
     "alvo": "Sua área"
    },
    {
-    "titulo": "Estágio em desenvolvimento analítico [estabilidade] – Itapira/SP",
-    "url": "https://www.agrobase.com.br/estagios/estagio-em-desenvolvimento-analitico-estabilidade-itapira-sp/",
-    "data": "2026-12-21",
+    "titulo": "Estágio em meio-ambiente – Jacareí/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-meio-ambiente-jacarei-sp-3/",
+    "data": "2026-12-14",
     "fonte": "Agrobase Estágios",
-    "alvo": "Em SP"
+    "alvo": "Sua área"
    },
    {
-    "titulo": "UNESP (SP) – Concurso 821/2026",
-    "url": "https://www.agrobase.com.br/concursos/2026/unesp-sp-concurso-821-2026/",
-    "data": "2026-12-21",
+    "titulo": "FAUSCS (SP) – Seleção 012/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/fauscs-sp-selecao-012-2026/",
+    "data": "2026-12-22",
     "fonte": "Agrobase Concursos",
     "alvo": "Em SP"
    },
    {
-    "titulo": "Prefeitura Taiúva (SP) – Seleção 03/2026",
-    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-taiuva-sp-selecao-03-2026/",
+    "titulo": "USP (SP) – Concurso 37/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/usp-sp-concurso-37-2026/",
+    "data": "2026-12-22",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Prefeitura Pereiras (SP) – Seleção Simplificada 02/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-pereiras-sp-selecao-simplificada-02-2026/",
     "data": "2026-12-21",
     "fonte": "Agrobase Concursos",
     "alvo": "Em SP"
@@ -161,8 +182,8 @@ export const RADAR_RELATORIO = {
     "alvo": "Em SP"
    },
    {
-    "titulo": "Prefeitura Pereiras (SP) – Seleção Simplificada 02/2026",
-    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-pereiras-sp-selecao-simplificada-02-2026/",
+    "titulo": "Prefeitura Taiúva (SP) – Seleção 03/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-taiuva-sp-selecao-03-2026/",
     "data": "2026-12-21",
     "fonte": "Agrobase Concursos",
     "alvo": "Em SP"
