@@ -11,7 +11,8 @@ const detalhes = process.argv.includes('--detalhes');
 
 // Telas a auditar: rota do hash e, quando houver, a subtela (clique em data-act/data-sub).
 const TELAS = [
-  ['hoje'], ['alvos'], ['alvos', 'radar'], ['alvos', 'quadro'], ['mapa'], ['estudar'], ['estudar', 'cursos'], ['estudar', 'assuntos'], ['estudar', 'pratica'], ['voce'], ['calendario']
+  ['hoje'], ['alvos'], ['alvos', 'radar'], ['alvos', 'quadro'], ['mapa'], ['estudar'], ['estudar', 'cursos'], ['estudar', 'assuntos'], ['estudar', 'pratica'], ['voce'], ['calendario'],
+  ['alvos', 'concurso', 'painel'], ['estudar', 'cursos', 'abertos'], ['hoje', null, 'ganho']
 ];
 const DISPOSITIVOS = [['pc', { viewport: { width: 1280, height: 860 } }], ['iphone', (() => { const d = { ...pw.devices['iPhone 12'] }; delete d.defaultBrowserType; return d; })()]];
 
@@ -22,12 +23,17 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
     const ctx = await b.newContext({ ...opc, colorScheme: escuro ? 'dark' : 'light' }); const p = await ctx.newPage();
     await p.goto('file://' + path.join(root, 'dist/agroradar.html')); await p.waitForSelector('#app *');
     await p.evaluate(e => { document.documentElement.dataset.dark = e ? '1' : ''; const a = window.__agroradar; if (!a.state.targets.length) a.executa('alvo-modelo', {}); }, escuro);
-    for (const [rota, sub] of TELAS) {
+    for (const [rota, sub, extra] of TELAS) {
       await p.evaluate(r => { location.hash = '#/' + r; }, rota); await p.waitForTimeout(350);
       if (sub) {
         const ok = await p.evaluate(s => { const el = document.querySelector('[data-sub="' + s + '"]'); if (el) { el.click(); return true; } return false; }, sub);
-        if (!ok) continue; await p.waitForTimeout(350);
+        if (!ok) { falhas.push('não achei a tela ' + rota + '/' + sub); continue; } await p.waitForTimeout(350);
       }
+      if (extra) await p.evaluate(x => {
+        if (x === 'painel') document.querySelector('[data-act="painel"][data-tipo="opp"]').click();
+        if (x === 'ganho') { const g = document.getElementById('ganho'); g.textContent = '+95 XP · +9 ouro'; g.className = 'on'; }
+      }, extra);
+      if (extra) { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('details.vinc').forEach((d, i) => { if (i < 3) d.open = true; })); await p.waitForTimeout(150); }
       await p.addScriptTag({ content: axe });
       const r = await p.evaluate(async () => {
         const res = await window.axe.run(document, { resultTypes: ['violations'], rules: { 'region': { enabled: false } } });
@@ -35,10 +41,11 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
       });
       total++;
       const graves = r.filter(v => v.impact === 'serious' || v.impact === 'critical');
-      const nome = nomeDisp + ' ' + (escuro ? 'escuro' : 'claro') + ' ' + rota + (sub ? '/' + sub : '');
+      const nome = nomeDisp + ' ' + (escuro ? 'escuro' : 'claro') + ' ' + rota + (sub ? '/' + sub : '') + (extra ? '+' + extra : '');
       console.log((graves.length ? '✗ ' : 'OK ') + nome.padEnd(34) + (r.length ? r.map(v => v.id + '(' + v.impact + ',' + v.n + ')').join(' ') : 'sem violações'));
       if (detalhes) r.forEach(v => v.alvos.forEach(a => console.log('     ' + v.id + ': ' + a)));
       if (graves.length) falhas.push(nome);
+      if (extra === 'painel') { await p.evaluate(() => { const f = document.querySelector('[data-act="fechar"]'); if (f) f.click(); }); await p.waitForTimeout(200); }
     }
     await ctx.close();
   }

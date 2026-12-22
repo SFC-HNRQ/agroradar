@@ -106,7 +106,7 @@ export const CURSOS = [
     'Você capta e estrutura projetos no GEPURA. Um certificado de gestão de projetos valida isso para consultoria.'),
   C('sebrae', 'carreira', 'Cursos online gratuitos do Sebrae', 'Sebrae', 'https://www.sebrae.com.br', 'gratis', 'varia', 6.5, 'depois', 'portal',
     'Finanças, projetos e empreendedorismo, de graça. Útil para o papel de tesoureiro e se um dia você abrir consultoria.'),
-  // Ampliação de 20/12/2026: certificados de credencial, provas e cursos oficiais (fonte: páginas oficiais; valores mudam, confirme no site)
+  // Ampliação de 21/12/2026: certificados de credencial, provas e cursos oficiais (fonte: páginas oficiais; valores mudam, confirme no site)
   C('fsa-ifrs', 'clima', 'FSA Credential: contabilidade de sustentabilidade (IFRS)', 'IFRS Foundation', 'https://www.ifrs.org/fsacredential', 'pago', '30 a 50 h por prova', 8.5, 'depois', 'portal',
     'Credencial que liga temas de sustentabilidade ao desempenho financeiro, com base nos padrões SASB e IFRS. São duas provas (Nível I e II). Ótimo diferencial para área de ESG e relatórios de sustentabilidade em empresas grandes.', 'Credencial profissional: 2 provas, a Nível II só após passar a Nível I'),
   C('cfa-sustentavel', 'clima', 'CFA Institute: Sustainable Investing Certificate (antigo ESG Investing)', 'CFA Institute', 'https://cfainstitute.org/en/programs/esg-investing', 'pago', 'cerca de 100 h', 7.5, 'depois', 'portal',
@@ -115,7 +115,7 @@ export const CURSOS = [
     'Os padrões GRI são os mais usados no mundo para relatório de sustentabilidade. A trilha online tem certificado de conclusão por curso e uma certificação profissional que pede prova final.', 'Certificado de conclusão por curso; certificação profissional com prova final'),
   C('un-cclearn', 'clima', 'UN CC:Learn: Introdução à mudança do clima (ONU)', 'UN CC:Learn (ONU)', 'https://www.uncclearn.org/', 'misto', 'cerca de 8 h', 7.5, 'agora', 'portal',
     'Curso da plataforma das Nações Unidas sobre clima, ciência, negociação e ação. Disponível em vários idiomas, incluindo português, com certificado da plataforma das Nações Unidas. A emissão de certificado pode ter taxa, então confira na página.', 'Certificado de conclusão emitido pela plataforma da ONU; pode ter taxa'),
-  C('mba-esalq-esg', 'clima', 'MBA USP/Esalq: ESG e negócios sustentáveis (online)', 'Esalq/USP (Pecege)', 'https://www.pecege.esalq.usp.br', 'pago', 'confirme a carga horária', 6.5, 'depois', 'portal',
+  C('mba-esalq-esg', 'clima', 'MBA USP/Esalq: ESG e negócios sustentáveis (online)', 'Esalq/USP (Pecege)', 'https://mbauspesalq.com', 'pago', 'confirme a carga horária', 6.5, 'depois', 'portal',
     'Pós lato sensu com certificado da USP, em formato online, como os demais MBAs da Esalq. Vale quando já houver estágio e dinheiro para pagar. Antes de se inscrever, confirme mensalidade e carga horária com a Pecege.', 'Certificado de especialização lato sensu com chancela da USP'),
   C('rainforest-sas', 'gestao', 'Rainforest Alliance: Norma de Agricultura Sustentável (e-curso)', 'Rainforest Alliance', 'https://learn.ra.org/course/view.php?id=4647', 'gratis', 'e-curso', 8, 'agora', 'portal',
     'E-curso gratuito sobre a Norma de Agricultura Sustentável da Rainforest Alliance, usada em certificações de fazendas e cadeias de fornecimento. Disponível em espanhol e português. Útil para quem quer entender auditoria de campo.', 'Certificado de conclusão do e-curso, gratuito'),

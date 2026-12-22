@@ -41,6 +41,7 @@ export function viewAtualizacoes(ctx, ui) {
 
   const l = rel.links || {}, d = rel.diarios || {};
   const info = sit.quando ? '<ul class="lim peq"><li>Links conferidos: ' + (l.verificados || 0) + ' (abrem: ' + (l.ok || 0) + ', quebrados: ' + (l.quebrados || 0) + ').</li>'
+    + (rel.cursos && rel.cursos.quando ? '<li>Links de cursos: ' + rel.cursos.verificados + ' (abrem: ' + rel.cursos.ok + ', quebrados: ' + rel.cursos.quebrados + '). O resultado aparece em cada curso.</li>' : '')
     + ((l.bloqueados || 0) + (l.foraDaLista || 0) ? '<li>' + ((l.bloqueados || 0) + (l.foraDaLista || 0)) + ' páginas não são consultadas por robô (o site proíbe ou exige login): confira à mão pela Varredura da semana, na Caixa.</li>' : '')
     + '<li>Diários oficiais: ' + (d.consultas || 0) + ' consultas, ' + (d.falhas || 0) + ' falhas' + (d.falhas && d.erro ? ' (' + esc(d.erro) + ')' : '') + (d.formatoInesperado ? ' (a resposta veio em formato inesperado: a API pode ter mudado)' : '') + '.' + (d.consultas && d.falhas >= d.consultas ? ' Nenhuma consulta funcionou: os diários não foram verificados nesta rodada.' : '') + '</li></ul>' : '';
   h += kSecao('Como atualizar', info + '<p class="mut peq" style="margin:8px 0">Toda segunda de manhã o GitHub roda o comando sozinho e republica o app. Para rodar na hora: GitHub → Actions → Radar semanal → Run workflow. No computador: <code>npm run radar</code> e depois <code>npm run build</code>. Depois de publicado, abra o app com internet e feche e abra de novo para receber o relatório.</p>'

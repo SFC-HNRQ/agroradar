@@ -8,7 +8,7 @@ let NOVOS = new WeakSet(); // nós inseridos nesta rodada: já nascem com os val
 function ehTroca(n) { return n.nodeType === 1 && n.getAttribute('data-morph') === 'troca'; }
 
 function atributos(a, b) {
-  for (let i = a.attributes.length - 1; i >= 0; i--) { const nome = a.attributes[i].name; if (!b.hasAttribute(nome)) a.removeAttribute(nome); }
+  for (let i = a.attributes.length - 1; i >= 0; i--) { const nome = a.attributes[i].name; if (!b.hasAttribute(nome) && !(nome === 'open' && a.nodeName === 'DETAILS')) a.removeAttribute(nome); } // <details> aberto pela pessoa continua aberto
   for (let i = 0; i < b.attributes.length; i++) { const at = b.attributes[i]; if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value); }
 }
 

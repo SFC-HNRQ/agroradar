@@ -35,6 +35,16 @@ export function nomeDia(iso) { return DIAS[weekday(iso)]; }
 export function nomeMes(iso) { return MESES[Number(iso.slice(5, 7)) - 1] + ' de ' + iso.slice(0, 4); }
 export function diasTxt(n) { return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n > 0 ? 'em ' + n + ' dias' : 'há ' + (-n) + ' dias'; }
 
+// Prazo com hora: vagas podem ter `deadlineHora` ('18:00', hora de Brasília). Depois dela, no próprio dia, a inscrição já fechou.
+export function prazoFechou(o, hoje, agora) {
+  if (!o || !o.deadline) return false;
+  if (o.deadline !== hoje) return o.deadline < hoje;
+  const a = agora || new Date();
+  return !!o.deadlineHora && todayISO(a) === hoje && p2(a.getHours()) + ':' + p2(a.getMinutes()) >= o.deadlineHora;
+}
+// Dias até o prazo; negativo quando já fechou (inclusive hoje, se a hora passou).
+export function diasPrazo(o, hoje, agora) { const d = daysBetween(hoje, o.deadline); return d === 0 && prazoFechou(o, hoje, agora) ? -1 : d; }
+
 export function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 export function round(v, n) { const f = Math.pow(10, n || 0); return Math.round(v * f) / f; }
 let uidN = 0;

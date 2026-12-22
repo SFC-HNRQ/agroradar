@@ -258,7 +258,7 @@ document.addEventListener('change', ev => {
     aplicaResultado(r, false); return;
   }
 });
-document.addEventListener('input', ev => { const el = ev.target.closest('[data-input="busca"]'); if (el) { ui.busca = el.value; render(); return; } const pq = ev.target.closest('[data-input="paleta-q"]'); if (pq && ui.paleta) { ui.paleta.q = pq.value; ui.paleta.i = 0; render(); return; } const m = ev.target.closest('[data-input="mapa-busca"]'); if (m) executa('mapa-busca', { q: m.value }); });
+document.addEventListener('input', ev => { const el = ev.target.closest('[data-input="busca"]'); if (el) { ui.busca = el.value; render(); return; } const cb = ev.target.closest('[data-input="curso-busca"]'); if (cb) { ui.cursoBusca = cb.value; ui.cursoMax = 0; render(); return; } const pq = ev.target.closest('[data-input="paleta-q"]'); if (pq && ui.paleta) { ui.paleta.q = pq.value; ui.paleta.i = 0; render(); return; } const m = ev.target.closest('[data-input="mapa-busca"]'); if (m) executa('mapa-busca', { q: m.value }); });
 document.addEventListener('mouseover', ev => { const svg = document.getElementById('mapa-svg'); if (!svg) return; const no = ev.target.closest && ev.target.closest('.no[data-id]'); svg.classList.toggle('foco', !!no); svg.querySelectorAll('.no.viz').forEach(x => x.classList.remove('viz')); if (no) { const ids = (no.dataset.viz || '').split(','); svg.querySelectorAll('.no').forEach(x => { if (ids.indexOf(x.dataset.id) >= 0 || x === no) x.classList.add('viz'); }); } svg.querySelectorAll('.lig').forEach(l => l.classList.toggle('viz', !!no && (l.dataset.a === no.dataset.id || l.dataset.b === no.dataset.id))); });
 document.addEventListener('submit', ev => {
   const f = ev.target.closest('form[data-form]'); if (!f) return; ev.preventDefault();

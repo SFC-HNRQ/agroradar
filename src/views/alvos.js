@@ -1,5 +1,5 @@
 // alvos.js — oportunidades, editais e triagem num só lugar.
-import { esc, fmtBR, diasTxt, daysBetween, semAcento } from '../core/util.js';
+import { esc, fmtBR, diasTxt, semAcento, diasPrazo } from '../core/util.js';
 import { ENUMS } from '../data/catalog.js';
 import { aderencia, prontidaoEdital } from '../core/score.js';
 import { spBarra } from '../ui/sprites.js';
@@ -41,7 +41,7 @@ function listaOpps(ctx, ui) {
   h += '<p class="mut peq" style="margin-bottom:10px">' + lista.length + ' oportunidades</p>';
   h += lista.map(x => {
     const o = x.o;
-    const prazo = o.deadline ? (daysBetween(ctx.hoje, o.deadline) < 0 ? kChip('prazo passou', 'bad') : kChip('prazo ' + diasTxt(daysBetween(ctx.hoje, o.deadline)), daysBetween(ctx.hoje, o.deadline) <= 7 ? 'ac' : '')) : '';
+    const prazo = o.deadline ? (diasPrazo(o, ctx.hoje, ctx.agora) < 0 ? kChip('prazo passou', 'bad') : kChip('prazo ' + diasTxt(diasPrazo(o, ctx.hoje, ctx.agora)), diasPrazo(o, ctx.hoje, ctx.agora) <= 7 ? 'ac' : '')) : '';
     return '<div class="linha" data-act="painel" data-tipo="opp" data-id="' + esc(o.id) + '"><div class="l-e">' + spBarra(x.ad / 100, 5) + '</div><div class="l-m"><div class="t">' + esc(o.org) + '</div><div class="mut peq">' + esc(o.role) + '</div></div><div class="l-d">' + (o.verificationStatus !== 'verificado' ? kChip('hipótese', 'warn') : '') + prazo + kChip(o.status) + '<b class="num">' + x.ad + '</b></div></div>';
   }).join('') || kVazio('Nada encontrado', 'Tente outro termo ou tire os filtros.');
   return h;

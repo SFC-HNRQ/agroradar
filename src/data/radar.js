@@ -131,6 +131,7 @@ export const RADAR_OPPS = [
 
 // Correções em oportunidades que já existiam (fonte: pesquisa de 20/12/2026).
 export const RADAR_PATCH = {
+  '2026-spaguas-edital': { deadlineHora: '18:00' }, // hora publicada no edital (inscrição até 21/12/2026 às 18h)
   '2026-cetesb-edital-01-2026-fc-analista-ambiental-engen': { verificationStatus: 'verificado', lastVerified: '2026-12-20', etapa: 'aberto', status: 'No Radar', sourceUrl: 'https://semil.sp.gov.br/2026/11/governo-de-sp-lanca-concurso-para-a-cetesb-com-107-vagas-em-12-regioes-do-estado/', deadline: '2027-01-11', examDate: '2027-03-07', payMin: 12023, payMax: 12023, payConfidence: 'a-confirmar', payDisplay: 'R$ 12.023,52 (Analista Ambiental – Eng. Agronômica)', banca: 'FCC', requiresCREA: true,
     recurrence: 'Edital publicado em nov/2026: 107 vagas, 3 de Analista Ambiental em Piracicaba. Segundo o Gran Cursos (19/12), as inscrições foram prorrogadas até 11/01/2027 e a prova foi para 07/03/2027. O governo havia anunciado 14/12 e 21/02: confirme no site da FCC.' },
   '2026-policia-cientifica-de-sp-perito-criminal-area-de': { etapa: 'sem-previsao' },

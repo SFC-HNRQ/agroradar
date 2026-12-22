@@ -50,7 +50,7 @@ export function normalizaFicha(f, idsExistentes, hoje, via, rascunho) {
     id: criaId(f, idsExistentes, hoje), kind: f.kind, verificationStatus: 'hipotese', lastVerified: null, sourceUrl: safeUrl(f.sourceUrl),
     phase: f.phase === '2028' ? '2028' : '2027', modality: f.modality || 'Presencial', track: f.track || ENUMS.tracks[0], mapNodes: (f.mapNodes || []).slice(0, 3),
     org: String(f.org).trim().slice(0, 160), role: String(f.role).trim().slice(0, 200), payMin: dado(f.payMin), payMax: dado(f.payMax), payConfidence: 'a-confirmar',
-    payDisplay: f.payDisplay ? String(f.payDisplay).slice(0, 160) : '', opensAt: f.opensAt || null, deadline: f.deadline || null, examDate: f.examDate || null,
+    payDisplay: f.payDisplay ? String(f.payDisplay).slice(0, 160) : '', opensAt: f.opensAt || null, deadline: f.deadline || null, deadlineHora: /^([01]\d|2[0-3]):[0-5]\d$/.test(f.deadlineHora || '') ? f.deadlineHora : null, examDate: f.examDate || null,
     recurrence: '', shift: f.shift || 'Flexível', hoursPerWeek: f.hoursPerWeek || null, city: f.city || '', distanceKm: km ? km.km : null, requiresCREA: !!f.requiresCREA,
     banca: f.banca || '', searchQuery: '', pitch: f.pitch ? String(f.pitch).slice(0, 400) : '', checklist: (f.checklist || []).slice(0, 6).map(t => ({ text: String(t).slice(0, 200), done: false })),
     status: 'No Radar', notes: '', foundVia: via || 'manual', foundAt: hoje, fingerprint: assinatura(f), rascunho: !!rascunho

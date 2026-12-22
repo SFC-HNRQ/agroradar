@@ -1,6 +1,6 @@
 // cursos-vagas.js — links externos que você guarda em cada curso, e a ligação entre cursos e vagas (manual ou sugerida pelas trilhas).
 import { todosCursos, estadoDoCurso } from './cursos.js';
-import { safeUrl } from './util.js';
+import { safeUrl, prazoFechou, todayISO } from './util.js';
 import { TRILHAS } from '../data/trilhas.js';
 
 export const MAX_LINKS_CURSO = 20;
@@ -47,29 +47,31 @@ export function ligaCursoVaga(state, cursoId, oppId, ligar) {
   return true;
 }
 
-// Categorias de vaga que as trilhas ligadas a uma área de curso preparam (ex.: área 'geo' → estágio e concurso).
-function categoriasDaArea(area) {
-  const cats = [];
-  TRILHAS.forEach(t => { if ((t.areas || []).indexOf(area) >= 0) (t.serve || []).forEach(c => { if (cats.indexOf(c) < 0) cats.push(c); }); });
-  return cats;
+// Quanto uma trilha combina com uma vaga: serve à categoria dela e passa pelos mesmos campos do mapa.
+function afinidade(trilha, o) {
+  if ((trilha.serve || []).indexOf(o.categoria) < 0) return 0;
+  return 1 + 3 * (trilha.nos || []).filter(n => (o.mapNodes || []).indexOf(n) >= 0).length;
 }
+const FORA_DO_JOGO = ['Encerrada', 'Descartada', 'Aprovado'];
 
-function vagasAbertas(ctx) { return (ctx.opps || []).filter(o => !o.arquivada); }
-
-// Vagas sugeridas para um curso: as abertas cuja categoria é preparada pelas trilhas da área do curso, sem repetir as já ligadas.
+// Vagas sugeridas para um curso: as abertas mais próximas da área dele, sem repetir as já ligadas.
 export function vagasSugeridasDoCurso(ctx, curso, max) {
-  const cats = categoriasDaArea(curso.area), ligadas = vinculosDoCurso(ctx.state, curso.id);
-  return vagasAbertas(ctx).filter(o => cats.indexOf(o.categoria) >= 0 && ligadas.indexOf(o.id) < 0).slice(0, max || 3);
+  const ligadas = vinculosDoCurso(ctx.state, curso.id), trilhas = TRILHAS.filter(t => (t.areas || []).indexOf(curso.area) >= 0);
+  return (ctx.opps || []).filter(o => !o.arquivada && FORA_DO_JOGO.indexOf(o.status) < 0 && ligadas.indexOf(o.id) < 0 && !prazoFechou(o, ctx.hoje || todayISO(), ctx.agora))
+    .map(o => ({ o: o, p: trilhas.reduce((m, t) => Math.max(m, afinidade(t, o)), 0) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p).slice(0, max || 3).map(x => x.o);
 }
 
-// Cursos de uma vaga: os que você ligou e os sugeridos (áreas das trilhas que preparam a categoria da vaga), sem concluídos.
+// Cursos de uma vaga: os que você ligou e os sugeridos (o melhor de cada área das trilhas mais próximas da vaga), sem concluídos.
 export function cursosDaVaga(ctx, oppId, max) {
   const state = ctx.state, o = (ctx.opps || []).find(x => x.id === oppId);
   const manuais = todosCursos(state).filter(c => vinculosDoCurso(state, c.id).indexOf(oppId) >= 0);
   if (!o) return { manuais: manuais, sugeridos: [] };
   const areas = [];
-  TRILHAS.forEach(t => { if ((t.serve || []).indexOf(o.categoria) >= 0) (t.areas || []).forEach(a => { if (areas.indexOf(a) < 0) areas.push(a); }); });
-  const sugeridos = todosCursos(state).filter(c => areas.indexOf(c.area) >= 0 && estadoDoCurso(state, c.id) !== 'feito' && manuais.indexOf(c) < 0);
-  return { manuais: manuais, sugeridos: sugeridos.slice(0, max || 3) };
+  TRILHAS.map(t => ({ t: t, p: afinidade(t, o) })).filter(x => x.p > 0).sort((a, b) => b.p - a.p).forEach(x => (x.t.areas || []).forEach(a => { if (areas.indexOf(a) < 0) areas.push(a); }));
+  const peso = c => c.nota + (c.quando === 'agora' ? 1 : 0) + (c.custo === 'gratis' ? 0.5 : 0);
+  const filas = areas.map(a => todosCursos(state).filter(c => c.area === a && estadoDoCurso(state, c.id) !== 'feito' && manuais.indexOf(c) < 0).sort((x, y) => peso(y) - peso(x)));
+  const sugeridos = [], total = max || 3;
+  for (let k = 0; sugeridos.length < total && filas.some(f => f.length > k); k++) filas.forEach(f => { if (f[k] && sugeridos.length < total) sugeridos.push(f[k]); });
+  return { manuais: manuais, sugeridos: sugeridos };
 }
 /* EOF:cursos-vagas */

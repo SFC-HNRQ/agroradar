@@ -1,5 +1,5 @@
 // painel.js — painel de contexto à direita: detalhes de vaga, edital, campo do mapa ou dia.
-import { esc, safeUrl, fmtBR, diasTxt, daysBetween } from '../core/util.js';
+import { esc, safeUrl, fmtBR, diasTxt, daysBetween, prazoFechou } from '../core/util.js';
 import { ENUMS, STATUSES } from '../data/catalog.js';
 import { aderencia } from '../core/score.js';
 import { prontidaoEdital } from '../core/score.js';
@@ -18,8 +18,8 @@ function cab(titulo, sub) { return '<div class="painel-h"><div><h2>' + esc(titul
 // Cursos que ajudam esta vaga: recolhido para não poluir o painel. Ligar ou desligar fica aqui também.
 function cursosDaVagaBloco(ctx, o) {
   const { manuais, sugeridos } = cursosDaVaga(ctx, o.id, 3);
-  const linha = (c, ligado) => '<li>' + esc(c.titulo) + ' ' + (ligado ? kBotao('Desligar', 'curso-vaga-tira', { id: c.id, vaga: o.id }, 'suave peq') : kBotao('Ligar', 'curso-vaga-liga', { id: c.id, vaga: o.id }, 'peq')) + '</li>';
-  return '<details class="vinc" style="margin-top:16px"><summary>Cursos que ajudam (' + manuais.length + ')</summary><div class="vinc-c">'
+  const linha = (c, ligado) => '<li><span class="vt">' + esc(c.titulo) + '</span>' + (ligado ? kBotao('Desligar', 'curso-vaga-tira', { id: c.id, vaga: o.id }, 'suave peq') : kBotao('Ligar', 'curso-vaga-liga', { id: c.id, vaga: o.id }, 'peq')) + '</li>';
+  return '<details class="vinc" id="cv-' + esc(o.id) + '" style="margin-top:16px"><summary>Cursos que ajudam (' + manuais.length + ')</summary><div class="vinc-c">'
     + (manuais.length ? '<ul class="lim">' + manuais.map(c => linha(c, true)).join('') + '</ul>' : '<p class="mut peq">Nenhum curso ligado a esta vaga.</p>')
     + (sugeridos.length ? '<p class="mut peq">Sugeridos pelas trilhas:</p><ul class="lim">' + sugeridos.map(c => linha(c, false)).join('') + '</ul>' : '')
     + '</div></details>';
@@ -35,7 +35,7 @@ function painelOpp(ctx, id) {
   h += '<p>' + kChip(ENUMS.kindLabels[o.kind] || o.kind) + ' ' + (o.verificationStatus === 'verificado' ? kChip('verificado', 'ok') : kChip(o.verificationStatus === 'hipotese' ? 'hipótese: confirme na fonte' : o.verificationStatus, 'warn')) + '</p>';
   h += '<dl class="kv" style="margin-top:12px"><dt>Aderência</dt><dd>' + spBarra(ad.total / 100) + ' ' + ad.total + '/100</dd><dt>Pagamento</dt><dd>' + esc(o.payDisplay || 'não informado') + '</dd><dt>Local</dt><dd>' + esc(o.city || '') + ' · ' + esc(o.modality || '') + '</dd><dt>Turno</dt><dd>' + esc(o.shift || '') + '</dd>';
   if (o.opensAt) h += '<dt>Abre</dt><dd>' + fmtBR(o.opensAt) + '</dd>';
-  if (o.deadline) h += '<dt>Prazo</dt><dd>' + fmtBR(o.deadline) + ' · ' + diasTxt(daysBetween(ctx.hoje, o.deadline)) + '</dd>';
+  if (o.deadline) h += '<dt>Prazo</dt><dd>' + fmtBR(o.deadline) + (o.deadlineHora ? ' às ' + esc(o.deadlineHora) : '') + ' · ' + (o.deadline === ctx.hoje && prazoFechou(o, ctx.hoje, ctx.agora) ? 'encerrou hoje' : diasTxt(daysBetween(ctx.hoje, o.deadline))) + '</dd>';
   if (o.examDate) h += '<dt>Prova</dt><dd>' + fmtBR(o.examDate) + '</dd>';
   h += '<dt>Verificado</dt><dd>' + esc(o.lastVerified || 'nunca') + '</dd><dt>Status</dt><dd>' + stat + '</dd></dl>';
   if (o.pitch) h += '<p style="margin-top:14px">' + esc(o.pitch) + '</p>';

@@ -100,7 +100,8 @@ test('resumoRadar: tudo calculado pela data de hoje e pelo relatório; dispensar
 
 test('prazo que passou aparece só para vaga ainda "No Radar"; Encerrar e Manter resolvem', () => {
   const st = estadoInicial(), amanha = '2026-12-22', o = montarContexto(st, amanha).oppsById['2026-spaguas-edital']; // prazo 21/12
-  assert.equal(resumoRadar(ctxCom({}, st), H).vencidas.some(x => x.id === o.id), false, 'no dia do prazo ainda vale');
+  const noDia = hora => { const c = ctxCom({}, st); c.agora = new Date(2026, 11, 21, hora, 0); return resumoRadar(c, H).vencidas.some(x => x.id === o.id); };
+  assert.equal(noDia(12), false, 'no dia do prazo, antes das 18h, ainda vale'); assert.equal(noDia(22), true, 'depois da hora do edital, já fechou');
   let r = resumoRadar(ctxCom({}, st), amanha); assert.ok(r.vencidas.some(x => x.id === o.id));
   dispensaChave(st, chaveDispensa('venc', o.id, o.deadline));
   r = resumoRadar(ctxCom({}, st), amanha); assert.ok(!r.vencidas.some(x => x.id === o.id));

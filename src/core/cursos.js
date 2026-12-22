@@ -8,6 +8,19 @@ export const NIVEIS_CV = [3, 8, 16, 28, 44];
 export const NOMES_CV = ['Base', 'Em construção', 'Competitivo', 'Forte', 'Destaque', 'Referência'];
 
 export function todosCursos(state) { return CURSOS.concat(state.customCursos || []); }
+// Filtro do catálogo: área, custo, andamento e busca (sem acento, todas as palavras), da maior nota para a menor.
+const semAcentoCurso = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function filtraCursos(state, f) {
+  const termos = semAcentoCurso(f.busca).split(/\s+/).filter(Boolean), nomeArea = {};
+  AREAS_CURSO.forEach(a => { nomeArea[a[0]] = a[1]; });
+  return todosCursos(state).filter(c => {
+    if ((f.area && c.area !== f.area) || (f.custo && c.custo !== f.custo) || (f.estado && estadoDoCurso(state, c.id) !== f.estado)) return false;
+    if (!termos.length) return true;
+    const txt = semAcentoCurso([c.titulo, c.org, c.agrega, c.cert, nomeArea[c.area]].join(' '));
+    return termos.every(t => txt.indexOf(t) >= 0);
+  }).sort((x, y) => (y.fonte === 'proprio' ? 1 : 0) - (x.fonte === 'proprio' ? 1 : 0) || y.nota - x.nota); // os seus primeiro
+}
+
 export function pontosDoCurso(c) { return Math.max(1, Math.round((c.nota || 6) / 2)); }
 export function estadoDoCurso(state, id) { return (state.cursos[id] && state.cursos[id].st) || ''; }
 

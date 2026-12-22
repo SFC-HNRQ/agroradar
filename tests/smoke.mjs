@@ -448,18 +448,27 @@ await page.click('button[data-act=sim-sai]'); await page.waitForTimeout(150);
 ok((await txt('body')).includes('Banco de questões e simulado'), 'volta para Estudar');
 // aba Cursos
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/cursos'; }); await page.waitForTimeout(250);
-ok((await txt('body')).includes('Cursos e certificados') && (await page.locator('.curso').count()) > 20, 'aba Cursos lista o catálogo');
+ok((await txt('body')).includes('Cursos e certificados') && (await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) === 8, 'aba Cursos mostra 8 cursos por vez');
 ok((await page.locator('a[href^="https://www.ef.com"]').count()) >= 1 && (await page.locator('.curso a[target=_blank]').first().getAttribute('rel')).includes('noopener'), 'links externos abrem com noopener');
-await page.click('button[data-act=curso-filtro-area][data-v=ingles]'); await page.waitForTimeout(150);
-ok((await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) >= 10, 'filtro de inglês mostra os cursos de inglês');
+await page.click('button[data-act=curso-mais]'); await page.waitForTimeout(150);
+ok((await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) === 16, 'Mostrar mais traz outros 8');
+await page.fill('#curso-busca', 'saude do solo'); await page.waitForTimeout(200);
+ok((await page.locator('#conteudo .sec:has-text("Catálogo") .curso[data-curso=wur-soil4life]').count()) === 1 && await page.evaluate(() => document.activeElement.id === 'curso-busca'), 'busca de cursos ignora acento e mantém o foco');
+await page.fill('#curso-busca', ''); await page.selectOption('select[data-campo=cursoArea]', 'ingles'); await page.waitForTimeout(150);
+ok(await page.evaluate(() => window.__agroradar.ui.cursoArea) === 'ingles' && (await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) === 8, 'filtro de inglês mostra os cursos de inglês');
+{ // guardar link: o bloco fica aberto e o link aparece
+  const bl = page.locator('.curso[data-curso=ef-set] details.vinc').first(); await bl.locator('summary').click();
+  await bl.locator('input[name=titulo]').fill('Edital teste'); await bl.locator('input[name=url]').fill('https://exemplo.com/edital'); await bl.locator('button[type=submit]').click(); await page.waitForTimeout(200);
+  ok(await page.evaluate(() => { const d = document.querySelector('.curso[data-curso=ef-set] details.vinc'); return d.open && d.textContent.includes('Edital teste'); }), 'link guardado no curso e bloco continua aberto');
+}
 await page.locator('.curso[data-curso=ef-set] button[data-act=curso-st][data-st=fazendo]').first().click(); await page.waitForTimeout(150);
 await page.locator('.curso[data-curso=ef-set] button[data-st=feito]').first().click(); await page.waitForTimeout(200);
 ok(await page.evaluate(() => window.__agroradar.state.cursos['ef-set'].st) === 'feito', 'marcar curso como concluído');
-ok((await txt('body')).includes('Nível 1') || (await txt('body')).includes('Nível 2'), 'nível do currículo sobe');
+ok(await page.evaluate(() => [...document.querySelectorAll('.card')].some(c => /pontos de cursos concluídos/.test(c.textContent) && Number(c.querySelector('svg.pxn').getAttribute('aria-label')) >= 1)), 'nível do currículo sobe');
 ok((await page.locator('button[data-act=cursos-copia-bloco]').count()) === 1, 'botão do bloco para o currículo aparece');
 await page.fill('form[data-form=curso-novo] input[name=titulo]', 'Curso próprio de teste'); await page.fill('form[data-form=curso-novo] input[name=org]', 'Org X'); await page.click('form[data-form=curso-novo] button[type=submit]'); await page.waitForTimeout(200);
 ok(await page.evaluate(() => window.__agroradar.state.customCursos.length) === 1, 'adicionar curso próprio');
-await page.evaluate(() => { window.__agroradar.state.game.sobrio = true; window.__agroradar.executa('curso-filtro-area', { v: '' }); }); await page.waitForTimeout(150);
+await page.evaluate(() => { window.__agroradar.state.game.sobrio = true; window.__agroradar.ui.cursoArea = ''; window.__agroradar.executa('curso-mais', { n: 8 }); }); await page.waitForTimeout(150);
 ok(!(await txt('body')).includes('Nível do seu currículo'), 'modo sóbrio esconde o nível do currículo');
 await page.evaluate(() => { window.__agroradar.state.game.sobrio = false; });
 // Segurança: HTML injetado não executa

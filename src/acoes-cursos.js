@@ -9,9 +9,7 @@ export const ACOES_CURSOS = {
     return { salva: true, undo: true, msg: d.st === 'feito' ? 'Curso concluído. Boa! Pontos somados ao seu currículo.' : d.st === 'fazendo' ? 'Curso em andamento.' : d.st === 'quero' ? 'Curso na sua lista.' : 'Curso retirado.' };
   },
   'curso-min': (d, e) => registraMinutosCurso(e.state, d.id, d.n, e.ctx().hoje) ? { salva: true, msg: d.n + ' min registrados. A rega de hoje conta.' } : {},
-  'curso-filtro-area': (d, e) => { e.ui.cursoArea = d.v; return {}; },
-  'curso-filtro-custo': (d, e) => { e.ui.cursoCusto = d.v; return {}; },
-  'curso-filtro-estado': (d, e) => { e.ui.cursoEstado = d.v; return {}; },
+  'curso-mais': (d, e) => { e.ui.cursoMax = Math.max(8, Number(d.n) || 8); return {}; },
   'curso-remove': (d, e) => { removeCursoProprio(e.state, d.id); return { salva: true, undo: true, msg: 'Curso removido.' }; },
   'curso-link-del': (d, e) => removeLinkCurso(e.state, d.id, Number(d.i)) ? { salva: true, msg: 'Link removido.' } : {},
   'curso-vaga-liga': (d, e) => ligaCursoVaga(e.state, d.id, d.vaga, true) ? { salva: true, msg: 'Vaga ligada ao curso.' } : {},
@@ -25,5 +23,9 @@ export const FORMS_CURSOS = {
   },
   'curso-link-novo': (f, e) => { const erro = adicionaLinkCurso(e.state, f.id, f.titulo, f.url); return erro ? { msg: erro } : { salva: true, msg: 'Link guardado neste curso.' }; },
   'curso-link': (f, e) => guardaLinkCertificado(e.state, f.id, f.url) ? { salva: true, msg: 'Link do certificado guardado.' } : {}
+};
+const CAMPOS_FILTRO_CURSO = ['cursoArea', 'cursoCusto', 'cursoEstado'];
+export const MUDANCAS_CURSOS = {
+  'curso-filtro': (v, d, e) => { if (CAMPOS_FILTRO_CURSO.indexOf(d.campo) < 0) return {}; e.ui[d.campo] = v; e.ui.cursoMax = 0; return {}; }
 };
 /* EOF:acoes-cursos */

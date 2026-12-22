@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { estadoInicial } from '../src/core/store.js';
-import { marcaCurso } from '../src/core/cursos.js';
+import { marcaCurso, filtraCursos } from '../src/core/cursos.js';
+import { montarContexto } from '../src/core/ctx.js';
+import { prazoFechou, diasPrazo } from '../src/core/util.js';
+import { filaDoDia, itensDaAgenda } from '../src/core/agenda.js';
 import { adicionaLinkCurso, removeLinkCurso, linksDoCurso, ligaCursoVaga, vinculosDoCurso, cursosDaVaga, vagasSugeridasDoCurso, MAX_LINKS_CURSO } from '../src/core/cursos-vagas.js';
 import { saneiaColecao } from '../src/core/sanea.js';
 import { mescla3 } from '../src/core/merge3.js';
@@ -64,5 +67,30 @@ test('sanea: links só https e vínculos só texto; mescla preserva edições em
   const m = mescla3(base, local, remoto).estado;
   assert.deepEqual(m.cursoLinks, { gee: [{ t: 'L', u: 'https://a.org' }] });
   assert.deepEqual(m.cursoVinculos, { qgis: ['vaga-2'] });
+});
+
+test('sugestões de curso para a vaga: áreas diferentes e as mais próximas dos campos dela', () => {
+  const s = estadoInicial(), ctx = montarContexto(s, '2026-12-22');
+  const agua = cursosDaVaga(ctx, '2026-spaguas-edital', 3).sugeridos;
+  assert.equal(agua.length, 3); assert.equal(new Set(agua.map(c => c.area)).size, 3, 'uma por área');
+  assert.ok(agua.some(c => c.area === 'agua' || c.area === 'lei'), agua.map(c => c.id).join());
+});
+
+test('filtro do catálogo: busca sem acento por várias palavras, combinada com área e custo', () => {
+  const s = estadoInicial(); s.customCursos.push({ id: 'cp1', area: 'dados', titulo: 'Meu curso', org: 'X', url: '', custo: 'gratis', nota: 6, quando: 'depois', fonte: 'proprio', agrega: '' });
+  assert.equal(filtraCursos(s, {}).length, CURSOS.length + 1); assert.equal(filtraCursos(s, {})[0].id, 'cp1', 'os seus primeiro');
+  assert.ok(filtraCursos(s, { busca: 'SAUDE solo' }).some(c => c.id === 'wur-soil4life'));
+  assert.ok(filtraCursos(s, { area: 'geo', custo: 'gratis' }).every(c => c.area === 'geo' && c.custo === 'gratis'));
+  assert.equal(filtraCursos(s, { busca: 'zzzz' }).length, 0);
+});
+
+test('prazo com hora: aberto antes, fechado depois, e sai da fila de Hoje', () => {
+  const o = { deadline: '2026-12-21', deadlineHora: '18:00' }, h = (a, b) => new Date(2026, 11, 21, a, b);
+  assert.equal(prazoFechou(o, '2026-12-21', h(17, 59)), false); assert.equal(prazoFechou(o, '2026-12-21', h(18, 0)), true);
+  assert.equal(diasPrazo(o, '2026-12-21', h(12, 0)), 0); assert.equal(diasPrazo(o, '2026-12-21', h(22, 0)), -1);
+  assert.equal(prazoFechou({ deadline: '2026-12-21' }, '2026-12-21', h(23, 0)), false, 'sem hora conhecida, vale o dia todo');
+  assert.equal(prazoFechou(o, '2026-12-22'), true); assert.equal(prazoFechou(o, '2026-12-20'), false);
+  const ctx = montarContexto(estadoInicial(), '2026-12-21'), tem = () => filaDoDia(ctx, itensDaAgenda(ctx)).some(i => i.ref === '2026-spaguas-edital' && i.tipo === 'prazo');
+  ctx.agora = h(12, 0); assert.equal(tem(), true); ctx.agora = h(22, 0); assert.equal(tem(), false);
 });
 /* EOF:cursos-vagas-test */

@@ -1,7 +1,7 @@
 // radar-saude.js — o que pede atenção no Radar: prazos que passaram, vagas para conferir de novo, links com problema,
 // páginas que mudaram e novidades dos diários oficiais. Tudo calculado na hora (a data de hoje manda); o relatório semanal só traz o que exige internet.
 import { vencidasParaConferir } from './ficha.js';
-import { daysBetween } from './util.js';
+import { daysBetween, prazoFechou } from './util.js';
 
 const ENCERRADO = ['Encerrada', 'Descartada'];
 export const DIAS_ATRASO_RADAR = 9; // o relatório roda toda segunda; passou de 9 dias, algo falhou
@@ -19,7 +19,7 @@ export function situacaoDoRelatorio(rel, hoje) {
 export function resumoRadar(ctx, hoje) {
   const rel = ctx.radar || {}, st = ctx.state, disp = new Set(st.radarDispensados || []);
   const abertas = ctx.opps.filter(o => !o.arquivada && ENCERRADO.indexOf(o.status) < 0);
-  const vencidas = abertas.filter(o => o.status === 'No Radar' && o.deadline && o.deadline < hoje && !disp.has(chaveDispensa('venc', o.id, o.deadline)))
+  const vencidas = abertas.filter(o => o.status === 'No Radar' && o.deadline && prazoFechou(o, hoje, ctx.agora) && !disp.has(chaveDispensa('venc', o.id, o.deadline)))
     .sort((a, b) => a.deadline < b.deadline ? -1 : 1);
   const conferir = vencidasParaConferir(abertas, hoje, 30).filter(o => !disp.has(chaveDispensa('conf', o.id, o.lastVerified))).sort((a, b) => a.lastVerified < b.lastVerified ? -1 : 1);
   const vivo = a => { const o = ctx.oppsById[a.id]; return a.id.indexOf('portal:') === 0 || (o && !o.arquivada && ENCERRADO.indexOf(o.status) < 0); };
