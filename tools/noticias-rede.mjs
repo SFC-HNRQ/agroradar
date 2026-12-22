@@ -2,9 +2,19 @@
 // Guarda título, link, data e fonte (nunca o texto da notícia) e nunca cria vaga: vira pista em Radar → Atualizações.
 import { AGENTE, hostDe, robotsPermite } from './radar-lib.mjs';
 
-// Fora da lista (visto em 22/12/2026): Gran, JC, g1, Nova Concursos e Folha Qconcursos não aceitam robô; Papo de Concurseiro parou em março.
+// Fora da lista (visto em 22/12/2026) porque pedem para robôs não entrarem: Gran, Estratégia, JC, g1, CNN, Metrópoles, Nova Concursos e Folha Qconcursos.
 // `paginas` = quantas páginas do feed ler (10 manchetes cada). `agro` = site só de vagas do campo: vale também pelo lugar (SP ou remoto).
-export const FONTES_NOTICIAS = [{"nome": "Estratégia antigo", "url": "https://www.estrategiaconcursos.com.br/blog/feed/"}, {"nome": "Notícias Concursos", "url": "https://noticiasconcursos.com.br/feed/"}, {"nome": "Concursos no Brasil", "url": "https://concursosnobrasil.com/feed/"}, {"nome": "CNN concursos", "url": "https://www.cnnbrasil.com.br/tudo-sobre/concursos-publicos/feed/"}, {"nome": "CNN concurso", "url": "https://www.cnnbrasil.com.br/tudo-sobre/concurso-publico/feed/"}, {"nome": "Metropoles", "url": "https://www.metropoles.com/concursos-e-empregos/feed"}, {"nome": "InfoMoney", "url": "https://www.infomoney.com.br/tudo-sobre/concurso-publico/feed/"}, {"nome": "Direcao blog", "url": "https://www.direcaoconcursos.com.br/feed/"}, {"nome": "Direcao noticias", "url": "https://www.direcaoconcursos.com.br/noticias/feed"}, {"nome": "Ache", "url": "https://www.acheconcursos.com.br/feed"}, {"nome": "Contabeis", "url": "https://www.contabeis.com.br/rss/noticias/"}, {"nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/tag/concurso-publico/feed/"}, {"nome": "Terra", "url": "https://www.terra.com.br/rss/Controller?channelid=concursos"}, {"nome": "Alfacon", "url": "https://www.alfaconcursos.com.br/blog/feed/"}, {"nome": "Tec", "url": "https://www.tecconcursos.com.br/blog/feed"}, {"nome": "Maxi", "url": "https://blog.maxieduca.com.br/feed/"}, {"nome": "Central", "url": "https://blog.centraldeconcursos.com.br/feed/"}, {"nome": "Exame", "url": "https://exame.com/noticias-sobre/concursos-publicos/feed/"}, {"nome": "EM", "url": "https://www.em.com.br/rss/emprego/"}, {"nome": "Folha", "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml"}, {"nome": "Agencia SP", "url": "https://www.agenciasp.sp.gov.br/feed/"}, {"nome": "Itesp", "url": "https://www.itesp.sp.gov.br/feed/"}, {"nome": "Canal Rural", "url": "https://www.canalrural.com.br/feed/"}, {"nome": "Esalq", "url": "https://www.esalq.usp.br/rss.xml"}, {"nome": "Jornal USP", "url": "https://jornal.usp.br/feed/"}, {"nome": "CIEE", "url": "https://portal.ciee.org.br/feed/"}];
+export const FONTES_NOTICIAS = [
+  { nome: 'Concursos no Brasil', url: 'https://concursosnobrasil.com/feed/', paginas: 4 },
+  { nome: 'InfoMoney', url: 'https://www.infomoney.com.br/tudo-sobre/concurso-publico/feed/' },
+  { nome: 'Contábeis', url: 'https://www.contabeis.com.br/rss/noticias/' },
+  { nome: 'Agência SP', url: 'https://www.agenciasp.sp.gov.br/feed/', paginas: 3 },
+  { nome: 'Agrobase Concursos', url: 'https://www.agrobase.com.br/concursos/feed/', paginas: 2, agro: true },
+  { nome: 'Agrobase Estágios', url: 'https://www.agrobase.com.br/estagios/feed/', paginas: 2, agro: true },
+  { nome: 'Agrobase Vagas', url: 'https://www.agrobase.com.br/oportunidades/feed/', paginas: 2, agro: true },
+  { nome: 'Jornal da USP', url: 'https://jornal.usp.br/feed/', paginas: 2 },
+  { nome: 'Agência FAPESP', url: 'https://agencia.fapesp.br/rss/' }
+];
 const ehAgro = nome => FONTES_NOTICIAS.some(f => f.agro && f.nome === nome);
 
 const simples = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

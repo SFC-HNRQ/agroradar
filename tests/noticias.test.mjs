@@ -41,6 +41,9 @@ test('RSS: decodifica, descarta antigo, link de outro site e link perigoso', asy
   const f = async u => ({ ok: !/ruim/.test(u), status: 500, text: async () => /robots/.test(u) ? (/fecha/.test(u) ? 'User-agent: *\nDisallow: /' : '') : RSS });
   const r = await buscaNoticias({ fetch: f, hoje: H, esperaMs: 0, fontes: [{ nome: 'S', url: 'https://site.com/feed' }, { nome: 'R', url: 'https://ruim.com/feed' }, { nome: 'F', url: 'https://fecha.com/feed' }] });
   assert.equal(r.lidas, 1); assert.equal(r.falhas.length, 2); assert.equal(r.itens.length, 2);
+  const muda = async u => ({ ok: true, status: 200, url: /robots/.test(u) ? u : 'https://casa-nova.com/feed', text: async () => /robots/.test(u) ? (/casa-nova/.test(u) ? 'User-agent: *\nDisallow: /' : '') : RSS });
+  const m = await buscaNoticias({ fetch: muda, hoje: H, esperaMs: 0, fontes: [{ nome: 'S', url: 'https://site.com/feed' }] });
+  assert.equal(m.itens.length, 0, 'site que mudou para uma casa que não aceita robô fica de fora'); assert.ok(/casa-nova/.test(m.falhas[0]));
   const antes = [{ titulo: 'Concurso Embrapa: edital previsto', url: 'https://jornal.com/e', data: '2026-12-15', fonte: 'J' }, { titulo: 'Concurso Ibama: edital', url: 'https://jornal.com/f', data: '2026-12-01', fonte: 'J' }];
   const s = await buscaNoticias({ fetch: f, hoje: H, esperaMs: 0, antes: antes, fontes: [{ nome: 'S', url: 'https://site.com/feed' }] });
   assert.ok(s.itens.some(i => i.url === 'https://jornal.com/e'), 'achado de outro dia continua'); assert.ok(!s.itens.some(i => i.url === 'https://jornal.com/f'), 'e sai quando passa da janela');
