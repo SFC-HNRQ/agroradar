@@ -37,7 +37,7 @@ test('manchetes: separa órgão do mapa e área, ignora ruído', () => {
 test('RSS: decodifica, descarta antigo, link de outro site e link perigoso', async () => {
   const itens = itensDoRss(RSS); assert.equal(itens.length, 5); assert.equal(itens[1].titulo, 'Prefeitura abre vaga para Engenheiro Agrônomo');
   const l = escolheNoticias([{ nome: 'S', url: 'https://site.com/feed', itens: itens }], H, 10);
-  assert.deepEqual(l.map(x => x.url), ['https://site.com/b', 'https://site.com/a'], 'área direta vem primeiro');
+  assert.deepEqual(l.map(x => x.url), ['https://site.com/a', 'https://site.com/b'], 'órgão do mapa vem primeiro');
   const f = async u => ({ ok: !/ruim/.test(u), status: 500, text: async () => /robots/.test(u) ? (/fecha/.test(u) ? 'User-agent: *\nDisallow: /' : '') : RSS });
   const r = await buscaNoticias({ fetch: f, hoje: H, esperaMs: 0, fontes: [{ nome: 'S', url: 'https://site.com/feed' }, { nome: 'R', url: 'https://ruim.com/feed' }, { nome: 'F', url: 'https://fecha.com/feed' }] });
   assert.equal(r.lidas, 1); assert.equal(r.falhas.length, 2); assert.equal(r.itens.length, 2);

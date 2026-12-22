@@ -4,13 +4,7 @@ import { AGENTE, hostDe, robotsPermite } from './radar-lib.mjs';
 
 // Fora da lista (visto em 22/12/2026): Gran, JC, g1, Nova Concursos e Folha Qconcursos não aceitam robô; Papo de Concurseiro parou em março.
 // `paginas` = quantas páginas do feed ler (10 manchetes cada). `agro` = site só de vagas do campo: vale também pelo lugar (SP ou remoto).
-export const FONTES_NOTICIAS = [
-  { nome: 'Estratégia Concursos', url: 'https://concursos.estrategia.com/portal/feed/', paginas: 4 },
-  { nome: 'Agrobase Concursos', url: 'https://www.agrobase.com.br/concursos/feed/', paginas: 2, agro: true },
-  { nome: 'Agrobase Estágios', url: 'https://www.agrobase.com.br/estagios/feed/', paginas: 2, agro: true },
-  { nome: 'Agrobase Vagas', url: 'https://www.agrobase.com.br/oportunidades/feed/', paginas: 2, agro: true },
-  { nome: 'Agência FAPESP', url: 'https://agencia.fapesp.br/rss/' }
-];
+export const FONTES_NOTICIAS = [{"nome": "Estratégia antigo", "url": "https://www.estrategiaconcursos.com.br/blog/feed/"}, {"nome": "Notícias Concursos", "url": "https://noticiasconcursos.com.br/feed/"}, {"nome": "Concursos no Brasil", "url": "https://concursosnobrasil.com/feed/"}, {"nome": "CNN concursos", "url": "https://www.cnnbrasil.com.br/tudo-sobre/concursos-publicos/feed/"}, {"nome": "CNN concurso", "url": "https://www.cnnbrasil.com.br/tudo-sobre/concurso-publico/feed/"}, {"nome": "Metropoles", "url": "https://www.metropoles.com/concursos-e-empregos/feed"}, {"nome": "InfoMoney", "url": "https://www.infomoney.com.br/tudo-sobre/concurso-publico/feed/"}, {"nome": "Direcao blog", "url": "https://www.direcaoconcursos.com.br/feed/"}, {"nome": "Direcao noticias", "url": "https://www.direcaoconcursos.com.br/noticias/feed"}, {"nome": "Ache", "url": "https://www.acheconcursos.com.br/feed"}, {"nome": "Contabeis", "url": "https://www.contabeis.com.br/rss/noticias/"}, {"nome": "Seu Dinheiro", "url": "https://www.seudinheiro.com/tag/concurso-publico/feed/"}, {"nome": "Terra", "url": "https://www.terra.com.br/rss/Controller?channelid=concursos"}, {"nome": "Alfacon", "url": "https://www.alfaconcursos.com.br/blog/feed/"}, {"nome": "Tec", "url": "https://www.tecconcursos.com.br/blog/feed"}, {"nome": "Maxi", "url": "https://blog.maxieduca.com.br/feed/"}, {"nome": "Central", "url": "https://blog.centraldeconcursos.com.br/feed/"}, {"nome": "Exame", "url": "https://exame.com/noticias-sobre/concursos-publicos/feed/"}, {"nome": "EM", "url": "https://www.em.com.br/rss/emprego/"}, {"nome": "Folha", "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml"}, {"nome": "Agencia SP", "url": "https://www.agenciasp.sp.gov.br/feed/"}, {"nome": "Itesp", "url": "https://www.itesp.sp.gov.br/feed/"}, {"nome": "Canal Rural", "url": "https://www.canalrural.com.br/feed/"}, {"nome": "Esalq", "url": "https://www.esalq.usp.br/rss.xml"}, {"nome": "Jornal USP", "url": "https://jornal.usp.br/feed/"}, {"nome": "CIEE", "url": "https://portal.ciee.org.br/feed/"}];
 const ehAgro = nome => FONTES_NOTICIAS.some(f => f.agro && f.nome === nome);
 
 const simples = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -71,16 +65,20 @@ const listasDeAntes = antes => (antes || []).filter(i => i && /^https:\/\//.test
 export async function buscaNoticias(cfg) {
   const c = Object.assign({ fontes: FONTES_NOTICIAS, dias: 10, esperaMs: 1200, log: () => {} }, cfg), listas = [], falhas = [], robos = {};
   const pega = u => c.fetch(u, { redirect: 'follow', headers: { 'user-agent': AGENTE, accept: 'application/rss+xml,application/xml,text/xml;q=0.9,*/*;q=0.5' }, signal: AbortSignal.timeout(20000) });
+  const podeLer = async url => {
+    const u = new URL(url);
+    if (!(u.origin in robos)) { try { const r = await pega(u.origin + '/robots.txt'); robos[u.origin] = r.ok ? await r.text() : ''; } catch (e) { robos[u.origin] = ''; } await new Promise(q => setTimeout(q, c.esperaMs)); }
+    return robotsPermite(robos[u.origin], u.pathname);
+  };
   for (const f of c.fontes) {
     try {
-      const u = new URL(f.url);
-      if (!(u.origin in robos)) { try { const r = await pega(u.origin + '/robots.txt'); robos[u.origin] = r.ok ? await r.text() : ''; } catch (e) { robos[u.origin] = ''; } await new Promise(q => setTimeout(q, c.esperaMs)); }
-      if (!robotsPermite(robos[u.origin], u.pathname)) { falhas.push(f.nome + ': o site pede para robôs não entrarem'); continue; }
+      if (!(await podeLer(f.url))) { falhas.push(f.nome + ': o site pede para robôs não entrarem'); continue; }
       const itens = [];
       for (let pg = 1; pg <= (f.paginas || 1); pg++) {
         if (pg > 1) await new Promise(q => setTimeout(q, c.esperaMs));
         const r = await pega(f.url + (pg > 1 ? '?paged=' + pg : ''));
         if (!r.ok) { if (pg === 1) falhas.push(f.nome + ': HTTP ' + r.status); break; }
+        if (r.url && hostDe(r.url) !== hostDe(f.url) && !(await podeLer(r.url))) { falhas.push(f.nome + ': foi para ' + hostDe(r.url) + ', que pede para robôs não entrarem'); break; } // o site mudou de casa: vale a regra da casa nova
         const novos = itensDoRss((await r.text()).slice(0, 3000000)).filter(i => !itens.some(j => j.url === i.url));
         if (!novos.length) { if (pg === 1) falhas.push(f.nome + ': não veio lista de notícias'); break; }
         itens.push(...novos);
