@@ -39,6 +39,10 @@ test('decideLink: erro isolado não alarma; duas falhas seguidas sim; 404 vale n
   r = decideLink(r, { erro: 'sem resposta' }, '2026-12-15'); assert.equal(r.ok, false); assert.equal(r.desde, '2026-12-15');
   r = decideLink(r, { http: 200, hash: 'a' }, H); assert.equal(r.ok, true); assert.equal(r.desde, null); assert.equal(r.falhas, 0);
   assert.equal(decideLink(r, { http: 404 }, H).ok, false);
+  const gov = decideLink(decideLink(null, { erro: 'sem resposta em 20 s' }, '2026-12-08'), { erro: 'sem resposta em 20 s' }, '2026-12-15');
+  assert.equal(gov.bloqueado, true, 'site que nunca respondeu ao robô não vira quebrado'); assert.notEqual(gov.ok, false);
+  const some = decideLink(null, { erro: 'ENOTFOUND' }, '2026-12-08'); assert.equal(decideLink(some, { erro: 'ENOTFOUND' }, '2026-12-09').falhas, 1, 'mesma semana conta uma vez');
+  assert.equal(decideLink(some, { erro: 'ENOTFOUND' }, '2026-12-15').ok, false, 'domínio que sumiu por duas semanas é quebrado');
   assert.equal(decideLink(r, { http: 403 }, H).bloqueado, true);
   assert.equal(decideLink(r, { http: 403 }, H).ok, true, 'bloqueio não apaga o que se sabia');
 });

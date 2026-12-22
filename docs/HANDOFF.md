@@ -38,3 +38,7 @@ Feito: `npm run radar`, workflow semanal, painel Radar → Atualizações com an
 
 ## Mapa (7.2.0)
 Feito: chão em ilhas de quadradinhos, enfeites, névoa no chão, metrô em 45 graus, zoom por nível. Falta: ver no iPhone real (desempenho da troca para o Mapa), e a Fase 6 (polimento geral).
+
+## 7.5.0 — estado
+Feito: prazo com hora (`prazoFechou`/`diasPrazo` em util.js), catálogo de Cursos com busca e paginação, links de cursos no radar (`relatorio.cursos`), `<details>` preservado pelo morph.
+Falta: Querido Diário ainda recusa a conexão a partir do GitHub (TLS handshake); testar em iPhone real (sincronização, número no ícone, Mapa); conferir à mão as páginas que barram robô.

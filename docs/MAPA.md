@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 98 módulos, 9199 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 98 módulos, 9309 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -51,8 +51,8 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | data/editais.js | 22 | programas de editais. O edital abaixo é um MODELO DE DEMONSTRAÇÃO (dados fictícios) para testar o fluxo | EDITAIS | 2 |
 | data/extra-opps.js | 187 | oportunidades acrescentadas por tools/merge-opps.mjs (não edite à mão). | EXTRA_OPPS | 1 |
 | data/map-data.js | 602 |  | CAREER_MAP | 1 |
-| data/radar-relatorio.js | 125 | GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve. | RADAR_RELATORIO | 1 |
-| data/radar.js | 173 | pesquisa de 20/12/2026: oportunidades novas nas 3 categorias do radar, ciclos anuais e portais. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, RADAR_OPPS, RADAR_PATCH, PORTAIS_RADAR | 2 |
+| data/radar-relatorio.js | 230 | GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve. | RADAR_RELATORIO | 1 |
+| data/radar.js | 178 | pesquisa de 20/12/2026: oportunidades novas nas 3 categorias do radar, ciclos anuais e portais. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, RADAR_OPPS, RADAR_PATCH, PORTAIS_RADAR | 2 |
 | data/topics.js | 117 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
 | data/trilhas.js | 30 | trilhas de estudo: caminhos entre campos do mapa, ligados às 3 categorias do radar e às áreas de Cursos. | TRILHAS | 4 |
 
