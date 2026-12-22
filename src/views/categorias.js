@@ -40,14 +40,14 @@ function calendarioCiclos(ctx, lista) {
   const comCiclo = lista.filter(o => o.ciclo && o.ciclo.abre);
   if (!comCiclo.length) return '';
   const mAt = Number(ctx.hoje.slice(5, 7));
-  let h = '<div class="ciclos" role="table" aria-label="Quando cada programa costuma abrir"><div class="ciclos-l cab" role="row"><span></span>' + NOMES_MES.map((m, i) => '<span class="' + (i + 1 === mAt ? 'agora' : '') + '">' + m + '</span>').join('') + '</div>';
+  let h = '<div class="ciclos" role="table" aria-label="Quando cada programa costuma abrir"><div class="ciclos-l cab" role="row"><span role="columnheader">Programa</span>' + NOMES_MES.map((m, i) => '<span role="columnheader" class="' + (i + 1 === mAt ? 'agora' : '') + '">' + m + '</span>').join('') + '</div>';
   const nomes = {}, rot = o => { const b = o.org.split(/ [—–(]| \(/)[0].trim(); return b; };
   comCiclo.forEach(o => { const b = rot(o); nomes[b] = (nomes[b] || 0) + 1; });
   const rotulo = o => { if (o.curto) return o.curto; const b = rot(o); return nomes[b] > 1 ? b + (o.kind === 'trainee' ? ' · trainee' : o.categoria === 'estagio' && o.kind === 'empregador-alvo' ? ' · estágio' : ' · ' + (o.city || '').split('/')[0]) : b; };
   comCiclo.sort((a, b) => a.ciclo.abre - b.ciclo.abre).forEach(o => {
     const enc = encaixeFormatura(o);
-    h += '<div class="ciclos-l" role="row"><a href="#" data-act="painel" data-tipo="opp" data-id="' + esc(o.id) + '" title="' + esc(o.ciclo.nota || '') + '">' + esc(rotulo(o)) + '</a>'
-      + NOMES_MES.map((m, i) => '<span class="' + (mesNoCiclo(o.ciclo, i + 1) ? 'on ' + (enc === 'nao' ? 'nao' : enc === 'sim' ? 'sim' : 'talvez') : '') + (i + 1 === mAt ? ' agora' : '') + '"></span>').join('') + '</div>';
+    h += '<div class="ciclos-l" role="row"><span role="rowheader"><a href="#" data-act="painel" data-tipo="opp" data-id="' + esc(o.id) + '" title="' + esc(o.ciclo.nota || '') + '">' + esc(rotulo(o)) + '</a></span>'
+      + NOMES_MES.map((m, i) => '<span role="cell" aria-label="' + m + (mesNoCiclo(o.ciclo, i + 1) ? ': costuma abrir' : '') + '" class="' + (mesNoCiclo(o.ciclo, i + 1) ? 'on ' + (enc === 'nao' ? 'nao' : enc === 'sim' ? 'sim' : 'talvez') : '') + (i + 1 === mAt ? ' agora' : '') + '"></span>').join('') + '</div>';
   });
   return h + '</div><p class="mut peq ciclos-leg"><i class="sim"></i> encaixa com ' + mesFormatura() + ' <i class="talvez"></i> sem regra de formatura (conferir) <i class="nao"></i> não encaixa · a coluna marcada é o mês atual</p>';
 }

@@ -28,7 +28,7 @@ Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de
 - `src/web/sw.js` (sem internet), espelho no IndexedDB (`src/ui/snaps.js`, recuperação em `main.js`), `storage.persist`, backup pelo Compartilhar (`backup-compartilha`), selo (`src/ui/selo.js`). `tests/web.mjs` cobre.
 ## Fase 5 (sincronização) — feita em 7.0.0
 - Gist privado cifrado (usuário não usa iCloud). `src/core/merge3.js`, `src/core/cripto-sync.js`, `src/ui/sync.js`, `src/views/sync-card.js`, `src/acoes-sync.js`. Detalhes em `docs/DECISIONS.md`.
-- Próximo: Fase 6 (acabamento: textura de papel, dithering, sprites, fonte pixel só nos números do jogo, acessibilidade com axe-core).
+- Fase 6 feita na 7.4.0 (papel, dithering, dígitos pixel, Brotinho que pisca, axe-core no CI).
 
 ## Publicar (quando o GitHub estiver pronto)
 Ver `docs/PUBLICAR.md`.

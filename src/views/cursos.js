@@ -3,7 +3,7 @@ import { esc, safeUrl, fmtBR, addDays, mondayOf } from '../core/util.js';
 import { CURSOS, AREAS_CURSO, PORTAIS, PASSOS_INGLES } from '../data/cursos.js';
 import { todosCursos, estadoDoCurso, pontosDoCurso, nivelDoCurriculo, proximosCursos, cursosFeitos, minutosNoCurso, ROTULO_ESTADO } from '../core/cursos.js';
 import { jogoLigado } from '../core/jogo.js';
-import { spBarra, spBrotinho } from '../ui/sprites.js';
+import { spBarra, spBrotinho, spNum } from '../ui/sprites.js';
 import { spSelo } from '../ui/sprites-jogo.js';
 import { kSecao, kBotao, kChip, kVazio } from '../ui/kit.js';
 import { linksDoCurso, vinculosDoCurso, vagasSugeridasDoCurso } from '../core/cursos-vagas.js';
@@ -61,7 +61,7 @@ function topoCursos(ctx) {
   const todos = todosCursos(state), fazendo = todos.filter(c => estadoDoCurso(state, c.id) === 'fazendo').length, quero = todos.filter(c => estadoDoCurso(state, c.id) === 'quero').length;
   const sem = state.cursoLog.filter(l => l.date >= mondayOf(hoje) && l.date <= addDays(mondayOf(hoje), 6)).reduce((s, l) => s + l.minutes, 0);
   const blocoOk = feitos > 0;
-  return kSecao('Nível do seu currículo', '<div class="card"><div class="barra-l">' + spBrotinho(3, 'feliz') + '<div style="flex:1"><div style="font-weight:500">Nível ' + nv.nivel + ': ' + esc(nv.nome) + '</div><div class="mut peq">' + nv.pontos + ' pontos de cursos concluídos'
+  return kSecao('Nível do seu currículo', '<div class="card"><div class="barra-l">' + spBrotinho(3, 'feliz') + '<div style="flex:1"><div style="font-weight:500">Nível ' + spNum(nv.nivel) + ': ' + esc(nv.nome) + '</div><div class="mut peq">' + spNum(nv.pontos) + ' pontos de cursos concluídos'
     + (nv.proximo ? ' · faltam ' + nv.falta + ' para o próximo nível' : ' · nível máximo') + '</div></div>' + spBarra(nv.proximo ? Math.min(1, nv.pontos / nv.proximo) : 1, 10) + '</div>'
     + '<p class="chips" style="margin-top:8px">' + kChip(feitos + ' concluídos', feitos ? 'ok' : '') + kChip(fazendo + ' em andamento') + kChip(quero + ' na lista') + kChip(sem + ' min nesta semana') + '</p>'
     + '<p class="mut peq" style="margin-top:6px">Cada curso concluído vale de 3 a 5 pontos, conforme a nota. O tempo que você dedica entra na rega diária e nas horas do Brotinho, e há selos e uma missão semanal ligados a cursos.</p>'
@@ -97,7 +97,7 @@ function portaisCursos() {
 
 function formNovoCurso() {
   return kSecao('Adicionar um curso seu', '<form class="filtros" data-form="curso-novo"><input type="text" name="titulo" placeholder="Nome do curso" required maxlength="120" style="flex:1;min-width:200px"><input type="text" name="org" placeholder="Quem oferece" required maxlength="80" style="width:160px">'
-    + '<input type="url" name="url" placeholder="https://..." style="flex:1;min-width:180px"><select name="area">' + AREAS_CURSO.map(x => '<option value="' + x[0] + '">' + esc(x[1]) + '</option>').join('') + '</select><select name="custo"><option value="gratis">Grátis</option><option value="misto">Parte grátis</option><option value="pago">Pago</option></select><button class="btn" type="submit">Adicionar</button></form>');
+    + '<input type="url" name="url" placeholder="https://..." style="flex:1;min-width:180px"><select name="area" aria-label="Área do curso">' + AREAS_CURSO.map(x => '<option value="' + x[0] + '">' + esc(x[1]) + '</option>').join('') + '</select><select name="custo" aria-label="Custo do curso"><option value="gratis">Grátis</option><option value="misto">Parte grátis</option><option value="pago">Pago</option></select><button class="btn" type="submit">Adicionar</button></form>');
 }
 
 export function viewCursos(ctx, ui) {

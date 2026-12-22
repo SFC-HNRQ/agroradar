@@ -60,6 +60,6 @@ export function gradeHoras(ctx, ui, datas, itens) {
     const bloq = ctx.state.blocked.indexOf(d) >= 0;
     return '<div class="g-col' + (d === ctx.hoje ? ' hoje' : '') + (bloq ? ' bloq' : '') + '" data-act="cal-slot" data-date="' + d + '" data-drop="hora" style="height:' + (H1 - H0) * PX + 'px">' + blocos + agora + '</div>';
   }).join('');
-  return '<div class="grade">' + cab + dia + '<div class="g-corpo" style="' + modelo + '">' + horas + cols + '</div></div>';
+  return '<div class="grade">' + cab + dia + '<div class="g-corpo" tabindex="0" role="region" aria-label="Grade de horários" style="' + modelo + '">' + horas + cols + '</div></div>';
 }
 /* EOF:calendario-grade */

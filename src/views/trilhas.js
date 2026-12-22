@@ -12,7 +12,7 @@ import { safeUrl } from '../core/util.js';
 export function metroSvg(ctx, r) {
   const est = r.estacoes, passo = 64, x0 = 30, W = x0 * 2 + passo * Math.max(1, est.length - 1), y = 50;
   const iProx = r.proxima ? est.indexOf(r.proxima) : est.length;
-  let s = '<svg class="metro-svg" viewBox="0 0 ' + W + ' 112" style="min-width:' + Math.min(W, 900) + 'px" role="img" aria-label="Trilha com ' + est.length + ' tópicos; ' + r.firmes + ' firmes">';
+  let s = '<svg class="metro-svg" viewBox="0 0 ' + W + ' 112" style="min-width:' + Math.min(W, 900) + 'px" role="group" aria-label="Trilha com ' + est.length + ' tópicos; ' + r.firmes + ' firmes">';
   s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (W - x0) + '" y2="' + y + '" class="trilho"/>';
   if (iProx > 0) s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + passo * Math.min(iProx, est.length - 1)) + '" y2="' + y + '" class="trilho-feito"/>';
   let noAnt = null;
@@ -24,7 +24,7 @@ export function metroSvg(ctx, r) {
       noAnt = e.no;
     }
     const prox = i === iProx;
-    s += '<g class="estacao' + (prox ? ' prox' : '') + '" data-act="trilha-estudar" data-id="' + esc(e.id) + '" tabindex="0" role="button" aria-label="' + esc(e.titulo + ': ' + NOMES_ESTAGIOS[e.est]) + '">'
+    s += '<g class="estacao' + (prox ? ' prox' : '') + '" data-act="trilha-estudar" data-id="' + esc(e.id) + '" tabindex="0" role="button" aria-label="' + esc((prox ? '' : (i + 1) + '. ') + e.titulo + ': ' + NOMES_ESTAGIOS[e.est]) + '">'
       + '<circle cx="' + x + '" cy="' + y + '" r="' + (prox ? 10 : 8) + '" fill="' + COR_ESTAGIO[e.est] + '"/>' + (e.firme ? '<path d="M' + (x - 4) + ' ' + y + 'l3 3 5-6" class="ok-tick"/>' : '')
       + (prox ? '' : '<text class="metro-n" x="' + x + '" y="' + (y + 24) + '" text-anchor="middle">' + (i + 1) + '</text>') + '<title>' + esc(e.titulo + ' · ' + NOMES_ESTAGIOS[e.est] + ' · ' + e.min + ' min') + '</title></g>';
     if (prox) s += spBrotinho(3, 'feliz').replace('<svg ', '<svg x="' + (x - 18) + '" y="' + (y + 13) + '" ');

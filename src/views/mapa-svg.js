@@ -86,12 +86,12 @@ export function desenhaMapa(ctx, ui, d) {
     const p = pos[n.id], r = rNo(n), cor = corCl[n.cluster], L = lente(modo, n, d, ui);
     const dom = dominioDoNo(state, ctx.topics, n.id, hoje), circ = 2 * Math.PI * r, nOpp = (d.nOpp[n.id] || 0);
     const apagado = L.apagado || (sel && !viz.has(n.id));
-    svg += '<g class="no' + (apagado ? ' apagado' : '') + (nev.has(n.id) ? ' nevoa' : '') + (d.achados.has(n.id) ? ' achado' : '') + (n.id === sel ? ' sel' : '') + '" data-act="mapa-no" data-id="' + esc(n.id) + '" data-viz="' + esc(vizinhos(map, n.id).join(',')) + '" tabindex="0" role="button" aria-label="' + esc(n.title + ': estudado ' + Math.round(dom * 100) + '%, ' + nOpp + ' oportunidades') + '">';
+    svg += '<g class="no' + (apagado ? ' apagado' : '') + (nev.has(n.id) ? ' nevoa' : '') + (d.achados.has(n.id) ? ' achado' : '') + (n.id === sel ? ' sel' : '') + '" data-act="mapa-no" data-id="' + esc(n.id) + '" data-viz="' + esc(vizinhos(map, n.id).join(',')) + '" tabindex="0" role="button" aria-label="' + esc((nOpp ? nOpp + ' ' : '') + (L.badge ? L.badge + ' ' : '') + n.short + ' — ' + n.title + ': estudado ' + Math.round(dom * 100) + '%, ' + nOpp + ' oportunidades') + '">';
     if (d.alvos.has(n.id)) svg += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (r + 7) + '" class="anel-alvo"/>';
     svg += '<circle class="corpo" cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" fill="' + (n.readiness === 'base' ? alfa(cor, 0.34) : n.readiness === 'adjacente' ? alfa(cor, 0.14) : 'var(--sf)') + '" stroke="' + alfa(cor, 0.3) + '" stroke-width="4"/>';
     if (dom > 0.01) svg += '<circle class="anel-dom" cx="' + p.x + '" cy="' + p.y + '" r="' + r + '" stroke="' + cor + '" stroke-dasharray="' + (circ * dom).toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 ' + p.x + ' ' + p.y + ')"/>';
-    if (nOpp) svg += '<text class="n-opp" x="' + p.x + '" y="' + (p.y + 5.5) + '" text-anchor="middle" fill="' + cor + '">' + nOpp + '</text>';
-    if (L.badge) svg += '<g class="badge"><circle cx="' + (p.x + r * 0.8) + '" cy="' + (p.y - r * 0.8) + '" r="9" fill="' + L.tom + '"/><text x="' + (p.x + r * 0.8) + '" y="' + (p.y - r * 0.8 + 3.5) + '" text-anchor="middle">' + esc(L.badge) + '</text></g>';
+    if (nOpp) svg += '<text class="n-opp" x="' + p.x + '" y="' + (p.y + 5.5) + '" text-anchor="middle" fill="' + cor + '">' + nOpp + '</text> ';
+    if (L.badge) svg += '<g class="badge"><circle cx="' + (p.x + r * 0.8) + '" cy="' + (p.y - r * 0.8) + '" r="9" fill="' + L.tom + '"/><text x="' + (p.x + r * 0.8) + '" y="' + (p.y - r * 0.8 + 3.5) + '" text-anchor="middle">' + esc(L.badge) + '</text></g> ';
     if (flags.has(n.id)) svg += '<path class="bandeira" d="M' + (p.x - r * 0.75) + ' ' + (p.y - r - 12) + 'v16M' + (p.x - r * 0.75) + ' ' + (p.y - r - 12) + 'h10l-3 4 3 4h-10"><title>Campo conquistado</title></path>';
     if (state.destino === n.id) svg += '<path class="flag-dest" d="M' + (p.x + r * 0.6) + ' ' + (p.y - r - 14) + 'v18M' + (p.x + r * 0.6) + ' ' + (p.y - r - 14) + 'h12l-3 5 3 5h-12"><title>Seu destino</title></path>';
     const w = n.short.length * 7.9 + 18;

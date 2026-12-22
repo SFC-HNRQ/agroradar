@@ -15,3 +15,10 @@ Maquetes: artefato "AgroRadar 7 — maquetes para iPhone 12" (5 telas + folha de
 
 ## Mapa 7.2.0 — chão
 Mar `--mar`, águas rasas `--raso1/--raso2` (a segunda em xadrez), praia `--areia`, terra `--terra` com a cor da área a 24% (relevo a 20% em xadrez nas bordas do miolo) e sombra `--sombra` a 9% deslocada uma célula. Enfeites 6×6 a escala 2 (nítidos a partir de zoom 1). Névoa: terra a 50%. Rótulos de campo somem abaixo de zoom 0,85.
+
+## Fase 6 — acabamento (7.4.0)
+- **Números do jogo:** dígitos próprios em pixel 3 × 5 (`spNum`, escala 2), na cor do texto. Substituem a Pixelify Sans prevista nas maquetes, que deixava o 5 parecido com S.
+- **Papel:** grão em PNG de 96 px só com transparência (claro: marrom a no máximo 7%; escuro: creme a 5%); `prefers-contrast: more` tira o grão.
+- **Dithering:** bloco incompleto da barra em xadrez de 1 px.
+- **Brotinho:** pisca por ~200 ms a cada 7 s na tela Hoje; respeita `prefers-reduced-motion`.
+- **Acessibilidade:** axe-core sem violações sérias ou críticas é portão do CI.
