@@ -2,14 +2,17 @@
 // Guarda título, link, data e fonte (nunca o texto da notícia) e nunca cria vaga: vira pista em Radar → Atualizações.
 import { AGENTE, hostDe, robotsPermite } from './radar-lib.mjs';
 
+// Fora da lista porque não aceitam robô (visto em 22/12/2026): Gran Concursos, JC Concursos e g1.
 export const FONTES_NOTICIAS = [
-  { nome: 'Gran Concursos', url: 'https://blog.grancursosonline.com.br/feed/' },
   { nome: 'Estratégia Concursos', url: 'https://www.estrategiaconcursos.com.br/blog/feed/' },
-  { nome: 'JC Concursos', url: 'https://jcconcursos.com.br/rss' },
+  { nome: 'Direção Concursos', url: 'https://www.direcaoconcursos.com.br/noticias/feed/' },
+  { nome: 'Papo de Concurseiro', url: 'https://blogs.correiobraziliense.com.br/papodeconcurseiro/feed/' },
+  { nome: 'Nova Concursos', url: 'https://www.novaconcursos.com.br/portal/feed/' },
+  { nome: 'Folha Qconcursos', url: 'https://folha.qconcursos.com/feed' },
   { nome: 'Agrobase Concursos', url: 'https://www.agrobase.com.br/concursos/feed/' },
   { nome: 'Agrobase Estágios', url: 'https://www.agrobase.com.br/estagios/feed/' },
   { nome: 'Agrobase Vagas', url: 'https://www.agrobase.com.br/oportunidades/feed/' },
-  { nome: 'g1 Concursos e Emprego', url: 'https://g1.globo.com/rss/g1/concursos-e-emprego/' },
+  { nome: 'Agência Brasil', url: 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml' },
   { nome: 'Agência FAPESP', url: 'https://agencia.fapesp.br/rss/' }
 ];
 
@@ -59,6 +62,9 @@ export function escolheNoticias(listas, hoje, dias) {
   return saida;
 }
 
+// Os feeds só trazem as últimas 10 a 40 manchetes; por isso a leitura é diária e o que já foi achado continua valendo até sair da janela de dias.
+const listasDeAntes = antes => (antes || []).filter(i => i && /^https:\/\//.test(i.url || '')).map(i => ({ nome: i.fonte, url: i.url, itens: [{ titulo: i.titulo, url: i.url, data: i.data }] }));
+
 export async function buscaNoticias(cfg) {
   const c = Object.assign({ fontes: FONTES_NOTICIAS, dias: 10, esperaMs: 1200, log: () => {} }, cfg), listas = [], falhas = [], robos = {};
   const pega = u => c.fetch(u, { redirect: 'follow', headers: { 'user-agent': AGENTE, accept: 'application/rss+xml,application/xml,text/xml;q=0.9,*/*;q=0.5' }, signal: AbortSignal.timeout(20000) });
@@ -69,11 +75,11 @@ export async function buscaNoticias(cfg) {
       if (!robotsPermite(robos[u.origin], u.pathname)) { falhas.push(f.nome + ': o site pede para robôs não entrarem'); continue; }
       const r = await pega(f.url); if (!r.ok) { falhas.push(f.nome + ': HTTP ' + r.status); continue; }
       const itens = itensDoRss((await r.text()).slice(0, 3000000));
-      if (!itens.length) falhas.push(f.nome + ': não veio lista de notícias'); else { listas.push(Object.assign({ itens: itens }, f)); c.log('Notícias: ' + f.nome + ' — ' + itens.length + ' manchetes'); }
+      if (!itens.length) falhas.push(f.nome + ': não veio lista de notícias'); else { listas.push(Object.assign({ itens: itens }, f)); c.log('Notícias: ' + f.nome + ' — ' + itens.length + ' manchetes'); if (c.todas) itens.forEach(i => c.log('      ' + i.data + ' ' + i.titulo)); }
     } catch (e) { falhas.push(f.nome + ': ' + String((e && e.cause && e.cause.code) || (e && e.message) || e).slice(0, 80)); }
     await new Promise(q => setTimeout(q, c.esperaMs));
   }
   falhas.forEach(x => c.log('Notícias: ' + x));
-  return { itens: escolheNoticias(listas, c.hoje, c.dias), fontes: c.fontes.length, lidas: listas.length, manchetes: listas.reduce((s, l) => s + l.itens.length, 0), falhas: falhas };
+  return { em: c.hoje, itens: escolheNoticias(listas.concat(listasDeAntes(c.antes)), c.hoje, c.dias), fontes: c.fontes.length, lidas: listas.length, manchetes: listas.reduce((s, l) => s + l.itens.length, 0), falhas: falhas };
 }
 /* EOF:noticias-rede */
