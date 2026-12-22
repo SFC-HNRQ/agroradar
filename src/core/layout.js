@@ -10,35 +10,45 @@ export function posicoesDosNos(ctx) {
 
 export const raioDoNo = n => 9 + n.size * 4;
 
+// Tamanho da janela do mapa: no celular é mais alta e já abre aproximada no seu campo.
+export const janelaDoMapa = ctx => (ctx.mobile ? { w: 620, h: 760 } : ctx.map.viewBox);
+
 // grupos: { idDoNo: [chaves] } → { chave: {x,y} }
 export function espalhar(nos, grupos, pontoR) {
   const R = pontoR || 4, pos = {}, dono = {}, ctr = {};
   nos.forEach(n => { ctr[n.id] = n; });
   Object.keys(grupos).forEach(id => {
     const n = ctr[id]; if (!n) return; const lista = grupos[id], base = n.r + R + 5; let anel = 0, i = 0;
-    const ang0 = (hashMapa(id) % 360) * Math.PI / 180;
+    // Os pontos ficam num arco por cima do campo: a parte de baixo (60° para cada lado) é do rótulo com o nome.
+    const arco = Math.PI * 4 / 3, comeco = Math.PI * 5 / 6, jeito = 0.2 + (hashMapa(id) % 60) / 100;
     while (i < lista.length) {
-      const rr = base + anel * (2 * R + 3), cap = Math.max(1, Math.floor((2 * Math.PI * rr) / (2 * R + 2)));
+      const rr = base + anel * (2 * R + 3), cap = Math.max(1, Math.floor((arco * rr) / (2 * R + 2)));
       const nesse = Math.min(cap, lista.length - i);
-      for (let k = 0; k < nesse; k++) { const a = ang0 + (k / nesse) * Math.PI * 2 + anel * 0.5; pos[lista[i]] = { x: n.x + Math.cos(a) * rr, y: n.y + Math.sin(a) * rr }; dono[lista[i]] = id; i++; }
+      for (let k = 0; k < nesse; k++) { const a = comeco + ((k + jeito) / nesse) * arco; pos[lista[i]] = { x: n.x + Math.cos(a) * rr, y: n.y + Math.sin(a) * rr }; dono[lista[i]] = id; i++; }
       anel++;
     }
   });
-  const chaves = Object.keys(pos), minD = 2 * R + 1;
-  for (let it = 0; it < 24; it++) {
-    for (let i = 0; i < chaves.length; i++) {
-      const a = pos[chaves[i]];
-      for (let j = i + 1; j < chaves.length; j++) {
-        const b = pos[chaves[j]]; let dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy);
-        if (d >= minD) continue; if (d < 0.01) { dx = 1; dy = 0; d = 1; }
-        const f = (minD - d) / 2; a.x -= dx / d * f; a.y -= dy / d * f; b.x += dx / d * f; b.y += dy / d * f;
+  // Relaxamento em vetores de números (sem buscar por texto a cada par) e parada assim que uma volta não move ninguém: mesmo desenho, bem mais rápido.
+  const chaves = Object.keys(pos), m = chaves.length, q = nos.length, minD = 2 * R + 1, minD2 = minD * minD;
+  const X = new Float64Array(m), Y = new Float64Array(m), NX = new Float64Array(q), NY = new Float64Array(q), NR = new Float64Array(q);
+  chaves.forEach((k, i) => { X[i] = pos[k].x; Y[i] = pos[k].y; }); nos.forEach((n, i) => { NX[i] = n.x; NY[i] = n.y; NR[i] = n.r + R + 3; });
+  for (let it = 0, mexeu = true; it < 24 && mexeu; it++) {
+    mexeu = false;
+    for (let i = 0; i < m; i++) {
+      for (let j = i + 1; j < m; j++) {
+        let dx = X[j] - X[i], dy = Y[j] - Y[i]; const d2 = dx * dx + dy * dy;
+        if (d2 >= minD2) continue;
+        let d = Math.sqrt(d2); if (d < 0.01) { dx = 1; dy = 0; d = 1; }
+        const f = (minD - d) / 2, ux = dx / d * f, uy = dy / d * f; if (f > 1e-9) mexeu = true;
+        X[i] -= ux; Y[i] -= uy; X[j] += ux; Y[j] += uy;
       }
-      nos.forEach(n => { // nunca em cima de um campo
-        const dx = a.x - n.x, dy = a.y - n.y, d = Math.sqrt(dx * dx + dy * dy) || 1, mi = n.r + R + 3;
-        if (d < mi) { a.x = n.x + dx / d * mi; a.y = n.y + dy / d * mi; }
-      });
+      for (let n = 0; n < q; n++) { // nunca em cima de um campo
+        const dx = X[i] - NX[n], dy = Y[i] - NY[n], d2 = dx * dx + dy * dy, mi = NR[n];
+        if (d2 < mi * mi) { const d = Math.sqrt(d2) || 1; X[i] = NX[n] + dx / d * mi; Y[i] = NY[n] + dy / d * mi; if (mi - d > 1e-9) mexeu = true; }
+      }
     }
   }
+  chaves.forEach((k, i) => { pos[k].x = X[i]; pos[k].y = Y[i]; });
   return pos;
 }
 

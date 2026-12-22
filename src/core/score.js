@@ -12,6 +12,8 @@ export function aderencia(opp, pesos) {
   p.location = remoto ? 1 : opp.distanceKm == null ? 0.5 : opp.distanceKm <= PROFILE.maxCommuteKm ? Math.max(0.5, 1 - opp.distanceKm / (2 * PROFILE.maxCommuteKm)) : 0;
   p.track = PROFILE.preferredTracks.indexOf(opp.track) >= 0 ? 1 : 0.4;
   p.requirements = opp.requiresCREA ? (opp.phase === '2028' ? 0.7 : 0) : 1;
+  // "base" (0 a 1): quanto da prova ou da rotina encosta no que você já estuda. Salário alto não esconde um conteúdo que começa do zero.
+  if (opp.base != null) { p.track = Math.min(p.track, opp.base); p.requirements = Math.min(p.requirements, opp.base); }
   p.concursoLink = opp.kind === 'concurso' ? 1 : opp.kind === 'bolsa' || opp.kind === 'pos-graduacao' ? 0.6 : 0.3;
   let tw = 0, t = 0;
   for (const k of Object.keys(pesos)) { tw += pesos[k]; t += pesos[k] * (p[k] || 0); }

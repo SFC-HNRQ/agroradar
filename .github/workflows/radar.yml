@@ -1,10 +1,17 @@
-# Radar semanal: toda segunda de manhã confere os links das vagas, busca pistas nos diários oficiais,
+# Todo dia de manhã lê as manchetes de concurso e carreira (rápido; só grava se achar algo novo).
+# Radar semanal: toda segunda de manhã confere também os links das vagas, busca pistas nos diários oficiais,
 # grava o relatório no repositório e manda republicar o app. Dá para rodar na hora em Actions → Radar semanal → Run workflow.
 name: Radar semanal
 on:
   schedule:
-    - cron: '17 9 * * 1' # segunda, 06h17 em Brasília
+    - cron: '17 9 * * 1' # segunda, 06h17 em Brasília: rodada completa
+    - cron: '17 9 * * 0,2-6' # demais dias: só notícias
   workflow_dispatch:
+    inputs:
+      so_noticias:
+        description: Só ler as notícias (rápido)
+        type: boolean
+        default: false
 permissions:
   contents: write
   actions: write
@@ -20,8 +27,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Conferir links e diários
-        run: node tools/radar.mjs
+      - name: Conferir links, diários e notícias
+        env:
+          SO_NOTICIAS: ${{ github.event.schedule == '17 9 * * 0,2-6' || inputs.so_noticias == true }}
+        run: if [ "$SO_NOTICIAS" = "true" ]; then node tools/radar.mjs --so-noticias --todas; else node tools/radar.mjs; fi
       - name: Garantir que o relatório não quebra o app
         run: |
           node tools/build.mjs
@@ -33,8 +42,8 @@ jobs:
           git config user.name "agroradar-bot"
           git config user.email "agroradar-bot@users.noreply.github.com"
           git add src/data/radar-relatorio.js tools/radar-estado.json
-          if git diff --cached --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo nesta semana."; else
-            git commit -m "Radar semanal: relatório de $(date -u +%F)"
+          if git diff --cached --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; echo "Nada novo."; else
+            git commit -m "Radar: relatório de $(TZ=America/Sao_Paulo date +%F)"
             git push
             echo "mudou=sim" >> "$GITHUB_OUTPUT"
           fi

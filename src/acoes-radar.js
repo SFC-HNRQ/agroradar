@@ -3,7 +3,7 @@ import { normalizaFicha } from './core/ficha.js';
 import { ehRascunhoValido } from './core/diarios.js';
 import { chaveDispensa, dispensaChave } from './core/radar-saude.js';
 
-const TIPOS_DISPENSA = { venc: 'Prazo', conf: 'Conferência', link: 'Link', mud: 'Página', cand: 'Novidade' };
+const TIPOS_DISPENSA = { venc: 'Prazo', conf: 'Conferência', link: 'Link', mud: 'Página', cand: 'Novidade', not: 'Notícia' };
 
 export const ACOES_RADAR = {
   'radar-dispensa': (d, e) => {

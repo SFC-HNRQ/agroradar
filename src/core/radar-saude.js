@@ -27,9 +27,10 @@ export function resumoRadar(ctx, hoje) {
   const mudaram = (rel.avisos || []).filter(a => { if (a.tipo !== 'mudou' || !vivo(a) || disp.has(chaveDispensa('mud', a.id, a.mudouEm))) return false; const o = ctx.oppsById[a.id]; return !(o && o.lastVerified && o.lastVerified >= a.mudouEm); });
   const jaTenho = new Set(st.inbox.map(f => f.sourceUrl).concat(ctx.opps.map(o => o.sourceUrl)));
   const candidatos = (rel.candidatos || []).filter(c => !jaTenho.has(c.sourceUrl) && !disp.has(chaveDispensa('cand', c.sourceUrl)));
+  const noticias = ((rel.noticias && rel.noticias.itens) || []).filter(n => n && n.url && !disp.has(chaveDispensa('not', n.url)));
   const sit = situacaoDoRelatorio(rel, hoje);
-  return { sit: sit, vencidas: vencidas, conferir: conferir, quebrados: quebrados, mudaram: mudaram, candidatos: candidatos, rel: rel,
-    total: vencidas.length + conferir.length + quebrados.length + mudaram.length + candidatos.length };
+  return { sit: sit, vencidas: vencidas, conferir: conferir, quebrados: quebrados, mudaram: mudaram, candidatos: candidatos, noticias: noticias, rel: rel,
+    total: vencidas.length + conferir.length + quebrados.length + mudaram.length + candidatos.length + noticias.length };
 }
 
 export function dispensaChave(st, chave) {

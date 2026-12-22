@@ -88,7 +88,7 @@ a{color:var(--ac);text-underline-offset:2px}a.btn{color:inherit;text-decoration:
 .chip.lab{background:var(--ac-soft);}
 .chip .x{border:0;background:none;cursor:pointer;color:inherit;padding:0 0 0 4px}
 .bad-t{color:var(--bad,#b3261e);font-weight:600}
-.linha-form{display:flex;gap:6px;margin-top:6px}.linha-form input[type=text]{flex:1}
+.linha-form{display:flex;gap:6px;margin-top:6px}.linha-form input[type=text]{flex:1;min-width:0}
 @media (max-width:900px){.quadro{grid-template-columns:repeat(6,220px)}}
 
 /* Mapa 2.0 */

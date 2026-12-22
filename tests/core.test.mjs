@@ -101,6 +101,8 @@ test('score: prontidão cresce com estudo; aderência entre 0 e 100', () => {
   assert.ok(depois.pct > antes);
   assert.ok(depois.lacunas[0].valor >= depois.lacunas[depois.lacunas.length - 1].valor);
   DEFAULT_OPPS.forEach(o => { const a = aderencia(o, st.weights).total; assert.ok(a >= 0 && a <= 100, o.id + ' ' + a); });
+  const nota = b => aderencia({ kind: 'concurso', track: 'Fiscalização & Regulação', payMax: 22000, shift: 'Integral', base: b }, st.weights).total;
+  assert.ok(nota(0.1) < nota(0.7) && nota(0.7) < nota(undefined), 'conteúdo que começa do zero baixa a aderência mesmo com salário alto');
 });
 
 test('planner: respeita capacidade, dias bloqueados e últimas 72h', () => {

@@ -1,5 +1,6 @@
 // radar.js — pesquisa de 20/12/2026: oportunidades novas nas 3 categorias do radar, ciclos anuais e portais.
 // Regras: só entra o que tem fonte; o que não foi conferido na fonte oficial fica como "hipotese".
+// "base" (0–1) = quanto do conteúdo você já tem; só aparece quando a prova é de outra área (fisco, diplomacia) e baixa a aderência.
 // "ciclo" = meses em que o programa costuma abrir/fechar (1–12). "formatura" = janela de formatura exigida (AAAA-MM).
 
 export const CATEGORIAS_RADAR = [
@@ -32,6 +33,56 @@ export const RADAR_OPPS = [
   opR({ id: '2027-apta-pesquisador', categoria: 'concurso', etapa: 'sem-previsao', kind: 'concurso', verificationStatus: 'hipotese', sourceUrl: 'https://jcconcursos.com.br/noticia/concursos/concurso-secretaria-da-agricultura-sp-emenda-ao-projeto-de-lei-do-orcamento-preve-novas-selecoes-138220', phase: '2028', track: 'Pesquisa & Pós-Graduação', mapNodes: ['mestrado-pesquisa', 'defesa-sanitaria'],
     org: 'APTA / IAC — Secretaria de Agricultura de SP', role: 'Pesquisador Científico (sem edital; último em 2023 pela Vunesp)', recurrence: 'Há pressão por concurso (déficit de ~900 pesquisadores), mas sem previsão oficial. Em 2026 o governo convocou aprovados do concurso anterior.', shift: 'Integral', city: 'Campinas/SP', distanceKm: 70,
     pitch: 'Combina com a trilha de pesquisa e mestrado. Costuma pedir pós-graduação: é alvo de médio prazo.' }),
+
+  // ——— AMPLIAÇÃO DE 22/12/2026: carreiras fora do óbvio ———
+  opR({ id: '2027-receita-federal', base: 0.15, curto: 'Receita Federal', categoria: 'concurso', etapa: 'aberto', kind: 'concurso', verificationStatus: 'verificado', lastVerified: '2026-12-22', sourceUrl: 'https://conhecimento.fgv.br/concursos', track: 'Fiscalização & Regulação', mapNodes: ['fisco-aduana'],
+    org: 'Receita Federal — Edital 1/2026 (FGV)', role: 'Analista-Tributário (116 vagas) e Auditor-Fiscal (30 vagas), qualquer graduação', payMin: 12735, payMax: 22921, payConfidence: 'oficial', payDisplay: 'Analista R$ 12.735,99 · Auditor R$ 22.921,71',
+    opensAt: '2026-12-21', deadline: '2027-02-04', deadlineHora: '16:00', examDate: '2027-03-21', recurrence: 'Edital de 18/12/2026. Inscrição de 21/12/2026 a 04/02/2027 às 16h; taxa de R$ 130 (Analista) ou R$ 230 (Auditor). Prova em 21/03/2027. Validade de 24 meses, prorrogável.', shift: 'Integral', hoursPerWeek: 40, city: 'Nacional (lotação a definir)', banca: 'FGV',
+    pitch: 'Aberto agora e aceita qualquer graduação, mas cobra muito Direito e Contabilidade, matérias que você não tem. O diploma é exigido na posse: se a convocação vier antes da sua formatura (dez/2027), a vaga se perde. Vale como teste da carreira fiscal.', checklist: ['Ler no edital o que acontece com quem ainda não tem diploma na convocação', 'Resolver uma prova anterior antes de pagar a taxa', 'Decidir a inscrição até 04/02/2027 às 16h'] }),
+  opR({ id: '2027-pf-perito', curto: 'Polícia Federal', categoria: 'concurso', etapa: 'previsto', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://blog.grancursosonline.com.br/concurso-policia-federal/', phase: '2028', track: 'Fiscalização & Regulação', mapNodes: ['policia-defesa', 'pericia-ambiental'],
+    org: 'Polícia Federal — próximo concurso', role: 'Perito Criminal (área de Engenharia Agronômica) · Agente e Escrivão aceitam qualquer graduação', payMax: 26800, payDisplay: 'Perito: R$ 26.800 (edital de 2025)',
+    recurrence: 'O diretor-geral disse em dez/2026 que espera novo concurso em 2027. Foram criados 600 cargos, 165 de perito. Ainda sem autorização, cargos definidos ou data. O edital de 2025 teve área 4 para Engenharia Agronômica.', shift: 'Integral', hoursPerWeek: 40, city: 'Nacional', banca: 'Cebraspe (2025)',
+    pitch: 'É a carreira policial em que o seu diploma é requisito, e não obstáculo. Se o edital sair no fim de 2027 ou depois, casa com a sua formatura.', checklist: ['Baixar o edital de 2025 (Cebraspe) e separar o conteúdo da área 4', 'Ver as exigências do teste físico'] }),
+  opR({ id: '2027-tcu-aufc', base: 0.2, curto: 'TCU', categoria: 'concurso', etapa: 'previsto', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://blog.grancursosonline.com.br/concurso-tcu-ploa-2027/', track: 'Fiscalização & Regulação', mapNodes: ['controle-publico'],
+    org: 'TCU — Auditor Federal de Controle Externo (previsto)', role: 'Auditor, área geral (nível superior; requisitos finais pendentes)', payDisplay: 'acima de R$ 26 mil (fontes divergem)',
+    recurrence: 'A proposta de orçamento de 2027 prevê receita de inscrição para um novo concurso. Fala-se em cerca de 100 vagas, sem edital.', shift: 'Integral', hoursPerWeek: 40, city: 'Brasília/DF', banca: 'a definir',
+    pitch: 'Uma das provas mais difíceis do país. Entra no mapa por causa das auditorias de meio ambiente e saneamento, não como alvo de curto prazo.' }),
+  opR({ id: '2028-sefaz-sp', base: 0.1, curto: 'Sefaz-SP', categoria: 'concurso', etapa: 'sem-previsao', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://www.agenciasp.sp.gov.br/concurso-de-auditor-fiscal-sp-edital-vagas-e-salario/', phase: '2028', track: 'Fiscalização & Regulação', mapNodes: ['fisco-aduana'],
+    org: 'Sefaz-SP — Auditor Fiscal da Receita Estadual', role: 'Auditor Fiscal, qualquer graduação (próximo concurso)', payDisplay: 'R$ 21.177,10 (edital de 2025)',
+    recurrence: 'O último edital saiu em 27/11/2025, com 200 vagas (FCC) e provas em fev/mar de 2026. Novo concurso: sem confirmação.', shift: 'Integral', hoursPerWeek: 40, city: 'São Paulo (estado)', banca: 'FCC (2025)',
+    pitch: 'Se gostar da área fiscal ao testar a prova da Receita, este é o equivalente sem sair de São Paulo.' }),
+  opR({ id: '2027-cacd', base: 0.15, curto: 'Diplomata (CACD)', categoria: 'concurso', etapa: 'previsto', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://blog.grancursosonline.com.br/concurso-diplomata/', phase: '2028', track: 'Pesquisa & Pós-Graduação', mapNodes: ['diplomacia-agro', 'ongs-internacional'],
+    org: 'Itamaraty — Carreira de Diplomata (CACD)', role: 'Terceiro-secretário, qualquer graduação', payDisplay: 'R$ 22.558,56 (edital de 2026)',
+    recurrence: 'Concurso anual. Em 2026 foram 60 vagas, com inscrição de 04 a 25/02; em 2025, em maio e junho. O edital de 2027 não foi localizado.', ciclo: { abre: 2, fecha: 6, nota: 'O mês muda: fevereiro em 2026, maio em 2025.' }, shift: 'Integral', hoursPerWeek: 40, city: 'Brasília/DF', banca: 'Cebraspe',
+    pitch: 'Projeto de vários anos e de inglês alto. Um diplomata que entende agro, água e clima tem espaço nas negociações do Brasil.' }),
+  opR({ id: '2027-funai', curto: 'Funai', categoria: 'concurso', etapa: 'pedido', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://www.estrategiaconcursos.com.br/blog/concurso-funai/', track: 'Fiscalização & Regulação', mapNodes: ['terras-povos', 'saf-agroecologia'],
+    org: 'Funai — Especialista em Indigenismo (pedido para 2027)', role: 'Especialista em Indigenismo; Engenharia Agronômica foi aceita no concurso unificado', payDisplay: 'conferir no edital',
+    recurrence: 'Pedido de 2.568 vagas enviado em 29/05/2026, ainda sem autorização localizada.', shift: 'Integral', hoursPerWeek: 40, city: 'Nacional', banca: 'a definir',
+    pitch: 'Para quem gosta de campo, agroecologia e gente. Boa parte das vagas deve ficar longe de São Paulo.' }),
+  opR({ id: '2027-fab-qocon', curto: 'Aeronáutica (QOCon)', categoria: 'concurso', etapa: 'sem-previsao', kind: 'concurso', verificationStatus: 'verificado', lastVerified: '2026-12-22', sourceUrl: 'https://www.fab.mil.br/noticias/ingresso/14920/2026/05/selecao-aberta-para-oficiais-temporarios-em-diversas-areas-saiba-como-participar/', phase: '2028', track: 'Fiscalização & Regulação', mapNodes: ['policia-defesa'],
+    org: 'Aeronáutica — Oficial temporário (QOCon)', role: 'Oficial técnico temporário; Engenharia Agronômica apareceu na lista de 2026/2027', payDisplay: 'conferir no edital',
+    recurrence: 'Seleção por avaliação de currículo, sem prova escrita, e teste físico. Inscrições de 2026: 29/04 a 18/05. Pede curso concluído e menos de 41 anos.', ciclo: { abre: 4, fecha: 5, nota: 'Em 2026 abriu no fim de abril.' }, formatura: { de: null, ate: '2027-12', nota: 'Só para formados.' }, shift: 'Integral', hoursPerWeek: 40, city: 'Várias', banca: 'FAB',
+    pitch: 'Alternativa sem prova: em abril de 2028 você já estará formado. Cada curso e experiência no currículo vale ponto, então comece a juntar certificados. Marinha e Exército têm seleções parecidas.' }),
+  opR({ id: '2027-etec-docente', curto: 'Etec · professor', categoria: 'concurso', etapa: 'sem-previsao', kind: 'concurso', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://www.cps.sp.gov.br/', phase: '2028', track: 'Pesquisa & Pós-Graduação', mapNodes: ['docencia-tecnica'],
+    org: 'Centro Paula Souza — Professor de Etec (Agropecuária)', role: 'Professor ou auxiliar de docente em cursos agrícolas', payDisplay: 'R$ 22,47 por hora-aula (Rio das Pedras)',
+    recurrence: 'Cada Etec abre seleção quando precisa. A de Rio das Pedras já buscou professor de Agropecuária. Em 2026 o governo autorizou 2.374 vagas em concurso de docentes.', shift: 'Flexível', city: 'Rio das Pedras/SP e região', distanceKm: 20, banca: 'CPS',
+    pitch: 'Renda complementar perto de casa, que combina com mestrado ou consultoria. Alguns editais pedem licenciatura ou formação pedagógica: confira.' }),
+  opR({ id: '2028-perito-tjsp', curto: 'Perito do juiz (TJSP)', categoria: 'concurso', etapa: 'sem-previsao', kind: 'empregador-alvo', verificationStatus: 'verificado', lastVerified: '2026-12-22', sourceUrl: 'https://www.tjsp.jus.br/AuxiliaresDaJustica', phase: '2028', track: 'Consultoria & Geoprocessamento', mapNodes: ['georref-avaliacao', 'pericia-ambiental', 'consultoria-propria'],
+    org: 'Tribunal de Justiça de SP — cadastro de peritos', role: 'Perito judicial autônomo (é um cadastro, não um concurso)', payDisplay: 'honorários fixados em cada processo',
+    recurrence: 'Cadastro aberto o ano todo no Portal de Auxiliares da Justiça, com validade de um ano. Estar cadastrado não garante nomeação.', ciclo: { abre: 1, fecha: 12, nota: 'O ano todo.' }, shift: 'Flexível', city: 'Comarcas de SP', distanceKm: 0, requiresCREA: true, banca: 'TJSP',
+    pitch: 'Dá para fazer em paralelo a qualquer emprego privado. Comece no dia em que o CREA sair; até lá, aprenda avaliação de imóvel rural.' }),
+  opR({ id: '2028-cargill-trainee', curto: 'Cargill · trainee', categoria: 'estagio', kind: 'trainee', verificationStatus: 'verificado', lastVerified: '2026-12-22', sourceUrl: 'https://portaldbo.com.br/cargill-abre-inscricoes-para-o-programa-de-trainee-2027/', phase: '2028', track: 'Finanças Verdes & Risco Climático', mapNodes: ['trading-originacao'],
+    org: 'Cargill — Programa de Trainee', role: 'Trading, originação de grãos e soluções financeiras para o agro', payDisplay: 'não divulgado',
+    recurrence: 'O ciclo de 2027 fechou em 14/11/2026 e pedia formatura entre jan/2025 e dez/2026, com Agronomia na lista e inglês. Se a regra se repetir, o ciclo de 2028 aceita quem se forma em dez/2027.', ciclo: { abre: 10, fecha: 11, nota: 'Outubro a meados de novembro.' }, formatura: { de: null, ate: '2027-12', nota: 'Formados até dezembro do ano da inscrição.' }, shift: 'Integral', city: 'São Paulo/SP e interior do país', distanceKm: 160, banca: 'Cargill',
+    pitch: 'Alvo privado que casa com a sua formatura: marque outubro de 2027. A mesa de São Paulo pede inglês fluente.', checklist: ['Fazer um estágio ligado a mercado (Cepea) antes de outubro de 2027', 'Chegar a inglês avançado'] }),
+  opR({ id: '2028-amaggi-trainee', curto: 'Amaggi · trainee', categoria: 'estagio', kind: 'trainee', verificationStatus: 'verificado', lastVerified: '2026-12-22', sourceUrl: 'https://otrainee.com.br/2026/08/18/programa-de-trainee-amaggi-2027/', phase: '2028', track: 'Finanças Verdes & Risco Climático', mapNodes: ['trading-originacao', 'vendas-tecnicas'],
+    org: 'Amaggi — Programa de Trainee', role: 'Originação (MT, GO, MG, PR, RS), insumos e logística', payDisplay: 'não divulgado',
+    recurrence: 'O ciclo de 2027 estava aberto em ago/2026, para recém-formados e estudantes no fim do curso; aceita Agronomia.', ciclo: { abre: 8, fecha: 9, nota: 'Mês de fechamento a confirmar.' }, formatura: { de: null, ate: '2027-12', nota: 'Fim de curso ou recém-formado.' }, shift: 'Integral', city: 'Mato Grosso e outros estados', distanceKm: 1500, banca: 'Amaggi',
+    pitch: 'Bom para quem topa morar na fronteira agrícola e aprender compra de grãos na prática.' }),
+  opR({ id: '2027-ohio-program', curto: 'Estágio nos EUA', categoria: 'universidade', sub: 'intercambio', kind: 'bolsa', verificationStatus: 'hipotese', lastVerified: '2026-12-22', sourceUrl: 'https://www2.uepg.br/eri/top/', track: 'Pesquisa & Pós-Graduação', mapNodes: ['ongs-internacional', 'agtech-digital'],
+    org: 'Ohio Program e CAEP — estágio agrícola remunerado no exterior', role: 'De 6 a 12 meses em fazenda, viveiro ou empresa agrícola, com visto J-1', payDisplay: 'remunerado; valor varia',
+    recurrence: 'Ohio Program: 21 a 29 anos, inglês fluente e inscrição ao menos 4 meses antes. CAEP: 19 a 28 anos, inglês intermediário e 12 meses de prática no campo. As páginas são antigas: confirme taxas e regras.', ciclo: { abre: 1, fecha: 12, nota: 'O ano todo, com 4 meses de antecedência.' }, shift: 'Integral', city: 'Estados Unidos', banca: 'Ohio State / CAEP',
+    pitch: 'Resolve dois pontos fracos de uma vez: inglês e prática de campo. Pode entrar logo depois da formatura ou contar como estágio, se o curso aceitar.', checklist: ['Perguntar na comissão de estágios se conta como obrigatório', 'Pedir os custos atualizados por escrito'] }),
 
   // ——— ESTÁGIOS EM EMPRESAS ———
   opR({ id: '2027-corteva-estagio', categoria: 'estagio', kind: 'vaga-aberta', verificationStatus: 'verificado', sourceUrl: 'https://www.ciadeestagios.com.br/vagas/corteva/', track: 'Ecotoxicologia & Laboratório', mapNodes: ['regulatorio-insumos', 'ecotox-bpl', 'agtech-digital'],
@@ -131,6 +182,7 @@ export const RADAR_OPPS = [
 
 // Correções em oportunidades que já existiam (fonte: pesquisa de 20/12/2026).
 export const RADAR_PATCH = {
+  '2028-mp-mpu': { lastVerified: '2026-12-22', mapNodes: ['controle-publico', 'pericia-ambiental', 'licenciamento-fiscal'], recurrence: 'MP-SP: o edital 04/2025 (Vunesp) teve Analista Técnico Científico — Engenheiro Agrônomo, 1 vaga mais cadastro reserva, com sede em Piracicaba e inicial de R$ 18,7 mil. MPU: o edital 01/2025 (FGV) teve Perito em Engenharia Agronômica, 1 vaga mais reserva em Brasília; R$ 16.040 desde jul/2026. Próximos editais: sem data.' },
   // Páginas de carreira que saíram do ar (404 em 21/12/2026): o link passa a ser a página inicial da instituição.
   '2027-06': { sourceUrl: 'https://www.imaflora.org/' }, '2027-08': { sourceUrl: 'https://www.tetratech.com/' }, '2027-10-12-esg': { sourceUrl: 'https://www.waycarbon.com/' },
   '2027-03': { sourceUrl: 'https://www.comitespcj.org.br/' }, // o endereço antigo da Agência PCJ não existe mais; este é o site oficial dos Comitês PCJ
@@ -152,6 +204,7 @@ export const RADAR_PATCH = {
 export const PORTAIS_RADAR = {
   concurso: [
     { nome: 'PCI Concursos — Engenheiro Agrônomo', url: 'https://www.pciconcursos.com.br/vagas/engenheiro-agronomo' },
+    { nome: 'Fastformat — cargos que aceitam Agronomia', url: 'https://fastformat.co/concursos/para/agronomia/' },
     { nome: 'Agrobase Concursos — Agronomia', url: 'https://www.agrobase.com.br/concursos/vagas/agronomia/' },
     { nome: 'Fundação Carlos Chagas (FCC)', url: 'https://www.concursosfcc.com.br/' },
     { nome: 'Vunesp', url: 'https://www.vunesp.com.br/' },

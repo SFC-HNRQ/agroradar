@@ -58,13 +58,14 @@ export function desenhaMapa(ctx, ui, d) {
   let svg = camadaTerreno(ctx, terreno, corCl, nev);
 
   // Rótulo de cada ilha em "pílula", com o ícone em pixel art, logo acima da costa.
+  const vagasDaIlha = {}; Object.keys(d.sats).forEach(k => { const n = k[0] === 'o' && ctx.nodesById[d.dono[k]]; if (n) vagasDaIlha[n.cluster] = (vagasDaIlha[n.cluster] || 0) + 1; });
   map.clusters.forEach(c => {
     const ilha = terreno.T.ilhas[c.id]; if (!ilha || !isFinite(ilha.topo)) return;
-    const nVagas = Object.keys(d.sats).filter(k => k[0] === 'o' && map.nodes.some(n => n.cluster === c.id && d.dono[k] === n.id)).length;
+    const nVagas = vagasDaIlha[c.id] || 0;
     const txt = c.short + (nVagas ? ' · ' + nVagas : ''), w = txt.length * 8.4 + 44, y0 = ilha.topo + 3;
     let x0 = ilha.cx - w / 2; const vn = d.voce && ctx.nodesById[d.voce]; if (vn && vn.cluster === c.id && pos[d.voce]) x0 = Math.max(x0, pos[d.voce].x + 26); // o Brotinho não cobre o rótulo
-    svg += '<g class="ilha-rot"><rect x="' + x0.toFixed(0) + '" y="' + y0.toFixed(0) + '" width="' + w.toFixed(0) + '" height="28" rx="14" fill="var(--sf)" stroke="' + alfa(c.color, 0.5) + '"/>'
-      + pxEm(spArea(c.id, 2), x0 + 9, y0 + 6) + '<text x="' + (x0 + 32).toFixed(0) + '" y="' + (y0 + 19).toFixed(0) + '" fill="' + c.color + '">' + esc(txt) + '</text></g>';
+    svg += '<g class="ilha-rot' + (vn && vn.cluster === c.id ? ' com-voce' : '') + '" style="--c:' + c.color + '"><rect x="' + x0.toFixed(0) + '" y="' + y0.toFixed(0) + '" width="' + w.toFixed(0) + '" height="28" rx="14" fill="var(--sf)" stroke="' + alfa(c.color, 0.5) + '"/>'
+      + pxEm(spArea(c.id, 2), x0 + 9, y0 + 6) + '<text x="' + (x0 + 32).toFixed(0) + '" y="' + (y0 + 19).toFixed(0) + '">' + esc(txt) + '</text></g>';
   });
 
   // Ligações: quase invisíveis; acendem no foco (passar o mouse) ou no campo selecionado.

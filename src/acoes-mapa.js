@@ -6,6 +6,7 @@ import { novaMeta } from './core/metas.js';
 import { dominio } from './core/mastery.js';
 import { TRILHAS } from './data/trilhas.js';
 import { resumoDaTrilha } from './core/trilhas-calc.js';
+import { janelaDoMapa } from './core/layout.js';
 
 export const ACOES_MAPA = {
   // Trilhas e Assuntos moraram no Mapa; agora ficam em Estudar. O link antigo leva para lá.
@@ -55,7 +56,7 @@ export const ACOES_MAPA = {
   'mapa-busca': (d, e) => {
     e.ui.mapaBusca = d.q || ''; const c = e.ctx(), a = achadosDaBusca(c, d.q);
     const id = a.values().next().value; const n = id && c.nodesById[id];
-    if (n) { const pos = (c.state.nodePos || {})[id] || n; Object.assign(e.ui.pz, { x: c.map.viewBox.w / 2 - pos.x * e.ui.pz.k, y: c.map.viewBox.h / 2 - pos.y * e.ui.pz.k }); }
+    if (n) { const pos = (c.state.nodePos || {})[id] || n; const j = janelaDoMapa(c); Object.assign(e.ui.pz, { x: j.w / 2 - pos.x * e.ui.pz.k, y: j.h / 2 - pos.y * e.ui.pz.k }); }
     return { semRender: false };
   }
 };

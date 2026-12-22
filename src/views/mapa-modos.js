@@ -22,7 +22,7 @@ function blocoVoce(ctx, d) {
   h += '<p class="mut peq" style="margin-top:10px">Destino</p><p class="lado-no">' + spArea(dest.cluster, 2) + ' <b>' + esc(dest.short) + '</b></p>';
   if (!r || r.semCaminho) return h + '<p class="mut peq">Sem ligação com os campos em que você já tem base.</p></div>';
   h += '<ol class="metro-lista">' + r.caminho.map(id => '<li><a href="#" data-act="mapa-no" data-id="' + esc(id) + '">' + esc(ctx.nodesById[id].short) + '</a></li>').join('') + '</ol>';
-  h += '<p class="peq">' + horasTxt(r.minutos) + ' de estudo · ' + r.topicos.length + ' tópicos</p>';
+  h += '<p class="peq">' + horasTxt(r.minutos) + ' para a base · ' + r.topicos.length + ' tópicos</p>' + (dest.cluster === 'estado' ? '<p class="mut peq">É só o começo: concurso desse porte pede bem mais horas, com edital e provas antigas.</p>' : '');
   return h + '<p style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">' + (r.topicos.length ? kBotao('Pôr no plano', 'rota-plano', { id: dest.id }, 'pri peq') : '') + kBotao('Tirar destino', 'mapa-destino', { id: dest.id }, 'suave peq') + '</p></div>';
 }
 

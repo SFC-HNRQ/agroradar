@@ -21,9 +21,18 @@ export const TRILHAS = [
     nos: ['restauracao-prad', 'saf-agroecologia', 'carbono-mrv'], areas: ['florestal', 'clima'] },
   { id: 'pericia', icone: 'publico', titulo: 'Perícia ambiental', serve: ['concurso'],
     porque: 'Para Polícia Científica e Ministério Público: laudo, áreas contaminadas e legislação.',
-    nos: ['licenciamento-fiscal', 'areas-contaminadas', 'pericia-ambiental'], areas: ['lei'] },
+    nos: ['licenciamento-fiscal', 'areas-contaminadas', 'pericia-ambiental', 'policia-defesa'], areas: ['lei'] },
   { id: 'pesquisa', icone: 'academia', titulo: 'Pesquisa e mestrado', serve: ['universidade'],
     porque: 'Iniciação científica, PUB e FAPESP agora; mestrado depois da formatura.',
-    nos: ['dados-ambientais', 'mestrado-pesquisa', 'ongs-internacional'], areas: ['dados', 'ingles', 'carreira'] }
+    nos: ['dados-ambientais', 'mestrado-pesquisa', 'ongs-internacional'], areas: ['dados', 'ingles', 'carreira'] },
+  { id: 'carreiras-estado', icone: 'estado', titulo: 'Carreiras de Estado', serve: ['concurso'],
+    porque: 'Receita, polícia, controle e terras públicas: as matérias de Direito se repetem entre eles.',
+    nos: ['fisco-aduana', 'controle-publico', 'policia-defesa', 'terras-povos'], areas: ['lei', 'dados', 'carreira'] },
+  { id: 'mercado-agro', icone: 'mercado', titulo: 'Mercado e comercial do agro', serve: ['estagio'],
+    porque: 'Tradings, cooperativas e empresas de insumos: preço, venda técnica e crédito.',
+    nos: ['trading-originacao', 'vendas-tecnicas', 'credito-esg', 'qualidade-cafe'], areas: ['dados', 'ingles', 'carreira'] },
+  { id: 'oficio-proprio', icone: 'oficio', titulo: 'Por conta própria e ensino', serve: ['concurso', 'universidade'],
+    porque: 'Georreferenciamento, avaliação de imóveis, perícia do juiz e aula: rendem em paralelo a um emprego.',
+    nos: ['sig-car', 'georref-avaliacao', 'pericia-ambiental', 'docencia-tecnica', 'consultoria-propria'], areas: ['geo', 'lei', 'carreira'] }
 ];
 /* EOF:trilhas */

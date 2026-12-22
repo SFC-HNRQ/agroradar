@@ -3,6 +3,9 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import fs from 'node:fs';
 import { EDITAIS } from '../src/data/editais.js';
+import { CAREER_MAP } from '../src/data/map-data.js';
+import { TRILHAS } from '../src/data/trilhas.js';
+import { TOPICS } from '../src/data/topics.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -114,7 +117,7 @@ await page.evaluate(() => { const c = window.__agroradar.ctx(); c.radar.geradoEm
 // Mapa
 await tecla('3');
 const nos = await page.locator('g.no').count();
-ok(nos === 26, 'mapa tem 26 nós (' + nos + ')');
+ok(nos === 38, 'mapa tem 38 campos (' + nos + ')');
 await page.check('input[data-change=mapa-topicos]'); await page.waitForTimeout(120);
 ok((await page.locator('svg.mapa rect.top').count()) === (await page.evaluate(() => window.__agroradar.ctx().topics.length)), 'nível de tópicos mostra um ponto por tópico');
 await page.locator('g.no').first().click();
@@ -294,9 +297,9 @@ await page.check('input[data-change=regra][data-id=modelo]');
 
 // Mapa 3.0
 await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.mapaVista = 'mapa'; location.hash = '#/mapa'; }); await page.waitForTimeout(150);
-ok((await page.locator('.no').count()) === 26, 'mapa mostra os 26 campos');
+ok(CAREER_MAP.nodes.length >= 38 && (await page.locator('.no').count()) === CAREER_MAP.nodes.length, 'mapa mostra todos os campos (' + CAREER_MAP.nodes.length + ')');
 ok((await page.locator('g.opp').count()) > 20, 'mapa mostra pontos de vagas (' + await page.locator('g.opp').count() + ')');
-ok((await page.locator('.ilha-rot').count()) === 7 && (await page.locator('.ilha-rot svg.px').count()) === 7, '7 áreas com ícone em pixel art');
+ok((await page.locator('.ilha-rot').count()) === 10 && (await page.locator('.ilha-rot svg.px').count()) === 10, '10 áreas com ícone em pixel art');
 ok((await page.locator('.voce').count()) === 1, 'Brotinho marca "você está aqui"');
 await page.click('button[data-act=mapa-cat][data-v=concurso]'); await page.waitForTimeout(90);
 const soConc = await page.evaluate(() => [...document.querySelectorAll('g.opp')].every(g => window.__agroradar.ctx().oppsById[g.dataset.id].categoria === 'concurso'));
@@ -329,11 +332,11 @@ if (await page.locator('.mapa-lado button[data-act=rota-plano]').count()) {
 // Trilhas e quadro de assuntos
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(150);
 await page.click('button[data-act=estudar-sub][data-sub=trilhas]'); await page.waitForTimeout(120);
-ok((await page.locator('article.trilha').count()) === 8 && (await page.locator('.estacao').count()) > 40, 'trilhas desenhadas como metrô');
+ok((await page.locator('article.trilha').count()) === TRILHAS.length && (await page.locator('.estacao').count()) > 40, 'trilhas desenhadas como metrô');
 await page.click('article.trilha.top button[data-act=trilha-plano]'); await page.waitForTimeout(150);
 ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Trilha:/.test(g.titulo)))), 'trilha no plano cria meta');
 await page.click('button[data-act=estudar-sub][data-sub=assuntos]'); await page.waitForTimeout(120);
-ok((await page.locator('.col-ass').count()) === 7 && (await page.locator('.tile-ass').count()) === 109, 'quadro de assuntos: 7 colunas e 109 tópicos');
+ok((await page.locator('.col-ass').count()) === CAREER_MAP.clusters.length && (await page.locator('.tile-ass').count()) === TOPICS.length, 'quadro de assuntos: uma coluna por área e todos os tópicos (' + TOPICS.length + ')');
 await page.click('.tile-ass >> nth=0'); await page.waitForTimeout(120);
 ok((await page.evaluate(() => window.__agroradar.ui.rota)) === 'estudar' && !!(await page.evaluate(() => window.__agroradar.ui.estudoTopic)), 'clicar num assunto leva para Estudar com o tópico escolhido');
 await page.evaluate(() => { window.__agroradar.ui.mapaVista = 'mapa'; location.hash = '#/mapa'; }); await page.waitForTimeout(150);
@@ -428,6 +431,7 @@ const rz = page.locator('.evt[data-ref=ev-rz] .rz'); const cx = await rz.boundin
 await page.mouse.move(cx.x + cx.width / 2, cx.y + cx.height / 2); await page.mouse.down(); await page.mouse.move(cx.x + cx.width / 2, cx.y + cx.height / 2 + 48, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(250);
 ok(await page.evaluate(() => window.__agroradar.state.events.find(e => e.id === 'ev-rz').dur) >= 105, 'esticar o evento muda a duração (passo de 15 min)');
 // criar arrastando numa faixa vazia
+await page.evaluate(() => { const g = document.querySelector('.g-corpo'), c = document.querySelector('.g-col.hoje'); g.scrollTop += c.getBoundingClientRect().top + 48 * 12 - (g.getBoundingClientRect().top + 120); }); await page.waitForTimeout(80); // a grade abre na hora atual: leva o meio-dia para a vista, a qualquer hora do dia
 const col = await page.locator('.g-col.hoje').boundingBox();
 await page.mouse.move(col.x + 20, col.y + 48 * 12); await page.mouse.down(); await page.mouse.move(col.x + 20, col.y + 48 * 13, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Novo evento') && (await page.inputValue('input[name=fim]')) !== (await page.inputValue('input[name=ini]')), 'arrastar numa faixa vazia abre o novo evento com início e fim');

@@ -1,17 +1,17 @@
-// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve.
-// Só contém dados públicos: situação dos links das vagas e trechos de diários oficiais. Nada pessoal.
+// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub; notícias, todo dia). Não edite à mão: a próxima rodada sobrescreve.
+// Só contém dados públicos: situação dos links das vagas, trechos de diários oficiais e manchetes com link. Nada pessoal.
 export const RADAR_RELATORIO = {
  "versao": 1,
- "geradoEm": "2026-12-21",
+ "geradoEm": "2026-12-22",
  "links": {
-  "verificados": 73,
-  "ok": 44,
-  "quebrados": 3,
-  "mudaram": 3,
-  "bloqueados": 24,
+  "verificados": 85,
+  "ok": 51,
+  "quebrados": 1,
+  "mudaram": 2,
+  "bloqueados": 33,
   "foraDaLista": 4,
-  "robots": 13,
-  "falhasPassageiras": 2
+  "robots": 17,
+  "falhasPassageiras": 6
  },
  "diarios": {
   "consultas": 6,
@@ -38,14 +38,6 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2027-03",
-   "nome": "Fundação Agência das Bacias PCJ — Estágio / Assistente em Gestão de Recursos Hídricos e Projetos FEHIDRO",
-   "url": "https://agenciapcj.org.br/",
-   "http": null,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
    "id": "2027-09",
    "nome": "GE21 Geotecnologias [Hipótese · foco BH/MG — checar remoto] — Estágio em Geotecnologias e Licenciamento Ambiental",
    "url": "https://www.ge21.com.br/",
@@ -67,27 +59,26 @@ export const RADAR_RELATORIO = {
    "mudouEm": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2028-pos-eesc-ambiental",
-   "nome": "Mestrado EESC/USP (São Carlos) – PPG em Ciências da Engenharia Ambiental (PPG-SEA) — Mestrado em Limnologia, Ecotoxicologia Aquática, Saneamento ou Gestão de Bacias",
-   "url": "https://www.ppgsea.eesc.usp.br/",
-   "http": null,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2027-fapesp-ic",
+   "nome": "FAPESP — Iniciação Científica e vagas em projetos — Bolsa de IC FAPESP (fluxo contínuo, pedida com o orientador) e vagas de IC em projetos já aprovados",
+   "url": "https://agencia.fapesp.br/",
+   "mudouEm": "2026-12-22"
   },
   {
    "tipo": "mudou",
    "id": "2027-intercambio-usp",
    "nome": "USP — Intercâmbio internacional de graduação (PRIP / Mundus) — Semestre em universidade parceira; bolsas USP e Santander em editais separados",
    "url": "https://jornal.usp.br/?p=787614",
-   "mudouEm": "2026-12-21"
+   "mudouEm": "2026-12-22"
   }
  ],
  "cursos": {
-  "quando": "2026-12-21",
-  "verificados": 47,
+  "quando": "2026-12-22",
+  "verificados": 48,
   "ok": 25,
   "quebrados": 0,
-  "bloqueados": 22,
+  "bloqueados": 23,
   "itens": {
    "ielts": "ok",
    "cambridge-b2": "ok",
@@ -100,8 +91,7 @@ export const RADAR_RELATORIO = {
    "google-data-r": "ok",
    "curso-r": "ok",
    "seguranca-campo": "ok",
-   "ibama-ev": "ok",
-   "ana-residuos": "ok",
+   "ana-capacitacao": "ok",
    "evg-enap": "ok",
    "cetesb-licenciamento": "ok",
    "sebrae": "ok",
@@ -111,11 +101,73 @@ export const RADAR_RELATORIO = {
    "rainforest-sas": "ok",
    "senar-precisao": "ok",
    "espanhol-dele": "ok",
-   "fao-solo": "ok",
-   "e-campo": "ok",
-   "caar": "ok",
-   "ccaa": "ok"
+   "fao-solo": "ok"
   }
+ },
+ "noticias": {
+  "em": "2026-12-22",
+  "fontes": 9,
+  "lidas": 9,
+  "manchetes": 322,
+  "falhas": [],
+  "itens": [
+   {
+    "titulo": "02 vagas de estágio custos pecuários e insumos pecuários – Piracicaba/SP",
+    "url": "https://www.agrobase.com.br/estagios/02-vagas-de-estagio-custos-pecuarios-e-insumos-pecuarios-piracicaba-sp/",
+    "data": "2026-12-16",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Região"
+   },
+   {
+    "titulo": "Estágio florestas – Itapeva/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-florestas-itapeva-sp/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio em agronegócio – home office",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-agronegocio-home-office/",
+    "data": "2026-12-17",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio em desenvolvimento analítico [estabilidade] – Itapira/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-desenvolvimento-analitico-estabilidade-itapira-sp/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "UNESP (SP) – Concurso 821/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/unesp-sp-concurso-821-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Prefeitura Taiúva (SP) – Seleção 03/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-taiuva-sp-selecao-03-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Município de Pirangi (SP) – Concurso 001/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/municipio-de-pirangi-sp-concurso-001-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Prefeitura Pereiras (SP) – Seleção Simplificada 02/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-pereiras-sp-selecao-simplificada-02-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   }
+  ]
  },
  "candidatos": []
 };
