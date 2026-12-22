@@ -23,6 +23,15 @@ test('manchetes: separa órgão do mapa e área, ignora ruído', () => {
   assert.equal(classificaManchete('Gabarito do concurso da Receita Federal'), null);
   assert.equal(classificaManchete('Receita Federal apreende carga de cigarros'), null, 'sem seleção não interessa');
   assert.equal(classificaManchete('Concurso para enfermeiro em Manaus'), null);
+  assert.equal(classificaManchete('Concurso Receita Federal 2027: inscrições abertas; 146 vagas!').alvo, 'Receita Federal');
+  assert.equal(classificaManchete('Estágio em agronomia – Pato Branco/PR', true), null, 'estágio presencial longe não serve');
+  assert.equal(classificaManchete('Estágio em agronegócio – home office', true).alvo, 'Sua área');
+  assert.equal(classificaManchete('Estágio florestas – Itapeva/SP', true).peso, 4);
+  assert.equal(classificaManchete('02 vagas de estágio custos pecuários – Piracicaba/SP', true).alvo, 'Região');
+  assert.equal(classificaManchete('Prefeitura Itapira (SP) – Concurso 2026', true).alvo, 'Em SP');
+  assert.equal(classificaManchete('Prefeitura Itapira (SP) – Concurso 2026'), null, 'em site geral, só o lugar não basta');
+  assert.equal(classificaManchete('Estágio voluntário medicina veterinária – São Paulo/SP', true), null);
+  assert.equal(classificaManchete('Prefeitura Tijucas (SC) – Concurso para Engenheiro Agrônomo', true).alvo, 'Sua área', 'concurso da área vale em qualquer estado');
 });
 
 test('RSS: decodifica, descarta antigo, link de outro site e link perigoso', async () => {
