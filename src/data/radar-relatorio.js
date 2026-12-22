@@ -5,13 +5,13 @@ export const RADAR_RELATORIO = {
  "geradoEm": "2026-12-22",
  "links": {
   "verificados": 73,
-  "ok": 34,
-  "quebrados": 17,
+  "ok": 44,
+  "quebrados": 5,
   "mudaram": 3,
-  "bloqueados": 22,
+  "bloqueados": 24,
   "foraDaLista": 4,
   "robots": 13,
-  "falhasPassageiras": 2
+  "falhasPassageiras": 0
  },
  "diarios": {
   "consultas": 6,
@@ -38,42 +38,10 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2027-02",
-   "nome": "SEMAE Piracicaba (Serviço Municipal de Água e Esgoto) — Estágio em Saneamento, Qualidade da Água e Meio Ambiente",
-   "url": "https://www.semaepiracicaba.sp.gov.br/",
-   "http": null,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
    "id": "2027-03",
    "nome": "Fundação Agência das Bacias PCJ — Estágio / Assistente em Gestão de Recursos Hídricos e Projetos FEHIDRO",
    "url": "https://agenciapcj.org.br/",
    "http": null,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-06",
-   "nome": "Imaflora – Instituto de Manejo e Certificação Florestal e Agrícola — Estágio em Cadeias Agropecuárias, Clima, SAF ou Geotecnologias",
-   "url": "https://www.imaflora.org/trabalhe-conosco",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-16",
-   "nome": "Raízen – Escritório Corporativo Piracicaba/SP — Estágio em Sustentabilidade, RenovaBio, Certificações ou Geotecnologias",
-   "url": "https://www.raizen.com.br/carreiras",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-08",
-   "nome": "Tetra Tech Brasil [Hipótese · Consultoria Hídrica & Ambiental] — Estágio em Recursos Hídricos, Licenciamento ou Remediação",
-   "url": "https://www.tetratech.com/pt/carreiras/",
-   "http": 404,
    "desde": "2026-12-21"
   },
   {
@@ -83,62 +51,6 @@ export const RADAR_RELATORIO = {
    "url": "https://www.ge21.com.br/",
    "http": null,
    "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-10-12-esg",
-   "nome": "Consultorias de Carbono & Clima (WayCarbon, Biofílica Ambipar, Moss, Future Carbon) — Estágio Remoto em Inventário GEE, Projetos de Carbono Florestal & MRV",
-   "url": "https://www.waycarbon.com/carreiras/",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-cro-iso17025",
-   "nome": "Regulatório Agrotóxicos & Labs ISO 17025 (Eurofins, ALS, SynTech, Agrolab) — Estágio / Assistente em Estudos BPL, Resíduos, Ecotoxicologia ou Dossiê Regulatório",
-   "url": "https://www.eurofins.com.br/carreiras/",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-mapa",
-   "nome": "MAPA – Ministério da Agricultura e Pecuária — Auditor Fiscal Federal Agropecuário (AFFA – Engenheiro Agrônomo)",
-   "url": "https://www.gov.br/agricultura/pt-br",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-07",
-   "nome": "IBAMA – Instituto Brasileiro do Meio Ambiente — Analista Ambiental (Licenciamento, Fiscalização ou Avaliação de Risco Ambiental)",
-   "url": "https://www.gov.br/ibama/pt-br",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-08",
-   "nome": "ICMBio – Instituto Chico Mendes de Conservação da Biodiversidade — Analista Ambiental (Gestão de Unidades de Conservação & Biodiversidade)",
-   "url": "https://www.gov.br/icmbio/pt-br",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-09",
-   "nome": "ANA – Agência Nacional de Águas e Saneamento Básico — Especialista em Regulação de Recursos Hídricos e Saneamento Básico",
-   "url": "https://www.gov.br/ana/pt-br",
-   "http": null,
-   "desde": "2026-12-22"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-incra-sfb",
-   "nome": "INCRA, Serviço Florestal Brasileiro (SFB) & Concursos Federais Agrários — Engenheiro Agrônomo / Analista em Reforma Agrária / Analista Florestal (CAR)",
-   "url": "https://www.gov.br/incra/pt-br",
-   "http": null,
-   "desde": "2026-12-22"
   },
   {
    "tipo": "mudou",
@@ -156,14 +68,6 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2028-12",
-   "nome": "Mestrado CENA-USP (PPG Ciências) ou ESALQ/CENA (PPGI-EA Ecologia Aplicada) — Mestrado Acadêmico em Química Ambiental, Biogeoquímica ou Ecologia Aplicada",
-   "url": "https://www.cena.usp.br/pos-graduacao",
-   "http": null,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
    "id": "2028-pos-eesc-ambiental",
    "nome": "Mestrado EESC/USP (São Carlos) – PPG em Ciências da Engenharia Ambiental (PPG-SEA) — Mestrado em Limnologia, Ecotoxicologia Aquática, Saneamento ou Gestão de Bacias",
    "url": "https://www.ppgsea.eesc.usp.br/",
@@ -172,19 +76,19 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2028-pos-unicamp-feagri",
-   "nome": "Mestrado Unicamp (Campinas) – FEAGRI (Água e Solo) ou IG (Geociências/Política Ambiental) — Mestrado em Engenharia Agrícola (Água e Solo / Geotecnologias) ou Ciências Ambientais",
-   "url": "https://www.feagri.unicamp.br/pos-graduacao",
-   "http": 404,
-   "desde": "2026-12-21"
+   "id": "2027-bayer-ciclo",
+   "nome": "Bayer — Programa de Estágio (ciclo anual) — Estágio em vagas Agro e de laboratório (SP, São José dos Campos, Santa Cruz das Palmeiras)",
+   "url": "https://www5.iqsc.usp.br/2026/programa-de-estagio-2027-na-bayer/",
+   "http": null,
+   "desde": "2026-12-22"
   },
   {
    "tipo": "quebrado",
-   "id": "2027-suzano-estagio",
-   "nome": "Suzano — Estágio Superior (1º semestre de 2027) — Estágio em operações florestais, meio ambiente e áreas industriais",
-   "url": "https://www.suzano.com.br/en/news-post/inscricoes-abertas-para-programas-de-estagio-superior-e-tecnico-1-semestre-2027",
-   "http": 404,
-   "desde": "2026-12-21"
+   "id": "2027-pibic-usp",
+   "nome": "USP — PIBIC e PIBITI (iniciação científica CNPq) — Bolsa de iniciação científica ou tecnológica com um orientador da ESALQ",
+   "url": "https://prpi.usp.br/wp-content/uploads/sites/1239/2026/04/Edital-PIBIC-2026_2027_final.pdf",
+   "http": null,
+   "desde": "2026-12-22"
   },
   {
    "tipo": "mudou",
@@ -197,9 +101,9 @@ export const RADAR_RELATORIO = {
  "cursos": {
   "quando": "2026-12-22",
   "verificados": 47,
-  "ok": 21,
+  "ok": 25,
   "quebrados": 0,
-  "bloqueados": 21,
+  "bloqueados": 22,
   "itens": {
    "ielts": "ok",
    "cambridge-b2": "ok",
@@ -212,6 +116,8 @@ export const RADAR_RELATORIO = {
    "google-data-r": "ok",
    "curso-r": "ok",
    "seguranca-campo": "ok",
+   "ibama-ev": "ok",
+   "ana-residuos": "ok",
    "evg-enap": "ok",
    "cetesb-licenciamento": "ok",
    "sebrae": "ok",
@@ -221,7 +127,10 @@ export const RADAR_RELATORIO = {
    "rainforest-sas": "ok",
    "senar-precisao": "ok",
    "espanhol-dele": "ok",
-   "fao-solo": "ok"
+   "fao-solo": "ok",
+   "e-campo": "ok",
+   "caar": "ok",
+   "ccaa": "ok"
   }
  },
  "candidatos": []
