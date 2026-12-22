@@ -19,7 +19,7 @@ const ehAgro = nome => FONTES_NOTICIAS.some(f => f.agro && f.nome === nome);
 
 const simples = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // Assuntos diretos: valem sozinhos, desde que a manchete fale de seleção.
-const DIRETO = /\bagronom|\bagricol|\bagropecuari|\bflorest|\bambiental|\bagronegoci|\birrigac|geoprocessament|meio ambiente|recursos hidricos|saneamento|\bagrari[oa]|\bfitossanit/;
+const DIRETO = /\bagronom|\bagricol|\bagropecuari|\bflorest|\bambiental|\bagronegoci|\birrigac|geoprocessament|meio.ambiente|recursos hidricos|saneamento|\bagrari[oa]|\bfitossanit/;
 // Órgãos do seu mapa: [padrão na manchete, nome curto].
 const ORGAOS = [[/receita federal/, 'Receita Federal'], [/policia federal|\bpf\b/, 'Polícia Federal'], [/\btcu\b|tribunal de contas da uniao/, 'TCU'], [/\btce[ -]?sp\b/, 'TCE-SP'], [/sefaz[ -\/]*sp\b/, 'Sefaz-SP'], [/\bmp[ -]?sp\b|ministerio publico (do estado )?de sao paulo/, 'MP-SP'], [/\bmpu\b/, 'MPU'],
   [/cetesb/, 'CETESB'], [/sp aguas|\bana\b.*(agencia|aguas)/, 'Águas'], [/\bibama\b/, 'Ibama'], [/icmbio/, 'ICMBio'], [/embrapa/, 'Embrapa'], [/\bincra\b/, 'Incra'], [/\bfunai\b/, 'Funai'], [/\bmapa\b|ministerio da agricultura/, 'Ministério da Agricultura'], [/diplomata|itamaraty|\bcacd\b/, 'Itamaraty'],

@@ -44,4 +44,4 @@ Feito: prazo com hora (`prazoFechou`/`diasPrazo` em util.js), catálogo de Curso
 Falta: Querido Diário ainda recusa a conexão a partir do GitHub (TLS handshake); testar em iPhone real (sincronização, número no ícone, Mapa); conferir à mão as páginas que barram robô.
 
 ## 7.6.0 — estado
-10 áreas, 38 campos, 157 tópicos, 94 oportunidades, 11 trilhas e 64 cursos. Dados novos do mapa em `src/data/map-novos.js`; leitor de notícias em `tools/noticias-rede.mjs` (lista de feeds no topo). Falta: conteúdo de estudo de verdade para as áreas novas (hoje são só os tópicos), conferir 10 hipóteses e o link quebrado do GE21.
+10 áreas, 38 campos, 157 tópicos, 94 oportunidades, 9 fontes de notícia, 11 trilhas e 64 cursos. Dados novos do mapa em `src/data/map-novos.js`; leitor de notícias em `tools/noticias-rede.mjs` (lista de feeds no topo). Falta: conteúdo de estudo de verdade para as áreas novas (hoje são só os tópicos), conferir 10 hipóteses e o link quebrado do GE21.
