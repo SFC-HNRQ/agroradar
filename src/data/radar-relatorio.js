@@ -106,30 +106,10 @@ export const RADAR_RELATORIO = {
  },
  "noticias": {
   "em": "2026-12-22",
-  "fontes": 26,
-  "lidas": 7,
-  "manchetes": 175,
-  "falhas": [
-   "Estratégia antigo: foi para concursos.estrategia.com, que pede para robôs não entrarem",
-   "Notícias Concursos: HTTP 403",
-   "CNN concursos: o site pede para robôs não entrarem",
-   "CNN concurso: o site pede para robôs não entrarem",
-   "Metropoles: o site pede para robôs não entrarem",
-   "Direcao blog: HTTP 404",
-   "Direcao noticias: não veio lista de notícias",
-   "Ache: HTTP 404",
-   "Seu Dinheiro: HTTP 404",
-   "Terra: não veio lista de notícias",
-   "Alfacon: HTTP 403",
-   "Tec: HTTP 405",
-   "Maxi: HTTP 403",
-   "Central: HTTP 403",
-   "Exame: o site pede para robôs não entrarem",
-   "EM: HTTP 404",
-   "Itesp: não veio lista de notícias",
-   "Canal Rural: o site pede para robôs não entrarem",
-   "Esalq: HTTP 404"
-  ],
+  "fontes": 9,
+  "lidas": 9,
+  "manchetes": 322,
+  "falhas": [],
   "itens": [
    {
     "titulo": "02 vagas de estágio custos pecuários e insumos pecuários – Piracicaba/SP",
@@ -137,6 +117,55 @@ export const RADAR_RELATORIO = {
     "data": "2026-12-16",
     "fonte": "Agrobase Estágios",
     "alvo": "Região"
+   },
+   {
+    "titulo": "Estágio florestas – Itapeva/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-florestas-itapeva-sp/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio em agronegócio – home office",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-agronegocio-home-office/",
+    "data": "2026-12-17",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio em desenvolvimento analítico [estabilidade] – Itapira/SP",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-desenvolvimento-analitico-estabilidade-itapira-sp/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "UNESP (SP) – Concurso 821/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/unesp-sp-concurso-821-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Prefeitura Taiúva (SP) – Seleção 03/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-taiuva-sp-selecao-03-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Município de Pirangi (SP) – Concurso 001/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/municipio-de-pirangi-sp-concurso-001-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
+   },
+   {
+    "titulo": "Prefeitura Pereiras (SP) – Seleção Simplificada 02/2026",
+    "url": "https://www.agrobase.com.br/concursos/2026/prefeitura-pereiras-sp-selecao-simplificada-02-2026/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Concursos",
+    "alvo": "Em SP"
    }
   ]
  },
