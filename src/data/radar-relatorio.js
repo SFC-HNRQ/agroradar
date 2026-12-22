@@ -2,16 +2,16 @@
 // Só contém dados públicos: situação dos links das vagas e trechos de diários oficiais. Nada pessoal.
 export const RADAR_RELATORIO = {
  "versao": 1,
- "geradoEm": "2026-12-21",
+ "geradoEm": "2026-12-22",
  "links": {
-  "verificados": 73,
-  "ok": 44,
-  "quebrados": 3,
-  "mudaram": 3,
-  "bloqueados": 24,
+  "verificados": 85,
+  "ok": 51,
+  "quebrados": 1,
+  "mudaram": 2,
+  "bloqueados": 33,
   "foraDaLista": 4,
-  "robots": 13,
-  "falhasPassageiras": 2
+  "robots": 17,
+  "falhasPassageiras": 6
  },
  "diarios": {
   "consultas": 6,
@@ -38,14 +38,6 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2027-03",
-   "nome": "Fundação Agência das Bacias PCJ — Estágio / Assistente em Gestão de Recursos Hídricos e Projetos FEHIDRO",
-   "url": "https://agenciapcj.org.br/",
-   "http": null,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
    "id": "2027-09",
    "nome": "GE21 Geotecnologias [Hipótese · foco BH/MG — checar remoto] — Estágio em Geotecnologias e Licenciamento Ambiental",
    "url": "https://www.ge21.com.br/",
@@ -67,27 +59,26 @@ export const RADAR_RELATORIO = {
    "mudouEm": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2028-pos-eesc-ambiental",
-   "nome": "Mestrado EESC/USP (São Carlos) – PPG em Ciências da Engenharia Ambiental (PPG-SEA) — Mestrado em Limnologia, Ecotoxicologia Aquática, Saneamento ou Gestão de Bacias",
-   "url": "https://www.ppgsea.eesc.usp.br/",
-   "http": null,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2027-fapesp-ic",
+   "nome": "FAPESP — Iniciação Científica e vagas em projetos — Bolsa de IC FAPESP (fluxo contínuo, pedida com o orientador) e vagas de IC em projetos já aprovados",
+   "url": "https://agencia.fapesp.br/",
+   "mudouEm": "2026-12-22"
   },
   {
    "tipo": "mudou",
    "id": "2027-intercambio-usp",
    "nome": "USP — Intercâmbio internacional de graduação (PRIP / Mundus) — Semestre em universidade parceira; bolsas USP e Santander em editais separados",
    "url": "https://jornal.usp.br/?p=787614",
-   "mudouEm": "2026-12-21"
+   "mudouEm": "2026-12-22"
   }
  ],
  "cursos": {
-  "quando": "2026-12-21",
-  "verificados": 47,
+  "quando": "2026-12-22",
+  "verificados": 48,
   "ok": 25,
   "quebrados": 0,
-  "bloqueados": 22,
+  "bloqueados": 23,
   "itens": {
    "ielts": "ok",
    "cambridge-b2": "ok",
@@ -100,8 +91,7 @@ export const RADAR_RELATORIO = {
    "google-data-r": "ok",
    "curso-r": "ok",
    "seguranca-campo": "ok",
-   "ibama-ev": "ok",
-   "ana-residuos": "ok",
+   "ana-capacitacao": "ok",
    "evg-enap": "ok",
    "cetesb-licenciamento": "ok",
    "sebrae": "ok",
@@ -111,11 +101,48 @@ export const RADAR_RELATORIO = {
    "rainforest-sas": "ok",
    "senar-precisao": "ok",
    "espanhol-dele": "ok",
-   "fao-solo": "ok",
-   "e-campo": "ok",
-   "caar": "ok",
-   "ccaa": "ok"
+   "fao-solo": "ok"
   }
+ },
+ "noticias": {
+  "fontes": 8,
+  "lidas": 5,
+  "manchetes": 91,
+  "falhas": [
+   "Gran Concursos: o site pede para robôs não entrarem",
+   "JC Concursos: HTTP 403",
+   "g1 Concursos e Emprego: o site pede para robôs não entrarem"
+  ],
+  "itens": [
+   {
+    "titulo": "Estágio ambiental – Maringá/PR",
+    "url": "https://www.agrobase.com.br/estagios/estagio-ambiental-maringa-pr-2/",
+    "data": "2026-12-21",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estágio em agronomia – Pato Branco/PR",
+    "url": "https://www.agrobase.com.br/estagios/estagio-em-agronomia-pato-branco-pr-3/",
+    "data": "2026-12-17",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "Estagiário(a) gestão de qualidade e meio ambiente – Vargem Bonita/SC",
+    "url": "https://www.agrobase.com.br/estagios/estagiarioa-gestao-de-qualidade-e-meio-ambiente-vargem-bonita-sc/",
+    "data": "2026-12-17",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Sua área"
+   },
+   {
+    "titulo": "02 vagas de estágio custos pecuários e insumos pecuários – Piracicaba/SP",
+    "url": "https://www.agrobase.com.br/estagios/02-vagas-de-estagio-custos-pecuarios-e-insumos-pecuarios-piracicaba-sp/",
+    "data": "2026-12-16",
+    "fonte": "Agrobase Estágios",
+    "alvo": "Região"
+   }
+  ]
  },
  "candidatos": []
 };
