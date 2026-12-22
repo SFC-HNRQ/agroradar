@@ -67,6 +67,7 @@ const listasDeAntes = antes => (antes || []).filter(i => i && /^https:\/\//.test
 
 export async function buscaNoticias(cfg) {
   const c = Object.assign({ fontes: FONTES_NOTICIAS, dias: 10, esperaMs: 1200, log: () => {} }, cfg), listas = [], falhas = [], robos = {};
+  if (c.todas) c.todas = 'url';
   const pega = u => c.fetch(u, { redirect: 'follow', headers: { 'user-agent': AGENTE, accept: 'application/rss+xml,application/xml,text/xml;q=0.9,*/*;q=0.5' }, signal: AbortSignal.timeout(20000) });
   for (const f of c.fontes) {
     try {
@@ -75,7 +76,7 @@ export async function buscaNoticias(cfg) {
       if (!robotsPermite(robos[u.origin], u.pathname)) { falhas.push(f.nome + ': o site pede para robôs não entrarem'); continue; }
       const r = await pega(f.url); if (!r.ok) { falhas.push(f.nome + ': HTTP ' + r.status); continue; }
       const itens = itensDoRss((await r.text()).slice(0, 3000000));
-      if (!itens.length) falhas.push(f.nome + ': não veio lista de notícias'); else { listas.push(Object.assign({ itens: itens }, f)); c.log('Notícias: ' + f.nome + ' — ' + itens.length + ' manchetes'); if (c.todas) itens.forEach(i => c.log('      ' + i.data + ' ' + i.titulo)); }
+      if (!itens.length) falhas.push(f.nome + ': não veio lista de notícias'); else { listas.push(Object.assign({ itens: itens }, f)); c.log('Notícias: ' + f.nome + ' — ' + itens.length + ' manchetes'); if (c.todas) itens.forEach(i => c.log('      ' + i.data + ' ' + i.titulo + (c.todas === 'url' ? ' <' + i.url + '>' : ''))); }
     } catch (e) { falhas.push(f.nome + ': ' + String((e && e.cause && e.cause.code) || (e && e.message) || e).slice(0, 80)); }
     await new Promise(q => setTimeout(q, c.esperaMs));
   }
