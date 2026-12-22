@@ -19,7 +19,7 @@ import { ACOES_REVISAO } from './acoes-revisao.js';
 import { ACOES_JOGO, MUDANCAS_JOGO } from './acoes-jogo.js';
 import { ACOES_CALMO } from './acoes-calmo.js';
 import { ACOES_SIM } from './acoes-sim.js';
-import { ACOES_CURSOS, FORMS_CURSOS } from './acoes-cursos.js';
+import { ACOES_CURSOS, FORMS_CURSOS, MUDANCAS_CURSOS } from './acoes-cursos.js';
 import { ACOES_SYNC, FORMS_SYNC } from './acoes-sync.js';
 import { ACOES_RADAR } from './acoes-radar.js';
 import { ACOES_DADOS, MUDANCAS_DADOS } from './acoes-dados.js';
@@ -146,5 +146,5 @@ export const FORMS = {
   bloqueio: (f, e) => { if (!isISO(f.date)) return {}; if (e.state.blocked.indexOf(f.date) < 0) e.state.blocked.push(f.date); return { salva: true, replan: true, msg: 'Dia marcado como indisponível.' }; }
 };
 Object.assign(FORMS, FORMS_CAL, FORMS_QUADRO, FORMS_CURSOS, FORMS_SYNC);
-Object.assign(MUDANCAS, MUDANCAS_CAL, MUDANCAS_QUADRO, MUDANCAS_MAPA, MUDANCAS_DADOS, MUDANCAS_JOGO);
+Object.assign(MUDANCAS, MUDANCAS_CAL, MUDANCAS_QUADRO, MUDANCAS_MAPA, MUDANCAS_DADOS, MUDANCAS_JOGO, MUDANCAS_CURSOS);
 /* EOF:actions */

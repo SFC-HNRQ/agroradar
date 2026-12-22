@@ -16,7 +16,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run all
-      - name: Acessibilidade (axe-core, 44 telas)
+      - name: Acessibilidade (axe-core)
         run: node tests/a11y.mjs
       - name: Portões de iPhone (Chromium, CPU 4×)
         run: node tests/iphone.mjs --estrito --capturas

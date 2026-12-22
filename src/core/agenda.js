@@ -1,6 +1,6 @@
 // agenda.js — junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única.
 import { DEFAULT_ACADEMIC_TASKS } from '../data/catalog.js';
-import { addDays, daysBetween, weekday } from './util.js';
+import { addDays, daysBetween, weekday, prazoFechou } from './util.js';
 import { revisoesDoDia, adiadoHoje } from './calmo.js';
 import { aderencia, urgencia, prontidaoEdital } from './score.js';
 import { marcosDoEdital, sobrecargaDoDia } from './planner.js';
@@ -81,6 +81,7 @@ export function filaDoDia(ctx, itens) {
       const dias = daysBetween(hoje, i.date);
       if (dias < 0 || dias > 30) continue;
       const o = ctx.oppsById[i.ref];
+      if (i.tipo === 'prazo' && prazoFechou(o, hoje, ctx.agora)) continue; // fechou hoje, na hora do edital
       const valor = aderencia(o, state.weights).total / 100;
       const gap = lacunaDe[o.id] !== undefined ? lacunaDe[o.id] : 1;
       fila.push(Object.assign({ prio: 80 * urgencia(dias) * (0.3 + 0.7 * valor) * (0.4 + 0.6 * gap), dias: dias }, i));

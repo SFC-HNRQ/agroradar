@@ -411,7 +411,7 @@ export const DEFAULT_OPPS = [
     searchQuery: "\"Agência das Bacias PCJ\" processo seletivo OR estágio Piracicaba",
     pitch: "TCC focado no bacia local (Bacia PCJ) + domínio de QGIS, outorga e gestão de recursos hídricos em Piracicaba.",
     checklist: [
-      { text: "Monitorar aba Processos Seletivos em agenciapcj.org.br", done: false }
+      { text: "Monitorar processos seletivos da Agência PCJ (site dos Comitês PCJ)", done: false }
     ],
     status: "No Radar",
     notes: ""

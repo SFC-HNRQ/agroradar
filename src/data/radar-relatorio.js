@@ -5,13 +5,13 @@ export const RADAR_RELATORIO = {
  "geradoEm": "2026-12-21",
  "links": {
   "verificados": 73,
-  "ok": 39,
-  "quebrados": 12,
-  "mudaram": 0,
-  "bloqueados": 22,
+  "ok": 44,
+  "quebrados": 3,
+  "mudaram": 3,
+  "bloqueados": 24,
   "foraDaLista": 4,
   "robots": 13,
-  "falhasPassageiras": 5
+  "falhasPassageiras": 2
  },
  "diarios": {
   "consultas": 6,
@@ -23,12 +23,18 @@ export const RADAR_RELATORIO = {
  },
  "avisos": [
   {
-   "tipo": "quebrado",
-   "id": "2027-02",
-   "nome": "SEMAE Piracicaba (Serviço Municipal de Água e Esgoto) — Estágio em Saneamento, Qualidade da Água e Meio Ambiente",
-   "url": "https://www.semaepiracicaba.sp.gov.br/",
-   "http": null,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2027-merieux",
+   "nome": "Mérieux NutriSciences (antiga Bioagri) – Piracicaba/SP — Estágio em Ecotoxicologia / Química Ambiental ou Analista Jr (Téc. Meio Ambiente)",
+   "url": "https://trabalheconosco.vagas.com.br/merieux-nutrisciences",
+   "mudouEm": "2026-12-21"
+  },
+  {
+   "tipo": "mudou",
+   "id": "portal:mon-lab-ong",
+   "nome": "Mérieux NutriSciences (Piracicaba), Imaflora & Embrapa",
+   "url": "https://trabalheconosco.vagas.com.br/merieux-nutrisciences",
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "quebrado",
@@ -40,30 +46,6 @@ export const RADAR_RELATORIO = {
   },
   {
    "tipo": "quebrado",
-   "id": "2027-06",
-   "nome": "Imaflora – Instituto de Manejo e Certificação Florestal e Agrícola — Estágio em Cadeias Agropecuárias, Clima, SAF ou Geotecnologias",
-   "url": "https://www.imaflora.org/trabalhe-conosco",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-16",
-   "nome": "Raízen – Escritório Corporativo Piracicaba/SP — Estágio em Sustentabilidade, RenovaBio, Certificações ou Geotecnologias",
-   "url": "https://www.raizen.com.br/carreiras",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-08",
-   "nome": "Tetra Tech Brasil [Hipótese · Consultoria Hídrica & Ambiental] — Estágio em Recursos Hídricos, Licenciamento ou Remediação",
-   "url": "https://www.tetratech.com/pt/carreiras/",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
    "id": "2027-09",
    "nome": "GE21 Geotecnologias [Hipótese · foco BH/MG — checar remoto] — Estágio em Geotecnologias e Licenciamento Ambiental",
    "url": "https://www.ge21.com.br/",
@@ -71,28 +53,18 @@ export const RADAR_RELATORIO = {
    "desde": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2027-10-12-esg",
-   "nome": "Consultorias de Carbono & Clima (WayCarbon, Biofílica Ambipar, Moss, Future Carbon) — Estágio Remoto em Inventário GEE, Projetos de Carbono Florestal & MRV",
-   "url": "https://www.waycarbon.com/carreiras/",
-   "http": 404,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2028-11",
+   "nome": "Programas de Trainee Florestal, Agro & ESG (Suzano, Klabin, Raízen, Cargill, Bunge) — Trainee Agronômico / Sustentabilidade / Operações Florestais",
+   "url": "https://www.ciadetalentos.com.br/",
+   "mudouEm": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2027-cro-iso17025",
-   "nome": "Regulatório Agrotóxicos & Labs ISO 17025 (Eurofins, ALS, SynTech, Agrolab) — Estágio / Assistente em Estudos BPL, Resíduos, Ecotoxicologia ou Dossiê Regulatório",
-   "url": "https://www.eurofins.com.br/carreiras/",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2028-12",
-   "nome": "Mestrado CENA-USP (PPG Ciências) ou ESALQ/CENA (PPGI-EA Ecologia Aplicada) — Mestrado Acadêmico em Química Ambiental, Biogeoquímica ou Ecologia Aplicada",
-   "url": "https://www.cena.usp.br/pos-graduacao",
-   "http": null,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2028-trainee-financas-esg",
+   "nome": "Trainee Finanças Verdes, Bancos Agro & Consultoria ESG (Rabobank, Itaú BBA, ERM, WayCarbon) — Trainee / Analista Jr em Sustentabilidade, Crédito Agro ESG ou Risco Climático",
+   "url": "https://www.ciadetalentos.com.br/",
+   "mudouEm": "2026-12-21"
   },
   {
    "tipo": "quebrado",
@@ -103,22 +75,48 @@ export const RADAR_RELATORIO = {
    "desde": "2026-12-21"
   },
   {
-   "tipo": "quebrado",
-   "id": "2028-pos-unicamp-feagri",
-   "nome": "Mestrado Unicamp (Campinas) – FEAGRI (Água e Solo) ou IG (Geociências/Política Ambiental) — Mestrado em Engenharia Agrícola (Água e Solo / Geotecnologias) ou Ciências Ambientais",
-   "url": "https://www.feagri.unicamp.br/pos-graduacao",
-   "http": 404,
-   "desde": "2026-12-21"
-  },
-  {
-   "tipo": "quebrado",
-   "id": "2027-suzano-estagio",
-   "nome": "Suzano — Estágio Superior (1º semestre de 2027) — Estágio em operações florestais, meio ambiente e áreas industriais",
-   "url": "https://www.suzano.com.br/en/news-post/inscricoes-abertas-para-programas-de-estagio-superior-e-tecnico-1-semestre-2027",
-   "http": 404,
-   "desde": "2026-12-21"
+   "tipo": "mudou",
+   "id": "2027-intercambio-usp",
+   "nome": "USP — Intercâmbio internacional de graduação (PRIP / Mundus) — Semestre em universidade parceira; bolsas USP e Santander em editais separados",
+   "url": "https://jornal.usp.br/?p=787614",
+   "mudouEm": "2026-12-21"
   }
  ],
+ "cursos": {
+  "quando": "2026-12-21",
+  "verificados": 47,
+  "ok": 25,
+  "quebrados": 0,
+  "bloqueados": 22,
+  "itens": {
+   "ielts": "ok",
+   "cambridge-b2": "ok",
+   "linguaskill": "ok",
+   "duolingo-det": "ok",
+   "bbc-learning": "ok",
+   "qgis-manual": "ok",
+   "mapbiomas": "ok",
+   "geo-ita": "ok",
+   "google-data-r": "ok",
+   "curso-r": "ok",
+   "seguranca-campo": "ok",
+   "ibama-ev": "ok",
+   "ana-residuos": "ok",
+   "evg-enap": "ok",
+   "cetesb-licenciamento": "ok",
+   "sebrae": "ok",
+   "cfa-sustentavel": "ok",
+   "gri-academy": "ok",
+   "un-cclearn": "ok",
+   "rainforest-sas": "ok",
+   "senar-precisao": "ok",
+   "espanhol-dele": "ok",
+   "fao-solo": "ok",
+   "e-campo": "ok",
+   "caar": "ok",
+   "ccaa": "ok"
+  }
+ },
  "candidatos": []
 };
 /* EOF:radar-relatorio */

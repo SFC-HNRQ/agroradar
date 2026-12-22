@@ -48,9 +48,12 @@ export function decideLink(antes, obs, hoje) {
   const apagada = obs.http === 404 || obs.http === 410;
   const acesso = obs.http === 401 || obs.http === 403 || obs.http === 429;
   if (acesso) return Object.assign(base, { bloqueado: true, motivo: 'o site não deixa robô entrar (HTTP ' + obs.http + ')' });
+  // Site que nunca respondeu ao robô (gov.br e outros barram servidores de fora do Brasil) não é link quebrado: é para conferir à mão. Domínio que não existe conta como falha.
+  if (obs.erro && !a.hash && !/ENOTFOUND/.test(obs.erro)) return Object.assign(base, { bloqueado: true, falhas: 0, ok: null, desde: null, motivo: 'o site não responde ao robô (' + obs.erro + ')' });
   if (apagada || obs.erro || (obs.http && obs.http >= 500)) {
-    const falhas = apagada ? 2 : base.falhas + 1;
-    return Object.assign(base, { falhas: falhas, ok: falhas >= 2 ? false : base.ok, desde: falhas >= 2 ? (a.desde || hoje) : base.desde, erro: obs.erro || null, instavel: base.mudancas >= 3 });
+    const nova = !a.falhaEm || diasEntre(a.falhaEm, hoje) >= 5; // duas rodadas na mesma semana contam uma vez só
+    const falhas = apagada ? 2 : base.falhas + (nova ? 1 : 0);
+    return Object.assign(base, { falhas: falhas, falhaEm: nova ? hoje : a.falhaEm, ok: falhas >= 2 ? false : base.ok, desde: falhas >= 2 ? (a.desde || hoje) : base.desde, erro: obs.erro || null, instavel: base.mudancas >= 3 });
   }
   const mudou = !!(a.hash && obs.hash && a.hash !== obs.hash);
   const mudancas = mudou ? base.mudancas + 1 : obs.hash === a.hash ? 0 : base.mudancas;

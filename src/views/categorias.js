@@ -1,5 +1,5 @@
 // categorias.js — as 3 categorias do radar: concursos, estágios em empresas e universidade.
-import { esc, fmtBR, diasTxt, daysBetween, semAcento } from '../core/util.js';
+import { esc, fmtBR, diasTxt, semAcento, diasPrazo } from '../core/util.js';
 import { PROFILE } from '../data/catalog.js';
 import { CATEGORIAS_RADAR, PORTAIS_RADAR, SUBTIPOS_UNIV } from '../data/radar.js';
 import { situacaoAgora, encaixeFormatura, mesNoCiclo, etapaConcurso, ETAPAS_CONCURSO, subtipoUniv, NOMES_MES } from '../core/radar-calc.js';
@@ -15,7 +15,7 @@ function chipsDaOpp(ctx, o) {
   const c = [], sit = situacaoAgora(o, ctx.hoje);
   if (o.categoria === 'concurso') { const et = etapaConcurso(o, ctx.hoje); c.push(kChip(et === 'encerrado' ? 'Encerrado' : ETAPAS_CONCURSO[et] || et, et === 'aberto' ? 'ok' : et === 'abre-em-breve' ? 'ac' : et === 'pedido' || et === 'previsto' ? 'ac' : '')); }
   else c.push(kChip(SIT[sit][0], SIT[sit][1]));
-  if (o.deadline) { const d = daysBetween(ctx.hoje, o.deadline); if (d >= 0) c.push(kChip('inscrição ' + diasTxt(d), d <= 7 ? 'warn' : '')); }
+  if (o.deadline) { const d = diasPrazo(o, ctx.hoje, ctx.agora); if (d >= 0) c.push(kChip('inscrição ' + diasTxt(d), d <= 7 ? 'warn' : '')); }
   if (o.examDate && o.examDate >= ctx.hoje) c.push(kChip('prova ' + fmtBR(o.examDate)));
   const enc = encaixeFormatura(o);
   if (enc === 'sim') c.push(kChip('encaixa com ' + mesFormatura(), 'ok'));

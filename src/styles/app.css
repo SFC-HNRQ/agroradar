@@ -57,7 +57,7 @@ ul.lim{margin:6px 0;padding-left:18px}ul.lim li{margin:3px 0}
 @media (max-width:1100px){#app.com-painel{grid-template-columns:220px minmax(0,1fr)}aside.painel{position:fixed;right:0;top:0;width:min(380px,100%);z-index:20;box-shadow:none;border-left:1px solid var(--line)}}
 @media (max-width:760px){#app,#app.com-painel{grid-template-columns:1fr}nav.lado{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px;z-index:15;background:var(--bg);border-right:0;border-top:1px solid var(--line);justify-content:space-around}nav.lado a{flex-direction:column;gap:2px;font-size:11px;padding:6px}nav.lado .marca,nav.lado .grow,nav.lado kbd{display:none}main{padding:20px 16px 90px}.faixa{grid-template-columns:repeat(7,1fr)}.grid2,.grid3{grid-template-columns:1fr}.peso{grid-template-columns:1fr}.cel{min-height:64px}.ev{display:none}}
 @media print{nav.lado,aside.painel,.btn,#toast{display:none!important}#app{display:block}main{max-width:none;padding:0}body{background:#fff;color:#000}}
-a{color:var(--ac);text-underline-offset:2px}a.btn{color:inherit;text-decoration:none;display:inline-block}nav.lado a{text-decoration:none}
+a{color:var(--ac);text-underline-offset:2px}a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center}nav.lado a{text-decoration:none}
 /* --- calendário (fase B) --- */
 .cal-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}.cal-lado{display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}.cal-tit{font-family:var(--serif);font-size:18px;margin:0 10px}
 .mini{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sf)}.mm-t{font-size:13px;margin-bottom:6px;text-align:center}.mm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.mm-c{font-size:11px;color:var(--ink2);text-align:center}.mm-d{border:0;background:none;font-size:12px;padding:3px 0;border-radius:6px;cursor:pointer;color:var(--ink)}.mm-d:hover{background:var(--sf2)}.mm-d.fora{color:var(--ink2)}.mm-d.hoje{outline:1px solid var(--ac)}.mm-d.sel{background:var(--ac);color:var(--ac-ink)}
@@ -188,7 +188,7 @@ circle.opp.pulso{animation:pulsa 1.6s steps(4) infinite}
 .nota .px{width:80px;height:8px}
 #faixa{display:none;position:sticky;top:0;z-index:60;background:var(--terra,#b85c38);color:#fff;padding:10px 16px;font-size:14px;gap:12px;align-items:center;flex-wrap:wrap}
 #faixa.on{display:flex}#faixa .btn{background:#fff;color:#222;border:0;padding:4px 10px;border-radius:8px;cursor:pointer;font-size:13px}
-#ganho{position:fixed;top:72px;right:28px;z-index:55;display:none;background:var(--ink);color:#F0C040;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;pointer-events:none}
+#ganho{position:fixed;top:72px;right:28px;z-index:55;display:none;background:var(--ink);color:#F0C040;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;pointer-events:none}:root[data-dark="1"] #ganho{color:#7A5200}
 #ganho.on{display:block}#ganho.anim{animation:ganho-sobe 2.2s ease-out forwards}
 @keyframes ganho-sobe{0%{opacity:0;transform:translateY(14px) scale(.9)}15%{opacity:1;transform:translateY(0) scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .xp-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.xp-linha .ouro{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600}

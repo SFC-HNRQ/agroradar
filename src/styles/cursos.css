@@ -7,3 +7,7 @@
 .vinc-c { padding: 4px 0 8px; }
 .vinc-c .lim li { margin: 6px 0; }
 .cert { margin-top: 4px; }
+.cur-filtros{margin-bottom:10px}.cur-filtros input[type=search]{flex:1 1 260px;min-width:0;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.cur-mais{display:flex;justify-content:center;margin-top:12px}
+.vinc-c .lim{list-style:none;padding:0;margin:0}.vinc-c .lim li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vinc-c .lim li>.vt{flex:1 1 180px;min-width:0}
+@media (max-width:760px){.cur-filtros input[type=search]{flex-basis:100%}.cur-filtros select{flex:1 1 45%;min-width:0}#toast{bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 12px)}}

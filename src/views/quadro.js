@@ -1,5 +1,5 @@
 // quadro.js — quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam.
-import { esc, diasTxt, daysBetween } from '../core/util.js';
+import { esc, diasTxt, diasPrazo } from '../core/util.js';
 import { ENUMS } from '../data/catalog.js';
 import { aderencia } from '../core/score.js';
 import { kChip, kBotao } from '../ui/kit.js';
@@ -12,7 +12,7 @@ function filtra(ctx, qf) {
     if (qf.no && (o.mapNodes || []).indexOf(qf.no) < 0) return false;
     if (qf.tipo && o.kind !== qf.tipo) return false;
     if (qf.label && (o.labels || []).indexOf(qf.label) < 0) return false;
-    if (qf.semana && !(o.deadline && daysBetween(hoje, o.deadline) >= 0 && daysBetween(hoje, o.deadline) <= 7)) return false;
+    if (qf.semana && !(o.deadline && diasPrazo(o, hoje) >= 0 && diasPrazo(o, hoje) <= 7)) return false;
     if (qf.semconf && o.verificationStatus === 'verificado') return false;
     return true;
   });
@@ -21,7 +21,7 @@ function filtra(ctx, qf) {
 function cartao(ctx, o) {
   const chk = o.checklist || [], feitos = chk.filter(c => c.done).length;
   const ad = aderencia(o, ctx.state.weights).total;
-  const d = o.deadline ? daysBetween(ctx.hoje, o.deadline) : null;
+  const d = o.deadline ? diasPrazo(o, ctx.hoje, ctx.agora) : null;
   const prazo = d == null ? '' : d < 0 ? kChip('prazo passou', 'bad') : kChip(diasTxt(d), d <= 3 ? 'bad' : d <= 7 ? 'ac' : '');
   const labels = (o.labels || []).slice(0, 2).map(l => '<span class="chip lab">' + esc(l) + '</span>').join('');
   return '<div class="cartao k-' + esc(o.kind) + '" draggable="true" data-drag="1" data-kind="card" data-id="' + esc(o.id) + '" data-act="painel" data-tipo="opp">'

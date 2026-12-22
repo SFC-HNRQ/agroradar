@@ -1,5 +1,5 @@
 // regras.js — o "Butler" do AgroRadar: regras quando → se → então, cada uma pode ser ligada ou desligada em Você.
-import { daysBetween } from './util.js';
+import { daysBetween, diasPrazo } from './util.js';
 import { STATUSES } from '../data/catalog.js';
 
 export const COLUNAS = ['No Radar', 'Preparando', 'Inscrito', 'Entrevista/Prova', 'Aprovado', 'Encerrada'];
@@ -71,7 +71,7 @@ export function mudaStatus(state, ctx, opp, novo) {
 
 export function alertasPrazo(ctx) {
   if (!ativa(ctx.state, 'alerta3')) return [];
-  return ctx.opps.filter(o => o.deadline && ['No Radar', 'Preparando'].indexOf(o.status) >= 0 && !o.arquivada).map(o => ({ o: o, dias: daysBetween(ctx.hoje, o.deadline) })).filter(x => x.dias >= 0 && x.dias <= 3).sort((a, b) => a.dias - b.dias);
+  return ctx.opps.filter(o => o.deadline && ['No Radar', 'Preparando'].indexOf(o.status) >= 0 && !o.arquivada).map(o => ({ o: o, dias: diasPrazo(o, ctx.hoje, ctx.agora) })).filter(x => x.dias >= 0 && x.dias <= 3).sort((a, b) => a.dias - b.dias);
 }
 export function sugestoesEncerrar(ctx) {
   if (!ativa(ctx.state, 'encerrar7')) return [];

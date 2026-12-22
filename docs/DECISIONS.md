@@ -85,3 +85,5 @@
 - **Cálculo guardado por chave** (id, posição arredondada e alcance de cada campo). Arrastar um campo recalcula (~10 a 25 ms).
 - **Metrô em oito direções:** o trecho entre dois campos anda reto no eixo maior e fecha na diagonal.
 - **Limite conhecido:** no teste de iPhone com CPU 4× o Mapa está em ~170 a 200 ms (teto 250). Se passar, o próximo corte é tirar a sombra e o relevo do miolo.
+
+- 7.5.0: "quebrado" no radar exige 404/410, domínio inexistente ou página que já abriu para o robô e parou por duas semanas. Timeout de quem nunca respondeu é "conferir à mão": gov.br barra servidores fora do Brasil.

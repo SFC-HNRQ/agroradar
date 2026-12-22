@@ -39,6 +39,10 @@ test('decideLink: erro isolado não alarma; duas falhas seguidas sim; 404 vale n
   r = decideLink(r, { erro: 'sem resposta' }, '2026-12-15'); assert.equal(r.ok, false); assert.equal(r.desde, '2026-12-15');
   r = decideLink(r, { http: 200, hash: 'a' }, H); assert.equal(r.ok, true); assert.equal(r.desde, null); assert.equal(r.falhas, 0);
   assert.equal(decideLink(r, { http: 404 }, H).ok, false);
+  const gov = decideLink(decideLink(null, { erro: 'sem resposta em 20 s' }, '2026-12-08'), { erro: 'sem resposta em 20 s' }, '2026-12-15');
+  assert.equal(gov.bloqueado, true, 'site que nunca respondeu ao robô não vira quebrado'); assert.notEqual(gov.ok, false);
+  const some = decideLink(null, { erro: 'ENOTFOUND' }, '2026-12-08'); assert.equal(decideLink(some, { erro: 'ENOTFOUND' }, '2026-12-09').falhas, 1, 'mesma semana conta uma vez');
+  assert.equal(decideLink(some, { erro: 'ENOTFOUND' }, '2026-12-15').ok, false, 'domínio que sumiu por duas semanas é quebrado');
   assert.equal(decideLink(r, { http: 403 }, H).bloqueado, true);
   assert.equal(decideLink(r, { http: 403 }, H).ok, true, 'bloqueio não apaga o que se sabia');
 });
@@ -100,7 +104,8 @@ test('resumoRadar: tudo calculado pela data de hoje e pelo relatório; dispensar
 
 test('prazo que passou aparece só para vaga ainda "No Radar"; Encerrar e Manter resolvem', () => {
   const st = estadoInicial(), amanha = '2026-12-22', o = montarContexto(st, amanha).oppsById['2026-spaguas-edital']; // prazo 21/12
-  assert.equal(resumoRadar(ctxCom({}, st), H).vencidas.some(x => x.id === o.id), false, 'no dia do prazo ainda vale');
+  const noDia = hora => { const c = ctxCom({}, st); c.agora = new Date(2026, 11, 21, hora, 0); return resumoRadar(c, H).vencidas.some(x => x.id === o.id); };
+  assert.equal(noDia(12), false, 'no dia do prazo, antes das 18h, ainda vale'); assert.equal(noDia(22), true, 'depois da hora do edital, já fechou');
   let r = resumoRadar(ctxCom({}, st), amanha); assert.ok(r.vencidas.some(x => x.id === o.id));
   dispensaChave(st, chaveDispensa('venc', o.id, o.deadline));
   r = resumoRadar(ctxCom({}, st), amanha); assert.ok(!r.vencidas.some(x => x.id === o.id));

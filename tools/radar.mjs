@@ -6,11 +6,12 @@ import fs from 'node:fs';
 import { oppsMescladas } from '../src/core/ctx.js';
 import { estadoInicial } from '../src/core/store.js';
 import { DEFAULT_MONDAY_PORTALS } from '../src/data/catalog.js';
+import { CURSOS } from '../src/data/cursos.js';
 import { verificaLinks, hostForaDaLista } from './radar-lib.mjs';
 import { buscaDiarios } from './diarios-rede.mjs';
 
 const args = process.argv.slice(2), tem = a => args.indexOf(a) >= 0;
-const hoje = process.env.RADAR_HOJE || new Date().toISOString().slice(0, 10);
+const hoje = process.env.RADAR_HOJE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const ARQ_ESTADO = 'tools/radar-estado.json', ARQ_RELATORIO = 'src/data/radar-relatorio.js';
 const FECHADO = ['Encerrada', 'Descartada'];
 const log = t => console.log(t);
@@ -23,6 +24,9 @@ const consultaveis = alvos.filter(a => /^https:\/\//.test(a.url) && !hostForaDaL
 const puladas = alvos.length - consultaveis.length;
 
 let links = { estado: antes.links || {}, avisos: [], resumo: { verificados: 0, ok: 0, quebrados: 0, mudaram: 0, bloqueados: 0, foraDaLista: puladas, robots: 0, falhasPassageiras: 0 } };
+// Cursos: só interessa se o link abre (mudança de texto em página de curso não vira aviso). Links de busca ficam de fora.
+const cursosAlvo = CURSOS.filter(c => c.fonte !== 'busca' && /^https:\/\//.test(c.url || '') && !hostForaDaLista(c.url)).map(c => ({ id: 'curso:' + c.id, nome: c.titulo + ' — ' + c.org, url: c.url }));
+let cursosLinks = { estado: {}, avisos: [], resumo: { verificados: 0, ok: 0, quebrados: 0, bloqueados: 0 } };
 let diarios = { rascunhos: [], consultas: 0, falhas: 0, formatoInesperado: 0 };
 
 if (tem('--demo')) {
@@ -35,8 +39,16 @@ if (tem('--demo')) {
     log('Conferindo ' + consultaveis.length + ' links (um pedido por vez em cada site, com pausa; leva alguns minutos)...');
     links = await verificaLinks(consultaveis, antes.links, hoje, { fetch: fetch, log: log });
     links.resumo.foraDaLista = puladas;
+    log('Conferindo ' + cursosAlvo.length + ' links de cursos...');
+    cursosLinks = await verificaLinks(cursosAlvo, antes.links, hoje, { fetch: fetch, log: log });
   } else log('Links: pulado (--sem-links).');
   if (!tem('--sem-diarios')) { log('Buscando nos diários oficiais...'); diarios = await buscaDiarios({ fetch: fetch, hoje: hoje, log: log }); } else log('Diários: pulado (--sem-diarios).');
+}
+
+function cursosDoRelatorio() { // { quando, verificados, ok, quebrados, itens: { cursoId: 'ok' | 'quebrado' } }
+  const itens = {}, r = cursosLinks.resumo;
+  cursosAlvo.forEach(a => { const e = cursosLinks.estado[a.url]; if (e && !e.bloqueado && !(e.falhas > 0 && e.ok !== false)) itens[a.id.slice(6)] = e.ok === false ? 'quebrado' : 'ok'; });
+  return { quando: r.verificados ? hoje : '', verificados: r.verificados, ok: r.ok, quebrados: r.quebrados, bloqueados: r.bloqueados, itens: itens };
 }
 
 const relatorio = {
@@ -44,6 +56,7 @@ const relatorio = {
   links: links.resumo,
   diarios: { consultas: diarios.consultas, falhas: diarios.falhas, formatoInesperado: diarios.formatoInesperado, janelaDias: 14, parou: !!diarios.parou, erro: diarios.amostraErro || '' },
   avisos: links.avisos.slice(0, 60),
+  cursos: cursosDoRelatorio(),
   candidatos: diarios.rascunhos.slice(0, 40).map(r => ({ org: r.org, role: r.role, kind: r.kind, sourceUrl: r.sourceUrl, city: r.city, foundAt: r.foundAt }))
 };
 const texto = '// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve.\n'
@@ -52,12 +65,15 @@ const texto = '// radar-relatorio.js — GERADO por `npm run radar` (toda segund
 
 if (!tem('--seco') && !tem('--demo')) {
   fs.writeFileSync(ARQ_RELATORIO, texto);
-  fs.writeFileSync(ARQ_ESTADO, JSON.stringify({ versao: 1, links: links.estado }, null, 1) + '\n');
+  fs.writeFileSync(ARQ_ESTADO, JSON.stringify({ versao: 1, links: Object.assign({}, cursosLinks.estado, links.estado) }, null, 1) + '\n');
 }
 const r = links.resumo;
 log('\nRadar de ' + hoje + (tem('--demo') ? ' (demonstração, nada gravado)' : tem('--seco') ? ' (modo seco, nada gravado)' : '') + ':');
 log('  Links: ' + r.verificados + ' conferidos · ' + r.ok + ' abrem · ' + r.quebrados + ' quebrados · ' + r.mudaram + ' mudaram hoje · ' + r.bloqueados + ' não deixam robô (conferir à mão) · ' + r.foraDaLista + ' de sites que proíbem robô, não consultados');
 log('  Diários: ' + diarios.consultas + ' consultas, ' + diarios.falhas + ' falhas' + (diarios.amostraErro ? ' (' + diarios.amostraErro + ')' : '') + (diarios.parou ? ', parou cedo' : '') + ', ' + relatorio.candidatos.length + ' candidatas' + (diarios.formatoInesperado ? ' · ATENÇÃO: ' + diarios.formatoInesperado + ' respostas em formato inesperado' : ''));
+log('  Cursos: ' + cursosLinks.resumo.verificados + ' links · ' + cursosLinks.resumo.ok + ' abrem · ' + cursosLinks.resumo.quebrados + ' quebrados · ' + cursosLinks.resumo.bloqueados + ' não deixam robô');
+cursosLinks.avisos.filter(a => a.tipo === 'quebrado').forEach(a => log('  Curso com link quebrado: ' + a.nome.slice(0, 70) + ' (' + (a.http || 'sem resposta') + ') ' + a.url));
+Object.keys(cursosLinks.estado).forEach(u => { const e = cursosLinks.estado[u]; if (e.bloqueado || e.falhas > 0) log('  Curso sem conferir: ' + u + ' (' + (e.motivo || e.http || 'falha passageira') + ')'); });
 links.avisos.filter(a => a.tipo === 'quebrado').slice(0, 15).forEach(a => log('  Quebrado: ' + a.nome.slice(0, 70) + ' (' + (a.http || 'sem resposta') + ') ' + a.url));
 links.avisos.filter(a => a.tipo === 'mudou').slice(0, 15).forEach(a => log('  Mudou: ' + a.nome.slice(0, 70) + ' ' + a.url));
 if (!tem('--demo') && !tem('--seco')) log('\nGravado: ' + ARQ_RELATORIO + ' e ' + ARQ_ESTADO + '. Próximo passo: npm run build (o app já mostra o relatório).');

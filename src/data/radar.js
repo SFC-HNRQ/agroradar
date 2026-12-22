@@ -82,7 +82,7 @@ export const RADAR_OPPS = [
     org: 'Bunge — Programa de Estágio 2027', role: 'Estágio em 11 estados, inclusive São Paulo e Santos', recurrence: 'Pede formatura entre jun/2028 e jun/2029.', ciclo: { abre: 11, fecha: 12, nota: 'Sem prazo publicado.' }, formatura: { de: '2028-06', ate: '2029-06' },
     city: 'São Paulo/SP', distanceKm: 160, banca: 'Across',
     pitch: 'Não encaixa com dez/2027. Fica como referência de empresa para o trainee.' }),
-  opR({ id: '2027-suzano-estagio', categoria: 'estagio', kind: 'empregador-alvo', verificationStatus: 'hipotese', sourceUrl: 'https://www.suzano.com.br/en/news-post/inscricoes-abertas-para-programas-de-estagio-superior-e-tecnico-1-semestre-2027', track: 'Florestal & SAF', mapNodes: ['restauracao-prad', 'certificacao-eudr'],
+  opR({ id: '2027-suzano-estagio', categoria: 'estagio', kind: 'empregador-alvo', verificationStatus: 'hipotese', sourceUrl: 'https://www.suzano.com.br/', track: 'Florestal & SAF', mapNodes: ['restauracao-prad', 'certificacao-eudr'],
     org: 'Suzano — Estágio Superior (1º semestre de 2027)', role: 'Estágio em operações florestais, meio ambiente e áreas industriais', recurrence: 'Notícia de inscrições abertas para o 1º semestre de 2027. Não consegui abrir a página: confira requisitos e prazo.', ciclo: { abre: 11, fecha: 12 },
     city: 'Limeira/SP', distanceKm: 40, banca: 'Suzano',
     pitch: 'Tem unidade em Limeira (~40 km) e combina com a trilha florestal e de certificação.', checklist: ['Abrir a página da Suzano e conferir formatura exigida e prazo'] }),
@@ -131,14 +131,21 @@ export const RADAR_OPPS = [
 
 // Correções em oportunidades que já existiam (fonte: pesquisa de 20/12/2026).
 export const RADAR_PATCH = {
-  '2026-cetesb-edital-01-2026-fc-analista-ambiental-engen': { verificationStatus: 'verificado', lastVerified: '2026-12-20', etapa: 'aberto', status: 'No Radar', sourceUrl: 'https://semil.sp.gov.br/2026/11/governo-de-sp-lanca-concurso-para-a-cetesb-com-107-vagas-em-12-regioes-do-estado/', deadline: '2027-01-11', examDate: '2027-03-07', payMin: 12023, payMax: 12023, payConfidence: 'a-confirmar', payDisplay: 'R$ 12.023,52 (Analista Ambiental – Eng. Agronômica)', banca: 'FCC', requiresCREA: true,
-    recurrence: 'Edital publicado em nov/2026: 107 vagas, 3 de Analista Ambiental em Piracicaba. Segundo o Gran Cursos (19/12), as inscrições foram prorrogadas até 11/01/2027 e a prova foi para 07/03/2027. O governo havia anunciado 14/12 e 21/02: confirme no site da FCC.' },
+  // Páginas de carreira que saíram do ar (404 em 21/12/2026): o link passa a ser a página inicial da instituição.
+  '2027-06': { sourceUrl: 'https://www.imaflora.org/' }, '2027-08': { sourceUrl: 'https://www.tetratech.com/' }, '2027-10-12-esg': { sourceUrl: 'https://www.waycarbon.com/' },
+  '2027-03': { sourceUrl: 'https://www.comitespcj.org.br/' }, // o endereço antigo da Agência PCJ não existe mais; este é o site oficial dos Comitês PCJ
+  '2028-pos-eesc-ambiental': { sourceUrl: 'https://ppg-sea.eesc.usp.br/' }, '2027-cro-iso17025': { sourceUrl: 'https://www.eurofins.com.br/' }, '2028-pos-unicamp-feagri': { sourceUrl: 'https://www.feagri.unicamp.br/' },
+  '2026-spaguas-edital': { deadlineHora: '18:00' }, // hora publicada no edital (inscrição até 21/12/2026 às 18h)
+  '2026-cetesb-edital-01-2026-fc-analista-ambiental-engen': { verificationStatus: 'verificado', lastVerified: '2026-12-21', etapa: 'aberto', status: 'No Radar', sourceUrl: 'https://www.concursosfcc.com.br/', deadline: '2027-01-11', deadlineHora: '23:59', examDate: '2027-03-07', payMin: 12023, payMax: 12023, payConfidence: 'a-confirmar', payDisplay: 'R$ 12.023,52 (Analista Ambiental – Eng. Agronômica)', banca: 'FCC', requiresCREA: true,
+    pitch: 'Inscrições reabertas: vão até 11/01/2027, às 23h59, no site da FCC (o prazo antigo era 14/12). Prova em 07/03/2027. São 3 vagas para Engenharia Agronômica: confira no edital em quais cidades.',
+    checklist: [{ text: 'Ler no edital a exigência de diploma e CREA na posse (sua formatura é em dez/2027)', done: false }, { text: 'Inscrever-se no site da FCC até 11/01/2027 às 23h59 (taxa de R$ 90 para nível superior; boleto até 12/01)', done: false }, { text: 'Conferir as retificações de 15/12/2026 no conteúdo programático', done: false }],
+    recurrence: 'Edital de nov/2026: 107 vagas, 3 de Analista Ambiental em Piracicaba. Retificação de 15/12/2026 prorrogou a inscrição e mudou a prova de 21/02 para 07/03/2027 (conferido em vários portais de concurso em 21/12/2026; o documento oficial está no site da FCC).' },
   '2026-policia-cientifica-de-sp-perito-criminal-area-de': { etapa: 'sem-previsao' },
   '2028-mapa': { etapa: 'pedido', recurrence: 'MAPA pediu 2.839 vagas para 2027 (1.211 de Auditor Fiscal Federal Agropecuário). Em 18/12/2026 ainda aguardava autorização do MGI; pode entrar no CNU 3.' },
   '2027-pub-papfe-usp': { curto: 'PUB (bolsas USP)', ciclo: { abre: 8, fecha: 8, nota: 'Alunos escolhem até 3 projetos de 1 a 15 de agosto, no JúpiterWeb.' } },
   '2027-klabin-piracicaba': { curto: 'Klabin', ciclo: { abre: 11, fecha: 1, nota: 'O Programa de Estágio 2027 estava aberto em dez/2026.' }, recurrence: 'A página de carreiras da Klabin anunciava o Programa de Estágio 2027 aberto em dez/2026 (sem requisitos publicados).' },
   '2027-fealq-agro': { categoria: 'universidade', sub: 'estagio' },
-  '2027-16': { curto: 'Raízen · Piracicaba', ciclo: { abre: 10, fecha: 12, nota: 'Ver Raízen Acelerar.' } }
+  '2027-16': { sourceUrl: 'https://www.raizen.com.br/', curto: 'Raízen · Piracicaba', ciclo: { abre: 10, fecha: 12, nota: 'Ver Raízen Acelerar.' } }
 };
 
 // Onde procurar (só links: o app nunca raspa estes sites).

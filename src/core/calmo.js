@@ -57,7 +57,7 @@ export function razoesDoItem(ctx, i) {
   if (alvoDoTopico) out.push('Cai em ' + alvoDoTopico.titulo + (alvoDoTopico.examDate && alvoDoTopico.examDate >= ctx.hoje ? ' (prova em ' + daysBetween(ctx.hoje, alvoDoTopico.examDate) + ' dias).' : '.'));
   if (i.kind === 'opp') {
     const o = ctx.oppsById[i.ref];
-    if (i.dias !== undefined) out.push(i.dias === 0 ? 'O prazo é hoje.' : 'O prazo é em ' + i.dias + (i.dias === 1 ? ' dia.' : ' dias.'));
+    if (i.dias !== undefined) out.push(i.dias === 0 ? (o && o.deadlineHora ? 'O prazo é hoje, até ' + o.deadlineHora + '.' : 'O prazo é hoje: confira a hora no edital.') : 'O prazo é em ' + i.dias + (i.dias === 1 ? ' dia.' : ' dias.'));
     if (o) { out.push('Encaixe com seu perfil: ' + aderencia(o, ctx.state.weights).total + ' de 100.'); out.push('Status atual: ' + o.status + '.'); }
   }
   if (i.tipo === 'meta') out.push('Meta com data' + (i.dias !== undefined ? ' em ' + i.dias + ' dias' : '') + '.');

@@ -1,6 +1,6 @@
 // mapa-svg.js — Mapa 3.0: ilhas por área com ícone, campos com anel de domínio, oportunidades por categoria (forma e cor),
 // ligações escondidas até o foco, rota em linha de metrô e o Brotinho marcando "você está aqui".
-import { esc, daysBetween } from '../core/util.js';
+import { esc, diasPrazo } from '../core/util.js';
 import { estagio } from '../core/mastery.js';
 import { bandeiras, nevoa, jogoLigado, acessorioEscolhido } from '../core/jogo.js';
 import { dominioDoNo } from '../core/mastery.js';
@@ -103,7 +103,7 @@ export function desenhaMapa(ctx, ui, d) {
     const s = d.sats[k], parts = k.split(':');
     if (parts[0] === 'o') {
       const o = ctx.oppsById[parts[1]]; if (!o) return;
-      const dias = o.deadline ? daysBetween(hoje, o.deadline) : null, fora = sel && !viz.has(d.dono[k]);
+      const dias = o.deadline ? diasPrazo(o, hoje) : null, fora = sel && !viz.has(d.dono[k]);
       svg += '<g class="opp' + (dias !== null && dias >= 0 && dias <= 7 ? ' pulso' : '') + (fora ? ' fraco' : '') + '" data-act="painel" data-tipo="opp" data-id="' + esc(o.id) + '">' + formaCat(o.categoria, s.x, s.y, 5.5, ' fill="' + COR_CAT[o.categoria] + '"') + '<title>' + esc(o.org + ' — ' + o.role) + '</title></g>';
     } else {
       const t = ctx.topicsById[parts[1]]; if (!t) return; const e = estagio(state, t.id, hoje);
