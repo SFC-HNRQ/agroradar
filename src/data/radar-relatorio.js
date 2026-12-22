@@ -1,5 +1,5 @@
-// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub). Não edite à mão: a próxima rodada sobrescreve.
-// Só contém dados públicos: situação dos links das vagas e trechos de diários oficiais. Nada pessoal.
+// radar-relatorio.js — GERADO por `npm run radar` (toda segunda, pelo GitHub; notícias, todo dia). Não edite à mão: a próxima rodada sobrescreve.
+// Só contém dados públicos: situação dos links das vagas, trechos de diários oficiais e manchetes com link. Nada pessoal.
 export const RADAR_RELATORIO = {
  "versao": 1,
  "geradoEm": "2026-12-22",
@@ -105,36 +105,32 @@ export const RADAR_RELATORIO = {
   }
  },
  "noticias": {
-  "fontes": 8,
-  "lidas": 5,
-  "manchetes": 91,
+  "em": "2026-12-22",
+  "fontes": 26,
+  "lidas": 7,
+  "manchetes": 175,
   "falhas": [
-   "Gran Concursos: o site pede para robôs não entrarem",
-   "JC Concursos: HTTP 403",
-   "g1 Concursos e Emprego: o site pede para robôs não entrarem"
+   "Estratégia antigo: foi para concursos.estrategia.com, que pede para robôs não entrarem",
+   "Notícias Concursos: HTTP 403",
+   "CNN concursos: o site pede para robôs não entrarem",
+   "CNN concurso: o site pede para robôs não entrarem",
+   "Metropoles: o site pede para robôs não entrarem",
+   "Direcao blog: HTTP 404",
+   "Direcao noticias: não veio lista de notícias",
+   "Ache: HTTP 404",
+   "Seu Dinheiro: HTTP 404",
+   "Terra: não veio lista de notícias",
+   "Alfacon: HTTP 403",
+   "Tec: HTTP 405",
+   "Maxi: HTTP 403",
+   "Central: HTTP 403",
+   "Exame: o site pede para robôs não entrarem",
+   "EM: HTTP 404",
+   "Itesp: não veio lista de notícias",
+   "Canal Rural: o site pede para robôs não entrarem",
+   "Esalq: HTTP 404"
   ],
   "itens": [
-   {
-    "titulo": "Estágio ambiental – Maringá/PR",
-    "url": "https://www.agrobase.com.br/estagios/estagio-ambiental-maringa-pr-2/",
-    "data": "2026-12-21",
-    "fonte": "Agrobase Estágios",
-    "alvo": "Sua área"
-   },
-   {
-    "titulo": "Estágio em agronomia – Pato Branco/PR",
-    "url": "https://www.agrobase.com.br/estagios/estagio-em-agronomia-pato-branco-pr-3/",
-    "data": "2026-12-17",
-    "fonte": "Agrobase Estágios",
-    "alvo": "Sua área"
-   },
-   {
-    "titulo": "Estagiário(a) gestão de qualidade e meio ambiente – Vargem Bonita/SC",
-    "url": "https://www.agrobase.com.br/estagios/estagiarioa-gestao-de-qualidade-e-meio-ambiente-vargem-bonita-sc/",
-    "data": "2026-12-17",
-    "fonte": "Agrobase Estágios",
-    "alvo": "Sua área"
-   },
    {
     "titulo": "02 vagas de estágio custos pecuários e insumos pecuários – Piracicaba/SP",
     "url": "https://www.agrobase.com.br/estagios/02-vagas-de-estagio-custos-pecuarios-e-insumos-pecuarios-piracicaba-sp/",
