@@ -12,7 +12,7 @@ import { caminhoMaisCurto, pontesParaAlvo } from '../src/core/graph.js';
 import { TOPICS } from '../src/data/topics.js';
 import { EDITAIS } from '../src/data/editais.js';
 import { CAREER_MAP } from '../src/data/map-data.js';
-import { DEFAULT_OPPS } from '../src/data/catalog.js';
+import { VAGAS } from '../src/core/vagas.js';
 
 const HOJE = '2026-12-20';
 const mem = (init) => { const m = Object.assign({}, init); return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = v; }, m }; };
@@ -100,7 +100,7 @@ test('score: prontidão cresce com estudo; aderência entre 0 e 100', () => {
   const depois = prontidaoEdital(e, st, ctx.topicsById, HOJE);
   assert.ok(depois.pct > antes);
   assert.ok(depois.lacunas[0].valor >= depois.lacunas[depois.lacunas.length - 1].valor);
-  DEFAULT_OPPS.forEach(o => { const a = aderencia(o, st.weights).total; assert.ok(a >= 0 && a <= 100, o.id + ' ' + a); });
+  VAGAS.forEach(o => { const a = aderencia(o, st.weights).total; assert.ok(a >= 0 && a <= 100, o.id + ' ' + a); });
   const nota = b => aderencia({ kind: 'concurso', track: 'Fiscalização & Regulação', payMax: 22000, shift: 'Integral', base: b }, st.weights).total;
   assert.ok(nota(0.1) < nota(0.7) && nota(0.7) < nota(undefined), 'conteúdo que começa do zero baixa a aderência mesmo com salário alto');
 });

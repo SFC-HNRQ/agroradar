@@ -8,6 +8,7 @@ import { spEstagio, spBarra, NOMES_ESTAGIOS } from '../ui/sprites.js';
 import { kSecao, kRecolhe } from '../ui/kit.js';
 import { cartaoTreinar } from './treino.js';
 import { listaDeAulas } from './aula.js';
+import { linkFontes } from './ref.js';
 import { viewHorta } from './jogo.js';
 import { viewBanco } from './simulado.js';
 import { secaoProvas } from './prova.js';
@@ -52,7 +53,7 @@ export function viewEstudar(ctx, ui) {
 
   // No celular, só o treino, as aulas e o plano ficam à vista; o resto abre com um toque.
   const sec = (id, titulo, corpo) => (ctx.mobile ? kRecolhe('pr-' + id, titulo, corpo) : kSecao(titulo, corpo));
-  h += cartaoTreinar(ctx) + secaoProvas(ctx, ui) + sec('aulas', 'Aulas prontas', listaDeAulas(ctx));
+  h += cartaoTreinar(ctx) + secaoProvas(ctx, ui) + sec('aulas', 'Aulas prontas', listaDeAulas(ctx) + '<p class="peq" style="margin-top:14px">' + linkFontes() + '</p>');
 
   const blocos = state.plan.filter(b => !b.done && b.date <= hoje).sort((a, b) => a.date < b.date ? -1 : 1);
   h += kSecao('Plano de hoje', blocos.length ? blocos.map(b => {

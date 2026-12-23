@@ -1,20 +1,41 @@
-// aulas.js — liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou.
-import { AULAS_LEIS } from '../data/aulas-leis.js';
-import { AULAS_CAMPO } from '../data/aulas-campo.js';
-import { AULAS_AGUA } from '../data/aulas-agua.js';
-import { AULAS_DADOS } from '../data/aulas-dados.js';
-import { AULAS_GESTAO } from '../data/aulas-gestao.js';
-import { AULAS_GERAIS } from '../data/aulas-gerais.js';
+// aulas.js — liga tópico → aula → questão → fonte. É a única porta de entrada do conteúdo: as telas não leem os arquivos de dados direto.
+import { AULAS_LEGISLACAO } from '../data/aulas/legislacao.js';
+import { AULAS_AGUA } from '../data/aulas/agua.js';
+import { AULAS_QUALIDADE } from '../data/aulas/qualidade.js';
+import { AULAS_POLUICAO } from '../data/aulas/poluicao.js';
+import { AULAS_SOLO } from '../data/aulas/solo.js';
+import { AULAS_GEO } from '../data/aulas/geo.js';
+import { AULAS_DADOS } from '../data/aulas/dados.js';
+import { AULAS_CAMPO } from '../data/aulas/campo.js';
+import { AULAS_PUBLICO } from '../data/aulas/publico.js';
+import { AULAS_GERAIS } from '../data/aulas/gerais.js';
+import { FONTES, NIVEL_DO_TIPO } from '../data/fontes.js';
+import { FONTES_ESTADO } from '../data/fontes-estado.js';
 import { daysBetween } from './util.js';
 
-export const AULAS = AULAS_LEIS.concat(AULAS_CAMPO, AULAS_AGUA, AULAS_DADOS, AULAS_GESTAO, AULAS_GERAIS);
+export const AULAS = AULAS_LEGISLACAO.concat(AULAS_AGUA, AULAS_QUALIDADE, AULAS_POLUICAO, AULAS_SOLO, AULAS_GEO, AULAS_DADOS, AULAS_CAMPO, AULAS_PUBLICO, AULAS_GERAIS);
 export const VALE_DIAS = 365; // depois disso, a aula avisa que a lei pode ter mudado
 const aulaPorTopico = {};
 AULAS.forEach(a => a.ids.forEach(id => { aulaPorTopico[id] = a; }));
 
-export const QUESTOES_PRONTAS = AULAS.flatMap(a => a.questoes.map((q, i) => ({ id: 'ar:' + a.id + ':' + (i + 1), topicId: a.ids[0], enunciado: q[0], alternativas: q[1], gabarito: q[2], comentario: q[3], ref: q[4], origem: 'agroradar', conferida: true })));
+// Fonte pronta para a tela. `st` vem do robô: ok, bloqueada (o site não abre para robô), quebrada ou '' (ainda não testada).
+export function fonteDe(id) {
+  const f = FONTES[id]; if (!f) return null; const e = FONTES_ESTADO.links[id] || [];
+  return { id: id, titulo: f.t, curto: f.c, orgao: f.o, tipo: f.k, nivel: NIVEL_DO_TIPO[f.k], url: f.u, aviso: f.e || '', st: e[0] || '', em: e[1] || '' };
+}
+const comLocal = (f, l) => f.c + (l ? ', ' + l : '');
+// base: 'fonte' (está escrito lá), 'geral' (conhecimento da área, com material para conferir) ou 'conta' (sai de cálculo ou dedução).
+function rotuloRef(q) {
+  const f = q.f && FONTES[q.f];
+  if (q.b === 'r') return 'Conta ou dedução' + (f ? '. Base: ' + comLocal(f, q.l) : '');
+  return (q.b === 'a' ? 'Conhecimento da área. Para conferir: ' : '') + comLocal(f, q.l);
+}
+// O id da questão vem do `n` escrito na aula, nunca da posição na lista: assim o histórico de acertos não troca de questão. tests/questoes-ids.json trava os ids.
+export const QUESTOES_PRONTAS = AULAS.flatMap(a => a.questoes.map(q => ({ id: 'ar:' + a.id + ':' + q.n, topicId: a.ids[0], enunciado: q.p, alternativas: q.a, gabarito: q.c, comentario: q.x, fonte: q.f || null, base: q.b === 'a' ? 'geral' : q.b === 'r' ? 'conta' : 'fonte', ref: rotuloRef(q), origem: 'agroradar', conferida: true })));
 const prontaPorId = {};
 QUESTOES_PRONTAS.forEach(q => { prontaPorId[q.id] = q; });
+const provadas = new Set(FONTES_ESTADO.provas);
+export function questaoProvada(id) { return provadas.has(id.slice(3)); } // o robô achou o trecho citado no texto da fonte
 
 export function aulaDe(topicId) { return aulaPorTopico[topicId] || null; }
 export function questoesDaAula(a) { return a ? QUESTOES_PRONTAS.filter(q => q.topicId === a.ids[0]) : []; }

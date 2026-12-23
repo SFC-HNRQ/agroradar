@@ -1,10 +1,11 @@
 // prova.js (telas) — simulado de edital: cartão na aba Prática, como é a prova na folha do edital e o resultado com a nota da banca.
-import { esc, safeUrl, fmtBR, fmtCurto, daysBetween } from '../core/util.js';
+import { esc, fmtBR, fmtCurto, daysBetween } from '../core/util.js';
 import { achaQuestao, aulaDe } from '../core/aulas.js';
 import { provasDe, planoDaProva, notaDaProva, restanteProva, relogioProva, duracaoCurta } from '../core/prova.js';
 import { spEstagio, spBarra } from '../ui/sprites.js';
 import { kBotao, kChip, kSecao } from '../ui/kit.js';
 import { questaoCorrigida } from './simulado.js';
+import { linhaFonte } from './ref.js';
 
 const virg = x => String(x).replace('.', ',');
 const botoesProva = ed => ['rapida', 'inteira'].map(t => { const p = planoDaProva(ed, t); return kBotao((t === 'rapida' ? 'Rápido' : 'Prova inteira') + ' · ' + p.n + ' questões · ' + duracaoCurta(p.min), 'prova-inicia', { id: ed.id, tam: t }, t === 'rapida' ? 'pri' : ''); }).join('');
@@ -33,7 +34,7 @@ export function blocoProva(ctx, ed) {
     + (reg.length ? '<ul class="lim peq">' + reg.map(r => '<li>' + fmtBR(r.date) + ' · ' + (r.prova.tam === 'rapida' ? 'rápido' : 'inteira') + ' · ' + resumoReg(r, ed) + '</li>').join('') + '</ul>' : '')
     + '<h3 style="margin-top:16px">Como é a prova</h3><ul class="lim">' + p.blocos.map(b => '<li>' + esc(b.nome) + ': ' + b.n + ' questões' + (b.minimo ? ', mínimo de ' + b.minimo + ' acertos' : '') + (b.peso > 1 ? ', peso ' + b.peso : '') + '</li>').join('') + p.obs.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul>'
     + '<p class="mut peq" style="margin-top:8px">' + esc(p.divisao) + ' Aqui são 4 alternativas; na prova, 5. Ainda sem questões de: ' + esc(p.fora.join(', ')) + '.</p>'
-    + '<p class="peq" style="margin-top:8px"><a href="' + esc(safeUrl(ed.fonte[1])) + '" target="_blank" rel="noopener noreferrer">' + esc(ed.fonte[0]) + ' ↗</a> <span class="mut">conferido em ' + fmtBR(ed.conferido) + '</span></p>';
+    + '<ul class="tp-l">' + linhaFonte([ed.fonte, 'conferido em ' + fmtBR(ed.conferido)]) + '</ul>';
 }
 
 // Resultado: passou do mínimo? Onde perdeu ponto? O que estudar agora?

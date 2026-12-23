@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EDITAIS } from '../src/data/editais.js';
-import { QUESTOES_PRONTAS, achaQuestao, aulaDe } from '../src/core/aulas.js';
+import { QUESTOES_PRONTAS, achaQuestao, aulaDe, fonteDe } from '../src/core/aulas.js';
 import { planoDaProva, montaProva, notaDaProva, leProva, restanteProva, usoDaProva, relogioProva, duracaoCurta } from '../src/core/prova.js';
 import { ACOES_SIM as A } from '../src/acoes-sim.js';
 import { viewSimulado } from '../src/views/simulado.js';
@@ -23,7 +23,7 @@ test('editais reais: contas fecham, tópicos têm aula e fonte com data', () => 
     assert.equal(soma(e.programa.map(m => m.n)), e.prova.questoes, e.id); assert.equal(soma(e.prova.blocos.map(b => b.n)), e.prova.questoes);
     e.prova.blocos.forEach(b => assert.equal(soma(e.programa.filter(m => m.bloco === b.id).map(m => m.n)), b.n, e.id + ' ' + b.nome));
     e.programa.forEach(m => m.topics.forEach(t => assert.ok(aulaDe(t), 'sem questão pronta: ' + t)));
-    assert.match(e.fonte[1], /^https:/); assert.match(e.conferido, /^\d{4}-\d\d-\d\d$/); assert.ok(e.prova.fora.length && e.prova.divisao);
+    assert.ok(fonteDe(e.fonte), e.fonte); assert.match(e.conferido, /^\d{4}-\d\d-\d\d$/); assert.ok(e.prova.fora.length && e.prova.divisao);
     assert.ok(app().ctx().oppsById[e.oppId], 'a vaga do edital existe: ' + e.oppId);
   }
 });
@@ -79,7 +79,7 @@ test('prova guardada: ignora lixo, versão velha e questão que não existe mais
 });
 
 test('folha do edital mostra como é a prova, o que falta e a fonte', () => {
-  const e = app(); for (const ed of REAIS) { const h = blocoProva(e.ctx(), ed); assert.match(h, /Como é a prova/); assert.match(h, /Ainda sem questões de/); assert.ok(h.includes(ed.fonte[0])); assert.match(h, /conferido em 23\/12\/2026/); }
+  const e = app(); for (const ed of REAIS) { const h = blocoProva(e.ctx(), ed); assert.match(h, /Como é a prova/); assert.match(h, /Ainda sem questões de/); assert.ok(h.includes(fonteDe(ed.fonte).titulo)); assert.match(h, /conferido em 23\/12\/2026/); }
   assert.equal(blocoProva(e.ctx(), EDITAIS[0]), '');
 });
 /* EOF:prova.test */

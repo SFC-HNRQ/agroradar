@@ -10,6 +10,9 @@ import { viewConquistas } from './jogo.js';
 import { viewSync } from './sync-card.js';
 import { NOVIDADES } from '../data/novidades.js';
 import { cartaoAvisosVoce } from './avisos.js';
+import { linkFontes } from './ref.js';
+import { FONTES } from '../data/fontes.js';
+import { FONTES_ESTADO } from '../data/fontes-estado.js';
 
 const DIAS_CAP = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -32,6 +35,11 @@ function viewDados(ctx, ui) {
   h += kSecao('Diagnóstico', '<div class="card"><p style="margin-bottom:8px">Versão ' + NOVIDADES.versao + '</p><p style="margin-bottom:12px">' + kBotao('Procurar atualização', 'nova-confere', {}, '') + ' ' + kBotao('O que mudou', 'nova-ver', {}, 'suave') + '</p><p class="mut peq" style="margin-bottom:8px">Copia um texto curto com versão, tela, tempos de cada aba, espaço usado e erros. Não inclui seus dados. Cole na conversa com o Claude quando algo estiver estranho.</p><p>' + kBotao('Copiar relatório de diagnóstico', 'diagnostico', {}, '') + '</p>'
     + (ui.diagTexto ? '<textarea class="diag" readonly aria-label="Relatório de diagnóstico">' + esc(ui.diagTexto) + '</textarea><p>' + kBotao('Fechar', 'diagnostico-fecha', {}, 'suave peq') + '</p>' : '') + '</div>');
   return h;
+}
+
+function resumoFontes() {
+  const l = Object.keys(FONTES), ok = l.filter(id => ['ok', 'congresso'].includes((FONTES_ESTADO.links[id] || [])[0])).length, m = Object.keys(FONTES_ESTADO.mudou).length;
+  return l.length + ', e o robô abriu ' + ok + (m ? '. ' + kChip(m + (m === 1 ? ' texto mudou' : ' textos mudaram'), 'warn') : '') + '<br>' + linkFontes();
 }
 
 export function viewVoce(ctx, ui) {
@@ -66,7 +74,7 @@ export function viewVoce(ctx, ui) {
   const verif = ctx.opps.filter(o => o.verificationStatus === 'verificado'), hip = ctx.opps.filter(o => o.verificationStatus !== 'verificado');
   const vencidas = ctx.opps.filter(o => o.verificationStatus === 'verificado' && o.deadline && o.deadline < hoje && ['Encerrada', 'Descartada', 'Inscrito', 'Aprovado'].indexOf(o.status) < 0);
   const velhas = verif.filter(o => o.lastVerified && daysBetween(o.lastVerified, hoje) > 45);
-  h += kSecao('Saúde dos dados', '<div class="card"><dl class="kv"><dt>Oportunidades</dt><dd>' + ctx.opps.length + ' (' + verif.length + ' verificadas, ' + hip.length + ' hipóteses)</dd><dt>Prazo vencido sem status</dt><dd>' + (vencidas.length ? kChip(vencidas.length + '', 'warn') + ' ' + vencidas.map(o => esc(o.org)).join(', ') : 'nenhuma') + '</dd><dt>Verificadas há mais de 45 dias</dt><dd>' + (velhas.length ? kChip(velhas.length + '', 'warn') : 'nenhuma') + '</dd><dt>Tópicos / campos</dt><dd>' + ctx.topics.length + ' / ' + ctx.map.nodes.length + '</dd><dt>Registros de estudo</dt><dd>' + state.studyLog.length + '</dd></dl></div>');
+  h += kSecao('Saúde dos dados', '<div class="card"><dl class="kv"><dt>Oportunidades</dt><dd>' + ctx.opps.length + ' (' + verif.length + ' verificadas, ' + hip.length + ' hipóteses)</dd><dt>Prazo vencido sem status</dt><dd>' + (vencidas.length ? kChip(vencidas.length + '', 'warn') + ' ' + vencidas.map(o => esc(o.org)).join(', ') : 'nenhuma') + '</dd><dt>Verificadas há mais de 45 dias</dt><dd>' + (velhas.length ? kChip(velhas.length + '', 'warn') : 'nenhuma') + '</dd><dt>Tópicos / campos</dt><dd>' + ctx.topics.length + ' / ' + ctx.map.nodes.length + '</dd><dt>Registros de estudo</dt><dd>' + state.studyLog.length + '</dd><dt>Fontes de estudo</dt><dd>' + resumoFontes() + '</dd></dl></div>');
   h += kSecao('Zona de risco', ui.pedeReset
     ? '<form class="filtros" data-form="reset-confirma"><span class="peq">Para apagar tudo, digite <b>apagar</b>:</span><input name="txt" autocomplete="off" required><button class="btn perigo" type="submit">Apagar tudo</button>' + kBotao('Cancelar', 'reset-cancela', {}, 'peq') + '</form><p class="mut peq" style="margin-top:6px">Antes de apagar, o app guarda uma cópia automática com o rótulo "antes de apagar".</p>'
     : '<p>' + kBotao('Apagar todos os meus dados', 'reset', {}, 'perigo') + '</p><p class="mut peq" style="margin-top:6px">Pede confirmação e guarda uma cópia antes. Depois você ainda poderá desfazer por alguns segundos.</p>');

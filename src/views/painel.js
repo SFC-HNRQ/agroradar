@@ -81,7 +81,7 @@ function painelNo(ctx, id) {
   const explorado = ctx.state.exploredNodes.indexOf(id) >= 0;
   let h = cab(n.title, kChip({ base: 'você já tem a base', adjacente: 'campo adjacente', novo: 'campo novo' }[n.readiness] || n.readiness, n.readiness === 'base' ? 'ok' : n.readiness === 'adjacente' ? 'warn' : ''));
   h += '<p>' + esc(n.short === n.title ? n.whatYouDo : n.whatYouDo) + '</p>';
-  h += '<dl class="kv" style="margin-top:12px"><dt>O que você tem</dt><dd>' + esc(n.whatYouHave) + '</dd><dt>Salário e vagas</dt><dd>' + esc(n.rolesAndPay) + '</dd></dl>';
+  h += '<dl class="kv" style="margin-top:12px"><dt>O que você tem</dt><dd>' + esc(n.whatYouHave) + '</dd><dt>Salário e vagas</dt><dd>' + esc(n.rolesAndPay) + '<br><small class="mut">Estimativa, sem fonte oficial. O valor certo está no edital ou no anúncio.</small></dd></dl>';
   if (pont && !pont.jaTenho && pont.caminho.length > 1) h += '<h3 style="margin-top:16px">Caminho a partir do que você domina</h3><p class="peq">' + pont.caminho.map(c => '<a href="#" data-act="mapa-no" data-id="' + esc(c) + '">' + esc(ctx.nodesById[c].short) + '</a>').join(' → ') + '</p>';
   if (n.bridges && n.bridges.length) h += '<h3 style="margin-top:16px">Pontes para chegar lá</h3><ul class="lim">' + n.bridges.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
   if (ts.length) h += '<h3 style="margin-top:16px">Tópicos para estudar</h3><ul class="tp-t">' + ts.map(t => linhaTopico(ctx, t)).join('') + '</ul>';

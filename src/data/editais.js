@@ -31,12 +31,12 @@ export const EDITAIS = [
     examDate: '2027-01-31',
     deadline: '2026-12-21',
     conferido: '2026-12-23',
-    fonte: ['Edital 01/2026 da SP Águas', 'https://conhecimento.fgv.br/sites/default/files/concursos/edital_sp_aguas_versao-final-revisao-comissao-versao-aprovada_aasncskaj_0.pdf'],
+    fonte: 'edital-spaguas',
     prova: {
       questoes: 70, min: 240, blocos: [{ id: 'g', nome: 'Conhecimentos gerais', n: 20, minimo: 8, peso: 1 }, { id: 'e', nome: 'Conhecimentos específicos', n: 50, minimo: 20, peso: 1 }],
       obs: ['Errar não desconta ponto. Não deixe questão em branco.', 'À tarde há prova discursiva, com 2 questões. Ela não está aqui.'],
       divisao: 'O edital diz só o total de cada bloco. Aqui, as matérias dividem o bloco por igual.',
-      fora: ['resíduos sólidos', 'mudança do clima', 'política ambiental do Estado']
+      fora: ['efeito do clima na vazão', 'política ambiental do Estado']
     },
     programa: [
       { disc: 'Pensamento analítico e dados', bloco: 'g', n: 5, topics: ['regulacao-publica.raciocinio-logico-para-provas', 'dados-ambientais.estatistica-descritiva-e-inferenci', 'dados-ambientais.visualizacao-de-dados'] },
@@ -46,7 +46,7 @@ export const EDITAIS = [
       { disc: 'Política e governança ambiental', bloco: 'e', n: 10, topics: ['licenciamento-fiscal.licenciamento-ambiental-lc-140-201', 'licenciamento-fiscal.eia-rima-e-estudos-ambientais', 'regulacao-publica.governanca-de-recursos-hidricos-no', 'regulacao-publica.agencias-reguladoras-e-regulacao-d'] },
       { disc: 'Águas, ecossistemas e bacias', bloco: 'e', n: 10, topics: T_ESP.agua.concat(['limnologia-monitoramento.ecossistemas-aquaticos-continentai', 'limnologia-monitoramento.bioindicadores-aquaticos', 'licenciamento-fiscal.codigo-florestal-lei-12-651-12', 'sig-car.car-sicar-app-e-reserva-legal']) },
       { disc: 'Geoprocessamento e satélite', bloco: 'e', n: 10, topics: ['sig-car.fundamentos-de-sig-e-sistemas-de-c', 'sig-car.qgis-dados-vetoriais-e-atributos', 'sig-car.delimitacao-de-bacias-a-partir-de', 'sensoriamento-gee.principios-de-sensoriamento-remoto', 'sensoriamento-gee.indices-de-vegetacao-ndvi', 'sensoriamento-gee.mapbiomas-e-series-de-uso-do-solo'] },
-      { disc: 'Qualidade ambiental, poluição e infrações', bloco: 'e', n: 10, topics: ['saneamento-qualidade.parametros-de-qualidade-da-agua', 'saneamento-qualidade.enquadramento-de-corpos-d-agua-con', 'saneamento-qualidade.tratamento-de-esgoto-e-efluentes', 'limnologia-monitoramento.indices-de-qualidade-da-agua-iqa', 'licenciamento-fiscal.infracoes-e-sancoes-ambientais-lei', 'pericia-ambiental.lei-9605-crimes-ambientais'].concat(T_ESP.contam) },
+      { disc: 'Qualidade ambiental, poluição e infrações', bloco: 'e', n: 10, topics: ['saneamento-qualidade.parametros-de-qualidade-da-agua', 'saneamento-qualidade.enquadramento-de-corpos-d-agua-con', 'saneamento-qualidade.tratamento-de-esgoto-e-efluentes', 'saneamento-qualidade.residuos-solidos-e-logistica-revers', 'limnologia-monitoramento.indices-de-qualidade-da-agua-iqa', 'licenciamento-fiscal.infracoes-e-sancoes-ambientais-lei', 'pericia-ambiental.lei-9605-crimes-ambientais'].concat(T_ESP.contam) },
       { disc: 'Hidrologia', bloco: 'e', n: 10, topics: ['outorga-hidrologia.ciclo-hidrologico-e-precipitacao', 'outorga-hidrologia.vazoes-de-referencia-q7-10', 'outorga-hidrologia.balanco-hidrico', 'dados-ambientais.series-temporais-hidrologicas-hidr'] }
     ].map(m => Object.assign(m, { peso: peso1(m.n / 70 * 100) }))
   },
@@ -60,24 +60,25 @@ export const EDITAIS = [
     examDate: '2027-03-07',
     deadline: '2027-01-11',
     conferido: '2026-12-23',
-    fonte: ['Edital 01/2026 da CETESB (cópia)', 'https://dhg1h5j42swfq.cloudfront.net/2026/11/10090223/edital-cetesb.pdf'],
+    fonte: 'edital-cetesb',
     prova: {
       questoes: 60, min: 210, notaMinima: 5, blocos: [{ id: 'g', nome: 'Conhecimentos básicos', n: 30, minimo: 0, peso: 1 }, { id: 'e', nome: 'Conhecimentos específicos', n: 30, minimo: 0, peso: 2 }],
       obs: ['A prova real dura 4h30 com a redação. Aqui, 1 hora ficou reservada para ela.', 'Os específicos valem o dobro. A nota mínima é 5, na média.'],
       divisao: 'Nos básicos, a divisão é a do edital. Nos específicos, ele não diz quantas são por assunto, e a divisão é uma estimativa.',
-      fora: ['resíduos sólidos', 'poluição do ar', 'risco de acidentes', 'mudança do clima', 'ecologia geral']
+      fora: ['ecologia geral', 'controle de emissões', 'risco de acidentes', 'Acordo de Paris']
     },
     programa: [
       { disc: 'Língua portuguesa', bloco: 'g', n: 12, topics: ['regulacao-publica.portugues-para-provas'] },
       { disc: 'Raciocínio lógico', bloco: 'g', n: 6, topics: ['regulacao-publica.raciocinio-logico-para-provas'] },
       { disc: 'Informática', bloco: 'g', n: 6, topics: ['regulacao-publica.lai-lgpd-e-informatica'] },
       { disc: 'Administração pública', bloco: 'g', n: 6, topics: ['regulacao-publica.administracao-publica-e-etica'] },
-      { disc: 'Licenciamento e impacto ambiental', bloco: 'e', n: 6, topics: ['licenciamento-fiscal.licenciamento-ambiental-lc-140-201', 'licenciamento-fiscal.eia-rima-e-estudos-ambientais'] },
-      { disc: 'Infrações e crimes ambientais', bloco: 'e', n: 4, topics: ['licenciamento-fiscal.infracoes-e-sancoes-ambientais-lei', 'pericia-ambiental.lei-9605-crimes-ambientais'] },
-      { disc: 'Água e efluentes', bloco: 'e', n: 7, topics: ['gestao-bacias.politica-nacional-de-recursos-hidr', 'outorga-hidrologia.vazoes-de-referencia-q7-10', 'saneamento-qualidade.parametros-de-qualidade-da-agua', 'saneamento-qualidade.enquadramento-de-corpos-d-agua-con', 'saneamento-qualidade.tratamento-de-esgoto-e-efluentes', 'limnologia-monitoramento.ecossistemas-aquaticos-continentai', 'limnologia-monitoramento.indices-de-qualidade-da-agua-iqa'] },
+      { disc: 'Licenciamento e impacto ambiental', bloco: 'e', n: 5, topics: ['licenciamento-fiscal.licenciamento-ambiental-lc-140-201', 'licenciamento-fiscal.eia-rima-e-estudos-ambientais'] },
+      { disc: 'Infrações e crimes ambientais', bloco: 'e', n: 3, topics: ['licenciamento-fiscal.infracoes-e-sancoes-ambientais-lei', 'pericia-ambiental.lei-9605-crimes-ambientais'] },
+      { disc: 'Resíduos, ar e clima', bloco: 'e', n: 6, topics: ['saneamento-qualidade.residuos-solidos-e-logistica-revers', 'licenciamento-fiscal.qualidade-do-ar-e-emissoes', 'licenciamento-fiscal.leis-do-clima'] },
+      { disc: 'Água e efluentes', bloco: 'e', n: 5, topics: ['gestao-bacias.politica-nacional-de-recursos-hidr', 'outorga-hidrologia.vazoes-de-referencia-q7-10', 'saneamento-qualidade.parametros-de-qualidade-da-agua', 'saneamento-qualidade.enquadramento-de-corpos-d-agua-con', 'saneamento-qualidade.tratamento-de-esgoto-e-efluentes', 'limnologia-monitoramento.ecossistemas-aquaticos-continentai', 'limnologia-monitoramento.indices-de-qualidade-da-agua-iqa'] },
       { disc: 'Solos e áreas contaminadas', bloco: 'e', n: 5, topics: T_ESP.contam },
-      { disc: 'Vegetação e áreas protegidas', bloco: 'e', n: 5, topics: ['licenciamento-fiscal.codigo-florestal-lei-12-651-12', 'sig-car.car-sicar-app-e-reserva-legal', 'restauracao-prad.projeto-de-recuperacao-de-areas-de'] },
-      { disc: 'Geoprocessamento', bloco: 'e', n: 3, topics: ['sig-car.fundamentos-de-sig-e-sistemas-de-c', 'sensoriamento-gee.principios-de-sensoriamento-remoto', 'sensoriamento-gee.mapbiomas-e-series-de-uso-do-solo'] }
+      { disc: 'Vegetação e áreas protegidas', bloco: 'e', n: 4, topics: ['licenciamento-fiscal.codigo-florestal-lei-12-651-12', 'sig-car.car-sicar-app-e-reserva-legal', 'restauracao-prad.projeto-de-recuperacao-de-areas-de'] },
+      { disc: 'Geoprocessamento', bloco: 'e', n: 2, topics: ['sig-car.fundamentos-de-sig-e-sistemas-de-c', 'sensoriamento-gee.principios-de-sensoriamento-remoto', 'sensoriamento-gee.mapbiomas-e-series-de-uso-do-solo'] }
     ].map(m => Object.assign(m, { peso: peso1(m.n * (m.bloco === 'e' ? 2 : 1) / 90 * 100) }))
   }
 ];

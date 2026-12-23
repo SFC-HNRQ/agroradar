@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { NOVIDADES } from '../src/data/novidades.js';
+import { gravaFontes } from './fontes-doc.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const entry = path.join(root, 'src/main.js');
@@ -53,4 +54,5 @@ fs.writeFileSync(path.join(web, 'index.html'), html.replace('<!--__PWA__-->', '<
 fs.writeFileSync(path.join(web, 'sw.js'), fs.readFileSync(path.join(web, 'sw.js'), 'utf8').replace(/__VERSION__/g, version));
 fs.writeFileSync(path.join(web, 'versao.json'), JSON.stringify({ versao: version, build: build, itens: NOVIDADES.itens }) + '\n');
 fs.writeFileSync(path.join(web, '.nojekyll'), '');
+gravaFontes(); // página pública com todas as fontes, sempre igual aos dados desta versão
 console.log(`OK dist/agroradar.html — ${order.length} módulos, ${names.size} nomes, ${(html.length / 1024).toFixed(0)} KB`);

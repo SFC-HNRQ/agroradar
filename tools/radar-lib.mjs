@@ -18,6 +18,11 @@ export function textoVisivel(html) {
 }
 export function resumoDe(texto) { return createHash('sha256').update(String(texto)).digest('hex').slice(0, 12); }
 
+// Regra do robots.txt (RFC 9309): vale do começo do caminho, `*` é qualquer pedaço e `$` marca o fim.
+function casaRegra(regra, caminho) {
+  const fim = regra.endsWith('$'), re = (fim ? regra.slice(0, -1) : regra).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*+/g, '.*');
+  return new RegExp('^' + re + (fim ? '$' : '')).test(caminho);
+}
 // robots.txt: devolve true se o caminho pode ser consultado por este agente. Aceita grupos "User-agent: *" e o nosso.
 export function robotsPermite(txt, caminho, agente) {
   const meu = String(agente || 'agroradar').toLowerCase();
@@ -34,7 +39,7 @@ export function robotsPermite(txt, caminho, agente) {
   let melhor = null;
   escolhido.regras.forEach(r => {
     if (!r.caminho) return; // "Disallow:" vazio libera tudo
-    const casa = r.caminho.endsWith('$') ? caminho === r.caminho.slice(0, -1) : caminho.startsWith(r.caminho.replace(/\*.*$/, ''));
+    const casa = casaRegra(r.caminho, caminho);
     if (casa && (!melhor || r.caminho.length > melhor.caminho.length || (r.caminho.length === melhor.caminho.length && r.permite))) melhor = r;
   });
   return !melhor || melhor.permite;

@@ -6,6 +6,7 @@ import { placarTreino, placarQuestoes, questoesErradas } from '../core/treino.js
 import { restanteMs, relogio } from '../core/sessao.js';
 import { spEstagio, spBarra } from '../ui/sprites.js';
 import { kBotao } from '../ui/kit.js';
+import { refDaQuestao } from './ref.js';
 
 const LETRA_TR = 'ABCDEF';
 
@@ -24,7 +25,7 @@ export function viewTreino(ctx, ui, agora) {
   const r = t.resp[id], resp = r !== undefined, certo = r === q.gabarito, top = ctx.topicsById[t.topicId || q.topicId];
   return '<div class="sessao treino" role="dialog" aria-modal="true" aria-label="Treino de questões">' + topo + '<div class="tr-c"><div class="ses-barra tr-barra"><i style="width:' + Math.round((t.i + (resp ? 1 : 0)) / t.ids.length * 100) + '%"></i></div>'
     + '<p class="mut peq">' + esc(top ? top.title : '') + '</p><h2 id="tr-q">' + esc(q.enunciado) + '</h2><ol class="tr-as">' + q.alternativas.map((x, k) => altTreino(q, k, r)).join('') + '</ol>'
-    + '<div role="status" aria-live="polite">' + (resp ? '<div class="tr-r ' + (certo ? 'ok' : 'no') + '"><b>' + (certo ? 'Certo.' : 'Não foi essa.') + '</b> ' + esc(q.comentario || '') + (q.ref ? '<small>' + esc(q.ref) + '</small>' : '') + (q.conferida ? '' : '<small>Questão da sua IA, não conferida.</small>') + '</div>' : '') + '</div>'
+    + '<div role="status" aria-live="polite">' + (resp ? '<div class="tr-r ' + (certo ? 'ok' : 'no') + '"><b>' + (certo ? 'Certo.' : 'Não foi essa.') + '</b> ' + esc(q.comentario || '') + '<small>' + refDaQuestao(q) + '</small>' + '</div>' : '') + '</div>'
     + (resp ? '<p class="tr-pe">' + kBotao(t.i < t.ids.length - 1 ? 'Próxima' : 'Ver resultado', 'treino-prox', {}, 'pri') + '</p>' : '') + '</div></div>';
 }
 
@@ -32,7 +33,7 @@ function fimDoTreino(ctx, ui) {
   const t = ui.treino, p = placarTreino(ctx.state, t), pc = p.feitas ? p.certas / p.feitas : 0, emSessao = !!(ui.sessao && ui.sessao.topicId === t.topicId);
   return '<div class="sessao treino" role="dialog" aria-modal="true" aria-label="Resultado do treino"><div class="ses-c"><div class="ses-p">' + spEstagio(pc >= 0.8 ? 4 : pc >= 0.6 ? 3 : pc >= 0.3 ? 2 : 1, 9) + '</div><h2 id="tr-q">' + p.certas + ' de ' + p.feitas + '</h2><p class="mut">' + esc(t.titulo) + '</p>'
     + '<p class="ses-b">' + (p.erradas.length ? kBotao(p.erradas.length === 1 ? 'Refazer a que errei' : 'Refazer as ' + p.erradas.length + ' que errei', 'treino-refaz', {}, '') : '') + kBotao(emSessao ? 'Voltar ao estudo' : 'Pronto', 'treino-sai', {}, 'pri') + '</p></div>'
-    + (p.erradas.length ? '<div class="ses-m"><h3>Para rever</h3><ul class="tr-e">' + p.erradas.map(id => { const q = achaQuestao(ctx.state, id); return '<li><span class="mut peq">' + esc(q.enunciado) + '</span><b>' + esc(q.alternativas[q.gabarito]) + '</b>' + (q.ref ? '<small class="mut">' + esc(q.ref) + '</small>' : '') + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
+    + (p.erradas.length ? '<div class="ses-m"><h3>Para rever</h3><ul class="tr-e">' + p.erradas.map(id => { const q = achaQuestao(ctx.state, id); return '<li><span class="mut peq">' + esc(q.enunciado) + '</span><b>' + esc(q.alternativas[q.gabarito]) + '</b>' + '<small class="mut">' + refDaQuestao(q) + '</small>' + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
 }
 
 // Cartão da aba Prática.
