@@ -15,5 +15,10 @@ export function kBotao(rotulo, act, dados, tipo) {
 }
 export function kAviso(texto, tom) { return '<div class="aviso ' + (tom || '') + '">' + esc(texto) + '</div>'; }
 export function kLinha(esq, meio, dir, attrs) { return '<div class="linha"' + (attrs || '') + '><div class="l-e">' + esq + '</div><div class="l-m">' + meio + '</div><div class="l-d">' + dir + '</div></div>'; }
+// Interruptor liga/desliga (role=switch): a linha inteira é o alvo do toque.
+export function kInterruptor(rotulo, sub, ligado, mudanca, dados) {
+  let a = ''; for (const k of Object.keys(dados || {})) a += ' data-' + k + '="' + esc(dados[k]) + '"';
+  return '<label class="inter"><span class="inter-t"><b>' + esc(rotulo) + '</b>' + (sub ? '<span class="mut peq">' + esc(sub) + '</span>' : '') + '</span><input type="checkbox" role="switch" data-change="' + mudanca + '"' + a + (ligado ? ' checked' : '') + '></label>';
+}
 export function kPct(v) { return Math.round(v * 100) + '%'; }
 /* EOF:kit */

@@ -9,6 +9,7 @@ import { kSecao, kBotao, kChip } from '../ui/kit.js';
 import { viewConquistas } from './jogo.js';
 import { viewSync } from './sync-card.js';
 import { NOVIDADES } from '../data/novidades.js';
+import { cartaoAvisosVoce } from './avisos.js';
 
 const DIAS_CAP = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -41,6 +42,7 @@ export function viewVoce(ctx, ui) {
     + (ui.persistente === true ? '<p class="mut peq" style="margin-top:8px">O navegador prometeu não apagar estes dados por falta de espaço ou de uso.</p>' : ui.persistente === false ? '<p class="mut peq" style="margin-top:8px">O navegador ainda não protege estes dados contra limpeza automática. Instalar na Tela de Início ajuda; o backup resolve de vez.</p>' : '');
   h += kSecao('Seu perfil', '<div class="card filtros"><label class="peq" style="flex:1;min-width:180px">Nome<input data-change="perfil-campo" data-campo="nome" value="' + esc(pf.nome || '') + '" placeholder="Como quer ser chamado" autocomplete="given-name"></label>'
     + '<label class="peq" style="flex:2;min-width:220px">Curso e instituição<input data-change="perfil-campo" data-campo="instituicao" value="' + esc(pf.instituicao || '') + '" placeholder="Ex.: Agronomia, formatura em 2027"></label></div>');
+  h += kSecao('Avisos', cartaoAvisosVoce(ctx));
   h += kSecao('Quanto você consegue estudar por dia', '<div class="card"><div class="cols-cap">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<div><label for="cap' + d + '">' + DIAS_CAP[d] + '</label><input id="cap' + d + '" type="number" min="0" max="600" step="15" value="' + state.capacity[d] + '" data-change="capacidade" data-dia="' + d + '"></div>').join('') + '</div><p class="mut peq" style="margin-top:8px">Em minutos. O plano reserva 15% para revisões e nunca passa disso.</p>'
     + '<form class="filtros" data-form="bloqueio" style="margin-top:12px"><span class="peq mut" id="rot-bloq">Dia indisponível</span><input type="date" name="date" aria-labelledby="rot-bloq" required><button class="btn" type="submit">Bloquear</button></form>'
     + (state.blocked.length ? '<p>' + state.blocked.slice().sort().map(d => '<button class="btn peq" data-act="bloqueia" data-date="' + esc(d) + '" title="Desbloquear">' + fmtBR(d) + ' ×</button> ').join('') + '</p>' : '') + '<p style="margin-top:10px">' + kBotao('Replanejar agora', 'replanejar', {}) + '</p></div>');

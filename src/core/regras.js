@@ -70,8 +70,8 @@ export function mudaStatus(state, ctx, opp, novo) {
 }
 
 export function alertasPrazo(ctx) {
-  if (!ativa(ctx.state, 'alerta3')) return [];
-  return ctx.opps.filter(o => o.deadline && ['No Radar', 'Preparando'].indexOf(o.status) >= 0 && !o.arquivada).map(o => ({ o: o, dias: diasPrazo(o, ctx.hoje, ctx.agora) })).filter(x => x.dias >= 0 && x.dias <= 3).sort((a, b) => a.dias - b.dias);
+  if (!ativa(ctx.state, 'alerta3') || (ctx.state.avisos || {}).ligado === false) return [];
+  return ctx.opps.filter(o => o.deadline && !o.espera && ['No Radar', 'Preparando'].indexOf(o.status) >= 0 && !o.arquivada).map(o => ({ o: o, dias: diasPrazo(o, ctx.hoje, ctx.agora) })).filter(x => x.dias >= 0 && x.dias <= 3).sort((a, b) => a.dias - b.dias);
 }
 export function sugestoesEncerrar(ctx) {
   if (!ativa(ctx.state, 'encerrar7')) return [];

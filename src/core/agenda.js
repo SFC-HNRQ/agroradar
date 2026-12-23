@@ -56,7 +56,7 @@ export function conflitos(ctx, itens, de, ate) {
   const out = [];
   for (let d = de; d <= ate; d = addDays(d, 1)) {
     const doDia = itensDoDia(itens, d);
-    const fortes = doDia.filter(i => (i.tipo === 'prazo' || i.tipo === 'prova') && !i.done);
+    const fortes = doDia.filter(i => (i.tipo === 'prazo' || i.tipo === 'prova') && !i.done && !(i.kind === 'opp' && ctx.oppsById[i.ref].espera));
     if (fortes.length > 1) out.push({ date: d, msg: fortes.length + ' prazos ou provas no mesmo dia.' });
     const comHora = doDia.filter(i => i.start != null && !i.done && !i.calOculto);
     for (let a = 0; a < comHora.length; a++) { const b = comHora.findIndex((x, j) => j > a && sobrepoe(comHora[a], x)); if (b >= 0) { out.push({ date: d, msg: '"' + comHora[a].titulo + '" se sobrepõe a "' + comHora[b].titulo + '".' }); break; } }
@@ -80,7 +80,7 @@ export function filaDoDia(ctx, itens) {
     else if ((i.tipo === 'prazo' || i.tipo === 'prova') && i.kind === 'opp') {
       const dias = daysBetween(hoje, i.date);
       if (dias < 0 || dias > 30) continue;
-      const o = ctx.oppsById[i.ref];
+      const o = ctx.oppsById[i.ref]; if (o.espera) continue; // em espera: não disputa o "Agora"
       if (i.tipo === 'prazo' && prazoFechou(o, hoje, ctx.agora)) continue; // fechou hoje, na hora do edital
       const valor = aderencia(o, state.weights).total / 100;
       const gap = lacunaDe[o.id] !== undefined ? lacunaDe[o.id] : 1;

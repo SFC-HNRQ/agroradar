@@ -12,7 +12,8 @@ const detalhes = process.argv.includes('--detalhes');
 // Telas a auditar: rota do hash e, quando houver, a subtela (clique em data-act/data-sub).
 const TELAS = [
   ['hoje'], ['alvos'], ['alvos', 'radar'], ['alvos', 'quadro'], ['mapa'], ['estudar'], ['estudar', 'cursos'], ['estudar', 'assuntos'], ['estudar', 'pratica'], ['voce'], ['calendario'],
-  ['alvos', 'concurso', 'painel'], ['estudar', 'cursos', 'abertos'], ['hoje', null, 'ganho']
+  ['alvos', 'concurso', 'painel'], ['estudar', 'cursos', 'abertos'], ['hoje', null, 'ganho'],
+  ['hoje', null, 'avisos'], ['hoje', null, 'ajustes'], ['hoje', null, 'busca']
 ];
 const DISPOSITIVOS = [['pc', { viewport: { width: 1280, height: 860 } }], ['iphone', (() => { const d = { ...pw.devices['iPhone 12'] }; delete d.defaultBrowserType; return d; })()]];
 
@@ -31,6 +32,9 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
       }
       if (extra) await p.evaluate(x => {
         if (x === 'painel') document.querySelector('[data-act="painel"][data-tipo="opp"]').click();
+        if (x === 'avisos') window.__agroradar.executa('avisos-abre', {});
+        if (x === 'ajustes') { window.__agroradar.ui.push = { sit: 'codigo', codigo: 'x' }; window.__agroradar.executa('avisos-aba', { v: 'ajustes' }); }
+        if (x === 'busca') document.querySelector('[data-act="paleta-abre"]').click();
         if (x === 'ganho') { const g = document.getElementById('ganho'); g.textContent = '+95 XP · +9 ouro'; g.className = 'on'; }
       }, extra);
       if (extra) { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('details.vinc').forEach((d, i) => { if (i < 3) d.open = true; })); await p.waitForTimeout(150); }
@@ -45,7 +49,8 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
       console.log((graves.length ? '✗ ' : 'OK ') + nome.padEnd(34) + (r.length ? r.map(v => v.id + '(' + v.impact + ',' + v.n + ')').join(' ') : 'sem violações'));
       if (detalhes) r.forEach(v => v.alvos.forEach(a => console.log('     ' + v.id + ': ' + a)));
       if (graves.length) falhas.push(nome);
-      if (extra === 'painel') { await p.evaluate(() => { const f = document.querySelector('[data-act="fechar"]'); if (f) f.click(); }); await p.waitForTimeout(200); }
+      if (extra === 'busca') await p.keyboard.press('Escape');
+      if (extra === 'painel' || extra === 'avisos' || extra === 'ajustes') { await p.evaluate(() => { const f = document.querySelector('[data-act="fechar"]'); if (f) f.click(); }); await p.waitForTimeout(200); }
     }
     await ctx.close();
   }

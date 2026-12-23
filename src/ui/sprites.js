@@ -25,6 +25,8 @@ export function desenha(linhas, escala, rotulo) {
 const BROTINHO = ['...gg..gg...', '..gGGggGGg..', '..gGGGGGGg..', '...ggGGgg...', '.....GG.....', '..bbbbbbbb..', '.bBBBBBBBBb.', '.bBkBBBBkBb.', '.bBBBkkBBBb.', '.bBpBBBBpBb.', '..bBBBBBBb..', '...bbbbbb...'];
 
 const ICONES = {
+  sino: ['....c....', '..ccccc..', '.c.....c.', '.c.....c.', '.c.....c.', '.c.....c.', 'ccccccccc', '.........', '...ccc...'],
+  sino0: ['c...c....', '.ccccccc.', '.cc....c.', '.c.c...c.', '.c..c..c.', '.c...c.c.', 'ccccccccc', '.......c.', '...ccc..c'],
   busca: ['..ccc....', '.c...c...', 'c.....c..', 'c.....c..', 'c.....c..', '.c...cc..', '..ccc.cc.', '.......cc', '........c'],
   hoje: ['....c....', '.c..c..c.', '..c...c..', '...ccc...', 'cc.ccc.cc', '...ccc...', '..c...c..', '.c..c..c.', '....c....'],
   alvos: ['..ccccc..', '.c.....c.', 'c..ccc..c', 'c.c...c.c', 'c.c.c.c.c', 'c.c...c.c', 'c..ccc..c', '.c.....c.', '..ccccc..'],

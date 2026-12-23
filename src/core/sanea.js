@@ -24,7 +24,7 @@ const ITENS = {
   qbank: q => ehObj(q) && ehTxt(q.id) && ehTxt(q.topicId) && ehTxt(q.enunciado, 3000) && Array.isArray(q.alternativas) && q.alternativas.length >= 2 && q.alternativas.length <= 6
     && q.alternativas.every(a => typeof a === 'string') && Number.isInteger(q.gabarito) && q.gabarito >= 0 && q.gabarito < q.alternativas.length
 };
-const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes', 'radarDispensados'];
+const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes', 'radarDispensados', 'avisosVistos'];
 
 // Devolve { ok: valor limpo, descartados: n } para uma coleção qualquer do estado.
 export function saneiaColecao(nome, valor) {
@@ -62,6 +62,13 @@ export function saneiaColecao(nome, valor) {
     });
     return { ok: ok, descartados: d };
   }
+  if (nome === 'avisos') { // preferências de aviso: { ligado, tipos: { prazo, prova, estudo, radar }, dias: [7, 3, 1, 0] }
+    const o = ehObj(valor) ? valor : {}, ok = {};
+    if (typeof o.ligado === 'boolean') ok.ligado = o.ligado;
+    if (ehObj(o.tipos)) { ok.tipos = {}; ['prazo', 'prova', 'estudo', 'radar'].forEach(t => { if (typeof o.tipos[t] === 'boolean') ok.tipos[t] = o.tipos[t]; }); }
+    if (Array.isArray(o.dias)) ok.dias = [7, 3, 1, 0].filter(d => o.dias.indexOf(d) >= 0);
+    return { ok: ok, descartados: 0 };
+  }
   if (nome === 'mastery') {
     const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
     Object.keys(o).forEach(k => { if (k !== '__proto__' && ehObj(o[k])) ok[k] = o[k]; else d++; });
@@ -69,5 +76,5 @@ export function saneiaColecao(nome, valor) {
   }
   return { ok: valor, descartados: 0 };
 }
-export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos']);
+export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos', 'avisos']);
 /* EOF:sanea */

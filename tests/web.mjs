@@ -76,6 +76,38 @@ ok(await p.evaluate(() => window.__chamadas.selo.length >= 1), 'selo do ícone �
   await abreDeNovo(); ok((await cartao()) === '', 'e não repete na próxima abertura');
 }
 
+// Notificação com o app fechado: ligar, código, sinal recebido com o app fechado, toque e desligar
+{
+  const bn = await pw.chromium.launch({ channel: 'chromium' }); // o Chromium completo: o enxuto dos testes nega notificação sempre
+  const cx = await bn.newContext({ viewport: { width: 390, height: 664 } }); await cx.grantPermissions(['notifications'], { origin: url.slice(0, -1) });
+  await cx.addInitScript(() => { // o serviço de notificação do Google não existe aqui: a inscrição é simulada
+    const CH = '__sub', lig = () => localStorage.getItem(CH) === '1';
+    const s = { endpoint: 'https://fcm.googleapis.com/fcm/send/abc', toJSON: () => ({ endpoint: 'https://fcm.googleapis.com/fcm/send/abc', keys: { p256dh: 'pp', auth: 'aa' } }), unsubscribe: async () => { localStorage.removeItem(CH); return true; } };
+    PushManager.prototype.subscribe = async o => { if (!o.userVisibleOnly || o.applicationServerKey.length !== 65) throw new Error('opções erradas'); localStorage.setItem(CH, '1'); return s; };
+    PushManager.prototype.getSubscription = async () => (lig() ? s : null);
+  });
+  const q = await cx.newPage(); q.on('pageerror', e => erros.push('push: ' + e.message)); await q.goto(url); await q.waitForSelector('#app *'); await q.evaluate(() => navigator.serviceWorker.ready); await q.waitForTimeout(600);
+  await q.evaluate(() => { const a = window.__agroradar, o = a.ctx().opps.find(x => x.id === '2027-fealq-agro'), h = a.ctx().hoje; a.state.oppOverlay[o.id] = { deadline: h, deadlineHora: '23:59' }; a.executa('compacto', {}); });
+  await q.click('.topo-bt [data-act=avisos-abre]'); await q.click('[data-act=avisos-aba]'); await q.click('[data-act=push-liga]'); await q.waitForSelector('[data-act=push-copia]');
+  const cod = await q.evaluate(() => window.__agroradar.push.info().codigo), j = JSON.parse(Buffer.from(cod.slice(4), 'base64url').toString());
+  ok(/^AR1\./.test(cod) && Buffer.from(j.q, 'base64url').length === 65 && Buffer.from(j.p, 'base64url').length === 32 && j.e.startsWith('https://fcm.'), 'avisos: ligar gera o código com a chave criada no aparelho');
+  ok(!(await q.evaluate(() => JSON.stringify(window.__agroradar.state))).includes(j.p), 'avisos: a chave não entra nos dados nem no backup');
+  await q.click('[data-act=push-colado]'); await q.waitForTimeout(1500);
+  ok(await q.evaluate(k => window.__agroradar.push.info().sit === 'ligado' && !Object.values(localStorage).some(v => v.includes(k)), j.p), 'avisos: depois de colado, a chave some do aparelho');
+  const notas = () => q.evaluate(async () => (await (await navigator.serviceWorker.ready).getNotifications()).map(n => [n.title, n.body, n.data && n.data.u].join(' | ')));
+  const sess = await cx.newCDPSession(q); let reg = null; sess.on('ServiceWorker.workerRegistrationUpdated', e => { e.registrations.forEach(r => { if (!r.isDeleted) reg = r.registrationId; }); }); await sess.send('ServiceWorker.enable'); await q.waitForTimeout(400);
+  await sess.send('ServiceWorker.deliverPushMessage', { origin: url.slice(0, -1), registrationId: reg, data: JSON.stringify({ v: 1, reserva: { t: 'reserva', b: 'x' } }) }); await q.waitForTimeout(700);
+  const n1 = await notas(); ok(n1.length === 1 && /FEALQ (fecha )?hoje/.test(n1[0]) && !/reserva/.test(n1[0]), 'avisos: o sinal vira um texto montado com a sua agenda (' + (n1[0] || 'nada') + ')');
+  await q.evaluate(() => { window.__agroradar.executa('opp-espera', { id: '2027-fealq-agro' }); }); await q.waitForTimeout(1500);
+  await sess.send('ServiceWorker.deliverPushMessage', { origin: url.slice(0, -1), registrationId: reg, data: '{}' }); await q.waitForTimeout(700);
+  const n2 = await notas(); ok(n2.length === 1 && !/FEALQ/.test(n2[0]), 'avisos: vaga em espera não aparece na notificação');
+  const v = await cx.newPage(); await v.goto(url + '?abre=' + encodeURIComponent('opp:2027-receita-federal')); await v.waitForSelector('#painel');
+  ok(await v.evaluate(() => /Receita Federal/.test(document.getElementById('painel').textContent) && location.search === ''), 'avisos: tocar na notificação abre a vaga'); await v.close();
+  await q.evaluate(() => window.__agroradar.executa('avisos-liga', { v: '' })); await q.waitForTimeout(600);
+  ok(await q.evaluate(() => window.__agroradar.push.info().sit === 'desligado' && localStorage.getItem('__sub') === null), 'avisos: desligar cancela a inscrição no aparelho');
+  await bn.close();
+}
+
 // Sincronização entre dois aparelhos (dois contextos isolados) com um GitHub simulado
 {
   const gists = {}; let nId = 0;

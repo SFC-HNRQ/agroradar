@@ -1,0 +1,31 @@
+# Avisos com o app fechado: todo dia de manhã manda um sinal aos aparelhos que você ligou (Avisos → Ajustar → Com o app fechado).
+# Os códigos ficam em Settings → Secrets → Actions, com os nomes AVISOS_IPHONE e AVISOS_PC. Sem eles, este robô não faz nada.
+name: Avisos
+on:
+  schedule:
+    - cron: '37 10 * * *' # 07h37 em Brasília (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: Mandar mesmo sem data no dia
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: avisos
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AVISOS_IPHONE: ${{ secrets.AVISOS_IPHONE }}
+      AVISOS_PC: ${{ secrets.AVISOS_PC }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node tools/avisos.mjs ${{ inputs.teste == true && '--teste' || '' }}
