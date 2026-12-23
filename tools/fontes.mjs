@@ -67,12 +67,13 @@ function parecido(txt, alvo) {
 }
 
 // PROCURA=arquivo.json: mostra onde cada frase aparece, para escolher a fonte antes de escrever a questão. Só olha: não grava nada.
-// { "frases": { "id1,id2": ["frase", "outra|600"], "*": [...] }, "candidatas": { "id-novo": "https://..." }, "so": ["id"] } — candidata é link em teste, fora do registro; "|600" é o tamanho do pedaço mostrado, e "=mau" procura a palavra inteira.
+// { "frases": { "id1,id2": ["frase", "outra|600"], "*": [...] }, "candidatas": { "id-novo": "https://..." }, "so": ["id"] } — candidata é link em teste, fora do registro; "|600" é o tamanho do pedaço mostrado, "=mau" procura a palavra inteira e "^" mostra o começo do texto (título e autor).
 const PEDIDO = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : null, procura = (PEDIDO && PEDIDO.frases) || {}, achados = [];
 const FONTES = Object.assign({}, REGISTRO); if (PEDIDO) Object.entries(PEDIDO.candidatas || {}).forEach(([id, u]) => { FONTES[id] = { t: id, k: 'candidata', u: u }; });
 const LARGO = +process.env.LARGO || 200, escolhidas = PEDIDO ? new Set(Object.keys(PEDIDO.candidatas || {}).concat(PEDIDO.so || [])) : null;
 function procuraEm(id, txt) {
   Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(ff => {
+    if (ff === '^') { achados.push(id + ' COMEÇO\n     ' + txt.slice(0, 700)); return; }
     const f = ff.split('|')[0], LG = +ff.split('|')[1] || LARGO, a = f[0] === '=' ? ' ' + limpa(f) + ' ' : limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 4) w.push('…' + txt.slice(Math.max(0, i - 120), i + LG) + '…');
     achados.push(id + ' "' + f + '" ' + n + 'x' + (n ? '\n     ' + w.join('\n     ') : ''));
   }));
