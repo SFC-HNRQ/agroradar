@@ -1,4 +1,5 @@
 // tools/fontes.mjs — robô das fontes: abre cada link de src/data/fontes.js, lê a página ou o PDF, procura os trechos de fontes-trechos.mjs e grava src/data/fontes-estado.js.
+// Lei federal: o Planalto recusa robôs, então o texto é lido na base pública do Congresso Nacional (normas.leg.br), que libera a leitura. O link que o app mostra continua o do Planalto.
 // Educação igual à do Radar: identifica-se, um pedido por vez em cada site, respeita robots.txt e não insiste quando o site recusa. Ler PDF pede o pdftotext (poppler-utils).
 // Uso: node tools/fontes.mjs [--so id1,id2] [--seco]
 import fs from 'node:fs';
@@ -16,6 +17,11 @@ const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' })
 const espera = ms => new Promise(r => setTimeout(r, ms)), MEM = 'tools/fontes-memoria.json';
 export const limpa = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Páginas antigas escrevem "ç" como &ccedil;. Como o acento não conta na busca, basta trocar pela letra.
+export function semEntidades(h) {
+  return h.replace(/&([a-z])(acute|grave|circ|tilde|uml|cedil|ring);/gi, '$1').replace(/&ord([mf]);/gi, (x, g) => (g.toLowerCase() === 'm' ? 'o' : 'a')).replace(/&#x([0-9a-f]+);/gi, (x, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&#(\d+);/g, (x, n) => String.fromCodePoint(+n)).replace(/&(quot|ldquo|rdquo|lsquo|rsquo|ndash|mdash|sect|lt|gt);/gi, ' ');
+}
+const textoDe = h => textoVisivel(semEntidades(h));
 export function decodifica(buf, tipo) { // páginas antigas do governo vêm em latin1, muitas vezes sem avisar
   const u = new TextDecoder('utf-8').decode(buf), diz = /charset=["']?([\w-]+)/i.exec(tipo || '') || /charset=["']?([\w-]+)/i.exec(u.slice(0, 3000));
   if (diz && /8859|1252|latin/i.test(diz[1])) return new TextDecoder('windows-1252').decode(buf);
@@ -33,30 +39,47 @@ async function abre(url) {
       if ([404, 410].includes(r.status)) return { st: 'quebrada', det: 'HTTP ' + r.status };
       if (!r.ok) { if (t) return { st: 'sem-resposta', det: 'HTTP ' + r.status }; await espera(6000); continue; }
       const buf = Buffer.from(await r.arrayBuffer()), tipo = r.headers.get('content-type') || '', pdf = buf.subarray(0, 5).toString() === '%PDF-';
-      const txt = pdf ? textoDoPdf(buf) : textoVisivel(decodifica(buf, tipo));
+      const txt = pdf ? textoDoPdf(buf) : textoDe(decodifica(buf, tipo));
+      if (!pdf && txt.length < 600) return { st: 'navegador', det: 'só abre no navegador: ' + limpa(txt).slice(0, 60) };
       return { st: 'ok', det: (pdf ? 'PDF' : 'página') + ' ' + Math.round(buf.length / 1024) + ' KB', txt: txt ? ' ' + limpa(txt) + ' ' : '' };
     } catch (e) { if (t) return { st: 'sem-resposta', det: String((e.cause && e.cause.code) || e.name || e).slice(0, 40) }; await espera(6000); }
   }
 }
 
+// Texto vigente de uma lei federal na base do Congresso: a ficha aponta os textos, e o mais comprido costuma ser o compilado; juntamos todos.
+async function abreNoCongresso(urn) {
+  const base = 'https://normas.leg.br/api/public/normas?urn=urn:lex:br:federal:' + urn + '&tipo_documento=maior-detalhe', cab = { 'user-agent': AGENTE };
+  try {
+    const r = await fetch(base, { headers: cab, signal: AbortSignal.timeout(60000) }); if (!r.ok) return { st: 'sem-resposta', det: 'Congresso HTTP ' + r.status };
+    const urls = [...new Set([...(await r.text()).matchAll(/"contentUrl":"(https:\/\/normas\.leg\.br\/[^"]+)"/g)].map(m => m[1]))]; let t = '', n = 0;
+    for (const u of urls.slice(0, 4)) { await espera(1500); const d = await fetch(u, { headers: cab, signal: AbortSignal.timeout(90000) }); if (!d.ok) continue; const buf = Buffer.from(await d.arrayBuffer()); n++; t += ' ' + (buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || ''))); }
+    return t.length > 2000 ? { st: 'congresso', det: 'Congresso, ' + n + ' texto(s), ' + Math.round(t.length / 1000) + ' mil letras', txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + urls.length + ')' };
+  } catch (e) { return { st: 'sem-resposta', det: 'Congresso ' + String((e.cause && e.cause.code) || e.name).slice(0, 30) }; }
+}
+// Quando um trecho não aparece, mostra no log o pedaço parecido: ajuda a corrigir o trecho, ou a questão.
+function parecido(txt, alvo) {
+  const p = alvo.split(' ').filter(x => x.length > 4).sort((a, b) => txt.split(' ' + a + ' ').length - txt.split(' ' + b + ' ').length).find(x => txt.includes(' ' + x + ' ')); if (!p) return 'nenhuma palavra do trecho está lá';
+  const out = []; let i = -1; while (out.length < 3 && (i = txt.indexOf(' ' + p + ' ', i + 1)) >= 0) out.push('…' + txt.slice(Math.max(0, i - 110), i + 130) + '…'); return '[' + p + '] ' + out.join(' || ');
+}
+
 const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; if (q.f && TRECHOS[k]) (porFonte[q.f] = porFonte[q.f] || []).push(k); }));
-const ids = Object.keys(FONTES).filter(id => !so || so.includes(id)), hosts = {}; ids.forEach(id => { const h = hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
+const ids = Object.keys(FONTES).filter(id => !so || so.includes(id)), hosts = {}; ids.forEach(id => { const h = FONTES[id].n ? 'normas.leg.br' : hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
 const mem = fs.existsSync(MEM) ? JSON.parse(fs.readFileSync(MEM, 'utf8')) : {}, links = Object.assign({}, FONTES_ESTADO.links), provas = new Set(FONTES_ESTADO.provas), temas = new Set(FONTES_ESTADO.temas || []), mudou = Object.assign({}, FONTES_ESTADO.mudou), faltou = [];
 Object.keys(links).forEach(id => { if (!FONTES[id]) delete links[id]; });
 
 async function host(h) {
   let robots = ''; const fora = hostForaDaLista(FONTES[hosts[h][0]].u) && h !== 'developers.google.com';
-  if (!fora) try { const r = await fetch('https://' + new URL(FONTES[hosts[h][0]].u).host + '/robots.txt', { headers: { 'user-agent': AGENTE }, signal: AbortSignal.timeout(20000) }); if (r.ok && /text\/plain/.test(r.headers.get('content-type') || '')) robots = await r.text(); } catch (e) { /* sem robots.txt */ }
+  if (!fora && h !== 'normas.leg.br') try { const r = await fetch('https://' + new URL(FONTES[hosts[h][0]].u).host + '/robots.txt', { headers: { 'user-agent': AGENTE }, signal: AbortSignal.timeout(20000) }); if (r.ok && /text\/plain/.test(r.headers.get('content-type') || '')) robots = await r.text(); } catch (e) { /* sem robots.txt */ }
   for (const id of hosts[h]) {
-    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = pode ? await abre(FONTES[id].u) : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
-    if (r.st === 'sem-resposta' && links[id] && links[id][0] === 'ok') { console.log('?  ' + id + ' não respondeu hoje (' + r.det + '); fica a última conferência'); continue; }
+    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u) : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
+    if (r.st === 'sem-resposta' && links[id] && ['ok', 'congresso'].includes(links[id][0])) { console.log('?  ' + id + ' não respondeu hoje (' + r.det + '); fica a última conferência'); continue; }
     links[id] = [r.st, hoje]; const achou = [];
     (porFonte[id] || []).forEach(k => {
       provas.delete(k); temas.delete(k); const l = [].concat(TRECHOS[k]).map(limpa), ok = r.txt && l.find(t => r.txt.includes(' ' + t + ' '));
-      if (ok) { (ok.split(' ').length >= 4 ? provas : temas).add(k); achou.push(k); } else if (r.st === 'ok') faltou.push(id + ' ' + k + (r.txt ? '' : ' (sem texto)'));
+      if (ok) { (ok.split(' ').length >= 4 ? provas : temas).add(k); achou.push(k); } else if (r.txt) faltou.push(id + ' ' + k + ' "' + l[0] + '"\n     ' + parecido(r.txt, l[0])); else if (r.st === 'ok') faltou.push(id + ' ' + k + ' (sem texto)');
     });
     if (r.txt && ['lei', 'norma'].includes(FONTES[id].k)) { const novo = resumoDe(r.txt); if (mem[id] && mem[id] !== novo) mudou[id] = hoje; mem[id] = novo; }
-    console.log((r.st === 'ok' ? 'ok ' : '!! ') + id.padEnd(22) + r.st.padEnd(13) + r.det.padEnd(22) + (porFonte[id] ? achou.length + '/' + porFonte[id].length + ' trechos' : ''));
+    console.log((r.txt ? 'ok ' : '!! ') + id.padEnd(22) + r.st.padEnd(13) + r.det.padEnd(40) + ' ' + (porFonte[id] ? achou.length + '/' + porFonte[id].length + ' trechos' : ''));
     await espera(2500);
   }
 }
