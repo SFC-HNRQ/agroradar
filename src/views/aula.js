@@ -16,8 +16,12 @@ function tabelaAula(t) {
     + t.linhas.map(l => '<tr>' + l.map((c, i) => (i ? '<td>' : '<th scope="row">') + semQuebra(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</tbody></table></div>';
 }
 
+function codigoAula(a) {
+  return '<h4>' + esc(a.codigo.titulo) + '</h4><pre class="aula-cod" tabindex="0" role="region" aria-label="Código: ' + esc(a.codigo.titulo) + '"><code>' + esc(a.codigo.texto) + '</code></pre><p>' + kBotao('Copiar código', 'aula-copia', { id: a.id }, '') + '</p>';
+}
+
 export function corpoAula(ctx, a, onde) {
-  return a.blocos.map(b => '<h4>' + esc(b[0]) + '</h4>' + listaAula(b[1])).join('') + (a.tabela ? tabelaAula(a.tabela) : '')
+  return a.blocos.map(b => '<h4>' + esc(b[0]) + '</h4>' + listaAula(b[1])).join('') + (a.tabela ? tabelaAula(a.tabela) : '') + (a.codigo ? codigoAula(a) : '')
     + '<div class="aula-at"><h4>Fique de olho</h4>' + listaAula(a.atencao) + '</div>'
     + '<h4>Pense num caso</h4><p>' + esc(a.caso[0]) + '</p><details class="vinc" id="ac-' + onde + '-' + esc(a.id) + '"><summary>Ver a resposta</summary><div class="vinc-c"><p>' + esc(a.caso[1]) + '</p></div></details>'
     + '<h4>Direto na fonte</h4><ul class="tp-l">' + a.fontes.map(f => '<li><a href="' + esc(safeUrl(f[1])) + '" target="_blank" rel="noopener noreferrer">' + esc(f[0]) + ' ↗</a><span class="mut peq">' + esc(f[2]) + '</span></li>').join('') + '</ul>'

@@ -123,6 +123,8 @@ details.curso>summary::-webkit-details-marker{display:none}
 .aula-tb thead th{font-size:13px;font-weight:500;color:var(--ink2)}
 .aula-tb tbody tr{border-top:1px solid var(--line)}
 .aula-tb tbody th{font-weight:600}
+.aula-cod{overflow-x:auto;margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sf2);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;-webkit-text-size-adjust:100%;tab-size:2}
+.aula-cod code{font:inherit}
 .aula-b{align-items:center;margin-top:16px}
 .tp-t button small{margin-left:auto;flex:none;white-space:nowrap}.tp-t button>svg{flex:none}
 .aula-ar{font-size:15px;margin:16px 0 2px}.aula-ar:first-child{margin-top:4px}

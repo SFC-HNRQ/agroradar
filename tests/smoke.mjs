@@ -508,7 +508,10 @@ await page.click('.treino .tr-a >> nth=0'); await page.waitForTimeout(100);
 ok((await page.locator('.treino .tr-a.certa').count()) === 1 && /art\./.test(await txt('.tr-r')), 'a resposta certa e o artigo aparecem na hora');
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);
 ok((await page.locator('.treino').count()) === 0 && (await page.locator('#painel .aula').count()) === 1, 'Esc sai do treino e volta para o tópico');
-await page.evaluate(() => window.__agroradar.executa('fechar', {}));
+await page.evaluate(() => { const g = window.__agroradar; window.__copiado = ''; try { navigator.clipboard.writeText = t => { window.__copiado = t; return Promise.resolve(); }; } catch (e) { /* segue */ } g.executa('sessao-ini', { id: 'sensoriamento-gee.google-earth-engine-primeiros-scri', min: 25 }); }); await page.waitForTimeout(150);
+await page.click('.sessao [data-act=aula-copia]'); await page.waitForTimeout(150);
+ok((await page.evaluate(() => window.__copiado)).startsWith('// Troque') && (await page.locator('.sessao .aula-cod').count()) === 1, 'copiar código leva o texto inteiro e não mexe na sessão');
+await page.evaluate(() => { window.__agroradar.executa('sessao-descarta', {}); window.__agroradar.executa('fechar', {}); });
 // 6.2-E banco de questões e simulado
 await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.estudarSub = 'pratica'; location.hash = '#/estudar'; }); await page.waitForTimeout(200);
 const tid = await page.evaluate(() => window.__agroradar.ctx().topics[0].id);

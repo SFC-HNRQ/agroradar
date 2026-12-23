@@ -135,3 +135,9 @@
 - **Regra que mudou é ensinada junto com a antiga**, porque o material de concurso ainda cita a antiga: Lei paulista 9.034/1994 (revogada pela 16.337/2016), "70% da Q95" da ANA e o nome DAEE.
 - **Preço da cobrança tem ano no título da tabela.** Vence em 31/12/2026.
 - **Uma aula, dois tópicos:** comitês serve também a "Governança de recursos hídricos".
+
+## 7.12.0 — Aulas de geotecnologia e dados
+- **Campo `codigo` na aula** (`{ titulo, texto }`), com linhas de até 74 caracteres. O teste confere se o JavaScript do Earth Engine é válido; o R foi só lido, porque não há R no ambiente de teste.
+- **Drones:** a página da Anac bloqueia robô. Os detalhes do RBAC 100 vieram do trecho público da notícia oficial e do resumo de uma empresa do setor, identificada como tal na lista de fontes.
+- **Fontes em inglês** entram quando são a origem (Google, Copernicus, R for Data Science), e a lista avisa o idioma.
+- **`IMPORT_RE` do build exige começo de linha.** Conteúdo de aula pode ter a palavra import.

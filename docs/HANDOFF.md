@@ -61,3 +61,8 @@ Falta: pacote de água (Lei 9.433, outorga, vazões, balanço hídrico, IQA), pa
 ## 7.11.0 — estado
 Sessão 8 feita (`src/data/aulas-agua.js`). 27 aulas em 29 tópicos de 157. Trilha agua-saneamento 16/16; concurso-ambiental-sp 14/20 (faltam agências reguladoras, licitações e as 4 de áreas contaminadas). Próxima de conteúdo: geoprocessamento e dados (geo-agrodigital está em 2/16).
 Revisar em janeiro: preços da cobrança PCJ. O PDF do CONAMA e o da CETESB (Apêndice E de 2022) recusam robô; usar o repositório da CETESB e o Ibama.
+
+## 7.12.0 — estado
+Sessão 9 feita (`src/data/aulas-dados.js`). 41 aulas em 44 tópicos de 157. Completas: agua-saneamento e geo-agrodigital. concurso-ambiental-sp está em 14/20: faltam agências reguladoras, licitações (Lei 14.133, serve a 2 tópicos) e as 4 de áreas contaminadas.
+Tamanho: o HTML está em ~970 KB (cada aula pesa ~4 KB). Se passar de 1,3 MB, separar as aulas em um arquivo carregado sob demanda, com cópia no service worker.
+Falta: rodar o R de verdade e o script do Earth Engine em uma conta; simulado de um edital real; sessão 3 (tipos, formatação, fotos das telas).

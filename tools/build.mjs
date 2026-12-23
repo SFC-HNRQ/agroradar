@@ -9,7 +9,8 @@ import { NOVIDADES } from '../src/data/novidades.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const entry = path.join(root, 'src/main.js');
-const IMPORT_RE = /import\s*(?:\{[^}]*\}\s*from\s*)?['"]([^'"]+)['"];?[ \t]*\n?/g;
+// Só no começo da linha: "import" dentro de um texto (como o nome de um site) não é import.
+const IMPORT_RE = /^import\s*(?:\{[^}]*\}\s*from\s*)?['"]([^'"]+)['"];?[ \t]*\n?/gm;
 const order = [], seen = new Set();
 
 function visit(file) {
