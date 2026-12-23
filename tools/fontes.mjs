@@ -48,14 +48,14 @@ async function abre(url, lingua) {
 
 // Texto vigente de uma lei federal na base do Congresso: a ficha aponta a publicação original e a compilação com as mudanças.
 async function abreNoCongresso(urn) {
-  const base = 'https://normas.leg.br/api/public/normas?urn=urn:lex:br:federal:' + urn + '&tipo_documento=maior-detalhe', cab = { 'user-agent': AGENTE };
+  const cab = { 'user-agent': AGENTE }, pega = async u => { for (let t = 0; ; t++) try { return await fetch(u, { headers: cab, signal: AbortSignal.timeout(90000) }); } catch (e) { if (t > 1) throw e; await espera(5000); } };
   try {
-    const r = await fetch(base, { headers: cab, signal: AbortSignal.timeout(60000) }); if (!r.ok) return { st: 'sem-resposta', det: 'Congresso HTTP ' + r.status };
-    // Só o texto em vigor conta como prova: a compilação atual, quando existe; senão, a publicação original.
-    const lista = [].concat(JSON.parse(await r.text()).encoding || []).map(e => ({ tipo: String(e.additionalType || ''), id: (/binario\/([^/]+)\/texto/.exec(e.contentUrl || '') || [])[1] })).filter(e => e.id);
-    const vigente = lista.find(e => /MonoVigente/i.test(e.tipo)) || lista.filter(e => !/Original/i.test(e.tipo)).pop() || lista[0]; let t = '';
-    if (vigente) { await espera(1500); const d = await fetch('https://normas.leg.br/api/public/binario/' + vigente.id + '/texto', { headers: cab, signal: AbortSignal.timeout(90000) }); if (d.ok) { const buf = Buffer.from(await d.arrayBuffer()); t = buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || '')); } }
-    return t.length > 2000 ? { st: 'congresso', det: 'Congresso: ' + vigente.tipo.slice(0, 26), txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + lista.length + ')' };
+    const r = await pega('https://normas.leg.br/api/public/normas?urn=urn:lex:br:federal:' + urn + '&tipo_documento=maior-detalhe'); if (!r.ok) return { st: 'sem-resposta', det: 'Congresso HTTP ' + r.status };
+    // Prova é o texto em vigor (version "Current"). Sem compilação, vale o original com as retificações, e o relatório avisa que mudança posterior pode faltar.
+    const lista = [].concat(JSON.parse(await r.text()).encoding || []).filter(e => !/Traduzida/i.test(e.name || '')).map(e => ({ v: e.version, id: (/binario\/([^/]+)\/texto/.exec(e.contentUrl || '') || [])[1] })).filter(e => e.id);
+    const atual = lista.filter(e => e.v === 'Current').slice(0, 1), usar = atual.length ? atual : lista; let t = '';
+    for (const e of usar) { await espera(1500); const d = await pega('https://normas.leg.br/api/public/binario/' + e.id + '/texto'); if (!d.ok) continue; const buf = Buffer.from(await d.arrayBuffer()); t += ' ' + (buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || ''))); }
+    return t.length > 1500 ? { st: 'congresso', det: 'Congresso, ' + (atual.length ? 'texto em vigor' : 'texto original'), extra: atual.length ? '' : 'original', txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + lista.length + ')' };
   } catch (e) { return { st: 'sem-resposta', det: 'Congresso ' + String((e.cause && e.cause.code) || e.name).slice(0, 30) }; }
 }
 // Quando um trecho não aparece, mostra no log o pedaço parecido: ajuda a corrigir o trecho, ou a questão.
@@ -85,7 +85,7 @@ async function host(h) {
     const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u, /Em inglês/.test(FONTES[id].e || '') ? 'en' : 'pt-BR,pt;q=0.9') : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
     if (r.st === 'sem-resposta' && links[id] && ['ok', 'congresso'].includes(links[id][0])) { console.log('?  ' + id + ' não respondeu hoje (' + r.det + '); fica a última conferência'); continue; }
     if (r.txt) procuraEm(id, r.txt);
-    links[id] = [r.st, hoje]; const achou = [];
+    links[id] = r.extra ? [r.st, hoje, r.extra] : [r.st, hoje]; const achou = [];
     (porFonte[id] || []).forEach(k => {
       provas.delete(k); temas.delete(k); const l = [].concat(TRECHOS[k]).map(limpa), ok = r.txt && l.find(t => r.txt.includes(' ' + t + ' '));
       if (ok) { (ok.split(' ').length >= 4 ? provas : temas).add(k); achou.push(k); } else if (r.txt) faltou.push(id + ' ' + k + ' "' + l[0] + '"\n     ' + parecido(r.txt, l[0])); else if (r.st === 'ok') faltou.push(id + ' ' + k + ' (sem texto)');

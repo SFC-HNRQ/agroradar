@@ -17,7 +17,7 @@ export const AULAS_POLUICAO = [
       'O transporte vai com o **MTR**, o manifesto de transporte de resíduos. Ele vale em todo o país.']]],
   tabela: { titulo: 'NBR 10004: duas versões', cab: ['Versão', 'Classes', 'Na CETESB'], linhas: [['2004', 'I; II A; II B', 'até 31/12/2026'], ['2024', '1; 2', 'desde 01/01/2027']] },
   atencao: [
-    'O edital da CETESB de 2026 cita a NBR 10004 de **2004**, mas a prova é em março de 2027, quando a companhia já usa a de 2024. Saiba as duas.',
+    'O edital da CETESB de 2026 pede a NBR 10004 de **2004**, mas a prova é em março de 2027, quando a companhia já usa a de 2024. Saiba as duas.',
     'O prazo legal para acabar com os lixões terminou em **2 de agosto de 2024**, nos municípios menores (art. 54).',
     'São Paulo tem lei própria, anterior à federal: a Lei 12.300/2006.'],
   caso: ['Uma fazenda troca o óleo do trator e quer jogar o óleo usado na estrada de terra, para baixar a poeira. Pode?', 'Não. Óleo lubrificante usado está na logística reversa (art. 33, IV): volta ao comerciante ou ao coletor autorizado. Na estrada, ele contamina o solo e a água.'],
@@ -71,7 +71,7 @@ export const AULAS_POLUICAO = [
       'Os planos são três: o nacional, o estadual e o de **episódios críticos**.']]],
   tabela: { titulo: 'Etapas da Conama 506/2024', cab: ['Etapa', 'Quando'], linhas: [['PI-1', 'até 31/12/2024'], ['PI-2', 'desde 01/01/2025'], ['PI-3', '01/01/2033'], ['PI-4', '01/01/2044'], ['Final', 'sem data; valores da OMS']] },
   atencao: [
-    'O edital da CETESB de 2026 ainda cita a Conama **491/2018**. Ela foi substituída pela **506/2024**. Estude a nova e saiba que a antiga existiu.',
+    'O edital da CETESB de 2026, no programa de outros cargos, ainda cita a Conama **491/2018**. Ela foi substituída pela **506/2024**.',
     'São Paulo tem padrões próprios, no Decreto 59.113/2013. Em prova estadual, veja de qual norma a questão fala.',
     'A resolução permite adiantar ou atrasar as etapas de 2033 e 2044. Antes da prova, confira se mudou.'],
   caso: ['Uma fábrica cumpre o limite de emissão da licença, mas a estação do bairro acusa ar ruim. A fábrica está irregular?', 'Não por isso. O limite é da fonte, e o padrão é do ar. Muitas fontes dentro do limite, somadas ao trânsito e ao tempo seco, podem passar do padrão. A saída é o plano de gestão, que pode apertar os limites.'],
@@ -91,7 +91,7 @@ export const AULAS_POLUICAO = [
       x: 'São os valores-guia de 2021.', f: 'mma-ar', l: 'padrão final' },
     { n: 5, p: 'Uma questão cita a Conama 491/2018 como norma em vigor. O que há de errado?',
       a: ['Ela trata de água, e não de ar.', 'Ela foi substituída pela 506/2024.', 'Ela nunca foi publicada no Diário Oficial.', 'Ela só valia para o Estado de São Paulo.'], c: 1,
-      x: 'O próprio edital da CETESB ainda cita a antiga.', f: 'mma-ar', l: 'substituição da Conama 491/2018' },
+      x: 'Material antigo, e até edital recente, ainda cita a anterior.', f: 'mma-ar', l: 'substituição da Conama 491/2018' },
     { n: 6, p: 'Quem aprova o plano estadual de gestão da qualidade do ar?',
       a: ['O conselho estadual de meio ambiente', 'O Ibama, em Brasília', 'A câmara de cada município', 'O comitê de bacia'], c: 0,
       x: 'O órgão ambiental do Estado elabora, e o conselho aprova.', f: 'lei-14850', l: 'art. 13, § 1º' },
