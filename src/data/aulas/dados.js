@@ -19,14 +19,14 @@ export const AULAS_DADOS = [
     'Diferença significativa pode ser pequena demais para valer o custo. Mostre o tamanho dela.',
     'Correlação não é causa. Sorvete e afogamento sobem juntos no verão.'],
   caso: ['Em 36 amostras de solo, a média de fósforo foi 20 mg/dm³ e o desvio padrão, 12. Qual é o intervalo de 95% para a média?', 'De 16 a 24, em números redondos. O erro padrão é 12 ÷ 6 = 2, e dois erros padrão são 4. Para estreitar pela metade, seriam precisas 144 amostras.'],
-  fontes: [['embrapa-estat', 'livro aberto, com exemplos'], ['usp-ic', 'texto curto e claro']],
+  fontes: [['embrapa-estat', 'livro aberto, com exemplos']],
   questoes: [
     { n: 1, p: 'Cinco chuvas deram 5, 6, 7, 8 e 94 mm. Qual medida representa melhor o conjunto?',
       a: ['A média, 24 mm', 'A soma, 120 mm', 'A mediana, 7 mm', 'O máximo, 94 mm'], c: 2,
       x: 'Um único valor puxou a média para onde não há dado nenhum.', f: 'embrapa-estat', l: 'medidas de posição', b: 'a' },
     { n: 2, p: 'Desvio padrão de 10 e 25 amostras. O erro padrão da média é:',
       a: ['2', '10', '0,4', '250'], c: 0,
-      x: 'Conta: 10 ÷ raiz de 25.', f: 'usp-ic' },
+      x: 'Conta: 10 ÷ raiz de 25.', f: 'embrapa-estat', l: 'erro padrão da média' },
     { n: 3, p: 'Valor p de 0,04 significa que:',
       a: ['há 96% de chance de o tratamento ser mesmo bom.', 'a diferença é grande.', 'o experimento tem 4% de erro.', 'o resultado seria raro se não houvesse diferença.'], c: 3,
       x: 'Ele fala dos dados, supondo que não há efeito.', f: 'embrapa-estat', l: 'teste de hipótese', b: 'a' },
@@ -35,7 +35,7 @@ export const AULAS_DADOS = [
       x: 'Vários testes t aumentam a chance de achar diferença por acaso.', f: 'embrapa-estat' },
     { n: 5, p: 'Quer reduzir o erro padrão pela metade. Precisa de quantas vezes mais amostras?',
       a: ['2', '3', '4', '10'], c: 2,
-      x: 'O erro cai com a raiz do número de amostras.', f: 'usp-ic', l: 'erro padrão', b: 'r' }] },
+      x: 'O erro cai com a raiz do número de amostras.', f: 'embrapa-estat', l: 'erro padrão da média', b: 'r' }] },
 
 { id: 'rdados', ids: ['dados-ambientais.r-importacao-e-limpeza-de-dados'], min: 8, conferido: '2026-12-23',
   ideia: 'A maior parte da análise é arrumar a tabela. Em R isso vira um roteiro que você roda de novo quando chega dado novo.',
@@ -124,7 +124,7 @@ ggplot(por_mes, aes(x = factor(mes), y = total)) +
   questoes: [
     { n: 1, p: 'Para mostrar a vazão de um rio em 30 anos, use:',
       a: ['pizza', 'linha', 'mapa', 'barra em 3D'], c: 1,
-      x: 'Linha mostra tendência no tempo.', f: 'ibge-graficos' },
+      x: 'Linha mostra tendência no tempo.', f: 'enap-graficos', l: 'gráfico de linha' },
     { n: 2, p: 'Por que a barra deve começar no zero?',
       a: ['Porque o zero é obrigatório por lei.', 'Porque economiza tinta.', 'Porque o olho compara o comprimento.', 'Porque o programa exige.'], c: 2,
       x: 'Cortar o eixo exagera a diferença.', f: 'enap-graficos', l: 'eixos', b: 'a' },
@@ -136,6 +136,6 @@ ggplot(por_mes, aes(x = factor(mes), y = total)) +
       x: 'Some rótulo, forma ou outra cor.', f: 'govbr-graficos' },
     { n: 5, p: 'Para ver se adubo e produtividade andam juntos, use:',
       a: ['pontos (dispersão)', 'pizza', 'linha do tempo', 'tabela sem gráfico'], c: 0,
-      x: 'Cada ponto é um talhão, e a nuvem mostra a relação.', f: 'ibge-graficos', l: 'dispersão', b: 'a' }] }
+      x: 'Cada ponto é um talhão, e a nuvem mostra a relação.', f: 'enap-graficos', l: 'gráfico de dispersão' }] }
 ];
 /* EOF:dados */

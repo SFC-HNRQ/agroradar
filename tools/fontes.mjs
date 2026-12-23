@@ -46,14 +46,16 @@ async function abre(url, lingua) {
   }
 }
 
-// Texto vigente de uma lei federal na base do Congresso: a ficha aponta os textos, e o mais comprido costuma ser o compilado; juntamos todos.
+// Texto vigente de uma lei federal na base do Congresso: a ficha aponta a publicação original e a compilação com as mudanças.
 async function abreNoCongresso(urn) {
   const base = 'https://normas.leg.br/api/public/normas?urn=urn:lex:br:federal:' + urn + '&tipo_documento=maior-detalhe', cab = { 'user-agent': AGENTE };
   try {
     const r = await fetch(base, { headers: cab, signal: AbortSignal.timeout(60000) }); if (!r.ok) return { st: 'sem-resposta', det: 'Congresso HTTP ' + r.status };
-    const urls = [...new Set([...(await r.text()).matchAll(/"contentUrl":"https:\/\/normas\.leg\.br\/api\/(?:public\/)?binario\/([^"]+)"/g)].map(m => 'https://normas.leg.br/api/public/binario/' + m[1]))]; let t = '', n = 0;
-    for (const u of urls.slice(0, 4)) { await espera(1500); const d = await fetch(u, { headers: cab, signal: AbortSignal.timeout(90000) }); if (!d.ok) continue; const buf = Buffer.from(await d.arrayBuffer()); n++; t += ' ' + (buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || ''))); }
-    return t.length > 2000 ? { st: 'congresso', det: 'Congresso, ' + n + ' texto(s), ' + Math.round(t.length / 1000) + ' mil letras', txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + urls.length + ')' };
+    // Só o texto em vigor conta como prova: a compilação atual, quando existe; senão, a publicação original.
+    const lista = [].concat(JSON.parse(await r.text()).encoding || []).map(e => ({ tipo: String(e.additionalType || ''), id: (/binario\/([^/]+)\/texto/.exec(e.contentUrl || '') || [])[1] })).filter(e => e.id);
+    const vigente = lista.find(e => /MonoVigente/i.test(e.tipo)) || lista.filter(e => !/Original/i.test(e.tipo)).pop() || lista[0]; let t = '';
+    if (vigente) { await espera(1500); const d = await fetch('https://normas.leg.br/api/public/binario/' + vigente.id + '/texto', { headers: cab, signal: AbortSignal.timeout(90000) }); if (d.ok) { const buf = Buffer.from(await d.arrayBuffer()); t = buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || '')); } }
+    return t.length > 2000 ? { st: 'congresso', det: 'Congresso: ' + vigente.tipo.slice(0, 26), txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + lista.length + ')' };
   } catch (e) { return { st: 'sem-resposta', det: 'Congresso ' + String((e.cause && e.cause.code) || e.name).slice(0, 30) }; }
 }
 // Quando um trecho não aparece, mostra no log o pedaço parecido: ajuda a corrigir o trecho, ou a questão.
@@ -65,8 +67,8 @@ function parecido(txt, alvo) {
 // PROCURA=arquivo.json com { "id1,id2": ["frase", ...] }: mostra onde cada frase aparece. Serve para escolher a fonte antes de escrever a questão ("*" = em todas).
 const LARGO = +process.env.LARGO || 200, procura = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : {}, achados = [];
 function procuraEm(id, txt) {
-  Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(f => {
-    const a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + LARGO) + '…');
+  Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(ff => {
+    const f = ff.split('|')[0], LG = +ff.split('|')[1] || LARGO, a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + LG) + '…');
     achados.push(id + ' "' + f + '" ' + n + 'x' + (n ? '\n     ' + w.join('\n     ') : ''));
   }));
 }

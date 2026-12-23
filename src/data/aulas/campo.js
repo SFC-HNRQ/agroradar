@@ -179,10 +179,10 @@ export const AULAS_CAMPO = [
   questoes: [
     { n: 1, p: 'Qual norma da Anac vale para drones desde junho de 2026?',
       a: ['RBAC 100', 'RBAC-E 94', 'Portaria 298', 'ICA 100-12'], c: 0,
-      x: 'O RBAC-E 94, de 2017, foi substituído.', f: 'anac-rbac100' },
+      x: 'O RBAC-E 94, de 2017, foi substituído.', f: 'anac-rbac100', l: 'notícia oficial de 16/06/2026' },
     { n: 2, p: 'Na categoria Aberta, a altura máxima é de:',
       a: ['30 m', '60 m', '120 m', '400 m'], c: 2,
-      x: 'E sempre com o drone à vista do piloto.', f: 'anac-rbac100' },
+      x: 'E sempre com o drone à vista do piloto.', f: 'anac-rbac100', l: 'categoria aberta' },
     { n: 3, p: 'Um produtor pulveriza só a própria lavoura com drone. Ele precisa de registro no Mapa?',
       a: ['Não, por ser dono da terra.', 'Só acima de 100 hectares.', 'Só se contratar piloto.', 'Sim, no Sipeagro.'], c: 3,
       x: 'O registro vale para quem aplica, em terra própria ou de terceiros.', f: 'port-mapa-298' },

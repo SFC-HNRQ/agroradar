@@ -127,7 +127,7 @@ export const AULAS_LEGISLACAO = [
     'A Lei 15.190/2025 aumentou a pena de operar sem licença e acabou com a forma culposa do art. 67: agora só com intenção.',
     'A prova cobra a lei vigente na data que o edital indicar. Procure essa data antes de decorar penas.'],
   caso: ['Um consultor assina um estudo que esconde uma nascente para a obra ser aprovada. Isso é crime?', 'Sim. Estudo, laudo ou relatório falso ou enganoso no licenciamento é crime, inclusive por omissão (art. 69-A). Por isso, na dúvida, o laudo registra o que não foi possível verificar.'],
-  fontes: [['lei-9605', 'arts. 2º, 3º, 26, 29, 32, 41, 54, 60, 67 e 69-A']],
+  fontes: [['lei-9605', 'arts. 2º, 3º, 26, 29, 32, 41, 54, 60, 67 e 69-A'], ['lei-15587', 'art. 1º, nova redação do art. 29 da Lei 9.605']],
   questoes: [
     { n: 1, p: 'A diretoria manda despejar resíduo no rio para economizar. Quem pode ser punido pelo crime?',
       a: ['Só o funcionário que abriu a válvula.', 'Só a empresa, porque foi ela quem lucrou.', 'A empresa e também as pessoas que participaram.', 'Ninguém, se a multa administrativa já foi paga.'], c: 2,
@@ -143,7 +143,7 @@ export const AULAS_LEGISLACAO = [
       x: 'O art. 69-A alcança estudo, laudo e relatório falso ou enganoso.', f: 'lei-9605', l: 'art. 69-A' },
     { n: 5, p: 'Com a Lei 15.587/2026, caçar animal silvestre sem autorização passou a ter pena de:',
       a: ['detenção de 6 meses a 1 ano e multa.', 'prestação de serviços à comunidade.', 'reclusão de 2 a 5 anos e multa.', 'reclusão de 8 a 12 anos e multa.'], c: 2,
-      x: 'A detenção de 6 meses a 1 ano era o texto anterior.', f: 'lei-9605', l: 'art. 29' }] },
+      x: 'A detenção de 6 meses a 1 ano era o texto anterior.', f: 'lei-15587', l: 'art. 1º, nova redação do art. 29 da Lei 9.605' }] },
 
 { id: 'florestal', ids: ['licenciamento-fiscal.codigo-florestal-lei-12-651-12'], min: 8, conferido: '2026-12-23',
   ideia: 'APP protege um lugar sensível, como beira de rio e nascente. Reserva Legal protege uma porcentagem do imóvel rural.',

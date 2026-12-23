@@ -198,7 +198,7 @@ export const AULAS_SOLO = [
       x: 'Quatro anos é o prazo de execução, que pode ser prorrogado por mais quatro.', f: 'in-ibama-14' },
     { n: 4, p: 'Uma área com solo preservado, ao lado de mata nativa, tende a pedir:',
       a: ['terraplenagem e plantio em área total.', 'condução da regeneração natural.', 'plantio de eucalipto em linha.', 'troca do solo superficial.'], c: 1,
-      x: 'A mata vizinha fornece semente e fauna, e o solo ainda guarda banco de sementes.', f: 'icmbio-savana', l: 'potencial de regeneração natural' },
+      x: 'A mata vizinha fornece semente e fauna, e o solo ainda guarda banco de sementes.', f: 'embrapa-recomposicao', l: 'regeneração natural sem manejo' },
     { n: 5, p: 'Para que servem os indicadores de monitoramento do PRAD?',
       a: ['Para calcular o valor da multa.', 'Para dispensar o relatório de conclusão.', 'Para mostrar se a área está voltando e corrigir a tempo.', 'Para definir quem é o dono do imóvel.'], c: 2,
       x: 'É o indicador que transforma "parece que está melhorando" em prova.', f: 'in-ibama-14' }] }
