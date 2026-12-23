@@ -76,6 +76,7 @@ EDITAIS.forEach(e => validaEdital(e, por).forEach(x => erros.push('edital ' + e.
     const da = new Set(a.fontes.map(f => f[0])); da.forEach(id => { usadas.add(id); if (!FONTES[id]) erros.push('aula ' + a.id + ' cita fonte inexistente ' + id); });
     a.questoes.forEach(q => {
       const k = a.id + ':' + q.n; if (q.f && !da.has(q.f)) erros.push('questão ' + k + ' usa fonte que não está na lista da aula: ' + q.f);
+      if (q.v && (!da.has(q.v) || q.v === q.f)) erros.push('questão ' + k + ' aponta confirmação (v) que não está na lista da aula, ou igual à fonte: ' + q.v); if (q.m && !/^\d{4}-\d\d-\d\d$/.test(q.m)) erros.push('questão ' + k + ' com dia de leitura (m) inválido');
       if (!q.b && (!q.f || !q.l)) erros.push('questão ' + k + ' diz que está na fonte, mas falta a fonte ou o lugar'); if (!q.f && q.b !== 'r') erros.push('questão ' + k + ' sem fonte: só conta ou dedução pode');
     });
   });

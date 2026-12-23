@@ -175,7 +175,7 @@ export const AULAS_CAMPO = [
     'O produtor com drone próprio não pode prestar serviço ao vizinho. Para isso, precisa de registro como empresa.',
     'Regra de drone muda rápido. Confirme na Anac, no Decea e no Mapa antes de voar.'],
   caso: ['Você vai mapear um talhão, a trabalho, com um drone de 900 g. O que precisa estar em ordem?', 'Drone cadastrado no Sisant, rádio homologado pela Anatel, autorização no Sarpas, voo à vista e até 120 m, sem passar sobre pessoas. A partir de 2027, a prova teórica da Anac. O curso CAAR não, porque você não vai aplicar produto.'],
-  fontes: [['anac-rbac100', 'RBAC 100 e categorias'], ['faep-drones', 'pulverização; a parte da Anac é anterior ao RBAC 100'], ['dronesense', 'resumo de uma empresa do setor, já com o RBAC 100'], ['port-mapa-298', 'de onde saiu uma das questões']],
+  fontes: [['anac-rbac100', 'RBAC 100 e categorias'], ['faep-drones', 'pulverização; a parte da Anac é anterior ao RBAC 100'], ['dronesense', 'resumo de uma empresa do setor, já com o RBAC 100'], ['port-mapa-298', 'de onde saiu uma das questões'], ['interagro-drones', 'introdução e conclusão']],
   questoes: [
     { n: 1, p: 'Qual norma da Anac vale para drones desde junho de 2026?',
       a: ['RBAC 100', 'RBAC-E 94', 'Portaria 298', 'ICA 100-12'], c: 0,
@@ -191,7 +191,7 @@ export const AULAS_CAMPO = [
       x: 'A bula ou o Estado podem pedir mais.', f: 'port-mapa-298', l: 'distância mínima' },
     { n: 5, p: 'Voar mais baixo para mapear traz:',
       a: ['pixel menor e mais tempo de voo.', 'pixel maior e menos fotos.', 'mais área por bateria.', 'dispensa de autorização de voo.'], c: 0,
-      x: 'O detalhe melhora, mas cada foto cobre menos chão.', f: 'faep-drones', l: 'altura de voo', b: 'a' }] },
+      x: 'O detalhe melhora, mas cada foto cobre menos chão.', f: 'interagro-drones', l: 'introdução e conclusão', b: 'a' }] },
 
 { id: 'decisao', ids: ['agtech-digital.dados-de-fazenda-e-apoio-a-decisao'], min: 6, conferido: '2026-12-23',
   ideia: 'Fazenda tem dado sobrando e resposta faltando. Comece pela decisão que precisa tomar e vá atrás só do que ela pede.',

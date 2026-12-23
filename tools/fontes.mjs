@@ -79,7 +79,7 @@ function procuraEm(id, txt) {
   }));
 }
 
-const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; if (q.f && TRECHOS[k]) (porFonte[q.f] = porFonte[q.f] || []).push(k); }));
+const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; const f = q.v || q.f; if (f && TRECHOS[k]) (porFonte[f] = porFonte[f] || []).push(k); }));
 const ids = Object.keys(FONTES).filter(id => (escolhidas ? escolhidas.has(id) : !so || so.includes(id))), hosts = {}; ids.forEach(id => { const h = FONTES[id].n ? 'normas.leg.br' : hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
 const mem = fs.existsSync(MEM) ? JSON.parse(fs.readFileSync(MEM, 'utf8')) : {}, links = Object.assign({}, FONTES_ESTADO.links), provas = new Set(FONTES_ESTADO.provas), temas = new Set(FONTES_ESTADO.temas || []), mudou = Object.assign({}, FONTES_ESTADO.mudou), faltou = [];
 Object.keys(links).forEach(id => { if (!FONTES[id]) delete links[id]; }); (relido || []).forEach(id => delete mudou[id]);

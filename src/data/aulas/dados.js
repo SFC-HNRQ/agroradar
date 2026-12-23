@@ -120,7 +120,7 @@ ggplot(por_mes, aes(x = factor(mes), y = total)) +
     'Efeito 3D distorce o tamanho. Nunca use em relatório técnico.',
     'Pizza com oito fatias não se lê. Troque por barra.'],
   caso: ['Um relatório mostra barras de 96 e 98 sacas com o eixo começando em 95. O que o leitor entende, e como corrigir?', 'Que uma é o triplo da outra, quando a diferença é de 2%. Comece o eixo no zero ou troque as barras por pontos com o valor escrito.'],
-  fontes: [['ibge-graficos', 'quando usar cada um'], ['govbr-graficos', 'cor, contraste e daltonismo'], ['enap-graficos', 'eixos']],
+  fontes: [['ibge-graficos', 'quando usar cada um'], ['enap-graficos', 'eixos'], ['sbc-graficos', 'cores e daltonismo']],
   questoes: [
     { n: 1, p: 'Para mostrar a vazão de um rio em 30 anos, use:',
       a: ['pizza', 'linha', 'mapa', 'barra em 3D'], c: 1,
@@ -133,7 +133,7 @@ ggplot(por_mes, aes(x = factor(mes), y = total)) +
       x: 'Ele entrega a conclusão, e o gráfico comprova.', f: null, b: 'r' },
     { n: 4, p: 'Um mapa usa só verde e vermelho para bom e ruim. O problema é:',
       a: ['gastar muita cor.', 'ficar parecido com semáforo.', 'imprimir devagar.', 'excluir quem tem daltonismo.'], c: 3,
-      x: 'Some rótulo, forma ou outra cor.', f: 'govbr-graficos', l: 'cor e daltonismo' },
+      x: 'Some rótulo, forma ou outra cor.', f: 'sbc-graficos', l: 'cores e daltonismo' },
     { n: 5, p: 'Para ver se adubo e produtividade andam juntos, use:',
       a: ['pontos (dispersão)', 'pizza', 'linha do tempo', 'tabela sem gráfico'], c: 0,
       x: 'Cada ponto é um talhão, e a nuvem mostra a relação.', f: 'enap-graficos', l: 'gráfico de dispersão' }] }

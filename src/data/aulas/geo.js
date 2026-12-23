@@ -59,7 +59,7 @@ export const AULAS_GEO = [
     'Depois de um buffer, use **dissolver**. Sem isso, faixas sobrepostas são contadas duas vezes.',
     'Trabalhe em uma cópia. A edição salva em cima do arquivo não tem volta.'],
   caso: ['Você precisa da área de APP de um córrego de 5 m de largura dentro de um imóvel. Qual é o caminho?', 'Passe tudo para UTM. Desenhe o córrego pela borda do leito, faça um buffer de 30 m, dissolva, recorte pelo limite do imóvel, tire o leito do rio com a ferramenta Diferença e calcule a área em hectares.'],
-  fontes: [['ibge-qgis', 'capítulos 4 a 7, com exercícios']],
+  fontes: [['ibge-qgis', 'capítulos 4 a 7, com exercícios'], ['qgis-manual', 'buffer, opção dissolver resultado']],
   questoes: [
     { n: 1, p: 'Você quer só os imóveis que encostam em um rio. Qual ferramenta usa?',
       a: ['Calculadora de campo com expressão', 'Seleção por localização', 'Seleção por expressão', 'Dissolver'], c: 1,
@@ -75,7 +75,7 @@ export const AULAS_GEO = [
       x: 'A ferramenta leu 30 graus. Passe a camada para UTM.', f: 'ibge-qgis', l: 'buffer e unidades', b: 'a' },
     { n: 5, p: 'Dois buffers de rios se sobrepõem. Antes de somar a área, você deve:',
       a: ['aumentar a escala.', 'mudar a simbologia.', 'exportar para PDF.', 'dissolver as faixas.'], c: 3,
-      x: 'Assim a parte comum conta uma vez só.', f: 'ibge-qgis', l: 'geoprocessamento de vetores', b: 'a' }] },
+      x: 'Assim a parte comum conta uma vez só.', f: 'qgis-manual', l: 'buffer, opção dissolver resultado' }] },
 
 { id: 'bacia', ids: ['sig-car.delimitacao-de-bacias-a-partir-de'], min: 7, conferido: '2026-12-23',
   ideia: 'O modelo de elevação sabe para onde a água corre em cada pixel. Seguindo esse caminho até um ponto do rio, o computador desenha a bacia.',
@@ -266,7 +266,7 @@ Map.addLayer(ndvi,
     'Sozinho, não prova desmatamento em um processo. Confirme com imagem de alta resolução e visita.',
     'Pasto degradado, vegetação rala e lavoura em pousio se confundem com frequência.'],
   caso: ['Um colega somou a mata de 2010 da Coleção 9 e a de 2025 da Coleção 11 e concluiu que ela cresceu. Qual é o problema?', 'As coleções usam métodos diferentes, então parte da diferença pode ser só do mapa. Ele deve tirar os dois anos da Coleção 11.'],
-  fontes: [['mapbiomas-30m', 'mapas, legenda e downloads'], ['mapbiomas-metodo', 'acurácia e limites (em inglês)']],
+  fontes: [['mapbiomas-30m', 'mapas, legenda e downloads'], ['mapbiomas-metodo', 'acurácia e limites (em inglês)'], ['mapbiomas-alerta', 'validação e refinamento']],
   questoes: [
     { n: 1, p: 'Qual período a Coleção 11 do MapBiomas cobre?',
       a: ['2000 a 2020', '1985 a 2025', '1970 a 2024', '2016 a 2026'], c: 1,
@@ -282,6 +282,6 @@ Map.addLayer(ndvi,
       x: 'Um pixel já é quase 5% da área.', f: 'mapbiomas-30m', l: 'pixel de 30 m', b: 'r' },
     { n: 5, p: 'O MapBiomas indica desmatamento em uma fazenda. Para um laudo, você deve:',
       a: ['usar só o mapa, que já é prova oficial.', 'confirmar com imagem melhor e visita.', 'descartar o mapa.', 'trocar a coleção até sumir.'], c: 1,
-      x: 'Ele mostra onde investigar. A prova vem da confirmação.', f: 'mapbiomas-metodo', l: 'limites de uso', b: 'a' }] }
+      x: 'Ele mostra onde investigar. A prova vem da confirmação.', f: 'mapbiomas-alerta', l: 'validação e refinamento', b: 'a' }] }
 ];
 /* EOF:geo */

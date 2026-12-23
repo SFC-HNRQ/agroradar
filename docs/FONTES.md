@@ -1,8 +1,8 @@
 # Fontes do AgroRadar
 
-Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2026. Página completa, questão por questão: https://sfc-hnrq.github.io/agroradar/fontes.html
+Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.1, robô em 23/12/2026. Página completa, questão por questão: https://sfc-hnrq.github.io/agroradar/fontes.html
 
-124 fontes, 105 abertas pelo robô. 329 questões: 177 com o trecho achado na fonte, 10 com texto de apoio, 78 só com o assunto, 29 de conta ou dedução e 35 para conferir à mão.
+131 fontes, 105 abertas pelo robô. 329 questões: 177 com o trecho achado na fonte ou em outra que a confirma, 9 lidas à mão, 10 com texto de apoio, 78 só com o assunto, 30 de conta ou dedução e 25 para conferir à mão.
 
 ## Leis e decretos federais
 
@@ -55,10 +55,11 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 
 | Fonte | Órgão | Nível | Situação |
 | --- | --- | --- | --- |
-| [Resolução Conama 1/1986, EIA e RIMA](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=745) | Conama | Oficial | O site não aceita robô. Abra e confira |
+| [Resolução Conama 1/1986, EIA e RIMA](https://licenciamento.cetesb.sp.gov.br/legislacao/federal/resolucoes/1986_Res_CONAMA_1_86.pdf) | Conama, no site da CETESB | Oficial | O site não aceita robô. Abra e confira |
 | [Resolução Conama 357/2005, classes da água, com alterações](https://www.gov.br/ibama/pt-br/assuntos/fiscalizacao-e-protecao-ambiental/emergencias-ambientais/manchasdeoleo/arquivos/2023/res_conama_357_2005_classificacao_corpos_agua_rtfcda_altrd_res_393_2007_397_2008_410_2009_430_2011.pdf) | Conama, no site do Ibama | Oficial | Link abre |
-| [Resolução Conama 430/2011, lançamento de efluentes](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=627) | Conama | Oficial | O site não aceita robô. Abra e confira |
+| [Resolução Conama 430/2011, lançamento de efluentes](https://www.mprs.mp.br/media/areas/gapp/arquivos/atualizacao_intra/dou/res_conama_430.pdf) | Conama, no site do Ministério Público do RS | Oficial | O site não aceita robô. Abra e confira |
 | [Resolução Conama 506/2024, padrões de qualidade do ar](https://conama.mma.gov.br/?option=com_sisconama&task=arquivo.download&id=827) | Conama | Oficial | O site não aceita robô. Abra e confira |
+| [Resolução Conama 420/2009, qualidade do solo e áreas contaminadas](https://faolex.fao.org/docs/pdf/bra196968.pdf) | Conama, no acervo da FAO | Oficial | Ainda não testada |
 | [Instrução Normativa Ibama 14/2024, projetos de recuperação](https://www.ibama.gov.br/component/legislacao/?view=legislacao&legislacao=139412) | Ibama | Oficial | O site não aceita robô. Abra e confira |
 | [Resolução ANA 236/2024, outorga em rios da União](https://www.gov.br/ana/pt-br/legislacao/resolucoes/resolucoes-regulatorias/2024/236) | ANA | Oficial | Link abre |
 | [Portaria Mapa 298/2021, pulverização com drone](https://www.in.gov.br/web/dou/-/portaria-mapa-n-298-de-22-de-setembro-de-2021-347039095) | Ministério da Agricultura, no Diário Oficial | Oficial | Link abre |
@@ -81,8 +82,6 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Guia Técnico para o Monitoramento e Avaliação da Qualidade do Ar, 2026](https://www.gov.br/mma/pt-br/centrais-de-conteudo/publicacoes/qualidade-ambiental-e-meio-ambiente-urbano/guia-tecnico-monitoramento-avaliacao-qualidade-do-ar-2026.pdf) | Ministério do Meio Ambiente | Oficial | Link abre |
 | [Mercado regulado de carbono: fases e metas até dezembro de 2026](https://www.gov.br/fazenda/pt-br/composicao/orgaos/mercado-de-carbono/apresentacoes/2025.12.01_ApresentacaoanunciosiniciaisSEMC7.pdf) | Ministério da Fazenda | Oficial | Link abre |
 | [Padrões de qualidade do ar](https://www.gov.br/mma/pt-br/assuntos/meio-ambiente-urbano-recursos-hidricos-qualidade-ambiental/qualidade-do-ar/padroes-de-qualidade-do-ar) | Ministério do Meio Ambiente | Oficial | Link abre |
-| [Curvas de permanência, vazões mínimas e fluxo de base](https://arquivos.ana.gov.br/imprensa/eventosprojetos/20140925_OUsoDeCurvasDePermanenciaVazoesMinimasECurvasDeRecessaoParaQuantificacaoDeFluxosDeBase-SergioKoide.pdf) | ANA, apresentação de Sergio Koide | Oficial | O site não aceita robô. Abra e confira |
-| [Série histórica por estação, tipos de dado e consistência](https://dadosabertos.ana.gov.br/documents/fb3426be2d4a4f9abfa90fb87b30bd4f/about) | ANA | Oficial | Só abre no navegador. Abra e confira |
 | [Guia nacional de coleta e preservação de amostras, 1ª edição](https://repositorio.cetesb.sp.gov.br/server/api/core/bitstreams/bee35dfc-e725-41c9-9f6c-463c8e065967/content) | CETESB e ANA | Oficial | Link abre |
 | [Guia nacional de coleta e preservação de amostras, 2ª edição](https://biblioteca.ana.gov.br/sophia_web/acervo/detalhe/102373) | ANA | Oficial | Link abre |
 | [Índices de Qualidade das Águas, com fórmulas](https://repositorio.cetesb.sp.gov.br/server/api/core/bitstreams/082c95e3-2e0b-424c-bbec-fab8c4aa8c00/content) | CETESB | Oficial | Link abre |
@@ -95,11 +94,11 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Manual de áreas contaminadas, 3ª ed., cap. 15: medidas de intervenção](https://cetesb.sp.gov.br/areas-contaminadas/wp-content/uploads/sites/17/2025/08/Cap-15-Medidas-de-Intervencao-em-Areas-Contaminadas.pdf) | CETESB | Oficial | Só abre no navegador. Abra e confira |
 | [Cobrança pelo uso da água nas Bacias PCJ](https://agencia.baciaspcj.org.br/instrumento-de-gesto/cobranca-pelo-uso-da-agua/) | Agência das Bacias PCJ | Oficial | Link abre |
 | [HidroSeries, dados do Hidroweb mais fáceis de baixar](https://apps.sgb.gov.br/hidro-series/) | Serviço Geológico do Brasil | Oficial | Link abre |
+| [Regionalização da Q95 na sub-bacia 39, relatório de 2011](https://rigeo.sgb.gov.br/bitstream/doc/11221/1/Relatorio_SB39_final.pdf) | Serviço Geológico do Brasil | Oficial | Ainda não testada |
 | [Tutorial de delimitação com modelo de elevação](https://rigeo.sgb.gov.br/server/api/core/bitstreams/983948e2-810f-4c09-82a6-2d4389ee0281/content) | Serviço Geológico do Brasil | Oficial | Link abre |
 | [Introdução ao ambiente SIG QGIS, 2ª edição](https://geoftp.ibge.gov.br/metodos_e_outros_documentos_de_referencia/outros_documentos_tecnicos/introducao_sig_qgis/Introducao_ao_ambiente_SIG_QGIS_2edicao.pdf) | IBGE | Oficial | Link abre |
 | [Noções básicas de cartografia](https://biblioteca.ibge.gov.br/visualizacao/livros/liv8595_v1.pdf) | IBGE | Oficial | Link abre |
 | [Tipos de gráficos no ensino](https://educa.ibge.gov.br/professores/educa-recursos/20773-tipos-de-graficos-no-ensino.html) | IBGE | Oficial | O site não aceita robô. Abra e confira |
-| [Padrão Digital de Governo: gráficos](https://www.gov.br/ds/padroes/design/grafico) | Governo Federal | Oficial | Só abre no navegador. Abra e confira |
 | [Curso da Enap sobre apresentação de dados](https://repositorio.enap.gov.br/server/api/core/bitstreams/82cfbfef-7646-44b6-9581-eca04e0639de/content) | Enap | Oficial | Link abre |
 | [Sentinel-2: bandas e composições](https://data.inpe.br/dados/sentinel-2/) | INPE | Oficial | Link abre |
 | [Missão Sentinel-2](https://sentiwiki.copernicus.eu/web/s2-mission) | Agência Espacial Europeia | Oficial | Link abre |
@@ -107,8 +106,9 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Boletim técnico de agricultura de precisão, 2013](https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/tecnologia-agropecuaria/agricultura-de-precisao-1/arquivos-de-agricultura-de-precisao/boletim-tecnico-agricultura-de-precisao-2013.pdf) | Ministério da Agricultura | Oficial | Link abre |
 | [Anac apresenta o novo regulamento de drones (RBAC 100)](https://www.gov.br/anac/pt-br/noticias/2026/anac-apresenta-novo-regulamento-de-drones-na-maior-feira-do-segmento-na-america-latina) | Anac | Oficial | Link abre |
 | [Conflito de interesses, perguntas e respostas](https://www.gov.br/cgu/pt-br/centrais-de-conteudo/publicacoes/integridade/arquivos/conflito-de-interesses_perguntas-e-respostas.pdf/@@download/file) | CGU | Oficial | Link abre |
-| [Manual de Redação da Presidência, 3ª edição, 2018](https://www4.planalto.gov.br/centrodeestudos/assuntos/manual-de-redacao-da-presidencia-da-republica/manual-de-redacao.pdf) | Presidência da República | Oficial | Link abre |
+| [Manual de Redação da Presidência, 3ª edição, 2018](https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf) | Presidência da República, no site da UFGD | Oficial | Link abre |
 | [Manual de redação da Assembleia](https://www.al.sp.gov.br/arquivos/documentacao/estudos-e-manuais/ManualRA.pdf) | Assembleia Legislativa de SP | Oficial | Link abre |
+| [Manual de Redação do Comitê da Bacia do Rio Doce](https://www.cbhdoce.org.br/wp-content/uploads/2017/03/CBH-Doce-Manual-de-Reda%C3%A7%C3%A3o-completo.pdf) | Comitê da Bacia Hidrográfica do Rio Doce | Oficial | Ainda não testada |
 | [Apostila de raciocínio lógico](https://www.tjsp.jus.br/Download/EJUS/AVAS/Capacitacao/Apostila03RaciocinioLogico.pdf) | Tribunal de Justiça de SP | Oficial | Link abre |
 | [Manual de Auditoria Operacional, 2018](https://portal.tcu.gov.br/data/files/11/95/47/41/BFB6B6105B9484B6F18818A8/041218_Manual_AO%20_1_.pdf) | Tribunal de Contas da União | Oficial | Link abre |
 | [Referencial Básico de Governança](https://portal.tcu.gov.br/data/files/6A/B6/39/85/1CD4671023455957E18818A8/Referencial_basico_governanca_1_edicao.PDF) | Tribunal de Contas da União | Oficial | Link abre |
@@ -121,6 +121,11 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 
 | Fonte | Órgão | Nível | Situação |
 | --- | --- | --- | --- |
+| [Trabalho de engenharia da UFRJ sobre remediação de solos](https://pantheon.ufrj.br/bitstream/11422/7442/1/monopoli10001691.pdf) | UFRJ | Técnica | Ainda não testada |
+| [Tecnologias de remediação em áreas com hidrocarbonetos de petróleo, 2009](https://rema.ufsc.br/pdfs/2009_tcc_araujo.pdf) | UFSC, Gabriel Sampaio de Araujo | Técnica | Ainda não testada |
+| [Proteção da Qualidade da Água Subterrânea, guia em português](https://documents1.worldbank.org/curated/en/211991468005114562/pdf/250710REVISED01R01OFFICAL0USE0ONLY1.pdf) | Banco Mundial | Técnica | Ainda não testada |
+| [Manual do QGIS 3.40: geometria vetorial](https://docs.qgis.org/3.40/pt_BR/docs/user_manual/processing_algs/qgis/vectorgeometry.html) | Projeto QGIS | Técnica | Ainda não testada |
+| [Gráficos em linguagem simples, 2022](https://books-sol.sbc.org.br/index.php/sbc/catalog/download/121/537/823?inline=1) | Sociedade Brasileira de Computação | Técnica | Ainda não testada |
 | [Balanço hídrico de Planaltina (Doc. 389)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1140495/1/Doc-389.pdf) | Embrapa | Técnica | Link abre |
 | [Métodos de recomposição da vegetação nativa](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1063546/1/foldermetodosderecomposicaodavegetacaonativa.pdf) | Embrapa | Técnica | Link abre |
 | [Organismos bentônicos: biomonitoramento da água](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/15644/1/LivroBentonicos.pdf) | Embrapa | Técnica | Link abre |
@@ -142,6 +147,7 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Apostila de hidrologia, Nelson Dias](https://ambiental.ufpr.br/wp-content/uploads/2023/03/Nelson-Dias-apostila-hidrologia.pdf) | UFPR | Técnica | Link abre |
 | [MapBiomas, cobertura e uso da terra, 30 m](https://brasil.mapbiomas.org/iniciativas-e-produtos/cobertura-e-uso-da-terra/cobertura-30m/cobertura/) | MapBiomas | Técnica | Link abre |
 | [MapBiomas, método da Coleção 11 (ATBD)](https://brasil.mapbiomas.org/wp-content/uploads/sites/3/2026/08/ATBD-General-Collection-11-versao-1.pdf) | MapBiomas | Técnica | Link abre |
+| [MapBiomas Alerta: método e limitações](https://alerta.mapbiomas.org/metodo-mapbiomas-alerta/) | MapBiomas | Técnica | Ainda não testada |
 | [Earth Engine: níveis não comerciais](https://developers.google.com/earth-engine/guides/noncommercial_tiers) | Google | Técnica | Link abre |
 | [Earth Engine: acesso e registro](https://developers.google.com/earth-engine/guides/access) | Google | Técnica | Link abre |
 | [Earth Engine: filterBounds](https://developers.google.com/earth-engine/apidocs/ee-imagecollection-filterbounds) | Google | Técnica | Link abre |
@@ -155,6 +161,7 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Excel: função SE](https://support.microsoft.com/pt-br/Excel/functions/if-function) | Microsoft | Técnica | Link abre |
 | [Excel: função SOMASE](https://support.microsoft.com/pt-br/Excel/functions/sumif-function) | Microsoft | Técnica | Link abre |
 | [Excel: referências relativas, absolutas e mistas](https://support.microsoft.com/pt-br/Excel/switch-between-relative-absolute-and-mixed-references) | Microsoft | Técnica | Link abre |
+| [Influência da altura de voo e da sobreposição nas imagens de drone, 2025](https://publicacoescgesg.cps.sp.gov.br/interagro/article/download/890/942/1622) | Etec e Unesp Dracena | Técnica | Ainda não testada |
 
 ## Outras
 

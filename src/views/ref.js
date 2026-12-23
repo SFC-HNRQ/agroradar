@@ -1,5 +1,5 @@
 // ref.js — de onde saiu cada resposta, com link para abrir o material inteiro. Usado no treino, no simulado, na prova e nas aulas.
-import { esc, safeUrl } from '../core/util.js';
+import { esc, safeUrl, fmtBR } from '../core/util.js';
 import { fonteDe, questaoProvada } from '../core/aulas.js';
 
 // Página pública com todas as fontes, gerada a cada versão (tools/fontes-doc.mjs).
@@ -12,7 +12,8 @@ export function refDaQuestao(q) {
   const local = q.ref.slice(q.ref.indexOf(f.curto)), l = linkDe(f, local);
   if (q.base === 'conta') return 'Conta ou dedução. Base: ' + l;
   if (q.base === 'geral') return 'Conhecimento da área. Para conferir: ' + l;
-  return 'Está na fonte: ' + l + (questaoProvada(q.id) ? ' <span class="ref-ok">trecho achado</span>' : '');
+  const a = q.apoio && fonteDe(q.apoio), ok = t => ' <span class="ref-ok">' + t + '</span>';
+  return 'Está na fonte: ' + l + (questaoProvada(q.id) ? (a ? '. Confirmado em ' + linkDe(a, a.curto) : ok('trecho achado')) : '') + (q.lida ? ok('lida em ' + fmtBR(q.lida)) : '');
 }
 
 const SITUACAO = { bloqueada: 'O site não aceita robô: abra e confira.', navegador: 'Só abre no navegador: confira você mesmo.', quebrada: 'O link quebrou. Procure pelo título.', 'sem-resposta': 'O site não respondeu ao robô.' };
