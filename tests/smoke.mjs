@@ -503,7 +503,7 @@ await page.keyboard.press('Escape');
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(200); await page.evaluate(() => { window.__agroradar.executa('painel', { tipo: 'topico', id: 'sig-car.car-sicar-app-e-reserva-legal' }); }); await page.waitForTimeout(200);
 await page.locator('#painel .aula details summary').first().click(); ok((await page.locator('#painel .aula a[href*="planalto.gov.br"]').count()) >= 1 && (await page.locator('#painel .aula-tb tbody tr').count()) === 4, 'aula curta abre com tabela e fonte oficial');
 await page.click('#painel [data-act=treino-topico]'); await page.waitForTimeout(150);
-ok((await page.locator('.treino .tr-a').count()) === 4 && (await page.locator('.treino .tr-p').count()) === 0, 'treino mostra uma questão por vez');
+ok((await page.locator('.treino .tr-a').count()) === 4 && (await page.locator('.treino .tr-pe').count()) === 0, 'treino mostra uma questão por vez');
 await page.click('.treino .tr-a >> nth=0'); await page.waitForTimeout(100);
 ok((await page.locator('.treino .tr-a.certa').count()) === 1 && /art\./.test(await txt('.tr-r')), 'a resposta certa e o artigo aparecem na hora');
 await page.keyboard.press('Escape'); await page.waitForTimeout(150);

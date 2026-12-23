@@ -57,3 +57,7 @@ Falta: seis tamanhos de letra; Concursos em até 4 telas; conferir sessão, faix
 ## 7.10.0 — estado
 Sessões 6 e 7 do plano feitas. Aulas em `src/data/aulas-*.js`, ligação em `src/core/aulas.js`, treino em `src/core/treino.js`, `src/views/{aula,treino}.js`, `src/acoes-treino.js`, testes em `tests/aulas.test.mjs`. Como escrever: `docs/AULAS.md`.
 Falta: pacote de água (Lei 9.433, outorga, vazões, balanço hídrico, IQA), pacote de geoprocessamento (QGIS, sensoriamento remoto, NDVI, GEE, MapBiomas, R), tipos e formatação (sessão 3). Conferir de novo as aulas de licenciamento se o STF julgar as ADIs 7913, 7916 e 7919.
+
+## 7.11.0 — estado
+Sessão 8 feita (`src/data/aulas-agua.js`). 27 aulas em 29 tópicos de 157. Trilha agua-saneamento 16/16; concurso-ambiental-sp 14/20 (faltam agências reguladoras, licitações e as 4 de áreas contaminadas). Próxima de conteúdo: geoprocessamento e dados (geo-agrodigital está em 2/16).
+Revisar em janeiro: preços da cobrança PCJ. O PDF do CONAMA e o da CETESB (Apêndice E de 2022) recusam robô; usar o repositório da CETESB e o Ibama.

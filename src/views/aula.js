@@ -9,9 +9,11 @@ import { kBotao, kChip } from '../ui/kit.js';
 export const negritos = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const listaAula = l => '<ul>' + l.map(x => '<li>' + negritos(x) + '</li>').join('') + '</ul>';
 
+// Número e unidade ficam juntos na linha: "60 mm", "47 a 52", "R$ 50".
+const semQuebra = s => esc(s).replace(/R\$ /g, 'R$\u00a0').replace(/(\d) (mg\/L|mm|m³?|km|anos|dias|meses)(?=$|[ ,.;)])/g, '$1\u00a0$2').replace(/^(\d+) a (\d+)$/, '$1\u00a0a\u00a0$2');
 function tabelaAula(t) {
   return '<h4>' + esc(t.titulo) + '</h4><div class="aula-tb" tabindex="0" role="region" aria-label="' + esc(t.titulo) + '"><table><thead><tr>' + t.cab.map(c => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>'
-    + t.linhas.map(l => '<tr>' + l.map((c, i) => (i ? '<td>' : '<th scope="row">') + esc(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</tbody></table></div>';
+    + t.linhas.map(l => '<tr>' + l.map((c, i) => (i ? '<td>' : '<th scope="row">') + semQuebra(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</tbody></table></div>';
 }
 
 export function corpoAula(ctx, a, onde) {
@@ -36,10 +38,14 @@ export function blocoAula(ctx, id, onde) {
 
 export const chipAula = id => (aulaDe(id) ? kChip('aula') : '');
 
+// Por área do mapa, na ordem em que as áreas aparecem lá.
 export function listaDeAulas(ctx) {
-  return '<ul class="tp-t">' + AULAS.map(a => {
-    const id = a.ids[0], t = ctx.topicsById[id]; if (!t) return ''; const p = placarQuestoes(ctx.state, questoesDaAula(a).map(q => q.id));
-    return '<li><button type="button" data-act="painel" data-tipo="topico" data-id="' + esc(id) + '">' + spEstagio(estagio(ctx.state, id, ctx.hoje), 2) + '<span>' + esc(t.title) + '</span><small class="mut num">' + (p.feitas ? p.certas + '/' + p.total : a.min + ' min') + '</small></button></li>';
-  }).join('') + '</ul>';
+  const linha = a => {
+    const id = a.ids[0], p = placarQuestoes(ctx.state, questoesDaAula(a).map(q => q.id));
+    return '<li><button type="button" data-act="painel" data-tipo="topico" data-id="' + esc(id) + '">' + spEstagio(estagio(ctx.state, id, ctx.hoje), 2) + '<span>' + esc(ctx.topicsById[id].title) + '</span><small class="mut num">' + (p.feitas ? p.certas + '/' + p.total : a.min + ' min') + '</small></button></li>';
+  };
+  const area = a => { const t = ctx.topicsById[a.ids[0]], n = t && ctx.nodesById[t.node]; return n ? n.cluster : ''; };
+  const ordem = {}; ctx.topics.forEach((t, i) => { ordem[t.id] = i; });
+  return ctx.map.clusters.map(c => { const l = AULAS.filter(a => area(a) === c.id).sort((a, b) => ordem[a.ids[0]] - ordem[b.ids[0]]); return l.length ? '<h3 class="aula-ar">' + esc(c.short) + ' <span class="mut peq">' + l.length + '</span></h3><ul class="tp-t">' + l.map(linha).join('') + '</ul>' : ''; }).join('');
 }
 /* EOF:aula */

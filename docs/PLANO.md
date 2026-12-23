@@ -11,8 +11,8 @@
 | 5 | Estudar, Cursos e Você enxutos, boas-vindas com 3 perguntas, seis tamanhos de letra | feita (7.9.0), menos os tamanhos de letra |
 | 6 | Formato do tópico com material e questões corrigidas na hora (o agendador próprio ficou) | feita (7.10.0) |
 | 7 | Primeiro pacote: 13 aulas e 65 questões de legislação, saneamento, insumos, PRAD e SIG | feita (7.10.0) |
-| 8 | Recursos hídricos, outorga, hidrologia e qualidade da água | próxima de conteúdo |
-| 9 | Geoprocessamento e dados: 14 tópicos, 70 questões; edital real e simulado | |
+| 8 | Recursos hídricos, outorga, hidrologia e qualidade da água: 14 aulas, 70 questões | feita (7.11.0) |
+| 9 | Geoprocessamento e dados: 14 tópicos, 70 questões; edital real e simulado | próxima de conteúdo |
 | 10 | Vagas fora do código; notícia vira ficha | |
 | 11 | Próximo passo, lembrete de retorno, histórias e funil | |
 | 12 | Currículo por vaga em PDF | |

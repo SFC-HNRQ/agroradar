@@ -1,6 +1,7 @@
 // treino.js (tela) — uma questão por vez, em tela cheia: responde, vê na hora se acertou e por quê.
 import { esc } from '../core/util.js';
-import { achaQuestao, QUESTOES_PRONTAS } from '../core/aulas.js';
+import { achaQuestao, topicosComQuestao, QUESTOES_PRONTAS } from '../core/aulas.js';
+import { trilhaAtiva } from '../core/trilhas-calc.js';
 import { placarTreino, placarQuestoes, questoesErradas } from '../core/treino.js';
 import { restanteMs, relogio } from '../core/sessao.js';
 import { spEstagio, spBarra } from '../ui/sprites.js';
@@ -24,7 +25,7 @@ export function viewTreino(ctx, ui, agora) {
   return '<div class="sessao treino" role="dialog" aria-modal="true" aria-label="Treino de questões">' + topo + '<div class="tr-c"><div class="ses-barra tr-barra"><i style="width:' + Math.round((t.i + (resp ? 1 : 0)) / t.ids.length * 100) + '%"></i></div>'
     + '<p class="mut peq">' + esc(top ? top.title : '') + '</p><h2 id="tr-q">' + esc(q.enunciado) + '</h2><ol class="tr-as">' + q.alternativas.map((x, k) => altTreino(q, k, r)).join('') + '</ol>'
     + '<div role="status" aria-live="polite">' + (resp ? '<div class="tr-r ' + (certo ? 'ok' : 'no') + '"><b>' + (certo ? 'Certo.' : 'Não foi essa.') + '</b> ' + esc(q.comentario || '') + (q.ref ? '<small>' + esc(q.ref) + '</small>' : '') + (q.conferida ? '' : '<small>Questão da sua IA, não conferida.</small>') + '</div>' : '') + '</div>'
-    + (resp ? '<p class="tr-p">' + kBotao(t.i < t.ids.length - 1 ? 'Próxima' : 'Ver resultado', 'treino-prox', {}, 'pri') + '</p>' : '') + '</div></div>';
+    + (resp ? '<p class="tr-pe">' + kBotao(t.i < t.ids.length - 1 ? 'Próxima' : 'Ver resultado', 'treino-prox', {}, 'pri') + '</p>' : '') + '</div></div>';
 }
 
 function fimDoTreino(ctx, ui) {
@@ -36,8 +37,8 @@ function fimDoTreino(ctx, ui) {
 
 // Cartão da aba Prática.
 export function cartaoTreinar(ctx) {
-  const p = placarQuestoes(ctx.state, QUESTOES_PRONTAS.map(q => q.id)), er = questoesErradas(ctx.state).length;
+  const p = placarQuestoes(ctx.state, QUESTOES_PRONTAS.map(q => q.id)), er = questoesErradas(ctx.state).length, tr = trilhaAtiva(ctx), daTrilha = tr && topicosComQuestao(ctx, tr.trilha).length > 1;
   return '<div class="card treinar"><div class="barra-l"><div style="flex:1"><b>Treinar questões</b><div class="mut peq">' + (p.feitas ? p.feitas + ' de ' + p.total + ' feitas · ' + p.certas + ' certas na última vez' : p.total + ' questões com a resposta explicada na hora') + '</div></div>' + (ctx.mobile ? '' : spBarra(p.certas / Math.max(1, p.total), 8)) + '</div>'
-    + '<p class="tp-b">' + kBotao('10 misturadas', 'treino-mistura', { n: 10 }, 'pri') + (er ? kBotao('O que errei (' + er + ')', 'treino-erros', {}, '') : '') + kBotao('Simulado com tempo', 'sim-inicia', { n: 10 }, '') + '</p></div>';
+    + '<p class="tp-b">' + kBotao('10 misturadas', 'treino-mistura', { n: 10 }, 'pri') + (daTrilha ? kBotao('Da minha trilha', 'treino-trilha', {}, '') : '') + (er ? kBotao('O que errei (' + er + ')', 'treino-erros', {}, '') : '') + kBotao('Simulado com tempo', 'sim-inicia', { n: 10 }, '') + '</p></div>';
 }
 /* EOF:treino */

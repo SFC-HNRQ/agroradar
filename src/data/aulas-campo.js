@@ -15,7 +15,7 @@ export const AULAS_CAMPO = [
       'Água doce ainda sem enquadramento é tratada como **classe 2**, salvo se a qualidade atual for melhor (art. 42).',
       'Na **classe especial** não se lança efluente nenhum, nem tratado (art. 32).',
       'Se o rio está pior que a meta, o enquadramento traz metas intermediárias e uma final, obrigatórias (art. 38).']]],
-  tabela: { titulo: 'Água doce: uso, DBO e OD', cab: ['Classe', 'Uso mais exigente', 'DBO até', 'OD a partir de'], linhas: [['Especial', 'Consumo só com desinfecção', 'natural', 'natural'], ['1', 'Consumo com tratamento simples; hortaliça comida crua', '3 mg/L', '6 mg/L'], ['2', 'Consumo com tratamento convencional; banho; peixe de criação', '5 mg/L', '5 mg/L'], ['3', 'Consumo com tratamento convencional ou avançado; gado', '10 mg/L', '4 mg/L'], ['4', 'Navegação e paisagem', 'sem limite', 'mais de 2 mg/L']] },
+  tabela: { titulo: 'Água doce: uso, DBO e OD, em mg/L', cab: ['Classe', 'Uso mais exigente', 'DBO até', 'OD mínimo'], linhas: [['Especial', 'Consumo só com desinfecção', 'natural', 'natural'], ['1', 'Consumo com tratamento simples; hortaliça comida crua', '3', '6'], ['2', 'Consumo com tratamento convencional; banho; peixe de criação', '5', '5'], ['3', 'Consumo com tratamento convencional ou avançado; gado', '10', '4'], ['4', 'Navegação e paisagem', 'sem limite', 'acima de 2']] },
   atencao: [
     'Banho e natação cabem nas classes 1 e 2. Na 3, só contato secundário, como pescar da margem.',
     'A regra de lançamento de efluente foi atualizada pela Resolução CONAMA 430/2011. Estude as duas juntas.'],
