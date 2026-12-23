@@ -32,6 +32,8 @@ test('trechos e provas só falam de questões e fontes que existem', () => {
 
 test('metade ou mais das questões tem o trecho literal conferido, e o que não tem fonte é conta', () => {
   assert.ok(FONTES_ESTADO.provas.length >= QUESTOES_PRONTAS.length * 0.5, FONTES_ESTADO.provas.length + ' de ' + QUESTOES_PRONTAS.length);
+  // Nenhuma questão fica sem conferência: trecho achado, assunto achado ou leitura à mão com data.
+  for (const q of QUESTOES_PRONTAS) { const k = q.id.slice(3); if (q.base !== 'conta') assert.ok(q.lida || FONTES_ESTADO.provas.includes(k) || FONTES_ESTADO.temas.includes(k), q.id + ' sem conferência: rode o robô em uma branch conferir-*'); }
   for (const q of QUESTOES_PRONTAS) { if (!q.fonte) assert.equal(q.base, 'conta', q.id); else assert.ok(fonteDe(q.fonte), q.id); assert.ok(!/Conceito de/.test(q.ref), q.id); }
 });
 
@@ -39,6 +41,7 @@ test('a correção traz o link da fonte e diz de que tipo é a resposta', () => 
   const q = id => QUESTOES_PRONTAS.find(x => x.id === id), lei = refDaQuestao(q('ar:licenca:3'));
   assert.match(lei, /^Está na fonte: <a href="https:\/\/www\.planalto\.gov\.br\/[^"]+" target="_blank" rel="noopener noreferrer">LC 140\/2011, art\. 14, § 4º ↗<\/a>/); assert.equal(/trecho achado/.test(lei), questaoProvada('ar:licenca:3'));
   assert.match(refDaQuestao(q('ar:estat:1')), /^Conhecimento da área\. Para conferir: <a /); assert.equal(refDaQuestao(q('ar:logica:5')), 'Conta ou dedução'); assert.match(refDaQuestao({ conferida: false }), /não conferida/);
+  const rebote = refDaQuestao(q('ar:remed:2')); assert.match(rebote, /CETESB, manual, cap\. 15.*Confirmado em <a [^>]+>UFSC/); assert.match(refDaQuestao(q('ar:prad:3')), /IN Ibama 14\/2024, art\. 14.*conferida à mão em 23\/12\/2026/);
   assert.match(linhaFonte(['gac-1', 'seção 1.5']), /confira/i); assert.equal(linhaFonte(['nao-existe', 'x']), '');
 });
 

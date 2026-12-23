@@ -34,17 +34,19 @@ Outras correções: aulas organizadas por assunto (antes, por versão em que for
 ## Regras
 1. Id publicado não muda e não é reaproveitado. Conteúdo que sai deixa o número vago.
 2. Nada ensina ou pergunta sem fonte do registro. Exceção: conta ou dedução, marcada com `b: 'r'`.
-3. `b: 'a'` é conhecimento da área, com material para conferir. Sem `b`, a resposta está escrita na fonte, e `l` diz onde.
-4. "Verificado" exige página da própria vaga ou edital. Na dúvida, hipótese.
-5. O robô não inventa nem corrige conteúdo. Ele diz o que achou.
-6. Nada pessoal nestes arquivos: o repositório é público.
+3. Fonte oficial que recusa robô continua sendo a fonte. `v` aponta uma segunda fonte, aberta, onde o robô confirma o trecho; `m` é o dia em que alguém leu o artigo ou a seção à mão. Trabalho de aluno só entra em `v`, nunca como fonte principal.
+4. `b: 'a'` é conhecimento da área, com material para conferir. Sem `b`, a resposta está escrita na fonte, e `l` diz onde.
+5. "Verificado" exige página da própria vaga ou edital. Na dúvida, hipótese.
+6. O robô não inventa nem corrige conteúdo. Ele diz o que achou.
+7. Nada pessoal nestes arquivos: o repositório é público.
 
 ## O robô das fontes
 `tools/fontes.mjs`, toda terça e à mão (Actions, Conferir fontes). Abre cada link, lê a página ou o PDF, procura o trecho e compara leis com a última leitura. Se o texto de uma lei muda, o app e a página de fontes avisam. Depois de reler a aula: `node tools/fontes.mjs --relido lei-9433`. Um dia ruim do site não apaga a leitura boa, que vale por 21 dias.
 Limites, ditos sem rodeio:
 - Achar o trecho prova que a frase existe. Não prova que a questão está bem feita.
 - O Planalto recusa robô. As leis são lidas na base do Congresso (normas.leg.br), que libera. Algumas só têm lá o texto original, e mudança posterior pode faltar.
-- CETESB (áreas contaminadas), Conama, Ibama e parte da ANA recusam robô. Esses ficam como "confira à mão".
+- CETESB (manual de áreas contaminadas) e Ibama recusam robô. As questões que dependem deles têm uma segunda fonte aberta ou foram lidas à mão, com a data.
+- "Assunto achado" quer dizer que a fonte abre e trata do tema, mas o trecho procurado tem menos de quatro palavras. É a prova mais fraca, e o próximo alvo.
 
 ## O que ainda incomoda, e quando mexer
 | Ponto | Por que não agora | Quando |

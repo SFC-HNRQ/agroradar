@@ -168,3 +168,9 @@
 - **Sem banco na nuvem.** Traria login, custo e risco sem resolver um problema que exista hoje.
 - **CETESB, prova de março de 2027:** o edital pede a NBR 10004 de 2004, e a companhia passa a usar a de 2024 em 01/01/2027. A aula ensina as duas.
 
+## 7.15.1 — Segunda fonte e leitura à mão
+- **A fonte principal continua a oficial**, mesmo quando recusa robô. O aluno que vai fazer prova da CETESB precisa do manual da CETESB, e não de um trabalho de curso que diz o mesmo.
+- **`v` confirma, `m` data a leitura.** Assim dá para separar o que o robô provou do que alguém leu.
+- **Cópias oficiais valem:** a Conama 1 está no site da CETESB, a 430 no do Ministério Público do RS, a 420 no acervo da FAO e o Manual da Presidência no da UFGD.
+- **O manual de áreas contaminadas, seção 1.5, não pôde ser relido em 23/12/2026.** As questões `contam` 1, 2 e 4 dependem da segunda fonte.
+

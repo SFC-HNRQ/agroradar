@@ -13,7 +13,7 @@ export function refDaQuestao(q) {
   if (q.base === 'conta') return 'Conta ou dedução. Base: ' + l;
   if (q.base === 'geral') return 'Conhecimento da área. Para conferir: ' + l;
   const a = q.apoio && fonteDe(q.apoio), ok = t => ' <span class="ref-ok">' + t + '</span>';
-  return 'Está na fonte: ' + l + (questaoProvada(q.id) ? (a ? '. Confirmado em ' + linkDe(a, a.curto) : ok('trecho achado')) : '') + (q.lida ? ok('lida em ' + fmtBR(q.lida)) : '');
+  return 'Está na fonte: ' + l + (questaoProvada(q.id) ? (a ? '. Confirmado em ' + linkDe(a, a.curto) : ok('trecho achado')) : q.lida ? ok('conferida à mão em ' + fmtBR(q.lida)) : '');
 }
 
 const SITUACAO = { bloqueada: 'O site não aceita robô: abra e confira.', navegador: 'Só abre no navegador: confira você mesmo.', quebrada: 'O link quebrou. Procure pelo título.', 'sem-resposta': 'O site não respondeu ao robô.' };

@@ -1,3 +1,9 @@
+# 7.15.1 — Nenhuma questão sem conferência
+**As 35 questões "confira à mão" foram resolvidas.** O trecho foi achado em fonte aberta em 33 delas; as outras 2 foram lidas no texto oficial, com a data anotada.
+**Segunda fonte:** quando o site oficial recusa robô (manual da CETESB, Ibama), a resposta mostra a fonte oficial e outra, aberta, que confirma.
+**Fontes novas:** Conama 420/2009, relatório de vazões do Serviço Geológico, manual do QGIS, manual de redação do Comitê do Rio Doce, guia do Banco Mundial sobre água subterrânea e outras. São 131 no total, e o robô abre 117.
+**Robô:** aceita links candidatos para teste antes de entrarem no registro, e um dia ruim de um site não apaga a leitura boa.
+
 # 7.15.0 — Fontes que você pode conferir
 **Cada resposta diz de onde saiu**, com link: treino, simulado, prova e aula. Separa o que está escrito na fonte do que é conhecimento da área ou conta.
 **Documento oficial de fontes:** 124 fontes e as 329 questões, uma por uma, em https://sfc-hnrq.github.io/agroradar/fontes.html. É gerado dos mesmos dados do app.

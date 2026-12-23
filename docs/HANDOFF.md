@@ -80,6 +80,9 @@ Depois de 31/01 e 07/03/2027: guardar os dois editais como histórico e trocar p
 ## 7.15.0 — estado
 Leia `docs/DADOS.md` primeiro. Novos: `src/data/fontes.js`, `src/data/aulas/`, `src/data/vagas/`, `src/core/{vagas,vaga-padrao}.js`, `src/views/ref.js`, `tools/{fontes,fontes-trechos,fontes-doc,vagas-lib}.mjs`, `tests/fontes.test.mjs`, `.github/workflows/fontes.yml`. Saíram: `aulas-*.js`, `extra-opps.js` e `RADAR_PATCH`.
 164 tópicos, 54 aulas, 329 questões. Para conferir conteúdo novo, use uma branch `conferir-*`.
-Falta achar o trecho de parte das questões: a lista está na página de fontes, em "Confira à mão" e "Assunto achado".
+Falta trocar por trecho literal as questões marcadas "Assunto achado" na página de fontes.
 Janeiro de 2027: valores de licitação, preços PCJ, prova da Anac, NBR 10004:2024 em vigor na CETESB e regulamentação do SBCE.
+
+## 7.15.1 — estado
+131 fontes, 117 abertas pelo robô. 329 questões: 0 sem conferência, 77 só com o assunto achado. Alguns sites (gov.br, UFRJ, Senado, SBC) às vezes não respondem ao GitHub: rode de novo outro dia antes de trocar a fonte.
 

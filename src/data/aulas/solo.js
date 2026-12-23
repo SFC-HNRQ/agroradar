@@ -195,7 +195,7 @@ export const AULAS_SOLO = [
       x: 'Sem tirar a causa, a área volta a degradar e o dinheiro do plantio se perde.', f: 'embrapa-recomposicao', l: 'isolamento dos fatores de degradação' },
     { n: 3, p: 'Pela IN Ibama 14/2024, quem é notificado tem quanto tempo para apresentar o PRAD?',
       a: ['15 dias', '30 dias', '4 anos', '90 dias'], c: 3,
-      x: 'Quatro anos é o prazo de execução, que pode ser prorrogado por mais quatro.', f: 'in-ibama-14', l: 'art. 14', m: '2026-12-23' },
+      x: 'Dá para pedir até mais 90 dias, com justificativa. A execução tem outro prazo: quatro anos, que podem virar oito.', f: 'in-ibama-14', l: 'art. 14', m: '2026-12-23' },
     { n: 4, p: 'Uma área com solo preservado, ao lado de mata nativa, tende a pedir:',
       a: ['terraplenagem e plantio em área total.', 'condução da regeneração natural.', 'plantio de eucalipto em linha.', 'troca do solo superficial.'], c: 1,
       x: 'A mata vizinha fornece semente e fauna, e o solo ainda guarda banco de sementes.', f: 'embrapa-recomposicao', l: 'regeneração natural sem manejo' },
