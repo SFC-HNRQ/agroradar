@@ -25,6 +25,7 @@ import { ACOES_RADAR } from './acoes-radar.js';
 import { ACOES_NOVA } from './acoes-nova.js';
 import { ACOES_AVISOS, MUDANCAS_AVISOS } from './acoes-avisos.js';
 import { ACOES_ESTUDO, MUDANCAS_ESTUDO, FORMS_ESTUDO } from './acoes-estudo.js';
+import { ACOES_TREINO } from './acoes-treino.js';
 import { ACOES_DADOS, MUDANCAS_DADOS } from './acoes-dados.js';
 import { ACOES_MAPA, MUDANCAS_MAPA } from './acoes-mapa.js';
 import { ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO } from './acoes-quadro.js';
@@ -123,7 +124,7 @@ export const ACOES = {
   'reset-cancela': (d, e) => { e.ui.pedeReset = false; return {}; }
 };
 
-Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO, ACOES_SYNC, ACOES_RADAR, ACOES_NOVA, ACOES_AVISOS, ACOES_ESTUDO);
+Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO, ACOES_SYNC, ACOES_RADAR, ACOES_NOVA, ACOES_AVISOS, ACOES_ESTUDO, ACOES_TREINO);
 
 // Mudanças de campos (select, checkbox, range, number, arquivo)
 export const MUDANCAS = {

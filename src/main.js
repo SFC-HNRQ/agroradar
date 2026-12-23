@@ -26,6 +26,7 @@ import { htmlBusca } from './ui/paleta.js';
 import { criaNovidade } from './ui/novidade.js';
 import { criaPush } from './ui/push.js';
 import { viewSessao, viewSessaoFim, faixaSessao } from './views/sessao.js';
+import { viewTreino } from './views/treino.js';
 import { leSessao, restanteMs, relogio, crescimento, decorridoMs } from './core/sessao.js';
 import { spEstagio } from './ui/sprites.js';
 import { avisosNovos, agendaDeAvisos, prefsAvisos } from './core/avisos.js';
@@ -158,6 +159,7 @@ function atualizaMini(est) {
 
 // Sessão de estudo: tela cheia, faixa minimizada ou o resumo do fim.
 function htmlSessao(c) {
+  if (ui.treino) return viewTreino(c, ui, Date.now());
   const s = ui.sessao; if (s && c.topicsById[s.topicId]) return s.mini ? faixaSessao(c, s, Date.now()) : viewSessao(c, ui, Date.now());
   return ui.sessaoFim && c.topicsById[ui.sessaoFim.topicId] ? viewSessaoFim(c, ui) : '';
 }
@@ -237,6 +239,7 @@ function aplicaResultado(r, antesSnapshot) {
   if (r.replan) replan();
   if (r.salva) persiste();
   if (!r.semRender) render();
+  if (r.rola) { const el = document.querySelector(r.rola); if (el) el.scrollIntoView({ block: 'nearest' }); }
   if (r.msg) aviso(r.msg, !!r.undo && antesSnapshot);
 }
 
@@ -323,7 +326,7 @@ document.addEventListener('submit', ev => {
 document.addEventListener('keydown', ev => {
   const alvo = ev.target, digitando = !!alvo && (/^(TEXTAREA|SELECT)$/.test(alvo.tagName) || (alvo.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range)$/.test(alvo.type)));
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if (ui.paleta) fechaPaleta(); else abrePaleta(); return; }
-  if (ev.key === 'Escape' && !ui.paleta && (ui.sessaoFim || (ui.sessao && !ui.sessao.mini))) { executa(ui.sessaoFim ? 'sessao-fecha' : 'sessao-mini', {}); return; }
+  if (ev.key === 'Escape' && !ui.paleta && (ui.treino || ui.sessaoFim || (ui.sessao && !ui.sessao.mini))) { executa(ui.treino ? 'treino-sai' : ui.sessaoFim ? 'sessao-fecha' : 'sessao-mini', {}); return; }
   if (ui.paleta) {
     if (ev.key === 'Escape') fechaPaleta(); else if (ev.key === 'Tab') ev.preventDefault(); else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
     return;

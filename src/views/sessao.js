@@ -6,6 +6,9 @@ import { trilhaAtiva } from '../core/trilhas-calc.js';
 import { spEstagio } from '../ui/sprites.js';
 import { kBotao } from '../ui/kit.js';
 import { blocoMaterial } from './topico.js';
+import { blocoAula } from './aula.js';
+import { aulaDe } from '../core/aulas.js';
+import { notaSugerida } from '../core/treino.js';
 
 export const NOTAS_SESSAO = [[1, 'Não entrou'], [2, 'Difícil'], [3, 'Entendi'], [4, 'Fácil']];
 const diasAteRev = n => (n <= 0 ? 'hoje' : n === 1 ? 'amanhã' : n + ' dias');
@@ -19,17 +22,17 @@ export function viewSessao(ctx, ui, agora) {
   const s = ui.sessao, t = ctx.topicsById[s.topicId], n = ctx.nodesById[t.node];
   const topo = '<header class="ses-h"><span class="mut peq">' + (n ? esc(n.short) : '') + '</span>' + kBotao('Minimizar', 'sessao-mini', {}, 'suave peq') + '</header>';
   if (s.fase === 'nota') {
-    const card = (ctx.state.mastery[t.id] || {}).card || newCard(), min = minutosDaSessao(s, agora);
-    return '<div class="sessao" role="dialog" aria-modal="true" aria-label="Como foi o estudo">' + topo + '<div class="ses-c"><div class="ses-p">' + spEstagio(4, 9) + '</div><h2 id="ses-t">Como foi?</h2><p class="mut">' + esc(t.title) + ' · ' + min + (min === 1 ? ' minuto' : ' minutos') + '</p>'
-      + '<div class="ses-notas">' + NOTAS_SESSAO.map(x => '<button type="button" class="btn" data-act="sessao-nota" data-nota="' + x[0] + '"><b>' + x[1] + '</b><small>revisar ' + (daysBetween(ctx.hoje, review(card, x[0], ctx.hoje).due) <= 1 ? '' : 'em ') + diasAteRev(daysBetween(ctx.hoje, review(card, x[0], ctx.hoje).due)) + '</small></button>').join('') + '</div>'
+    const card = (ctx.state.mastery[t.id] || {}).card || newCard(), min = minutosDaSessao(s, agora), qz = ui.sessaoQuiz && ui.sessaoQuiz.topicId === t.id ? ui.sessaoQuiz : null, sug = qz ? notaSugerida(qz.certas, qz.total) : 0;
+    return '<div class="sessao" role="dialog" aria-modal="true" aria-label="Como foi o estudo">' + topo + '<div class="ses-c"><div class="ses-p">' + spEstagio(4, 9) + '</div><h2 id="ses-t">Como foi?</h2><p class="mut">' + esc(t.title) + ' · ' + min + (min === 1 ? ' minuto' : ' minutos') + (qz ? '<br>Nas questões: ' + qz.certas + ' de ' + qz.total + '. Marquei uma sugestão.' : '') + '</p>'
+      + '<div class="ses-notas">' + NOTAS_SESSAO.map(x => '<button type="button" class="btn' + (sug === x[0] ? ' sug' : '') + '" data-act="sessao-nota" data-nota="' + x[0] + '"><b>' + x[1] + '</b><small>revisar ' + (daysBetween(ctx.hoje, review(card, x[0], ctx.hoje).due) <= 1 ? '' : 'em ') + diasAteRev(daysBetween(ctx.hoje, review(card, x[0], ctx.hoje).due)) + '</small></button>').join('') + '</div>'
       + '<p class="ses-b">' + kBotao('Mais 10 min', 'sessao-mais', {}, '') + kBotao('Descartar', 'sessao-descarta', {}, 'suave') + '</p></div></div>';
   }
   const parou = !!s.pausa, pct = Math.min(100, decorridoMs(s, agora) / (s.dur * 600));
   return '<div class="sessao" role="dialog" aria-modal="true" aria-label="Sessão de estudo">' + topo + '<div class="ses-c"><div class="ses-p" id="ses-planta">' + spEstagio(crescimento(s, agora), 9) + '</div>'
     + '<div class="ses-cron ses-g" role="timer">' + relogio(restanteMs(s, agora)) + '</div><div class="ses-barra"><i style="width:' + pct.toFixed(1) + '%"></i></div>'
-    + '<h2 id="ses-t">' + esc(t.title) + '</h2><p class="mut">Comece pequeno: leia só os títulos e o resumo. Depois siga no seu ritmo.</p>'
+    + '<h2 id="ses-t">' + esc(t.title) + '</h2><p class="mut">' + (aulaDe(t.id) ? 'Leia a aula aqui embaixo e depois treine as questões.' : 'Comece pequeno: leia só os títulos e o resumo. Depois siga no seu ritmo.') + '</p>'
     + '<p class="ses-b">' + kBotao(parou ? 'Continuar' : 'Pausar', 'sessao-pausa', {}, parou ? 'pri' : '') + kBotao('Terminei', 'sessao-fim', {}, parou ? '' : 'pri') + '</p></div>'
-    + '<div class="ses-m">' + blocoMaterial(ctx, t, 'ses') + '</div></div>';
+    + '<div class="ses-m">' + blocoAula(ctx, t.id, 'ses') + blocoMaterial(ctx, t, 'ses') + '</div></div>';
 }
 
 export function viewSessaoFim(ctx, ui) {

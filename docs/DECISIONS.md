@@ -120,3 +120,12 @@
 - **Lista curta só no celular** (`ctx.mobile`). No PC continuam os cartões, porque há espaço.
 - **`kRecolhe`** (kit.js) é o bloco que abre com um toque. O id mantém o estado aberto entre redesenhos, e a busca abre o bloco antes de rolar até o ajuste.
 - **Tópico do usuário** (`state.topicos`): nota de até 4.000 letras e 12 links `https`, saneados na leitura.
+
+## 7.10.0 — Aulas e treino
+- **Aula só entra com fonte aberta e lida**, com a data em `conferido`. O que não deu para abrir fica de fora: a Lei 9.433 não abriu em 23/12/2026, então Política de Recursos Hídricos e Outorga ficaram para o próximo pacote.
+- **Aviso de validade:** passado um ano da conferência, a aula pede para confirmar a norma.
+- **Discussão no STF é citada, não interpretada.** A aula diz que existe a ação e manda ler a decisão.
+- **Questão corrigida na hora** (`src/core/treino.js`), separada do simulado, que só corrige no fim. As duas usam o mesmo banco (`todasQuestoes`).
+- **Sem contar em dobro:** questão nunca vira minuto de estudo. Dentro da sessão, quem agenda a revisão é a nota do fim; fora dela, o erro adianta a revisão.
+- **`state.qhist`** guarda só a última resposta por questão (`{ ok, d, n }`), por id estável `ar:<aula>:<n>`. Não mudar a ordem das questões de uma aula publicada: acrescentar no fim.
+- **Continua o agendador próprio** (FSRS 4.5) em vez de trocar por ts-fsrs: o cálculo é o mesmo e não obriga a migrar o histórico.

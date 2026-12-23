@@ -9,9 +9,9 @@
 | 3 | Tipos (`tsc --checkJs`), formatação (Biome), fotos das telas, trava no ramo principal, contador de uso local | próxima |
 | 4 | Radar em lista curta, filtros recolhidos | feita (7.9.0) |
 | 5 | Estudar, Cursos e Você enxutos, boas-vindas com 3 perguntas, seis tamanhos de letra | feita (7.9.0), menos os tamanhos de letra |
-| 6 | Formato do tópico com material, ts-fsrs, botões de revisão (migrar o histórico) | |
-| 7 | Licenciamento e legislação ambiental: 13 tópicos, 65 questões | |
-| 8 | Outorga, hidrologia e saneamento: 13 tópicos, 65 questões | |
+| 6 | Formato do tópico com material e questões corrigidas na hora (o agendador próprio ficou) | feita (7.10.0) |
+| 7 | Primeiro pacote: 13 aulas e 65 questões de legislação, saneamento, insumos, PRAD e SIG | feita (7.10.0) |
+| 8 | Recursos hídricos, outorga, hidrologia e qualidade da água | próxima de conteúdo |
 | 9 | Geoprocessamento e dados: 14 tópicos, 70 questões; edital real e simulado | |
 | 10 | Vagas fora do código; notícia vira ficha | |
 | 11 | Próximo passo, lembrete de retorno, histórias e funil | |
