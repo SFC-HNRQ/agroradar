@@ -9,6 +9,8 @@ import { pontesParaAlvo } from '../core/graph.js';
 import { estagio } from '../core/mastery.js';
 import { spEstagio, spBarra } from '../ui/sprites.js';
 import { kChip, kBotao, kPct, kInterruptor } from '../ui/kit.js';
+import { blocoProva } from './prova.js';
+import { provaDaVaga } from '../core/prova.js';
 import { painelNovo, painelEvento, painelBloco } from './painel-cal.js';
 import { TRILHAS } from '../data/trilhas.js';
 import { painelAvisos } from './avisos.js';
@@ -50,7 +52,8 @@ function painelOpp(ctx, id) {
   if (chk) h += '<h3 style="margin-top:16px">Checklist</h3>' + chk;
   h += '<h3 style="margin-top:16px">Notas</h3><textarea data-change="opp-notas" data-id="' + esc(o.id) + '" placeholder="Anotações só suas" style="min-height:70px">' + esc(o.notes || '') + '</textarea>';
   if ((o.history || []).length) h += '<h3 style="margin-top:16px">Atividade</h3><ul class="lim peq">' + o.history.slice().reverse().slice(0, 8).map(x => '<li>' + fmtBR(x.d) + ' · ' + esc(x.t) + '</li>').join('') + '</ul>';
-  h += '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + kBotao('Criar meta para esta vaga', 'meta-da-vaga', { id: o.id }) + (o.arquivada ? kBotao('Desarquivar', 'desarquivar', { id: o.id }) : kBotao('Arquivar', 'arquivar', { id: o.id })) + '</p>';
+  const pv = provaDaVaga(ctx, o.id);
+  h += '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + (pv ? kBotao('Simulado desta prova', 'painel', { tipo: 'edital', id: pv.id }, 'pri') : '') + kBotao('Criar meta para esta vaga', 'meta-da-vaga', { id: o.id }) + (o.arquivada ? kBotao('Desarquivar', 'desarquivar', { id: o.id }) : kBotao('Arquivar', 'arquivar', { id: o.id })) + '</p>';
   h += '<p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' + (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">Abrir fonte</a>' : '') + (o.mapNodes && o.mapNodes[0] ? kBotao('Ver no mapa', 'mapa-no', { id: o.mapNodes[0] }) : '') + '</p>';
   h += cursosDaVagaBloco(ctx, o);
   return h;
@@ -63,9 +66,9 @@ function painelEdital(ctx, id) {
   let h = cab(e.titulo, esc(e.banca || '') + (e.modelo ? ' · ' : '') + (e.modelo ? kChip('modelo fictício', 'warn') : ''));
   h += '<p>' + (e.examDate ? 'Prova em ' + fmtBR(e.examDate) + ' (' + diasTxt(daysBetween(ctx.hoje, e.examDate)) + ')' : 'Sem data de prova') + '</p>';
   h += '<p style="margin:10px 0">' + (alvo ? kBotao('Remover dos alvos', 'alvo-tira', { id: e.id }) : kBotao('Tornar alvo', 'alvo-poe', { id: e.id }, 'pri')) + '</p>';
-  h += '<div class="barra-l">' + spBarra(p.pct) + '<b>' + kPct(p.pct) + '</b><span class="mut peq">estimativa</span></div>';
+  h += blocoProva(ctx, e) + (e.prova ? '<h3 style="margin-top:16px">Quanto você já domina</h3>' : '') + '<div class="barra-l">' + spBarra(p.pct) + '<b>' + kPct(p.pct) + '</b><span class="mut peq">estimativa</span></div>';
   p.disciplinas.forEach(d => {
-    h += '<h3 style="margin-top:14px">' + esc(d.disc) + ' <span class="mut peq">peso ' + d.peso + ' · ' + kPct(d.cobertura) + '</span></h3>';
+    h += '<h3 style="margin-top:14px">' + esc(d.disc) + ' <span class="mut peq">peso ' + String(d.peso).replace('.', ',') + ' · ' + kPct(d.cobertura) + '</span></h3>';
     h += d.topicos.map(t => '<div class="check" style="align-items:center">' + spEstagio(estagio(ctx.state, t.id, ctx.hoje), 2) + '<span>' + esc(ctx.topicsById[t.id].title) + '</span></div>').join('');
   });
   return h;

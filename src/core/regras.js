@@ -50,7 +50,7 @@ export function mudaStatus(state, ctx, opp, novo) {
     if (novos.length) r.msgs.push(novos.length + ' passos do modelo adicionados ao checklist.');
   }
   if (novo === 'Inscrito' && opp.examDate && ativa(state, 'inscrito')) {
-    const id = 'opp-' + opp.id;
+    const real = ctx.editais && ctx.editais.find(e => e.prova && e.oppId === opp.id), id = real && !ctx.editaisById['opp-' + opp.id] ? real.id : 'opp-' + opp.id; // edital lido de verdade vale mais que o programa estimado
     if (!ctx.editaisById[id]) {
       const programa = programaDoOpp(opp, ctx.topics);
       if (programa.length) { state.customEditais.push({ id: id, titulo: opp.org + ' — ' + opp.role, banca: opp.banca || '', oppId: opp.id, examDate: opp.examDate, deadline: opp.deadline || null, programa: programa }); }

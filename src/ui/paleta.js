@@ -37,6 +37,7 @@ export function itensPaleta(ctx) {
   ctx.map.nodes.forEach(n => it.push({ rot: n.title, mais: n.short, sub: 'Campo do mapa', act: 'mapa-no', dados: { id: n.id } }));
   TRILHAS.forEach(t => it.push({ rot: t.titulo, sub: 'Trilha de estudo', act: 'ir', dados: { rota: 'estudar', estudar: 'trilhas', ancora: t.titulo } }));
   todosCursos(ctx.state).forEach(c => it.push({ rot: c.titulo, mais: c.org, sub: 'Curso · ' + c.org, act: 'ir', dados: { rota: 'estudar', estudar: 'cursos', curso: c.titulo } }));
+  ctx.editais.filter(e => e.prova).forEach(e => it.push({ rot: 'Simulado ' + e.curto, mais: e.banca + ' prova edital ' + e.cargo, sub: 'Simulado de edital · ' + e.banca, act: 'painel', dados: { tipo: 'edital', id: e.id } }));
   ctx.topics.forEach(t => it.push({ rot: t.title, mais: t.discipline, sub: (aulaDe(t.id) ? 'Aula e questões · ' : 'Tópico · ') + t.discipline, act: 'painel', dados: { tipo: 'topico', id: t.id } }));
   return it;
 }

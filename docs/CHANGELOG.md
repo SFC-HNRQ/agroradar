@@ -1,3 +1,10 @@
+# 7.14.0 — Simulado de edital real
+**Dois editais de verdade:** SP Águas (FGV, 70 questões, 4 h) e CETESB, Engenharia Agronômica (FCC, 60 questões). Cada um tem versão rápida, de 20 questões, e prova inteira.
+**Tela de prova:** cheia, com relógio, marcar para rever, mapa das questões e pausa. Fechar o app não perde a prova.
+**Nota como a banca dá:** mínimo por bloco na SP Águas e média com peso na CETESB. Mostra a matéria mais fraca, o que estudar primeiro e a comparação com a última vez.
+**4 aulas novas e 51 questões** (51 aulas e 286 questões): português, raciocínio lógico, administração pública e ética, e acesso à informação com LGPD e informática.
+**Ligado ao resto:** botão na ficha da vaga, na folha do edital, na busca e no bloco de simulado do plano. Marcar a vaga como Inscrito passa a usar o edital real.
+
 # 7.13.0 — Trilha Concurso ambiental de SP completa
 **6 aulas novas e 30 questões** (47 aulas e 235 questões no total): licitações e contratos, agências reguladoras, contaminação de solo e água, gerenciamento de áreas contaminadas, investigação e avaliação de risco, e técnicas de remediação.
 **A trilha Concurso ambiental de SP tem aula nos 20 tópicos.** A aula de licitações serve também a Controle Público.

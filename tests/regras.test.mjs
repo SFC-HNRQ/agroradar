@@ -21,12 +21,15 @@ test('regra 1: Preparando aplica o modelo uma vez, sem duplicar', () => {
 
 test('regra 2: Inscrito com prova cria o alvo e o plano', () => {
   const st = estadoInicial(); const c = ctxDe(st);
-  const o = c.opps.find(x => x.examDate && x.examDate > HOJE && programaDoOpp(x, c.topics).length);
+  const comEdital = new Set(c.editais.filter(e => e.prova).map(e => e.oppId)), o = c.opps.find(x => x.examDate && x.examDate > HOJE && !comEdital.has(x.id) && programaDoOpp(x, c.topics).length);
   assert.ok(o, 'precisa existir uma vaga com prova futura e tópicos');
   const r = mudaStatus(st, c, o, 'Inscrito'); assert.ok(r.replan);
   assert.ok(st.targets.includes('opp-' + o.id));
   const ed = st.customEditais.find(e => e.id === 'opp-' + o.id); assert.equal(ed.programa.reduce((s, d) => s + d.peso, 0), 100);
   const cx = ctxDe(st); replanejar(cx); assert.ok(st.plan.length > 0);
+  // com edital lido de verdade, o alvo é ele, e nenhum programa estimado é criado
+  const s2 = estadoInicial(), c2 = ctxDe(s2), real = c2.editais.find(e => e.prova && c2.oppsById[e.oppId]); mudaStatus(s2, c2, c2.oppsById[real.oppId], 'Inscrito');
+  assert.deepEqual(s2.targets, [real.id]); assert.equal(s2.customEditais.length, 0);
 });
 
 test('regra 3 e 4: alerta de 3 dias e sugestão de encerrar; desligáveis', () => {

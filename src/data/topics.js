@@ -57,6 +57,10 @@ export const TOPICS = [
   {"id": "regulacao-publica.contratos-e-tarifas-de-saneamento", "node": "regulacao-publica", "title": "Contratos e tarifas de saneamento", "discipline": "Regulação e administração pública", "estMin": 45, "prereqs": []},
   {"id": "regulacao-publica.governanca-de-recursos-hidricos-no", "node": "regulacao-publica", "title": "Governança de recursos hídricos no setor público", "discipline": "Regulação e administração pública", "estMin": 45, "prereqs": ["regulacao-publica.contratos-e-tarifas-de-saneamento"]},
   {"id": "regulacao-publica.licitacoes-e-contratos-lei-14-133", "node": "regulacao-publica", "title": "Licitações e contratos (Lei 14.133/21)", "discipline": "Regulação e administração pública", "estMin": 60, "prereqs": []},
+  {"id": "regulacao-publica.portugues-para-provas", "node": "regulacao-publica", "title": "Português para provas", "discipline": "Língua portuguesa", "estMin": 90, "prereqs": []},
+  {"id": "regulacao-publica.raciocinio-logico-para-provas", "node": "regulacao-publica", "title": "Raciocínio lógico para provas", "discipline": "Raciocínio lógico", "estMin": 60, "prereqs": []},
+  {"id": "regulacao-publica.administracao-publica-e-etica", "node": "regulacao-publica", "title": "Administração pública e ética", "discipline": "Noções de administração pública", "estMin": 60, "prereqs": []},
+  {"id": "regulacao-publica.lai-lgpd-e-informatica", "node": "regulacao-publica", "title": "Acesso à informação, LGPD e informática", "discipline": "Informática e dados públicos", "estMin": 60, "prereqs": []},
   {"id": "pericia-ambiental.pericia-e-laudo-tecnico", "node": "pericia-ambiental", "title": "Perícia e laudo técnico", "discipline": "Perícia e fiscalização", "estMin": 60, "prereqs": []},
   {"id": "pericia-ambiental.dano-ambiental-e-valoracao", "node": "pericia-ambiental", "title": "Dano ambiental e valoração", "discipline": "Perícia e fiscalização", "estMin": 60, "prereqs": []},
   {"id": "pericia-ambiental.pericia-judicial-e-processo", "node": "pericia-ambiental", "title": "Perícia judicial e processo", "discipline": "Perícia e fiscalização", "estMin": 45, "prereqs": ["pericia-ambiental.dano-ambiental-e-valoracao"]},
@@ -160,5 +164,5 @@ export const TOPICS = [
   {"id": "comunicacao-agro.entrevista-e-checagem-de-fontes", "node": "comunicacao-agro", "title": "Entrevista e checagem de fontes", "discipline": "Pesquisa e inglês", "estMin": 45, "prereqs": []}
 ];
 
-export const DISCIPLINAS = ["Agronomia e manejo", "Carbono e clima", "Defesa agropecuária", "Direito e contabilidade", "Ecologia e restauração", "Estatística e dados", "Finanças e ESG", "Geoprocessamento", "Gestão e carreira", "Hidrologia", "Laboratório e qualidade", "Legislação ambiental e hídrica", "Mercado e comercialização", "Perícia e fiscalização", "Pesquisa e inglês", "Qualidade da água", "Recursos hídricos", "Regulação e administração pública", "Saneamento"];
+export const DISCIPLINAS = ["Agronomia e manejo", "Carbono e clima", "Defesa agropecuária", "Direito e contabilidade", "Ecologia e restauração", "Estatística e dados", "Finanças e ESG", "Geoprocessamento", "Gestão e carreira", "Hidrologia", "Informática e dados públicos", "Laboratório e qualidade", "Legislação ambiental e hídrica", "Língua portuguesa", "Mercado e comercialização", "Noções de administração pública", "Perícia e fiscalização", "Pesquisa e inglês", "Qualidade da água", "Raciocínio lógico", "Recursos hídricos", "Regulação e administração pública", "Saneamento"];
 /* EOF:topics */
