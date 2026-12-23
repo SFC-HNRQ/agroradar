@@ -28,6 +28,7 @@ jobs:
         run: node tools/fontes.mjs
         env:
           PROCURA: tools/procura.json
+          LARGO: 650
       - name: Garantir que o resultado não quebra o app
         if: github.ref == 'refs/heads/main'
         run: |

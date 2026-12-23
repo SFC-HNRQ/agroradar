@@ -30,6 +30,8 @@ export const FONTES = {
   'lei-15190': { t: 'Lei 15.190/2025, Lei Geral do Licenciamento Ambiental', c: 'Lei 15.190/2025', o: PR, k: 'lei', u: PLAN + '_ato2023-2026/2025/lei/l15190.htm', n: 'lei:2025-08-08;15190' },
   'ctn': { t: 'Código Tributário Nacional, Lei 5.172/1966', c: 'CTN', o: PR, k: 'lei', u: PLAN + 'leis/l5172compilado.htm', n: 'lei:1966-10-25;5172' },
   'dl-200': { t: 'Decreto-Lei 200/1967, organização da administração federal', c: 'Decreto-Lei 200/1967', o: PR, k: 'lei', u: PLAN + 'decreto-lei/del0200.htm', n: 'decreto.lei:1967-02-25;200' },
+  'lei-15269': { t: 'Lei nº 15.269/2025, que altera a Política Nacional de Recursos Hídricos', c: 'Lei 15.269/2025', o: 'Congresso Nacional', k: 'lei', u: 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:2025-11-24;15269', n: 'lei:2025-11-24;15269' },
+  'lei-15587': { t: 'Lei nº 15.587/2026, que aumenta penas da Lei de Crimes Ambientais', c: 'Lei 15.587/2026', o: 'Congresso Nacional', k: 'lei', u: 'https://normas.leg.br/?urn=urn:lex:br:federal:lei:2026-12-15;15587', n: 'lei:2026-12-15;15587' },
   'dec-4074': { t: 'Decreto 4.074/2002, agrotóxicos', c: 'Decreto 4.074/2002', o: PR, k: 'lei', u: PLAN + 'decreto/2002/d4074.htm', e: 'Regulamentava a lei antiga, de 1989. Vale pela definição técnica.', n: 'decreto:2002-01-04;4074' },
   'dec-6514': { t: 'Decreto 6.514/2008, infrações ambientais, texto compilado', c: 'Decreto 6.514/2008', o: PR, k: 'lei', u: PLAN + '_ato2007-2010/2008/decreto/d6514compilado.htm', n: 'decreto:2008-07-22;6514' },
   'dec-6583': { t: 'Decreto 6.583/2008, Acordo Ortográfico', c: 'Decreto 6.583/2008', o: PR, k: 'lei', u: PLAN + '_ato2007-2010/2008/decreto/d6583.htm', n: 'decreto:2008-09-29;6583' },

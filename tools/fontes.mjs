@@ -40,7 +40,7 @@ async function abre(url, lingua) {
       if (!r.ok) { if (t) return { st: 'sem-resposta', det: 'HTTP ' + r.status }; await espera(6000); continue; }
       const buf = Buffer.from(await r.arrayBuffer()), tipo = r.headers.get('content-type') || '', pdf = buf.subarray(0, 5).toString() === '%PDF-';
       const txt = pdf ? textoDoPdf(buf) : textoDe(decodifica(buf, tipo));
-      if (!pdf && (txt.length < 600 || /^moodle usp.{0,60}acessar/.test(txt))) return { st: 'navegador', det: 'só abre no navegador: ' + limpa(txt).slice(0, 60) };
+      if (!pdf && (txt.length < 600 || (txt.length < 2500 && buf.length > 50000) || /^moodle usp.{0,60}acessar/.test(txt))) return { st: 'navegador', det: 'só abre no navegador: ' + limpa(txt).slice(0, 60) };
       return { st: 'ok', det: (pdf ? 'PDF' : 'página') + ' ' + Math.round(buf.length / 1024) + ' KB', txt: txt ? ' ' + limpa(txt) + ' ' : '' };
     } catch (e) { if (t) return { st: 'sem-resposta', det: String((e.cause && e.cause.code) || e.name || e).slice(0, 40) }; await espera(6000); }
   }
@@ -63,10 +63,10 @@ function parecido(txt, alvo) {
 }
 
 // PROCURA=arquivo.json com { "id1,id2": ["frase", ...] }: mostra onde cada frase aparece. Serve para escolher a fonte antes de escrever a questão ("*" = em todas).
-const procura = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : {}, achados = [];
+const LARGO = +process.env.LARGO || 200, procura = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : {}, achados = [];
 function procuraEm(id, txt) {
   Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(f => {
-    const a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + 200) + '…');
+    const a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + LARGO) + '…');
     achados.push(id + ' "' + f + '" ' + n + 'x' + (n ? '\n     ' + w.join('\n     ') : ''));
   }));
 }
