@@ -30,7 +30,8 @@ export function corpoAula(ctx, a, onde) {
 
 export function botaoTreino(ctx, id, a, cls) {
   const p = placarQuestoes(ctx.state, questoesDaAula(a).map(q => q.id));
-  return kBotao(p.feitas ? 'Treinar de novo' : 'Treinar ' + p.total + ' questões', 'treino-topico', { id: id }, cls) + (p.feitas ? '<span class="mut peq">última vez: ' + p.certas + ' de ' + p.total + '</span>' : '');
+  const muitas = p.total > 5, rot = !p.feitas ? 'Treinar 5 questões' : muitas && p.feitas < p.total ? 'Mais 5 questões' : 'Treinar de novo';
+  return kBotao(rot, 'treino-topico', { id: id }, cls) + (p.feitas ? '<span class="mut peq">' + (muitas ? p.feitas + ' de ' + p.total + ' feitas, ' + p.certas + ' certas' : 'última vez: ' + p.certas + ' de ' + p.total) + '</span>' : '');
 }
 
 // Na folha do tópico, fechada; na sessão, aberta, porque a pessoa veio para estudar.

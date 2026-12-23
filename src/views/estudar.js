@@ -9,7 +9,8 @@ import { kSecao, kRecolhe } from '../ui/kit.js';
 import { cartaoTreinar } from './treino.js';
 import { listaDeAulas } from './aula.js';
 import { viewHorta } from './jogo.js';
-import { viewBanco, viewSimulado } from './simulado.js';
+import { viewBanco } from './simulado.js';
+import { secaoProvas } from './prova.js';
 import { viewTrilhas } from './trilhas.js';
 import { viewAreas } from './areas.js';
 import { viewCursos } from './cursos.js';
@@ -36,7 +37,6 @@ function opcoesTopicos(ctx, sel) {
 }
 
 export function viewEstudar(ctx, ui) {
-  if (ui.sim) return viewSimulado(ctx, ui);
   const { state, hoje } = ctx;
   let h = '<h1 style="margin-bottom:12px">Estudar</h1>' + segEstudar(ui.estudarSub || 'trilhas');
   const rev = revisoesVencidas(state, hoje).filter(r => ctx.topicsById[r.topicId]);
@@ -52,12 +52,12 @@ export function viewEstudar(ctx, ui) {
 
   // No celular, só o treino, as aulas e o plano ficam à vista; o resto abre com um toque.
   const sec = (id, titulo, corpo) => (ctx.mobile ? kRecolhe('pr-' + id, titulo, corpo) : kSecao(titulo, corpo));
-  h += cartaoTreinar(ctx) + sec('aulas', 'Aulas prontas', listaDeAulas(ctx));
+  h += cartaoTreinar(ctx) + secaoProvas(ctx, ui) + sec('aulas', 'Aulas prontas', listaDeAulas(ctx));
 
   const blocos = state.plan.filter(b => !b.done && b.date <= hoje).sort((a, b) => a.date < b.date ? -1 : 1);
   h += kSecao('Plano de hoje', blocos.length ? blocos.map(b => {
     const t = b.topicId && ctx.topicsById[b.topicId];
-    return '<div class="card"><div class="barra-l"><div style="flex:1"><div style="font-weight:500">' + esc(t ? t.title : 'Simulado') + '</div><div class="mut peq">' + b.min + ' min · ' + esc(t ? t.discipline : 'prova inteira') + (b.date < hoje ? ' · ficou para trás' : '') + '</div></div></div><p class="mut peq" style="margin:10px 0 6px">Terminou? Registre como foi:</p>' + botoesNota('bloco-feito', { id: b.id }, null, hoje) + '</div>';
+    return '<div class="card"><div class="barra-l"><div style="flex:1"><div style="font-weight:500">' + esc(t ? t.title : 'Simulado') + '</div><div class="mut peq">' + b.min + ' min · ' + esc(t ? t.discipline : 'prova inteira') + (b.date < hoje ? ' · ficou para trás' : '') + '</div></div></div>' + (b.kind === 'simulado' && ctx.editaisById[b.edital] && ctx.editaisById[b.edital].prova ? '<p style="margin-top:10px">' + kBotao('Fazer o simulado', 'prova-inicia', { id: b.edital, tam: 'rapida' }, 'pri') + '</p>' : '') + '<p class="mut peq" style="margin:10px 0 6px">Terminou? Registre como foi:</p>' + botoesNota('bloco-feito', { id: b.id }, null, hoje) + '</div>';
   }).join('') : '<p class="mut">' + (state.plan.length ? 'Nenhum bloco pendente hoje.' : 'Sem plano ainda. Escolha um alvo com data de prova para gerar o plano.') + '</p>');
 
   h += sec('livre', 'Registrar estudo de fora', '<form class="filtros" data-form="estudo"><select name="topic" aria-label="Tópico estudado" style="flex:1;min-width:220px">' + opcoesTopicos(ctx, ui.estudoTopic) + '</select><input type="number" name="min" value="30" min="5" max="300" step="5" style="width:80px" aria-label="Minutos"><span class="mut peq">min</span><select name="nota" aria-label="Como foi o estudo"><option value="3">Foi bem</option><option value="2">Difícil</option><option value="1">Não fixei</option><option value="4">Fácil</option></select><button class="btn" type="submit">Registrar</button></form>');

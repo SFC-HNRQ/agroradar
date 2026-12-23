@@ -1,6 +1,15 @@
 // acoes-sim.js — importar questões, montar e corrigir simulados.
+import { montaProva, notaDaProva, restanteProva, usoDaProva } from './core/prova.js';
 import { promptQuestoes, validaQuestoes, importaQuestoes, montaSimulado, corrigeSimulado } from './core/questoes.js';
 import { revisoesVencidas } from './core/mastery.js';
+
+const CHAVE_PROVA = 'agroradar_prova'; // só deste aparelho, como o cronômetro da sessão
+function poeProva(e, s) { try { if (s) e.armazenamento.setItem(CHAVE_PROVA, JSON.stringify(s)); else e.armazenamento.removeItem(CHAVE_PROVA); } catch (x) { /* sem espaço: a prova vale só com o app aberto */ } }
+function guardaProva(e) { poeProva(e, Object.assign({}, e.ui.sim, { grade: undefined, acabou: undefined, fora: undefined })); }
+function abreProva(e, p) {
+  if (e.ui.sim && !e.ui.sim.resultado) { return ACOES_SIM['sim-volta']({}, e), { msg: 'Você já tinha uma prova aberta. Entregue ou descarte antes de começar outra.' }; }
+  const t = Date.now(); e.ui.painel = null; e.ui.sim = Object.assign({ i: 0, resp: {}, marca: {}, ini: t, fimEm: t + p.min * 60000, pausa: null, livre: false, fora: false, resultado: null }, p); guardaProva(e); return {};
+}
 
 export const ACOES_SIM = {
   'qb-prompt': (d, e) => {
@@ -21,15 +30,29 @@ export const ACOES_SIM = {
   'qb-limpa': (d, e) => { e.state.qbank = []; return { salva: true, undo: true, msg: 'Banco de questões esvaziado.' }; },
   'sim-inicia': (d, e) => {
     const ids = montaSimulado(e.state, Number(d.n) || 10, null); if (!ids.length) return { msg: 'Importe questões primeiro.' };
-    e.ui.sim = { ids: ids, i: 0, resp: {}, ini: Date.now(), fimEm: Date.now() + ids.length * 120000, resultado: null }; return {};
+    return abreProva(e, { ids: ids, edital: null, tam: 'rapida', mapa: {}, min: ids.length * 2 });
   },
-  'sim-resp': (d, e) => { if (e.ui.sim && !e.ui.sim.resultado) e.ui.sim.resp[d.q] = Number(d.k); return {}; },
-  'sim-vai': (d, e) => { if (e.ui.sim) e.ui.sim.i = Math.max(0, Math.min(e.ui.sim.ids.length - 1, Number(d.i) || 0)); return {}; },
+  'prova-inicia': (d, e) => {
+    const ed = e.ctx().editaisById[d.id]; if (!ed || !ed.prova) return {};
+    const p = montaProva(e.state, ed, d.tam); return abreProva(e, { ids: p.ids, edital: ed.id, tam: d.tam === 'rapida' ? 'rapida' : 'inteira', mapa: p.mapa, min: p.min });
+  },
+  'sim-resp': (d, e) => { const s = e.ui.sim; if (s && !s.resultado) { s.resp[d.q] = Number(d.k); guardaProva(e); } return {}; },
+  'sim-marca': (d, e) => { const s = e.ui.sim; if (s && !s.resultado) { const id = s.ids[s.i]; if (s.marca[id]) delete s.marca[id]; else s.marca[id] = 1; guardaProva(e); } return {}; },
+  'sim-vai': (d, e) => { const s = e.ui.sim; if (!s) return {}; s.i = Math.max(0, Math.min(s.ids.length - 1, Number(d.i) || 0)); s.grade = false; guardaProva(e); return { rola: '.treino .ses-h' }; },
+  'sim-grade': (d, e) => { if (e.ui.sim) e.ui.sim.grade = !e.ui.sim.grade; return { rola: '.treino .ses-h' }; },
+  'sim-fora': (d, e) => { // pausar e guardar: o relógio para, e a prova volta de onde estava
+    const s = e.ui.sim; if (!s || s.resultado) return {}; const f = restanteProva(s, Date.now()); if (f !== null) s.pausa = f; s.fora = true; s.grade = false; s.acabou = false; guardaProva(e);
+    return { msg: 'Prova guardada neste aparelho. Continue em Estudar, na aba Prática.' };
+  },
+  'sim-volta': (d, e) => { const s = e.ui.sim; if (!s) return {}; if (s.pausa != null) { s.fimEm = Date.now() + s.pausa; s.pausa = null; } s.fora = false; e.ui.painel = null; guardaProva(e); return {}; },
+  'sim-tempo': (d, e) => { const s = e.ui.sim; if (!s || s.resultado || s.livre || s.acabou) return { semRender: true }; if (!s.edital) return ACOES_SIM['sim-entrega'](d, e); s.acabou = true; return { rola: '.treino .ses-h' }; },
+  'sim-livre': (d, e) => { const s = e.ui.sim; if (s) { s.livre = true; s.acabou = false; guardaProva(e); } return {}; },
   'sim-entrega': (d, e) => {
-    const s = e.ui.sim; if (!s || s.resultado) return {};
-    s.resultado = corrigeSimulado(e.state, s.ids, s.resp, Math.min((Date.now() - s.ini) / 1000, s.ids.length * 120), e.ctx().hoje);
-    return { salva: true, msg: 'Simulado corrigido: ' + s.resultado.reg.acertos + '/' + s.resultado.reg.n + '.' };
+    const s = e.ui.sim; if (!s || s.resultado) return {}; const ed = s.edital && e.ctx().editaisById[s.edital], seg = usoDaProva(s, Date.now());
+    s.resultado = corrigeSimulado(e.state, s.ids, s.resp, seg, e.ctx().hoje, ed && ed.prova ? { maxRevisao: 5, prova: det => { const n = notaDaProva(ed, s.mapa, det); return { id: ed.id, tam: s.tam, nota: n.nota, passa: n.passa, blocos: n.blocos.map(b => [b.ok, b.n]) }; } } : null);
+    s.semTempo = s.livre; s.grade = false; s.acabou = false; poeProva(e, null); return { salva: true, rola: '.treino .ses-h' };
   },
-  'sim-sai': (d, e) => { e.ui.sim = null; return {}; }
+  'sim-sai': (d, e) => { e.ui.sim = null; poeProva(e, null); return {}; },
+  'sim-estuda': (d, e) => { e.ui.sim = null; poeProva(e, null); if (e.ctx().topicsById[d.id]) e.ui.painel = { tipo: 'topico', id: d.id }; return {}; }
 };
 /* EOF:acoes-sim */

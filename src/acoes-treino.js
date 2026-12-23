@@ -16,7 +16,8 @@ function encerraTreino(e) {
 
 export const ACOES_TREINO = {
   'aula-copia': (d, e) => { const a = AULAS.find(x => x.id === d.id); if (a && a.codigo) e.copiar(a.codigo.texto); return { semRender: true }; },
-  'treino-topico': (d, e) => { const t = e.ctx().topicsById[d.id], a = aulaDe(d.id); return t && a ? abreTreino(e, questoesDaAula(a).map(q => q.id), d.id, t.title) : {}; },
+  'treino-topico': (d, e) => { const t = e.ctx().topicsById[d.id], a = aulaDe(d.id); if (!t || !a) return {}; const ids = questoesDaAula(a).map(q => q.id);
+    return abreTreino(e, ids.length <= 5 ? ids : montaMistura(e.state, 5, [a.ids[0]]), d.id, t.title); }, // aula com muitas questões: 5 por vez, erradas e nunca vistas primeiro
   'treino-mistura': (d, e) => abreTreino(e, montaMistura(e.state, Number(d.n) || 10, null), null, 'Questões misturadas'),
   'treino-trilha': (d, e) => { const c = e.ctx(), t = trilhaAtiva(c); return t ? abreTreino(e, montaMistura(e.state, 10, topicosComQuestao(c, t.trilha)), null, 'Trilha ' + t.trilha.titulo) : {}; },
   'treino-erros': (d, e) => abreTreino(e, questoesErradas(e.state).slice(0, 15), null, 'O que você errou'),

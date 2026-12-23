@@ -147,3 +147,13 @@
 - **Lei 14.133:** os artigos citados até o 106 foram lidos em uma cópia de 2026 do texto do Planalto. Os arts. 107, 115 e 125 (dez anos, licença prévia e 25%/50%) vieram de conhecimento geral. Conferir na próxima revisão, junto com a mudança do art. 75 pela Lei 15.471/2026.
 - **O PDF da CETESB agora abre para o robô de leitura.** O manual é a fonte principal das 4 aulas de áreas contaminadas.
 - **Trilha completa é teste:** se um tópico novo entrar em uma trilha completa sem aula, o teste avisa.
+
+## 7.14.0 — Simulado de edital
+- **`prova` no edital** (`src/data/editais.js`): total, minutos, blocos com mínimo e peso. Cada matéria tem `n` (questões) e `bloco`. O teste confere se as contas fecham e se todo tópico tem questão pronta.
+- **Divisão estimada é dita na tela.** O edital da SP Águas só dá o total por bloco; o da CETESB não reparte os específicos. O campo `divisao` explica, e `fora` lista o que não tem questão.
+- **Só questão conferida entra.** As importadas da IA ficam no treino e no simulado simples.
+- **Rápida projeta para baixo.** O mínimo por bloco é comparado com a projeção arredondada para baixo, para não prometer demais.
+- **Prova aberta fica em `agroradar_prova`, só no aparelho.** O registro final vai para `state.simulados`, com `prova: { id, tam, nota, passa, blocos }`.
+- **Revisão com limite.** Uma prova de 70 pode errar em 30 tópicos. Só os 5 com mais erros entram na revisão; o resto fica em "O que errei". Questão em branco não conta contra o domínio.
+- **Tempo esgotado não entrega sozinho.** A pessoa escolhe entregar ou terminar sem relógio.
+- **Matérias gerais no campo Regulação pública**, porque servem à trilha Concurso ambiental de SP, que passou de 20 para 24 tópicos.

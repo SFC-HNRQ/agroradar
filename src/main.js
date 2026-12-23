@@ -27,6 +27,8 @@ import { criaNovidade } from './ui/novidade.js';
 import { criaPush } from './ui/push.js';
 import { viewSessao, viewSessaoFim, faixaSessao } from './views/sessao.js';
 import { viewTreino } from './views/treino.js';
+import { viewSimulado } from './views/simulado.js';
+import { leProva, relogioProva } from './core/prova.js';
 import { leSessao, restanteMs, relogio, crescimento, decorridoMs } from './core/sessao.js';
 import { spEstagio } from './ui/sprites.js';
 import { avisosNovos, agendaDeAvisos, prefsAvisos } from './core/avisos.js';
@@ -159,7 +161,7 @@ function atualizaMini(est) {
 
 // Sessão de estudo: tela cheia, faixa minimizada ou o resumo do fim.
 function htmlSessao(c) {
-  if (ui.treino) return viewTreino(c, ui, Date.now());
+  if (ui.treino) return viewTreino(c, ui, Date.now()); if (ui.sim && !ui.sim.fora) return viewSimulado(c, ui);
   const s = ui.sessao; if (s && c.topicsById[s.topicId]) return s.mini ? faixaSessao(c, s, Date.now()) : viewSessao(c, ui, Date.now());
   return ui.sessaoFim && c.topicsById[ui.sessaoFim.topicId] ? viewSessaoFim(c, ui) : '';
 }
@@ -326,7 +328,7 @@ document.addEventListener('submit', ev => {
 document.addEventListener('keydown', ev => {
   const alvo = ev.target, digitando = !!alvo && (/^(TEXTAREA|SELECT)$/.test(alvo.tagName) || (alvo.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range)$/.test(alvo.type)));
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if (ui.paleta) fechaPaleta(); else abrePaleta(); return; }
-  if (ev.key === 'Escape' && !ui.paleta && (ui.treino || ui.sessaoFim || (ui.sessao && !ui.sessao.mini))) { executa(ui.treino ? 'treino-sai' : ui.sessaoFim ? 'sessao-fecha' : 'sessao-mini', {}); return; }
+  if (ev.key === 'Escape' && !ui.paleta && (ui.treino || (ui.sim && !ui.sim.fora) || ui.sessaoFim || (ui.sessao && !ui.sessao.mini))) { executa(ui.treino ? 'treino-sai' : ui.sim && !ui.sim.fora ? (ui.sim.resultado ? 'sim-sai' : ui.sim.grade ? 'sim-grade' : 'sim-fora') : ui.sessaoFim ? 'sessao-fecha' : 'sessao-mini', {}); return; }
   if (ui.paleta) {
     if (ev.key === 'Escape') fechaPaleta(); else if (ev.key === 'Tab') ev.preventDefault(); else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
     return;
@@ -365,7 +367,7 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
 (function iniciar() {
   const r0 = location.hash.replace('#/', ''); if (rotaValida(r0)) { const r = vaiPara(ui, r0); if (r !== r0) history.replaceState(null, '', '#/' + r); }
   if (state.targets.length) replan();
-  try { ui.sessao = leSessao(armazenamento.getItem('agroradar_sessao'), Date.now(), ctx().topicsById); } catch (e) { ui.sessao = null; }
+  try { ui.sessao = leSessao(armazenamento.getItem('agroradar_sessao'), Date.now(), ctx().topicsById); ui.sim = leProva(armazenamento.getItem('agroradar_prova'), Date.now(), state); } catch (e) { ui.sessao = ui.sim = null; }
   if (!ui.bloqueio) registraSelos(state, ctx()); // selos já conquistados ficam guardados sem festa
   disco = criaDisco({ state, ui, render, aviso, atualizaSalvo, propoe });
   render();
@@ -390,9 +392,8 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
   const alvo = new URLSearchParams(location.search).get('abre'); if (alvo) { history.replaceState(null, '', location.pathname + location.hash); abreAlvo(alvo); }
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'abre') abreAlvo(ev.data.u); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
-  disco.iniciar(); setInterval(atualizaSalvo, 15000);
-  setInterval(tiqueSessao, 1000);
-  setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
+  disco.iniciar(); setInterval(atualizaSalvo, 15000); setInterval(tiqueSessao, 1000);
+  setInterval(() => { const c = document.getElementById('sim-cron'); if (!c || !ui.sim || ui.sim.pausa != null) return; const f = ui.sim.fimEm - Date.now(); c.textContent = relogioProva(f); if (f <= 0) executa('sim-tempo', {}); }, 1000);
   window.__agroradar = { state, ui, ctx, executa, nova, push, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();
 /* EOF:main */

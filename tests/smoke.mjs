@@ -521,11 +521,26 @@ ok(await page.evaluate(() => window.__agroradar.state.qbank.length) === 3, 'impo
 ok((await txt('body')).includes('não existe no app'), 'mostra o motivo da recusa');
 await page.click('button[data-act=sim-inicia]'); await page.waitForTimeout(200);
 ok((await txt('body')).includes('Questão 1 de 10') && (await page.locator('#sim-cron').count()) === 1, 'simulado abre com cronômetro');
-await page.click('button[data-act=sim-resp][data-k="0"]'); await page.click('button:has-text("Próxima")'); await page.click('button[data-act=sim-resp][data-k="1"]'); await page.click('button:has-text("Entregar")'); await page.waitForTimeout(250);
+await page.click('button[data-act=sim-resp][data-k="0"]'); await page.click('button:has-text("Próxima")'); await page.click('button[data-act=sim-resp][data-k="1"]'); await page.click('button[data-act=sim-grade]'); await page.click('button:has-text("Entregar")'); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Resultado do simulado'), 'entrega mostra o resultado');
 ok(await page.evaluate(() => window.__agroradar.state.simulados.length === 1 && window.__agroradar.state.quizLog.length >= 1 && window.__agroradar.state.simulados[0].n === 10), 'simulado registrado e questões contadas');
 await page.click('button[data-act=sim-sai]'); await page.waitForTimeout(150);
 ok((await txt('body')).includes('Trazer questões da sua IA'), 'volta para Estudar');
+// 7.14 simulado de edital: começa, pausa, recarrega o app e continua de onde parou
+await page.click('button[data-act=prova-inicia][data-tam=rapida] >> nth=0'); await page.waitForTimeout(200);
+ok((await txt('.sessao')).includes('Questão 1 de 20') && /^1:0\d:\d\d$/.test(await txt('#sim-cron')), 'prova rápida abre em tela cheia com 20 questões e relógio');
+await page.click('.sessao .tr-a >> nth=2'); await page.click('.sessao button[data-act=sim-marca]'); await page.click('.sessao button:has-text("Próxima")'); await page.waitForTimeout(100);
+await page.click('.sessao button[data-act=sim-grade]'); await page.waitForTimeout(100);
+ok((await page.locator('.pv-n').count()) === 20 && (await page.locator('.pv-n.f').count()) === 1 && (await page.locator('.pv-n.m').count()) === 1, 'mapa da prova mostra respondida e marcada');
+await page.click('.sessao button:has-text("Pausar")'); await page.waitForTimeout(150);
+ok((await page.locator('.sessao').count()) === 0 && (await txt('.pv-aberta')).includes('1 de 20 respondidas'), 'pausar guarda a prova e mostra o cartão');
+await page.reload(); await page.waitForTimeout(600); await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(200); await page.evaluate(() => { window.__agroradar.ui.estudarSub = 'pratica'; location.hash = '#/estudar'; }); await page.waitForTimeout(250);
+await page.click('.pv-aberta button[data-act=sim-volta]'); await page.waitForTimeout(150);
+ok((await txt('.sessao')).includes('Questão 2 de 20'), 'depois de recarregar, a prova continua na mesma questão');
+await page.click('.sessao button[data-act=sim-grade]'); await page.click('.sessao button:has-text("Entregar")'); await page.waitForTimeout(250);
+ok((await txt('.sessao')).includes('A nota da banca') && (await txt('.sessao')).includes('Por matéria'), 'resultado mostra a nota da banca e as matérias');
+await page.click('.sessao button[data-act=sim-sai]'); await page.waitForTimeout(150);
+ok((await txt('body')).includes('Último:'), 'o cartão guarda o último resultado');
 // aba Cursos
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/cursos'; }); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Cursos e certificados') && (await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) === 8, 'aba Cursos mostra 8 cursos por vez');

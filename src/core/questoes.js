@@ -57,23 +57,25 @@ export function montaSimulado(state, n, topicIds, sorteio) {
   return pool.map(q => q.id);
 }
 
-export function corrigeSimulado(state, ids, respostas, segundos, hoje) {
-  const porTopico = {}, detalhe = [];
+// `op.prova` (simulado de edital): questão em branco não conta contra o domínio do tópico, e só os `op.maxRevisao` tópicos com mais erro entram na revisão.
+export function corrigeSimulado(state, ids, respostas, segundos, hoje, op) {
+  const porTopico = {}, detalhe = [], prova = op && op.prova;
   ids.forEach(id => {
     const q = achaQuestao(state, id); if (!q) return;
-    const r = respostas[id], acertou = r === q.gabarito; if (r !== undefined) anotaQuestao(state, id, acertou, hoje);
+    const r = respostas[id], branco = r === undefined, acertou = r === q.gabarito; if (!branco) anotaQuestao(state, id, acertou, hoje);
+    detalhe.push({ id: id, resp: branco ? null : r, acertou: acertou }); if (branco && prova) return;
     const t = porTopico[q.topicId] = porTopico[q.topicId] || { acertos: 0, total: 0 };
     t.total++; if (acertou) t.acertos++;
-    detalhe.push({ id: id, resp: r === undefined ? null : r, acertou: acertou });
   });
-  Object.keys(porTopico).forEach(tid => {
-    const t = porTopico[tid]; registrarQuestoes(state, tid, t.acertos, t.total, hoje);
-    // errou algo do tópico: a revisão espaçada volta mais cedo (uma vez por tópico e simulado, sem somar minutos de estudo)
-    if (t.acertos < t.total) registrarEstudo(state, tid, 0, 1, hoje, 'erro');
-  });
+  let errados = Object.keys(porTopico).filter(t => porTopico[t].acertos < porTopico[t].total);
+  if (op && op.maxRevisao) errados = errados.sort((a, b) => (porTopico[b].total - porTopico[b].acertos) - (porTopico[a].total - porTopico[a].acertos)).slice(0, op.maxRevisao);
+  Object.keys(porTopico).forEach(tid => registrarQuestoes(state, tid, porTopico[tid].acertos, porTopico[tid].total, hoje));
+  // errou algo do tópico: a revisão espaçada volta mais cedo (uma vez por tópico e simulado, sem somar minutos de estudo)
+  errados.forEach(tid => registrarEstudo(state, tid, 0, 1, hoje, 'erro'));
   const acertos = detalhe.filter(d => d.acertou).length;
   const reg = { id: uid('sim'), date: hoje, n: detalhe.length, acertos: acertos, segundos: Math.round(segundos), vistas: ids.slice(), porTopico: porTopico };
+  if (prova) reg.prova = prova(detalhe);
   state.simulados.push(reg); if (state.simulados.length > 60) state.simulados.shift();
-  return { reg: reg, detalhe: detalhe, errados: Object.keys(porTopico).filter(t => porTopico[t].acertos < porTopico[t].total) };
+  return { reg: reg, detalhe: detalhe, errados: errados };
 }
 /* EOF:questoes */

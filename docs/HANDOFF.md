@@ -70,3 +70,9 @@ Falta: rodar o R de verdade e o script do Earth Engine em uma conta; simulado de
 ## 7.13.0 — estado
 `src/data/aulas-gestao.js` criado. 47 aulas em 51 tópicos de 157. Completas: agua-saneamento, geo-agrodigital e concurso-ambiental-sp. Próximas por cobertura: pericia (tem parte), lab-regulatorio (5/16), depois restauracao-florestal e clima-esg.
 Janeiro de 2027: trocar os valores de licitação (aula `licita`), os preços da cobrança PCJ e a prova da Anac (aula `drones`).
+
+## 7.14.0 — estado
+Simulado de edital: `src/core/prova.js`, `src/views/prova.js`, `src/views/simulado.js`, `src/acoes-sim.js`, testes em `tests/prova.test.mjs`. 161 tópicos, 51 aulas em 55 tópicos, 286 questões.
+`src/main.js` está no limite (399 de 400 linhas): a próxima mudança ali pede separar um pedaço.
+Prova inteira da CETESB pede 12 de português e há 15: a segunda prova repete a maior parte. Priorizar mais questões de português, resíduos sólidos, mudança do clima e poluição do ar.
+Depois de 31/01 e 07/03/2027: guardar os dois editais como histórico e trocar pelos novos.
