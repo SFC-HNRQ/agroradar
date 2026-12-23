@@ -362,6 +362,23 @@ await page.keyboard.press('Enter'); await page.waitForTimeout(150);
 ok((await page.evaluate(() => location.hash)) === '#/calendario' && (await page.locator('.paleta').count()) === 0, 'Enter navega e fecha');
 await page.keyboard.press('Control+k'); await page.waitForTimeout(80); await page.keyboard.press('Escape'); await page.waitForTimeout(80);
 ok((await page.locator('.paleta').count()) === 0, 'Esc fecha a busca rápida');
+await page.click('.lado-busca'); await page.waitForTimeout(100); await page.keyboard.type('tema escuro'); await page.waitForTimeout(120); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+ok(await page.evaluate(() => { const h = [...document.querySelectorAll('main h2')].find(e => e.textContent === 'Aparência'); return location.hash === '#/voce' && h && h.getBoundingClientRect().top < innerHeight; }), 'busca acha um ajuste por outra palavra e rola até ele');
+{ // celular: lupa no alto, foco no campo, cidade e palavras fora de ordem, meses em uma linha, aba ativa volta ao topo
+  const cx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }), m = await cx.newPage(); m.on('pageerror', e => erros.push('celular: ' + e.message));
+  await m.goto(page.url().split('#')[0]); await m.waitForSelector('#app *');
+  for (const r of ['hoje', 'alvos', 'mapa', 'estudar', 'voce', 'calendario']) { await m.evaluate(x => { location.hash = '#/' + x; }, r); await m.waitForTimeout(350); if (!(await m.locator('.btn-busca').isVisible())) ok(false, 'lupa sumiu em ' + r); }
+  await m.tap('.btn-busca'); await m.waitForTimeout(120);
+  ok(await m.evaluate(() => document.activeElement.id === 'paleta-q' && document.querySelectorAll('.paleta li').length >= 4), 'celular: a lupa abre a busca com sugestões e o campo pronto para digitar');
+  await m.fill('#paleta-q', 'estagio piracicaba'); await m.waitForTimeout(120);
+  ok(await m.evaluate(() => { const l = [...document.querySelectorAll('.paleta li')]; return l.length >= 3 && l.every(x => /Vaga/.test(x.textContent)); }), 'celular: acha vagas por tipo e cidade juntos');
+  await m.tap('.paleta li >> nth=0'); await m.waitForTimeout(350);
+  ok((await m.locator('#painel').count()) === 1 && (await m.locator('.paleta').count()) === 0, 'celular: tocar no resultado abre a vaga');
+  await m.evaluate(() => { window.__agroradar.executa('fechar', {}); location.hash = '#/alvos'; }); await m.waitForTimeout(400);
+  ok(await m.evaluate(() => [...document.querySelectorAll('.ciclos-l.cab span')].slice(1).every(e => e.getBoundingClientRect().height < 24)), 'celular: meses do calendário cabem em uma linha');
+  await m.evaluate(() => window.scrollTo(0, 2000)); await m.tap('nav.lado a[aria-current=page]'); await m.waitForTimeout(900);
+  ok((await m.evaluate(() => scrollY)) < 5, 'celular: tocar na aba ativa volta ao topo'); await cx.close();
+}
 await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(120);
 await page.click('button[data-act=compacto]'); await page.waitForTimeout(90);
 ok((await page.evaluate(() => document.documentElement.getAttribute('data-compacto'))) === '1', 'densidade compacta liga');

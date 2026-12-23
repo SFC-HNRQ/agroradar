@@ -34,7 +34,7 @@ function listaOpps(ctx, ui) {
   if (ui.filtroTipo) lista = lista.filter(x => x.o.kind === ui.filtroTipo);
   if (q) lista = lista.filter(x => semAcento(x.o.org + ' ' + x.o.role + ' ' + x.o.track + ' ' + x.o.city).indexOf(q) >= 0);
   lista.sort((a, b) => ui.ordem === 'prazo' ? ((a.o.deadline || '9') < (b.o.deadline || '9') ? -1 : 1) : b.ad - a.ad);
-  let h = '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="Buscar (atalho: /)" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'
+  let h = '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="' + (ctx.mobile ? 'Buscar' : 'Buscar (atalho: /)') + '" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'
     + '<select data-change="filtro-tipo" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>' + ENUMS.kinds.map(k => '<option value="' + k + '"' + (ui.filtroTipo === k ? ' selected' : '') + '>' + esc(ENUMS.kindLabels[k]) + '</option>').join('') + '</select>'
     + '<select data-change="ordem" aria-label="Ordenar por"><option value="ad">Maior aderência</option><option value="prazo"' + (ui.ordem === 'prazo' ? ' selected' : '') + '>Prazo mais próximo</option></select>'
     + '<label class="peq mut"><input type="checkbox" data-change="mostrar-fechadas"' + (ui.mostrarFechadas ? ' checked' : '') + '> Encerradas</label></div>';

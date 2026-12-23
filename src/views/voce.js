@@ -8,6 +8,7 @@ import { textoResumo } from '../core/arquivo.js';
 import { kSecao, kBotao, kChip } from '../ui/kit.js';
 import { viewConquistas } from './jogo.js';
 import { viewSync } from './sync-card.js';
+import { NOVIDADES } from '../data/novidades.js';
 
 const DIAS_CAP = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -27,7 +28,7 @@ function viewDados(ctx, ui) {
   const snaps = (ui.snaps || []).slice().reverse();
   if (snaps.length) corpo += '<h3 style="margin-top:16px">Cópias automáticas neste navegador</h3><ul class="lim">' + snaps.map(x => '<li>' + fmtBR(x.d) + (x.rotulo ? ' · ' + esc(x.rotulo) : '') + ' <span class="mut peq">(' + x.kb + ' KB)</span> ' + kBotao('Ver e voltar', 'snap-ver', { i: x.i }) + '</li>').join('') + '</ul>';
   h += kSecao('Seus dados', '<div class="card">' + corpo + '</div>');
-  h += kSecao('Diagnóstico', '<div class="card"><p class="mut peq" style="margin-bottom:8px">Copia um texto curto com versão, tela, tempos de cada aba, espaço usado e erros. Não inclui seus dados. Cole na conversa com o Claude quando algo estiver estranho.</p><p>' + kBotao('Copiar relatório de diagnóstico', 'diagnostico', {}, '') + '</p>'
+  h += kSecao('Diagnóstico', '<div class="card"><p style="margin-bottom:8px">Versão ' + NOVIDADES.versao + '</p><p style="margin-bottom:12px">' + kBotao('Procurar atualização', 'nova-confere', {}, '') + ' ' + kBotao('O que mudou', 'nova-ver', {}, 'suave') + '</p><p class="mut peq" style="margin-bottom:8px">Copia um texto curto com versão, tela, tempos de cada aba, espaço usado e erros. Não inclui seus dados. Cole na conversa com o Claude quando algo estiver estranho.</p><p>' + kBotao('Copiar relatório de diagnóstico', 'diagnostico', {}, '') + '</p>'
     + (ui.diagTexto ? '<textarea class="diag" readonly aria-label="Relatório de diagnóstico">' + esc(ui.diagTexto) + '</textarea><p>' + kBotao('Fechar', 'diagnostico-fecha', {}, 'suave peq') + '</p>' : '') + '</div>');
   return h;
 }

@@ -113,12 +113,6 @@ circle.opp.pulso{animation:pulsa 1.6s steps(4) infinite}
 @media (prefers-reduced-motion:reduce){circle.opp.pulso{animation:none}}
 
 /* Acabamento 6.1 */
-.paleta-fundo{position:fixed;inset:0;background:rgba(31,30,29,.35);display:flex;justify-content:center;align-items:flex-start;padding-top:12vh;z-index:50}
-.paleta{width:min(560px,92vw);background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px}
-.paleta input{width:100%;font-size:16px;margin-bottom:8px}
-.paleta ul{list-style:none;margin:0 0 8px;padding:0;max-height:50vh;overflow:auto}
-.paleta li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;cursor:pointer}
-.paleta li.on,.paleta li:hover{background:var(--ac-soft)}
 .camada.t-prazo input,.camada.t-prova input{accent-color:var(--ac)}.camada.t-estudo input,.camada.t-revisao input{accent-color:var(--ok)}.camada.t-abertura input{accent-color:var(--warn)}.camada.t-evento input,.camada.t-academico input,.camada.t-meta input,.camada.t-marco input{accent-color:var(--ink2)}
 :root[data-compacto="1"] .linha{padding-top:6px;padding-bottom:6px}:root[data-compacto="1"] .card{padding:10px 12px}:root[data-compacto="1"] .cartao{padding:5px 8px}:root[data-compacto="1"] body{font-size:14px}
 .cartao-c .chip,.chip{transition:none}.btn{transition:background 150ms,border-color 150ms}
@@ -193,7 +187,7 @@ circle.opp.pulso{animation:pulsa 1.6s steps(4) infinite}
 @keyframes ganho-sobe{0%{opacity:0;transform:translateY(14px) scale(.9)}15%{opacity:1;transform:translateY(0) scale(1.05)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
 .xp-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.xp-linha .ouro{margin-left:auto;display:flex;align-items:center;gap:4px;font-weight:600}
 .foco-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px;margin:4px 0 6px}
-.razoes{margin:4px 0 8px 18px;color:var(--ink2);font-size:14px}.razoes li{margin:2px 0}
+.razoes{margin:4px 0 8px 18px;padding:0;color:var(--ink2);font-size:14px}.razoes li{margin:2px 0}
 .passo{font-size:14px;margin:6px 0 10px}.foco-acoes,.adia{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.adia{margin-top:8px}
 .ver-mais{margin:12px 0}.aviso-acao{margin:-4px 0 8px}
 /* Hoje calmo: cabe em 1366×768 */

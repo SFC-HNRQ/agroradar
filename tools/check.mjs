@@ -64,6 +64,13 @@ EDITAIS.forEach(e => validaEdital(e, por).forEach(x => erros.push('edital ' + e.
   unico(TRILHAS, 'id', 'trilhas');
   TRILHAS.forEach(t => { t.nos.forEach(n => { if (!nos.has(n)) erros.push('trilha ' + t.id + ' aponta para nó inexistente ' + n); }); t.areas.forEach(a => { if (!areas.has(a)) erros.push('trilha ' + t.id + ' com área de curso inexistente ' + a); }); });
 }
+// novidades: a cada versão, o cartão "o que mudou" precisa ser atualizado junto
+{
+  const { NOVIDADES } = await import('../src/data/novidades.js');
+  const v = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  if (NOVIDADES.versao !== v) erros.push('src/data/novidades.js fala da versão ' + NOVIDADES.versao + ', mas o package.json está em ' + v);
+  if (NOVIDADES.itens.length < 1 || NOVIDADES.itens.length > 3 || NOVIDADES.itens.some(t => t.length > 120)) erros.push('novidades: de 1 a 3 itens, com até 120 letras cada');
+}
 // privacidade: o código público não leva dados pessoais
 {
   const { PROFILE } = await import('../src/data/catalog.js');

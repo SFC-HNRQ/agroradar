@@ -25,6 +25,7 @@ export function desenha(linhas, escala, rotulo) {
 const BROTINHO = ['...gg..gg...', '..gGGggGGg..', '..gGGGGGGg..', '...ggGGgg...', '.....GG.....', '..bbbbbbbb..', '.bBBBBBBBBb.', '.bBkBBBBkBb.', '.bBBBkkBBBb.', '.bBpBBBBpBb.', '..bBBBBBBb..', '...bbbbbb...'];
 
 const ICONES = {
+  busca: ['..ccc....', '.c...c...', 'c.....c..', 'c.....c..', 'c.....c..', '.c...cc..', '..ccc.cc.', '.......cc', '........c'],
   hoje: ['....c....', '.c..c..c.', '..c...c..', '...ccc...', 'cc.ccc.cc', '...ccc...', '..c...c..', '.c..c..c.', '....c....'],
   alvos: ['..ccccc..', '.c.....c.', 'c..ccc..c', 'c.c...c.c', 'c.c.c.c.c', 'c.c...c.c', 'c..ccc..c', '.c.....c.', '..ccccc..'],
   mapa: ['.cc...cc.', '.cc...cc.', '..c...c..', '...c.c...', '....c....', '...ccc...', '..c.c.c..', '.cc...cc.', '.cc...cc.'],

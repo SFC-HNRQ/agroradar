@@ -1,3 +1,10 @@
+# 7.7.0 — Busca no celular, abertura na hora e aviso de versão nova
+**Busca em todo o app.** Uma lupa no alto de cada tela do celular e um botão "Buscar" na barra do PC (Ctrl+K continua). Acha vagas, campos, tópicos e, agora, cursos, trilhas e ajustes. Aceita palavras fora de ordem e cidade ("estágio piracicaba"). Vazia, sugere os prazos mais próximos.
+**Abre na hora.** O app abre da cópia guardada e procura versão nova por trás. Antes, com internet ruim, esperava até 3 segundos.
+**Aviso de versão nova.** Um cartão mostra o que mudou e atualiza com um toque. Quando só os dados do radar mudam, o aviso é menor. Em Você → Diagnóstico há "Procurar atualização" e "O que mudou".
+**Tocar na aba ativa volta ao topo.**
+**Consertos:** meses do calendário dos programas em uma linha no iPhone; marcadores do cartão "Agora" alinhados; dica de atalho de teclado some no celular; caixa de seleção alinhada ao texto; nome cortado ganha reticências; faixa do relógio acompanha o tema escuro; descrição e ícone da página para o navegador.
+
 # 7.6.0 — Mapa maior: carreiras fora do óbvio e notícias no Radar
 **Mapa de 26 para 38 campos, de 7 para 10 áreas.** Três ilhas novas: Carreiras de Estado (Fisco & Aduana, Polícia & Defesa, Terras & Povos, Controle & MP, Diplomacia Agro), Mercado & Comercial (Trading & Grãos, Vendas Técnicas, Café & Alimentos) e Ofício & Ensino (Georref & Avaliação, Docência Técnica, Verde Urbano, Comunicação Agro). Com ícones, enfeites, 23 ligações e 48 tópicos de estudo.
 **Radar com 13 oportunidades novas**, entre elas a Receita Federal (aberta até 04/02/2027 às 16h), PF perito, TCU, diplomacia, Sefaz-SP, Funai, FAB, Etec, perito do TJSP, trainees da Cargill e da Amaggi e estágio nos EUA. MP-SP e MPU com dados atualizados.

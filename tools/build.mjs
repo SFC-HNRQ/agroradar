@@ -4,6 +4,8 @@
 // nomes de topo únicos entre arquivos (o build avisa se houver colisão).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { NOVIDADES } from '../src/data/novidades.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const entry = path.join(root, 'src/main.js');
@@ -36,14 +38,18 @@ const dirCss = path.join(root, 'src/styles');
 const css = ['app.css'].concat(fs.readdirSync(dirCss).filter(f => f.endsWith('.css') && f !== 'app.css').sort()).map(f => fs.readFileSync(path.join(dirCss, f), 'utf8')).join('\n');
 const tpl = fs.readFileSync(path.join(root, 'src/index.html'), 'utf8');
 const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
-const html = tpl.replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => '(function(){"use strict";' + js.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--') + '\n})();').replace(/__VERSION__/g, version);
+const semSelo = tpl.replace('/*__CSS__*/', () => css).replace('/*__JS__*/', () => '(function(){"use strict";' + js.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--') + '\n})();').replace(/__VERSION__/g, version);
+// "build" = impressão digital do conteúdo: muda até quando só os dados do radar mudam. O sw.js compara com a cópia guardada.
+const build = createHash('sha256').update(semSelo).digest('hex').slice(0, 12);
+const html = semSelo.replace(/__BUILD__/g, build);
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist/agroradar.html'), html.replace('<!--__PWA__-->', ''));
 // Versão web (GitHub Pages): mesma página + manifesto e ícones para instalar no iPhone e no PC.
 const web = path.join(root, 'dist/web');
 fs.rmSync(web, { recursive: true, force: true }); fs.mkdirSync(web, { recursive: true });
 for (const f of fs.readdirSync(path.join(root, 'src/web'))) fs.copyFileSync(path.join(root, 'src/web', f), path.join(web, f));
-fs.writeFileSync(path.join(web, 'index.html'), html.replace('<!--__PWA__-->', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-title" content="AgroRadar">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">'));
+fs.writeFileSync(path.join(web, 'index.html'), html.replace('<!--__PWA__-->', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" type="image/png" href="icone-192.png">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<meta name="apple-mobile-web-app-title" content="AgroRadar">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">'));
 fs.writeFileSync(path.join(web, 'sw.js'), fs.readFileSync(path.join(web, 'sw.js'), 'utf8').replace(/__VERSION__/g, version));
+fs.writeFileSync(path.join(web, 'versao.json'), JSON.stringify({ versao: version, build: build, itens: NOVIDADES.itens }) + '\n');
 fs.writeFileSync(path.join(web, '.nojekyll'), '');
 console.log(`OK dist/agroradar.html — ${order.length} módulos, ${names.size} nomes, ${(html.length / 1024).toFixed(0)} KB`);
