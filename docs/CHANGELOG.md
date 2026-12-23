@@ -1,3 +1,10 @@
+# 7.12.0 — Trilha de geotecnologia e agro digital completa
+**14 aulas novas e 70 questões** (41 aulas e 205 questões no total): QGIS, delimitação de bacias, princípios de sensoriamento remoto, NDVI, Google Earth Engine, MapBiomas, estatística, R, séries do Hidroweb, gráficos, agricultura de precisão, sensores, drones e dados de fazenda.
+**A trilha Geotecnologia e agro digital tem aula nos 16 tópicos.** A aula de gráficos serve também a Comunicação Agro.
+**Código na aula.** Earth Engine e R aparecem formatados, com botão "Copiar código".
+**Conteúdo já atualizado para 2026:** RBAC 100 da Anac no lugar do RBAC-E 94 (junho), cotas mensais do Earth Engine (abril) e Coleção 11 do MapBiomas (agosto).
+**Conserto interno:** o empacotador confundia a palavra "import" dentro de um texto com um import de verdade.
+
 # 7.11.0 — Trilha de recursos hídricos completa
 **14 aulas novas e 70 questões** (27 aulas e 135 questões no total): Política Nacional de Recursos Hídricos, comitês e agências, planos de bacia, cobrança (com os preços de 2026 das Bacias PCJ), ciclo da água e chuva, vazões de referência, balanço hídrico, outorga, parâmetros de qualidade, tratamento de esgoto, ecossistemas aquáticos, IQA, amostragem e bioindicadores.
 **A trilha Recursos hídricos e saneamento tem aula nos 16 tópicos.** Concurso ambiental de SP passou de 5 para 14 de 20.

@@ -1,6 +1,6 @@
 # Como escrever uma aula
 
-Arquivos: `src/data/aulas-leis.js`, `src/data/aulas-campo.js` e `src/data/aulas-agua.js`. O app liga a aula ao tópico pelo campo `ids`.
+Arquivos: `src/data/aulas-leis.js`, `src/data/aulas-campo.js`, `src/data/aulas-agua.js` e `src/data/aulas-dados.js`. O app liga a aula ao tópico pelo campo `ids`.
 
 1. Abra a norma no site oficial (Planalto, Câmara, CONAMA, Ibama, ANA, CETESB, IBGE, Embrapa) e confira artigo por artigo. Se não abrir, não escreva a aula.
 2. Procure mudança recente e ação no STF. Conte em `atencao` o que mudou, com o ano.
@@ -9,4 +9,6 @@ Arquivos: `src/data/aulas-leis.js`, `src/data/aulas-campo.js` e `src/data/aulas-
 5. Não mude a ordem de questões já publicadas: o histórico do usuário usa a posição. Para trocar uma, acrescente outra no fim.
 6. `npm run all`. Os testes de `tests/aulas.test.mjs` recusam aula sem fonte, tópico inexistente, alternativa repetida e gabarito viciado.
 
-Vencem mais rápido: preços da cobrança (todo ano), limites de uso insignificante do Estado, Resolução CONAMA 430 (em revisão) e licenciamento (ações no STF).
+`codigo` (opcional): `{ titulo, texto }`, com linhas curtas. Teste o código antes, se der.
+
+Vencem mais rápido: drones (prova teórica da Anac em 01/01/2027 e revisão da Portaria 298 do Mapa), coleção do MapBiomas (agosto), cotas do Earth Engine, preços da cobrança (todo ano), limites de uso insignificante do Estado, Resolução CONAMA 430 (em revisão) e licenciamento (ações no STF).

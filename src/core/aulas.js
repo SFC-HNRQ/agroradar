@@ -2,9 +2,10 @@
 import { AULAS_LEIS } from '../data/aulas-leis.js';
 import { AULAS_CAMPO } from '../data/aulas-campo.js';
 import { AULAS_AGUA } from '../data/aulas-agua.js';
+import { AULAS_DADOS } from '../data/aulas-dados.js';
 import { daysBetween } from './util.js';
 
-export const AULAS = AULAS_LEIS.concat(AULAS_CAMPO, AULAS_AGUA);
+export const AULAS = AULAS_LEIS.concat(AULAS_CAMPO, AULAS_AGUA, AULAS_DADOS);
 export const VALE_DIAS = 365; // depois disso, a aula avisa que a lei pode ter mudado
 const aulaPorTopico = {};
 AULAS.forEach(a => a.ids.forEach(id => { aulaPorTopico[id] = a; }));

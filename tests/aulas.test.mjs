@@ -29,7 +29,7 @@ test('aulas: tópicos existem, 5 questões cada, fonte https, data de conferênc
   for (const a of AULAS) {
     assert.ok(!ids.has(a.id)); ids.add(a.id); assert.match(a.conferido, /^\d{4}-\d\d-\d\d$/); assert.ok(a.ideia.length > 40 && a.min >= 3 && a.blocos.length && a.atencao.length && a.caso.length === 2, a.id);
     for (const t of a.ids) { assert.ok(topicos[t], t); assert.ok(!vistos.has(t), 'um tópico, uma aula: ' + t); vistos.add(t); }
-    for (const f of a.fontes) { assert.match(f[1], /^(https:\/\/[a-z0-9.-]*(gov\.br|leg\.br|embrapa\.br|baciaspcj\.org\.br)|http:\/\/www\.leb\.esalq\.usp\.br)\//, 'fonte oficial ou de pesquisa: ' + f[1]); assert.ok(f[2]); }
+    for (const f of a.fontes) { assert.match(f[1], /^(https:\/\/[a-z0-9.-]*(gov\.br|leg\.br|embrapa\.br|usp\.br|inpe\.br|baciaspcj\.org\.br|mapbiomas\.org|copernicus\.eu|developers\.google\.com|r4ds\.hadley\.nz|sistemafaep\.org\.br|dronesense\.com\.br)|http:\/\/www\.leb\.esalq\.usp\.br)\//, 'fonte oficial ou de pesquisa: ' + f[1]); assert.ok(f[2]); }
     assert.equal(a.questoes.length, 5, a.id); if (a.tabela) for (const l of a.tabela.linhas) assert.equal(l.length, a.tabela.cab.length, a.id);
   }
 });
@@ -86,6 +86,16 @@ test('treino da trilha: só questões dos tópicos dela, contando aula que serve
   const { TRILHAS } = await import('../src/data/trilhas.js'), { topicosComQuestao } = await import('../src/core/aulas.js'), e = app(), agua = TRILHAS.find(t => t.id === 'agua-saneamento');
   const c = e.ctx(), com = c.topics.filter(t => agua.nos.includes(t.node) && aulaDe(t.id)).length; assert.equal(com, c.topics.filter(t => agua.nos.includes(t.node)).length, 'a trilha de recursos hídricos tem aula em todos os tópicos');
   A['trilha-segue']({ id: 'agua-saneamento' }, e); T['treino-trilha']({}, e); const dela = new Set(topicosComQuestao(e.ctx(), agua)); assert.equal(e.ui.treino.ids.length, 10); assert.ok(e.ui.treino.ids.every(id => dela.has(achaQuestao(e.state, id).topicId)));
+});
+
+test('código das aulas: aparece como texto, copia inteiro e o JavaScript do Earth Engine é válido', () => {
+  const com = AULAS.filter(a => a.codigo); assert.ok(com.length >= 3); let copiado = '';
+  for (const a of com) {
+    assert.ok(a.codigo.titulo && a.codigo.texto.split('\n').every(l => l.length <= 74), 'linha curta para caber no celular: ' + a.id);
+    const e = app(); e.copiar = t => { copiado = t; }; T['aula-copia']({ id: a.id }, e); assert.equal(copiado, a.codigo.texto);
+    const h = blocoAula(e.ctx(), a.ids[0], 'ses'); assert.ok(h.includes('class="aula-cod"') && !/<code>[^]*<(?!\/code)[a-z]/.test(h.slice(h.indexOf('<code>'), h.indexOf('</code>') + 7)));
+  }
+  assert.doesNotThrow(() => new Function('ee', 'Map', AULAS.find(a => a.id === 'gee').codigo.texto));
 });
 
 test('telas: aula com fonte e data, negrito sem abrir HTML, questão marcada, aula velha avisa', () => {

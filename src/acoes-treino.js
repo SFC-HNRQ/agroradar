@@ -1,5 +1,5 @@
 // acoes-treino.js — treinar questões com correção na hora (do tópico, misturadas ou só as que errou).
-import { aulaDe, questoesDaAula, achaQuestao, topicosComQuestao } from './core/aulas.js';
+import { AULAS, aulaDe, questoesDaAula, achaQuestao, topicosComQuestao } from './core/aulas.js';
 import { trilhaAtiva } from './core/trilhas-calc.js';
 import { montaMistura, novoTreino, questoesErradas, fechaTreino } from './core/treino.js';
 
@@ -15,6 +15,7 @@ function encerraTreino(e) {
 }
 
 export const ACOES_TREINO = {
+  'aula-copia': (d, e) => { const a = AULAS.find(x => x.id === d.id); if (a && a.codigo) e.copiar(a.codigo.texto); return { semRender: true }; },
   'treino-topico': (d, e) => { const t = e.ctx().topicsById[d.id], a = aulaDe(d.id); return t && a ? abreTreino(e, questoesDaAula(a).map(q => q.id), d.id, t.title) : {}; },
   'treino-mistura': (d, e) => abreTreino(e, montaMistura(e.state, Number(d.n) || 10, null), null, 'Questões misturadas'),
   'treino-trilha': (d, e) => { const c = e.ctx(), t = trilhaAtiva(c); return t ? abreTreino(e, montaMistura(e.state, 10, topicosComQuestao(c, t.trilha)), null, 'Trilha ' + t.trilha.titulo) : {}; },
