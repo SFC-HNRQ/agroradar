@@ -94,3 +94,11 @@
 - **Pontos das vagas num arco de 240°**, com a parte de baixo livre para o rótulo.
 - **O mapa não sai da janela** (`limites` em `criarPanZoom`): se cabe inteiro, fica no centro.
 - **Mapa cresce para baixo** (viewBox 1120 × 1030), mantendo o tamanho das letras no PC, em vez de espremer 10 ilhas na altura antiga.
+
+## 7.7.0 — Atualização e busca
+- **Cópia guardada primeiro, rede por trás.** O `sw.js` lê `versao.json` (300 bytes) e só baixa a página se o `build` mudou. `build` é a impressão digital do conteúdo, então muda também quando só os dados do radar mudam.
+- **A cópia só é trocada se a página nova contém o build anunciado.** Protege contra Wi-Fi com tela de login e publicação pela metade. A procura roda dentro do próprio `sw.js` a cada abertura: se uma versão sair com defeito, a correção chega sozinha na abertura seguinte.
+- **O app nunca recarrega sozinho.** Quem decide é a pessoa, para não perder o que estava digitando. "Depois" vale para a sessão; na próxima abertura a versão nova já entra.
+- **`versao vista` fica só no aparelho** (localStorage `agroradar_versao_vista`), fora do estado, do backup e da sincronização.
+- **`src/data/novidades.js` é obrigatório a cada versão:** o `check` reprova se não bater com o package.json.
+- **Busca: havendo acerto de verdade (nota 60 ou mais), os palpites por letras soltas somem.**

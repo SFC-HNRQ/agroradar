@@ -40,7 +40,7 @@ function calendarioCiclos(ctx, lista) {
   const comCiclo = lista.filter(o => o.ciclo && o.ciclo.abre);
   if (!comCiclo.length) return '';
   const mAt = Number(ctx.hoje.slice(5, 7));
-  let h = '<div class="ciclos" role="table" aria-label="Quando cada programa costuma abrir"><div class="ciclos-l cab" role="row"><span role="columnheader">Programa</span>' + NOMES_MES.map((m, i) => '<span role="columnheader" class="' + (i + 1 === mAt ? 'agora' : '') + '">' + m + '</span>').join('') + '</div>';
+  let h = '<div class="ciclos" role="table" aria-label="Quando cada programa costuma abrir"><div class="ciclos-l cab" role="row"><span role="columnheader">Programa</span>' + NOMES_MES.map((m, i) => '<span role="columnheader" class="' + (i + 1 === mAt ? 'agora' : '') + '" aria-label="' + m + '">' + (ctx.mobile ? m[0].toUpperCase() : m) + '</span>').join('') + '</div>';
   const nomes = {}, rot = o => { const b = o.org.split(/ [—–(]| \(/)[0].trim(); return b; };
   comCiclo.forEach(o => { const b = rot(o); nomes[b] = (nomes[b] || 0) + 1; });
   const rotulo = o => { if (o.curto) return o.curto; const b = rot(o); return nomes[b] > 1 ? b + (o.kind === 'trainee' ? ' · trainee' : o.categoria === 'estagio' && o.kind === 'empregador-alvo' ? ' · estágio' : ' · ' + (o.city || '').split('/')[0]) : b; };
@@ -82,8 +82,8 @@ export function viewCategoria(ctx, ui, cat) {
   const abertas = lista.filter(o => cat === 'concurso' ? etapaConcurso(o, ctx.hoje) === 'aberto' : situacaoAgora(o, ctx.hoje) === 'aberta').length;
   const breve = lista.filter(o => situacaoAgora(o, ctx.hoje) === 'em-breve').length;
   let h = '<div class="rtopo"><p class="mut">' + esc(info.desc) + '</p><div class="rnums"><span><b>' + abertas + '</b> abertas agora</span>' + (cat !== 'concurso' ? '<span><b>' + breve + '</b> abrem em breve</span>' : '') + '<span><b>' + lista.length + '</b> no radar</span></div></div>';
-  h += '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="Buscar nesta categoria (atalho: /)" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'
-    + (cat !== 'concurso' ? '<label class="peq mut"><input type="checkbox" data-change="so-encaixa"' + (ui.soEncaixa ? ' checked' : '') + '> só o que encaixa com ' + mesFormatura() + '</label>' : '')
+  h += '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="' + (ctx.mobile ? 'Buscar nesta categoria' : 'Buscar nesta categoria (atalho: /)') + '" aria-label="Buscar nesta categoria" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'
+    + (cat !== 'concurso' ? '<label class="peq mut marca-l"><input type="checkbox" data-change="so-encaixa"' + (ui.soEncaixa ? ' checked' : '') + '> só o que encaixa com ' + mesFormatura() + '</label>' : '')
     + (cat === 'concurso' ? kBotao('Editais de estudo', 'alvos-sub', { sub: 'editais' }, 'suave peq') + kBotao('Prontidão', 'alvos-sub', { sub: 'prontidao' }, 'suave peq') : '')
     + kBotao('Triar uma por uma', 'alvos-sub', { sub: 'triagem' }, 'suave peq') + '</div>';
   if (cat !== 'concurso') h += kSecao(cat === 'estagio' ? 'Calendário dos programas' : 'Calendário da universidade', calendarioCiclos(ctx, lista));

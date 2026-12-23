@@ -22,7 +22,8 @@ import { iniciaDiagnostico, registraTempo, relatorioDiagnostico } from './ui/dia
 import { criaTrava } from './ui/trava.js';
 import { htmlFaixa } from './ui/faixa.js';
 import { diasSemBackup } from './core/store.js';
-import { buscaPaleta } from './ui/paleta.js';
+import { htmlBusca } from './ui/paleta.js';
+import { criaNovidade } from './ui/novidade.js';
 import { esc } from './core/util.js';
 import { xpTotal, nivelXp, jogoLigado, registraSelos } from './core/jogo.js';
 import { H0, PX } from './views/calendario-grade.js';
@@ -49,6 +50,7 @@ const snaps = criaSnaps(armazenamento, () => { if (ui.rota === 'voce') render();
 const trava = criaTrava(armazenamento, () => { if (!ui.bloqueio) { ui.bloqueio = 'outra-aba'; render(); } });
 const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: 'semana', calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
 ui.podeCompartilhar = !!(navigator.share && navigator.canShare); ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
+const nova = criaNovidade({ armazem: armazenamento, usado: !carga.semDados, aviso: m => aviso(m), recarrega: () => { persiste(); location.reload(); } });
 let pz = null, timerToast = null, disco = null, rotaDesenhada = null;
 const cacheCtx = criaCacheCtx(state, montarContexto, todayISO);
 const ctx = () => cacheCtx.obter();
@@ -75,6 +77,7 @@ async function roda(motivo) {
 function aplicaTema() {
   const escuro = state.theme === 'escuro' || (state.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.setAttribute('data-dark', escuro ? '1' : '0');
+  const cor = document.querySelector('meta[name=theme-color]'); if (cor) cor.content = escuro ? '#1A1917' : '#FAF9F5'; // faixa do relógio no iPhone acompanha o tema
   document.documentElement.setAttribute('data-compacto', state.compact ? '1' : '0');
 }
 
@@ -91,7 +94,7 @@ function desenhaTela() {
   const t0Render = performance.now();
   const c = ctx(); aplicaTema(); c.mobile = ui.mobile = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
   const ativo = document.activeElement, idFoco = ativo && ativo.id, ini = ativo && ativo.selectionStart, fim = ativo && ativo.selectionEnd;
-  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
+  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + (ui.mobile ? '' : '<button type="button" class="lado-busca" data-act="paleta-abre">' + spIcone('busca', 2) + '<span>Buscar</span><kbd>Ctrl K</kbd></button>') + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
   const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
   if (ui.rota === 'voce') ui.sync = Object.assign({}, ui.sync, sync.info());
   if (ui.rota === 'voce') ui.snaps = snaps.lista().map((x, i) => ({ i: i, d: x.d, rotulo: x.rotulo, kb: Math.round(x.json.length / 1024) }));
@@ -99,13 +102,14 @@ function desenhaTela() {
   const gc0 = document.querySelector('.g-corpo'); if (gc0) ui.calScroll = gc0.scrollTop;
   const troca = rotaDesenhada !== ui.rota || ui.rota === 'mapa';
   app.className = ui.painel ? 'com-painel' : '';
-  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlPaleta(c) : ''));
+  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + (ui.mobile ? '<button type="button" class="btn-busca" data-act="paleta-abre" aria-label="Buscar em todo o app">' + spIcone('busca', 2) + '</button>' : '') + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlBusca(c, ui.paleta, ui.mobile) : ''));
   rotaDesenhada = ui.rota;
   if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], vb = svg.viewBox.baseVal, irm = n ? c.map.nodes.filter(q => q.cluster === n.cluster).map(q => state.nodePos[q.id] || q) : [], k = 1.2; if (irm.length) { const cx = irm.reduce((a, q) => a + q.x, 0) / irm.length, cy = irm.reduce((a, q) => a + q.y, 0) / irm.length; ui.pz = { k: k, x: Math.round(vb.width / 2 - cx * k), y: Math.round(vb.height * 0.36 - cy * k) }; } } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { limites: c.map.viewBox, folga: 100, arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
   if (!ui.aquecido) { ui.aquecido = true; setTimeout(() => { try { terrenoDoMapa(c, ui, posicoesDosNos(c)); } catch (e) { /* só aquece a forma das ilhas; o mapa calcula sozinho se precisar */ } }, 150); }
   if (idFoco && document.activeElement !== ativo) { const el = document.getElementById(idFoco); if (el) { el.focus(); try { el.setSelectionRange(ini, fim); } catch (e) { /* campo sem seleção */ } } }
   if (ui.paleta && !idFoco) { const pi = document.getElementById('paleta-q'); if (pi) { pi.focus(); pi.setSelectionRange(pi.value.length, pi.value.length); } }
+  if (ui.paleta) { const on = document.querySelector('.paleta li.on'); if (on) on.scrollIntoView({ block: 'nearest' }); }
   if (ui.rota === 'calendario') { const gc = document.querySelector('.g-corpo'); if (gc) { gc.scrollTop = ui.calScroll != null ? ui.calScroll : Math.max(0, (c.agora.getHours() - 1 - H0) * PX); ponteiro.tique(); } }
   ui.calAnim = null;
   medeGanho();
@@ -146,16 +150,20 @@ function atualizaMini(est) {
   r.setAttribute('x', (-est.x / k * f).toFixed(1)); r.setAttribute('y', (-est.y / k * f).toFixed(1)); r.setAttribute('width', (vb.width / k * f).toFixed(1)); r.setAttribute('height', (vb.height / k * f).toFixed(1));
 }
 
-function htmlPaleta(c) {
-  const r = buscaPaleta(c, ui.paleta.q); ui.paleta.n = r.length; ui.paleta.i = Math.min(ui.paleta.i, Math.max(0, r.length - 1)); ui.paleta.itens = r;
-  return '<div class="paleta-fundo" data-act="paleta-fecha"><div class="paleta" role="dialog" aria-label="Busca rápida"><input id="paleta-q" type="text" data-input="paleta-q" placeholder="Ir para… vaga, campo, tópico, tela" autocomplete="off" value="' + esc(ui.paleta.q) + '">'
-    + '<ul>' + (r.map((x, k) => '<li class="' + (k === ui.paleta.i ? 'on' : '') + '" data-act="paleta-vai" data-k="' + k + '"><span>' + esc(x.rot) + '</span><span class="mut peq">' + esc(x.sub) + '</span></li>').join('') || '<li class="mut">Nada encontrado</li>') + '</ul><p class="mut peq">↑ ↓ para escolher · Enter abre · Esc fecha</p></div></div>';
-}
+function abrePaleta() { ui.paleta = { q: '', i: 0 }; render(); } // no iPhone o teclado só sobe se o foco vier no mesmo toque
+function fechaPaleta() { ui.paleta = null; render(); const b = document.querySelector('.btn-busca'); if (b && b.getClientRects().length) b.focus({ preventScroll: true }); }
 
 function vaiPaleta(k) {
   const x = ui.paleta && ui.paleta.itens && ui.paleta.itens[k]; ui.paleta = null; if (!x) { render(); return; }
-  if (x.act === 'ir') { ui.alvosSub = x.dados.sub || ui.alvosSub; ui.painel = null; ui.rota = x.dados.rota; location.hash = '#/' + x.dados.rota; render(); return; }
-  executa(x.act, x.dados);
+  if (x.act !== 'ir') { executa(x.act, x.dados); return; }
+  const d = x.dados; ui.alvosSub = d.sub || ui.alvosSub; ui.estudarSub = d.estudar || ui.estudarSub; if (d.curso) { ui.cursoBusca = d.curso; ui.cursoMax = 0; }
+  ui.painel = null; ui.rota = d.rota; location.hash = '#/' + d.rota; render(); window.scrollTo(0, 0);
+  if (d.ancora) rolaAte(d.ancora, 20);
+}
+// Espera a tela trocar (a transição é assíncrona) e leva até o bloco com aquele título.
+function rolaAte(titulo, tentativas) {
+  const h = Array.from(document.querySelectorAll('main h2, main h3')).find(e => e.textContent.trim().indexOf(titulo) === 0);
+  if (h) h.scrollIntoView({ block: 'start' }); else if (tentativas > 0) setTimeout(() => rolaAte(titulo, tentativas - 1), 50);
 }
 
 function atualizaSalvo() {
@@ -209,6 +217,7 @@ const env = {
   // Compartilhar (iPhone): devolve null se o aparelho não abre o menu com arquivo; senão uma promessa que diz se a pessoa concluiu.
   compartilha: (nome, texto) => { try { const f = new File([texto], nome, { type: 'application/json' }); if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] }))) return null; return navigator.share({ files: [f], title: 'Backup do AgroRadar' }).then(() => true, () => false); } catch (e) { return null; } },
   salva: () => { persiste(); }, aviso,
+  get nova() { return nova; },
   syncLiga: (t, sn) => { sync.liga(t, sn); ui.sync = Object.assign(ui.sync || {}, sync.info(), { estado: 'ok', msg: '' }); },
   syncDesliga: () => { clearTimeout(timerSync); sync.desliga().then(() => { ui.sync = { ligado: false, ultimo: 0 }; if (ui.rota === 'voce') render(); }); },
   syncAgora: manual => { roda(manual ? 'agora' : 'auto'); },
@@ -229,10 +238,16 @@ function executa(nome, dados) {
   if (r.nav) window.scrollTo(0, 0);
 }
 
+// Tocar na aba em que você já está volta ao topo, como nos apps do iPhone.
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('nav.lado a[href]'); if (!a || a.getAttribute('href') !== location.hash) return;
+  window.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-act]'); if (!el) return;
   if (el.dataset.act === 'paleta-vai') { vaiPaleta(Number(el.dataset.k)); return; }
-  if (el.dataset.act === 'paleta-fecha') { if (ev.target === el) { ui.paleta = null; render(); } return; }
+  if (el.dataset.act === 'paleta-fecha') { if (ev.target === el) fechaPaleta(); return; }
+  if (el.dataset.act === 'paleta-abre') { abrePaleta(); return; }
   if (el.tagName === 'A') ev.preventDefault();
   executa(el.dataset.act, Object.assign({}, el.dataset, el.dataset.act === 'cal-slot' ? { _y: String(ev.clientY - el.getBoundingClientRect().top) } : {}));
 });
@@ -271,9 +286,9 @@ document.addEventListener('submit', ev => {
 });
 document.addEventListener('keydown', ev => {
   const alvo = ev.target, digitando = !!alvo && (/^(TEXTAREA|SELECT)$/.test(alvo.tagName) || (alvo.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range)$/.test(alvo.type)));
-  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); ui.paleta = ui.paleta ? null : { q: '', i: 0 }; render(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if (ui.paleta) fechaPaleta(); else abrePaleta(); return; }
   if (ui.paleta) {
-    if (ev.key === 'Escape') { ui.paleta = null; render(); } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
+    if (ev.key === 'Escape') fechaPaleta(); else if (ev.key === 'Tab') ev.preventDefault(); else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
     return;
   }
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !digitando) { ev.preventDefault(); executa('__desfazer', {}); return; }
@@ -330,9 +345,10 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
   });
   if (carga.descartados) aviso(carga.descartados + ' item(ns) com formato inválido foram descartados ao abrir os dados.');
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* sem service worker: o app segue normal */ }); } catch (e) { /* sem suporte */ }
+  if (!ui.bloqueio) nova.inicia();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
-  window.__agroradar = { state, ui, ctx, executa, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
+  window.__agroradar = { state, ui, ctx, executa, nova, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();
 /* EOF:main */

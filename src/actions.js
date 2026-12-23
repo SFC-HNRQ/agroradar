@@ -22,6 +22,7 @@ import { ACOES_SIM } from './acoes-sim.js';
 import { ACOES_CURSOS, FORMS_CURSOS, MUDANCAS_CURSOS } from './acoes-cursos.js';
 import { ACOES_SYNC, FORMS_SYNC } from './acoes-sync.js';
 import { ACOES_RADAR } from './acoes-radar.js';
+import { ACOES_NOVA } from './acoes-nova.js';
 import { ACOES_DADOS, MUDANCAS_DADOS } from './acoes-dados.js';
 import { ACOES_MAPA, MUDANCAS_MAPA } from './acoes-mapa.js';
 import { ACOES_QUADRO, FORMS_QUADRO, MUDANCAS_QUADRO } from './acoes-quadro.js';
@@ -119,7 +120,7 @@ export const ACOES = {
   'reset-cancela': (d, e) => { e.ui.pedeReset = false; return {}; }
 };
 
-Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO, ACOES_SYNC, ACOES_RADAR);
+Object.assign(ACOES, ACOES_CAIXA, ACOES_CAL, ACOES_QUADRO, ACOES_MAPA, ACOES_DADOS, ACOES_REVISAO, ACOES_JOGO, ACOES_SIM, ACOES_CURSOS, ACOES_CALMO, ACOES_SYNC, ACOES_RADAR, ACOES_NOVA);
 
 // Mudanças de campos (select, checkbox, range, number, arquivo)
 export const MUDANCAS = {

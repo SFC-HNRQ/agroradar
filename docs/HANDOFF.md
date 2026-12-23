@@ -45,3 +45,7 @@ Falta: Querido Diário ainda recusa a conexão a partir do GitHub (TLS handshake
 
 ## 7.6.0 — estado
 10 áreas, 38 campos, 157 tópicos, 94 oportunidades, 9 fontes de notícia, 11 trilhas e 64 cursos. Dados novos do mapa em `src/data/map-novos.js`; leitor de notícias em `tools/noticias-rede.mjs` (lista de feeds no topo). Falta: conteúdo de estudo de verdade para as áreas novas (hoje são só os tópicos), conferir 10 hipóteses e o link quebrado do GE21.
+
+## 7.7.0 — estado
+Sessão 1 do plano (`docs/PLANO.md`) feita: busca no celular, abertura pela cópia guardada, cartão de versão nova, consertos. Próxima: sessão 2, calendário assinado. Atenção: o `sw.js` só responde navegação para `/` e `index.html`; outros arquivos do site (o futuro `.ics`) passam direto.
+Ao lançar versão: package.json, package-lock.json (2 lugares), `src/data/novidades.js` e CHANGELOG.
