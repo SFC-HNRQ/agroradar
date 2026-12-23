@@ -31,16 +31,16 @@ function textoDoPdf(buf) {
   const f = path.join(os.tmpdir(), 'fonte-' + process.pid + '-' + Math.random().toString(36).slice(2) + '.pdf');
   try { fs.writeFileSync(f, buf); return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { maxBuffer: 200e6 }).toString('utf8'); } catch (e) { return null; } finally { fs.rmSync(f, { force: true }); }
 }
-async function abre(url) {
+async function abre(url, lingua) {
   for (let t = 0; t < 2; t++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': AGENTE, accept: 'text/html,application/pdf,*/*' }, signal: AbortSignal.timeout(90000) });
+      const r = await fetch(url, { headers: { 'user-agent': AGENTE, accept: 'text/html,application/pdf,*/*', 'accept-language': lingua }, signal: AbortSignal.timeout(240000) });
       if ([401, 403, 429].includes(r.status)) return { st: 'bloqueada', det: 'HTTP ' + r.status };
       if ([404, 410].includes(r.status)) return { st: 'quebrada', det: 'HTTP ' + r.status };
       if (!r.ok) { if (t) return { st: 'sem-resposta', det: 'HTTP ' + r.status }; await espera(6000); continue; }
       const buf = Buffer.from(await r.arrayBuffer()), tipo = r.headers.get('content-type') || '', pdf = buf.subarray(0, 5).toString() === '%PDF-';
       const txt = pdf ? textoDoPdf(buf) : textoDe(decodifica(buf, tipo));
-      if (!pdf && txt.length < 600) return { st: 'navegador', det: 'só abre no navegador: ' + limpa(txt).slice(0, 60) };
+      if (!pdf && (txt.length < 600 || /^moodle usp.{0,60}acessar/.test(txt))) return { st: 'navegador', det: 'só abre no navegador: ' + limpa(txt).slice(0, 60) };
       return { st: 'ok', det: (pdf ? 'PDF' : 'página') + ' ' + Math.round(buf.length / 1024) + ' KB', txt: txt ? ' ' + limpa(txt) + ' ' : '' };
     } catch (e) { if (t) return { st: 'sem-resposta', det: String((e.cause && e.cause.code) || e.name || e).slice(0, 40) }; await espera(6000); }
   }
@@ -51,7 +51,7 @@ async function abreNoCongresso(urn) {
   const base = 'https://normas.leg.br/api/public/normas?urn=urn:lex:br:federal:' + urn + '&tipo_documento=maior-detalhe', cab = { 'user-agent': AGENTE };
   try {
     const r = await fetch(base, { headers: cab, signal: AbortSignal.timeout(60000) }); if (!r.ok) return { st: 'sem-resposta', det: 'Congresso HTTP ' + r.status };
-    const urls = [...new Set([...(await r.text()).matchAll(/"contentUrl":"(https:\/\/normas\.leg\.br\/[^"]+)"/g)].map(m => m[1]))]; let t = '', n = 0;
+    const urls = [...new Set([...(await r.text()).matchAll(/"contentUrl":"https:\/\/normas\.leg\.br\/api\/(?:public\/)?binario\/([^"]+)"/g)].map(m => 'https://normas.leg.br/api/public/binario/' + m[1]))]; let t = '', n = 0;
     for (const u of urls.slice(0, 4)) { await espera(1500); const d = await fetch(u, { headers: cab, signal: AbortSignal.timeout(90000) }); if (!d.ok) continue; const buf = Buffer.from(await d.arrayBuffer()); n++; t += ' ' + (buf.subarray(0, 5).toString() === '%PDF-' ? textoDoPdf(buf) || '' : textoDe(decodifica(buf, d.headers.get('content-type') || ''))); }
     return t.length > 2000 ? { st: 'congresso', det: 'Congresso, ' + n + ' texto(s), ' + Math.round(t.length / 1000) + ' mil letras', txt: ' ' + limpa(t) + ' ' } : { st: 'sem-resposta', det: 'Congresso sem texto (' + urls.length + ')' };
   } catch (e) { return { st: 'sem-resposta', det: 'Congresso ' + String((e.cause && e.cause.code) || e.name).slice(0, 30) }; }
@@ -60,6 +60,15 @@ async function abreNoCongresso(urn) {
 function parecido(txt, alvo) {
   const p = alvo.split(' ').filter(x => x.length > 4).sort((a, b) => txt.split(' ' + a + ' ').length - txt.split(' ' + b + ' ').length).find(x => txt.includes(' ' + x + ' ')); if (!p) return 'nenhuma palavra do trecho está lá';
   const out = []; let i = -1; while (out.length < 3 && (i = txt.indexOf(' ' + p + ' ', i + 1)) >= 0) out.push('…' + txt.slice(Math.max(0, i - 110), i + 130) + '…'); return '[' + p + '] ' + out.join(' || ');
+}
+
+// PROCURA=arquivo.json com { "id1,id2": ["frase", ...] }: mostra onde cada frase aparece. Serve para escolher a fonte antes de escrever a questão ("*" = em todas).
+const procura = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : {}, achados = [];
+function procuraEm(id, txt) {
+  Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(f => {
+    const a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + 200) + '…');
+    achados.push(id + ' "' + f + '" ' + n + 'x' + (n ? '\n     ' + w.join('\n     ') : ''));
+  }));
 }
 
 const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; if (q.f && TRECHOS[k]) (porFonte[q.f] = porFonte[q.f] || []).push(k); }));
@@ -71,8 +80,9 @@ async function host(h) {
   let robots = ''; const fora = hostForaDaLista(FONTES[hosts[h][0]].u) && h !== 'developers.google.com';
   if (!fora && h !== 'normas.leg.br') try { const r = await fetch('https://' + new URL(FONTES[hosts[h][0]].u).host + '/robots.txt', { headers: { 'user-agent': AGENTE }, signal: AbortSignal.timeout(20000) }); if (r.ok && /text\/plain/.test(r.headers.get('content-type') || '')) robots = await r.text(); } catch (e) { /* sem robots.txt */ }
   for (const id of hosts[h]) {
-    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u) : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
+    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u, /Em inglês/.test(FONTES[id].e || '') ? 'en' : 'pt-BR,pt;q=0.9') : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
     if (r.st === 'sem-resposta' && links[id] && ['ok', 'congresso'].includes(links[id][0])) { console.log('?  ' + id + ' não respondeu hoje (' + r.det + '); fica a última conferência'); continue; }
+    if (r.txt) procuraEm(id, r.txt);
     links[id] = [r.st, hoje]; const achou = [];
     (porFonte[id] || []).forEach(k => {
       provas.delete(k); temas.delete(k); const l = [].concat(TRECHOS[k]).map(limpa), ok = r.txt && l.find(t => r.txt.includes(' ' + t + ' '));
@@ -87,6 +97,7 @@ if (import.meta.url === 'file://' + path.resolve(process.argv[1])) {
   const fila = Object.keys(hosts); await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) await host(fila.shift()); }));
   const ord = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
   console.log('\nNÃO ACHOU:\n' + faltou.sort().join('\n')); const st = {}; Object.values(links).forEach(l => { st[l[0]] = (st[l[0]] || 0) + 1; }); console.log('\n', st, 'trechos literais', provas.size, 'só o assunto', temas.size);
+  if (achados.length) console.log('\nPROCURA:\n' + achados.sort().join('\n'));
   if (!args.includes('--seco')) {
     const chaves = s => [...s].sort(), linha = l => JSON.stringify(l).replace(/"/g, "'");
     fs.writeFileSync('src/data/fontes-estado.js', "// fontes-estado.js — escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes.\n// links: { id da fonte: [situação, dia] } · provas: questões com o trecho literal achado na fonte · temas: só o assunto foi achado · mudou: lei ou norma cujo texto mudou desde a última leitura.\nexport const FONTES_ESTADO = {\n  em: '" + hoje + "',\n  links: {\n" + Object.entries(ord(links)).map(([k, v]) => "    '" + k + "': " + linha(v)).join(',\n') + '\n  },\n  provas: ' + linha(chaves(provas)) + ',\n  temas: ' + linha(chaves(temas)) + ',\n  mudou: ' + linha(ord(mudou)) + '\n};\n/* EOF:fontes-estado */\n');

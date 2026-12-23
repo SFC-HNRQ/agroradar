@@ -26,6 +26,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Abrir as fontes e procurar os trechos
         run: node tools/fontes.mjs
+        env:
+          PROCURA: tools/procura.json
       - name: Garantir que o resultado não quebra o app
         if: github.ref == 'refs/heads/main'
         run: |
