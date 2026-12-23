@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 138 módulos, 12117 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 138 módulos, 12132 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -11,7 +11,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/agenda.js | 101 | junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única. | TIPOS, itensDaAgenda, itensDoDia, conflitos, filaDoDia, resumoSemana | 5 |
 | core/areas.js | 32 | resumo de cada área de concentração (ilha do mapa): domínio, horas que faltam, vagas, próximo tópico e trilhas | resumoDaArea, areasOrdenadas | 1 |
 | core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 5 |
-| core/aulas.js | 48 | liga tópico → aula → questão → fonte. É a única porta de entrada do conteúdo: as telas não leem os arquivos de | AULAS, VALE_DIAS, fonteDe, QUESTOES_PRONTAS, questaoProvada, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 13 |
+| core/aulas.js | 49 | liga tópico → aula → questão → fonte. É a única porta de entrada do conteúdo: as telas não leem os arquivos de | AULAS, VALE_DIAS, fonteDe, QUESTOES_PRONTAS, questaoProvada, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 13 |
 | core/avisos.js | 76 | o que merece um aviso, quando, e com que palavras. Parte pura: a tela, o sino e a notificação do sistema leem  | TIPOS_AVISO, ANTECEDENCIAS, AVISOS_PADRAO, prefsAvisos, avisaPrazo, avisaProva, avisosAtuais, avisosNovos, marcaVistos, agendaDeAvisos | 4 |
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 4 |
 | core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
@@ -68,11 +68,11 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | data/catalog.js | 381 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 16 |
 | data/cursos.js | 178 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |
 | data/editais.js | 86 | programas de editais. O primeiro é um MODELO DE DEMONSTRAÇÃO (dados fictícios); os outros são reais, lidos no  | EDITAIS | 2 |
-| data/fontes-estado.js | 136 | escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes. | FONTES_ESTADO | 2 |
-| data/fontes.js | 144 | registro único de todas as fontes do conteúdo de estudo. Aula, questão e edital apontam para o id daqui; nenhu | FONTES, NIVEL_DO_TIPO | 2 |
+| data/fontes-estado.js | 143 | escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes. | FONTES_ESTADO | 2 |
+| data/fontes.js | 151 | registro único de todas as fontes do conteúdo de estudo. Aula, questão e edital apontam para o id daqui; nenhu | FONTES, NIVEL_DO_TIPO | 2 |
 | data/map-data.js | 607 |  | CAREER_MAP | 1 |
 | data/map-novos.js | 116 | ampliação do mapa (22/12/2026): três ilhas novas com carreiras fora do óbvio para quem faz Agronomia. | ILHAS_NOVAS, CAMPOS_NOVOS, LIGACOES_NOVAS | 1 |
-| data/novidades.js | 11 | as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check | NOVIDADES | 2 |
+| data/novidades.js | 10 | as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check | NOVIDADES | 2 |
 | data/radar-relatorio.js | 196 | GERADO por `npm run radar` (toda segunda, pelo GitHub; notícias, todo dia). Não edite à mão: a próxima rodada  | RADAR_RELATORIO | 1 |
 | data/radar.js | 40 | as 3 categorias do Radar e os portais onde procurar. As vagas moram em src/data/vagas/. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, PORTAIS_RADAR | 1 |
 | data/topics.js | 172 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
@@ -109,7 +109,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/prova.js | 57 | simulado de edital: cartão na aba Prática, como é a prova na folha do edital e o resultado com a nota da banca | secaoProvas, blocoProva, resultadoDaProva | 3 |
 | views/quadro.js | 52 | quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam. | viewQuadro | 1 |
 | views/radar-painel.js | 55 | Radar → Atualizações: o que mudou desde a última conferência e o que pede uma decisão sua. | radarAnimado, viewAtualizacoes | 1 |
-| views/ref.js | 26 | de onde saiu cada resposta, com link para abrir o material inteiro. Usado no treino, no simulado, na prova e n | PAGINA_FONTES, refDaQuestao, linhaFonte, linkFontes | 6 |
+| views/ref.js | 27 | de onde saiu cada resposta, com link para abrir o material inteiro. Usado no treino, no simulado, na prova e n | PAGINA_FONTES, refDaQuestao, linhaFonte, linkFontes | 6 |
 | views/revisao.js | 44 | assistente de revisão semanal (domingo, ~10 min), em 5 passos. | viewRevisao | 1 |
 | views/sessao.js | 46 | sessão de estudo em tela cheia: um tópico, um relógio, uma plantinha crescendo. Minimiza para uma faixa sem pa | NOTAS_SESSAO, faixaSessao, viewSessao, viewSessaoFim, sessaoValida | 2 |
 | views/simulado.js | 66 | banco de questões, importação por IA, prova cronometrada em tela cheia e correção. | viewBanco, questaoCorrigida, viewSimulado | 3 |

@@ -27,7 +27,7 @@ jobs:
       - name: Abrir as fontes e procurar os trechos
         run: node tools/fontes.mjs
         env:
-          PROCURA: tools/procura.json # opcional: frases para achar nas fontes antes de escrever questão nova (docs/AULAS.md)
+          PROCURA: tools/procura.json # se existir, o robô só procura as frases e não grava (docs/AULAS.md)
       - name: Garantir que o resultado não quebra o app
         if: github.ref == 'refs/heads/main'
         run: |

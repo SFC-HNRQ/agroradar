@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { AGENTE, hostDe, hostForaDaLista, robotsPermite, textoVisivel, resumoDe } from './radar-lib.mjs';
-import { FONTES } from '../src/data/fontes.js';
+import { FONTES as REGISTRO } from '../src/data/fontes.js';
 import { AULAS } from '../src/core/aulas.js';
 import { FONTES_ESTADO } from '../src/data/fontes-estado.js';
 import { TRECHOS } from './fontes-trechos.mjs';
@@ -66,17 +66,21 @@ function parecido(txt, alvo) {
   const out = []; let i = -1; while (out.length < 3 && (i = txt.indexOf(' ' + p + ' ', i + 1)) >= 0) out.push('…' + txt.slice(Math.max(0, i - 110), i + 130) + '…'); return '[' + p + '] ' + out.join(' || ');
 }
 
-// PROCURA=arquivo.json com { "id1,id2": ["frase", ...] }: mostra onde cada frase aparece. Serve para escolher a fonte antes de escrever a questão ("*" = em todas).
-const LARGO = +process.env.LARGO || 200, procura = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : {}, achados = [];
+// PROCURA=arquivo.json: mostra onde cada frase aparece, para escolher a fonte antes de escrever a questão. Só olha: não grava nada.
+// { "frases": { "id1,id2": ["frase", "outra|600"], "*": [...] }, "candidatas": { "id-novo": "https://..." }, "so": ["id"] } — candidata é link em teste, fora do registro; "|600" é o tamanho do pedaço mostrado, "=mau" procura a palavra inteira e "^" mostra o começo do texto (título e autor).
+const PEDIDO = process.env.PROCURA && fs.existsSync(process.env.PROCURA) ? JSON.parse(fs.readFileSync(process.env.PROCURA, 'utf8')) : null, procura = (PEDIDO && PEDIDO.frases) || {}, achados = [];
+const FONTES = Object.assign({}, REGISTRO); if (PEDIDO) Object.entries(PEDIDO.candidatas || {}).forEach(([id, u]) => { FONTES[id] = { t: id, k: 'candidata', u: u }; });
+const LARGO = +process.env.LARGO || 200, escolhidas = PEDIDO ? new Set(Object.keys(PEDIDO.candidatas || {}).concat(PEDIDO.so || [])) : null;
 function procuraEm(id, txt) {
   Object.keys(procura).filter(k => k === '*' || k.split(',').includes(id)).forEach(k => procura[k].forEach(ff => {
-    const f = ff.split('|')[0], LG = +ff.split('|')[1] || LARGO, a = limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 2) w.push('…' + txt.slice(Math.max(0, i - 120), i + LG) + '…');
+    if (ff === '^') { achados.push(id + ' COMEÇO\n     ' + txt.slice(0, 700)); return; }
+    const f = ff.split('|')[0], LG = +ff.split('|')[1] || LARGO, a = f[0] === '=' ? ' ' + limpa(f) + ' ' : limpa(f); let i = -1, n = 0; const w = []; while ((i = txt.indexOf(a, i + 1)) >= 0) if (n++ < 4) w.push('…' + txt.slice(Math.max(0, i - 120), i + LG) + '…');
     achados.push(id + ' "' + f + '" ' + n + 'x' + (n ? '\n     ' + w.join('\n     ') : ''));
   }));
 }
 
-const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; if (q.f && TRECHOS[k]) (porFonte[q.f] = porFonte[q.f] || []).push(k); }));
-const ids = Object.keys(FONTES).filter(id => !so || so.includes(id)), hosts = {}; ids.forEach(id => { const h = FONTES[id].n ? 'normas.leg.br' : hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
+const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; const f = q.v || q.f; if (f && TRECHOS[k]) (porFonte[f] = porFonte[f] || []).push(k); }));
+const ids = Object.keys(FONTES).filter(id => (escolhidas ? escolhidas.has(id) : !so || so.includes(id))), hosts = {}; ids.forEach(id => { const h = FONTES[id].n ? 'normas.leg.br' : hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
 const mem = fs.existsSync(MEM) ? JSON.parse(fs.readFileSync(MEM, 'utf8')) : {}, links = Object.assign({}, FONTES_ESTADO.links), provas = new Set(FONTES_ESTADO.provas), temas = new Set(FONTES_ESTADO.temas || []), mudou = Object.assign({}, FONTES_ESTADO.mudou), faltou = [];
 Object.keys(links).forEach(id => { if (!FONTES[id]) delete links[id]; }); (relido || []).forEach(id => delete mudou[id]);
 
@@ -86,7 +90,7 @@ async function host(h) {
   for (const id of hosts[h]) {
     const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = quedas > 1 ? { st: 'sem-resposta', det: 'site fora do ar hoje', pulou: true } : FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u, /Em inglês/.test(FONTES[id].e || '') ? 'en' : 'pt-BR,pt;q=0.9') : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
     if (!r.pulou) quedas = /TIMEOUT|TIMEDOUT|TimeoutError|REFUSED|RESET/i.test(r.det) ? quedas + 1 : 0; // dois tombos seguidos: não insiste neste site hoje
-    if (mantem(links[id], r.st, hoje)) { console.log('?  ' + id + ': hoje não deu (' + r.det + '); vale a leitura de ' + links[id][1]); if (!r.pulou) await espera(2500); continue; }
+    if (!PEDIDO && mantem(links[id], r.st, hoje)) { console.log('?  ' + id + ': hoje não deu (' + r.det + '); vale a leitura de ' + links[id][1]); if (!r.pulou) await espera(2500); continue; }
     if (r.txt) procuraEm(id, r.txt);
     links[id] = r.extra ? [r.st, hoje, r.extra] : [r.st, hoje]; const achou = [];
     (porFonte[id] || []).forEach(k => {
@@ -103,7 +107,7 @@ if (import.meta.url === 'file://' + path.resolve(process.argv[1])) {
   const ord = o => Object.fromEntries(Object.keys(o).sort().map(k => [k, o[k]]));
   console.log('\nNÃO ACHOU:\n' + faltou.sort().join('\n')); const st = {}; Object.values(links).forEach(l => { st[l[0]] = (st[l[0]] || 0) + 1; }); console.log('\n', st, 'trechos literais', provas.size, 'só o assunto', temas.size);
   if (achados.length) console.log('\nPROCURA:\n' + achados.sort().join('\n'));
-  if (!args.includes('--seco')) {
+  if (!args.includes('--seco') && !PEDIDO) {
     const chaves = s => [...s].sort(), linha = l => JSON.stringify(l).replace(/"/g, "'");
     fs.writeFileSync('src/data/fontes-estado.js', "// fontes-estado.js — escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes.\n// links: { id da fonte: [situação, dia] } · provas: questões com o trecho literal achado na fonte · temas: só o assunto foi achado · mudou: lei ou norma cujo texto mudou desde a última leitura.\nexport const FONTES_ESTADO = {\n  em: '" + (relido ? FONTES_ESTADO.em : hoje) + "',\n  links: {\n" + Object.entries(ord(links)).map(([k, v]) => "    '" + k + "': " + linha(v)).join(',\n') + '\n  },\n  provas: ' + linha(chaves(provas)) + ',\n  temas: ' + linha(chaves(temas)) + ',\n  mudou: ' + linha(ord(mudou)) + '\n};\n/* EOF:fontes-estado */\n');
     fs.writeFileSync(MEM, JSON.stringify(ord(mem), null, 1) + '\n');

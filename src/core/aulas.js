@@ -24,6 +24,7 @@ export function fonteDe(id) {
   return { id: id, titulo: f.t, curto: f.c, orgao: f.o, tipo: f.k, nivel: NIVEL_DO_TIPO[f.k], url: f.u, aviso: f.e || '', st: e[0] || '', em: e[1] || '' };
 }
 const comLocal = (f, l) => f.c + (l ? ', ' + l : '');
+// `v` é a segunda fonte, onde o robô confirma o que uma fonte oficial fechada diz. `m` é o dia em que o lugar citado foi lido à mão.
 // base: 'fonte' (está escrito lá), 'geral' (conhecimento da área, com material para conferir) ou 'conta' (sai de cálculo ou dedução).
 function rotuloRef(q) {
   const f = q.f && FONTES[q.f];
@@ -31,7 +32,7 @@ function rotuloRef(q) {
   return (q.b === 'a' ? 'Conhecimento da área. Para conferir: ' : '') + comLocal(f, q.l);
 }
 // O id da questão vem do `n` escrito na aula, nunca da posição na lista: assim o histórico de acertos não troca de questão. tests/questoes-ids.json trava os ids.
-export const QUESTOES_PRONTAS = AULAS.flatMap(a => a.questoes.map(q => ({ id: 'ar:' + a.id + ':' + q.n, topicId: a.ids[0], enunciado: q.p, alternativas: q.a, gabarito: q.c, comentario: q.x, fonte: q.f || null, base: q.b === 'a' ? 'geral' : q.b === 'r' ? 'conta' : 'fonte', ref: rotuloRef(q), origem: 'agroradar', conferida: true })));
+export const QUESTOES_PRONTAS = AULAS.flatMap(a => a.questoes.map(q => ({ id: 'ar:' + a.id + ':' + q.n, topicId: a.ids[0], enunciado: q.p, alternativas: q.a, gabarito: q.c, comentario: q.x, fonte: q.f || null, apoio: q.v || null, lida: q.m || null, base: q.b === 'a' ? 'geral' : q.b === 'r' ? 'conta' : 'fonte', ref: rotuloRef(q), origem: 'agroradar', conferida: true })));
 const prontaPorId = {};
 QUESTOES_PRONTAS.forEach(q => { prontaPorId[q.id] = q; });
 const provadas = new Set(FONTES_ESTADO.provas);
