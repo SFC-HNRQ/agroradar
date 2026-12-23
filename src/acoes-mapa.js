@@ -11,13 +11,8 @@ import { janelaDoMapa } from './core/layout.js';
 export const ACOES_MAPA = {
   // Trilhas e Assuntos moraram no Mapa; agora ficam em Estudar. O link antigo leva para lá.
   'mapa-vista': (d, e) => { e.ui.painel = null; if (d.v === 'trilhas' || d.v === 'assuntos') { e.ui.estudarSub = d.v; e.ui.rota = 'estudar'; return { nav: true }; } e.ui.mapaVista = 'mapa'; return {}; },
-  'metro-abre': (d, e) => { e.ui.metroAberto = d.id; return {}; }, // celular: só uma trilha mostra as estações por vez
   'mapa-cat': (d, e) => { e.ui.mapaCat = e.ui.mapaCat === d.v ? '' : d.v; return {}; },
   'assuntos-lacunas': (d, e) => { e.ui.assLacunas = !e.ui.assLacunas; return {}; },
-  'trilha-estudar': (d, e) => {
-    const t = e.ctx().topicsById[d.id]; if (!t) return {};
-    e.ui.estudoTopic = t.id; e.ui.rota = 'estudar'; e.ui.estudarSub = 'pratica'; e.ui.painel = null; return { nav: true, msg: 'Tópico escolhido: ' + t.title + '. Registre o estudo em "Estudo livre".' };
-  },
   'trilha-mapa': (d, e) => {
     const tr = TRILHAS.find(x => x.id === d.id); if (!tr) return {};
     e.state.destino = tr.nos[tr.nos.length - 1]; e.ui.mapaVista = 'mapa'; e.ui.mapaSel = null; e.ui.rota = 'mapa';
@@ -42,7 +37,7 @@ export const ACOES_MAPA = {
   'mapa-estudar': (d, e) => {
     const c = e.ctx(); const ts = c.topics.filter(t => t.node === d.id).sort((a, b) => dominio(e.state, a.id, c.hoje) - dominio(e.state, b.id, c.hoje));
     if (!ts.length) return { msg: 'Este campo ainda não tem tópicos cadastrados.' };
-    e.ui.estudoTopic = ts[0].id; e.ui.rota = 'estudar'; e.ui.painel = null; return { nav: true, msg: 'Tópico sugerido: ' + ts[0].title };
+    e.ui.painel = { tipo: 'topico', id: ts[0].id }; return {};
   },
   'mapa-meta': (d, e) => { const c = e.ctx(), n = c.nodesById[d.id]; if (!n) return {}; const q = c.topics.filter(t => t.node === d.id).length; e.state.goals.push(novaMeta({ titulo: 'Dominar ' + n.short, qty: q || 0, unit: 'tópicos' }, c.hoje)); return { salva: true, msg: 'Meta criada. Defina o prazo na tela Hoje.', mantemPainel: true }; },
   'rota-plano': (d, e) => {

@@ -20,5 +20,7 @@ export function kInterruptor(rotulo, sub, ligado, mudanca, dados) {
   let a = ''; for (const k of Object.keys(dados || {})) a += ' data-' + k + '="' + esc(dados[k]) + '"';
   return '<label class="inter"><span class="inter-t"><b>' + esc(rotulo) + '</b>' + (sub ? '<span class="mut peq">' + esc(sub) + '</span>' : '') + '</span><input type="checkbox" role="switch" data-change="' + mudanca + '"' + a + (ligado ? ' checked' : '') + '></label>';
 }
+// Bloco que abre com um toque: no celular encurta a tela; o id guarda o estado aberto entre redesenhos.
+export function kRecolhe(id, titulo, corpo, dica) { return '<details class="grupo" id="' + esc(id) + '"><summary><h2>' + esc(titulo) + '</h2>' + (dica ? '<span class="mut peq">' + esc(dica) + '</span>' : '') + '</summary><div class="grupo-c">' + corpo + '</div></details>'; }
 export function kPct(v) { return Math.round(v * 100) + '%'; }
 /* EOF:kit */

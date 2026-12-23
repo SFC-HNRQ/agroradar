@@ -5,7 +5,7 @@ import { diasSemBackup } from '../core/store.js';
 import { hhmm, janelaIni } from '../core/eventos.js';
 import { REGRAS, ativa } from '../core/regras.js';
 import { textoResumo } from '../core/arquivo.js';
-import { kSecao, kBotao, kChip } from '../ui/kit.js';
+import { kSecao, kBotao, kChip, kRecolhe } from '../ui/kit.js';
 import { viewConquistas } from './jogo.js';
 import { viewSync } from './sync-card.js';
 import { NOVIDADES } from '../data/novidades.js';
@@ -37,20 +37,30 @@ function viewDados(ctx, ui) {
 export function viewVoce(ctx, ui) {
   const { state, hoje } = ctx;
   const pf = state.perfil || {};
+  // No celular os blocos ficam em grupos recolhidos; no PC, todos à vista.
+  const partes = [], grupo = (id, titulo, dica, html) => { partes.push(ctx.mobile ? kRecolhe('voce-' + id, titulo, html, dica) : html); };
   let h = '<h1 style="margin-bottom:6px">Você</h1><p class="mut">' + esc([pf.nome, pf.instituicao].filter(Boolean).join(' · ') || 'Seu perfil fica só nos seus dados, nunca no código do app.') + '</p>';
   h += '<div class="card salvo-card"><div><b>Dados</b><div class="salvo-eco peq mut"></div></div>' + kBotao('Fazer backup', 'backup', {}, 'suave') + '</div>'
     + (ui.persistente === true ? '<p class="mut peq" style="margin-top:8px">O navegador prometeu não apagar estes dados por falta de espaço ou de uso.</p>' : ui.persistente === false ? '<p class="mut peq" style="margin-top:8px">O navegador ainda não protege estes dados contra limpeza automática. Instalar na Tela de Início ajuda; o backup resolve de vez.</p>' : '');
   h += kSecao('Seu perfil', '<div class="card filtros"><label class="peq" style="flex:1;min-width:180px">Nome<input data-change="perfil-campo" data-campo="nome" value="' + esc(pf.nome || '') + '" placeholder="Como quer ser chamado" autocomplete="given-name"></label>'
     + '<label class="peq" style="flex:2;min-width:220px">Curso e instituição<input data-change="perfil-campo" data-campo="instituicao" value="' + esc(pf.instituicao || '') + '" placeholder="Ex.: Agronomia, formatura em 2027"></label></div>');
+  h += '<p class="tp-b" style="margin-top:10px">' + kBotao('Montar o app em 3 perguntas', 'bv-passo', { v: 1 }) + '</p>';
   h += kSecao('Avisos', cartaoAvisosVoce(ctx));
+  { let h = '';
   h += kSecao('Quanto você consegue estudar por dia', '<div class="card"><div class="cols-cap">' + [1, 2, 3, 4, 5, 6, 0].map(d => '<div><label for="cap' + d + '">' + DIAS_CAP[d] + '</label><input id="cap' + d + '" type="number" min="0" max="600" step="15" value="' + state.capacity[d] + '" data-change="capacidade" data-dia="' + d + '"></div>').join('') + '</div><p class="mut peq" style="margin-top:8px">Em minutos. O plano reserva 15% para revisões e nunca passa disso.</p>'
     + '<form class="filtros" data-form="bloqueio" style="margin-top:12px"><span class="peq mut" id="rot-bloq">Dia indisponível</span><input type="date" name="date" aria-labelledby="rot-bloq" required><button class="btn" type="submit">Bloquear</button></form>'
     + (state.blocked.length ? '<p>' + state.blocked.slice().sort().map(d => '<button class="btn peq" data-act="bloqueia" data-date="' + esc(d) + '" title="Desbloquear">' + fmtBR(d) + ' ×</button> ').join('') + '</p>' : '') + '<p style="margin-top:10px">' + kBotao('Replanejar agora', 'replanejar', {}) + '</p></div>');
   h += kSecao('Janela de estudo', '<div class="card"><p class="mut peq" style="margin-bottom:8px">A que horas você começa a estudar em cada dia. O plano encaixa os blocos a partir daí e desvia de aulas e eventos. Deixe vazio para não estudar naquele dia.</p><div class="cols-cap">' + [1, 2, 3, 4, 5, 6, 0].map(d => { const v = janelaIni(state, d); return '<div><label for="jan' + d + '">' + DIAS_CAP[d] + '</label><input id="jan' + d + '" type="time" value="' + (v === null || v === undefined ? '' : hhmm(v)) + '" data-change="janela" data-dia="' + d + '"></div>'; }).join('') + '</div></div>');
   h += kSecao('O que pesa na aderência das vagas', '<div class="card">' + Object.keys(state.weights).map(k => '<div class="peso"><label for="w' + k + '">' + esc(WEIGHT_LABELS[k] || k) + '</label><input id="w' + k + '" type="range" min="0" max="50" value="' + state.weights[k] + '" data-change="peso" data-k="' + k + '"><b class="num">' + state.weights[k] + '</b></div>').join('') + '<p style="margin-top:8px">' + kBotao('Restaurar padrão', 'pesos-padrao', {}, 'suave') + '</p></div>');
+  grupo('ritmo', 'Ritmo e preferências', 'horas, horários, pesos', h); }
+  { let h = '';
   h += viewConquistas(ctx);
+  grupo('selos', 'Conquistas', 'selos e missões', h); }
+  { let h = '';
   h += viewDados(ctx, ui);
   h += viewSync(ui);
+  grupo('dados', 'Dados e sincronização', 'backup, aparelhos', h); }
+  { let h = '';
   h += kSecao('Automações do quadro', '<div class="card">' + REGRAS.map(r => '<label class="check"><input type="checkbox" data-change="regra" data-id="' + r.id + '"' + (ativa(state, r.id) ? ' checked' : '') + '><span>' + esc(r.nome) + '</span></label>').join('') + '<p class="mut peq" style="margin-top:8px">Sempre ligada: meta com data aparece no Calendário.</p></div>');
   h += kSecao('Aparência', '<p>' + ['auto', 'claro', 'escuro'].map(t => kBotao(t[0].toUpperCase() + t.slice(1), 'tema', { v: t }, state.theme === t ? 'pri' : '')).join(' ') + ' ' + kBotao(state.compact ? 'Densidade: compacta' : 'Densidade: confortável', 'compacto', {}) + '</p>');
   const verif = ctx.opps.filter(o => o.verificationStatus === 'verificado'), hip = ctx.opps.filter(o => o.verificationStatus !== 'verificado');
@@ -60,6 +70,7 @@ export function viewVoce(ctx, ui) {
   h += kSecao('Zona de risco', ui.pedeReset
     ? '<form class="filtros" data-form="reset-confirma"><span class="peq">Para apagar tudo, digite <b>apagar</b>:</span><input name="txt" autocomplete="off" required><button class="btn perigo" type="submit">Apagar tudo</button>' + kBotao('Cancelar', 'reset-cancela', {}, 'peq') + '</form><p class="mut peq" style="margin-top:6px">Antes de apagar, o app guarda uma cópia automática com o rótulo "antes de apagar".</p>'
     : '<p>' + kBotao('Apagar todos os meus dados', 'reset', {}, 'perigo') + '</p><p class="mut peq" style="margin-top:6px">Pede confirmação e guarda uma cópia antes. Depois você ainda poderá desfazer por alguns segundos.</p>');
-  return h;
+  grupo('app', 'Aparência e avançado', 'tema, regras, apagar', h); }
+  return h + partes.join('');
 }
 /* EOF:voce */

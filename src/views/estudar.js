@@ -5,14 +5,14 @@ import { revisoesVencidas, estagio, minutosEstudados } from '../core/mastery.js'
 import { review } from '../core/srs.js';
 import { daysBetween } from '../core/util.js';
 import { spEstagio, spBarra, NOMES_ESTAGIOS } from '../ui/sprites.js';
-import { kSecao, kVazio } from '../ui/kit.js';
+import { kSecao } from '../ui/kit.js';
 import { viewHorta } from './jogo.js';
 import { viewBanco, viewSimulado } from './simulado.js';
 import { viewTrilhas } from './trilhas.js';
-import { viewAssuntos } from './assuntos.js';
+import { viewAreas } from './areas.js';
 import { viewCursos } from './cursos.js';
 
-const SUBS_ESTUDAR = [['trilhas', 'Trilhas'], ['cursos', 'Cursos'], ['assuntos', 'Assuntos'], ['pratica', 'Prática']];
+const SUBS_ESTUDAR = [['trilhas', 'Trilha'], ['assuntos', 'Áreas'], ['cursos', 'Cursos'], ['pratica', 'Prática']];
 function segEstudar(sub) {
   return '<div class="segs seg-grande" role="group" aria-label="Seção de estudo">' + SUBS_ESTUDAR.map(a => '<button type="button" data-act="estudar-sub" data-sub="' + a[0] + '" aria-pressed="' + (sub === a[0]) + '">' + a[1] + '</button>').join('') + '</div>';
 }
@@ -41,12 +41,12 @@ export function viewEstudar(ctx, ui) {
   if (rev.length) {
     const r = rev[0], t = ctx.topicsById[r.topicId];
     h += kSecao('Revisão de hoje', '<div class="card rev"><p class="mut peq">' + (rev.length) + (rev.length === 1 ? ' revisão pendente' : ' revisões pendentes') + ' · ' + esc(t.discipline) + '</p><div class="t">' + esc(t.title) + '</div><p class="mut peq" style="margin-bottom:14px">Tente lembrar o que você sabe sobre este tópico. Depois diga como foi.</p>' + botoesNota('revisa', { topic: t.id }, state.mastery[t.id].card, hoje) + '</div>');
-  } else h += kSecao('Revisão de hoje', kVazio('Nenhuma revisão pendente', 'As revisões aparecem aqui quando chegam no prazo ideal.'));
+  }
 
   const sub = ui.estudarSub || 'trilhas';
   if (sub === 'trilhas') return h + viewTrilhas(ctx, ui);
   if (sub === 'cursos') return h + viewCursos(ctx, ui);
-  if (sub === 'assuntos') return h + viewAssuntos(ctx, ui);
+  if (sub === 'assuntos') return h + viewAreas(ctx, ui);
 
   const blocos = state.plan.filter(b => !b.done && b.date <= hoje).sort((a, b) => a.date < b.date ? -1 : 1);
   h += kSecao('Plano de hoje', blocos.length ? blocos.map(b => {

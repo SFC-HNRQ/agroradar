@@ -13,7 +13,8 @@ const detalhes = process.argv.includes('--detalhes');
 const TELAS = [
   ['hoje'], ['alvos'], ['alvos', 'radar'], ['alvos', 'quadro'], ['mapa'], ['estudar'], ['estudar', 'cursos'], ['estudar', 'assuntos'], ['estudar', 'pratica'], ['voce'], ['calendario'],
   ['alvos', 'concurso', 'painel'], ['estudar', 'cursos', 'abertos'], ['hoje', null, 'ganho'],
-  ['hoje', null, 'avisos'], ['hoje', null, 'ajustes'], ['hoje', null, 'busca']
+  ['hoje', null, 'avisos'], ['hoje', null, 'ajustes'], ['hoje', null, 'busca'],
+  ['hoje', null, 'bv'], ['estudar', 'assuntos', 'area'], ['estudar', 'trilhas', 'topico'], ['estudar', 'trilhas', 'trilha'], ['estudar', 'trilhas', 'sessao'], ['estudar', 'trilhas', 'nota'], ['voce', null, 'grupos'], ['alvos', 'estagio', 'grupos']
 ];
 const DISPOSITIVOS = [['pc', { viewport: { width: 1280, height: 860 } }], ['iphone', (() => { const d = { ...pw.devices['iPhone 12'] }; delete d.defaultBrowserType; return d; })()]];
 
@@ -35,6 +36,14 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
         if (x === 'avisos') window.__agroradar.executa('avisos-abre', {});
         if (x === 'ajustes') { window.__agroradar.ui.push = { sit: 'codigo', codigo: 'x' }; window.__agroradar.executa('avisos-aba', { v: 'ajustes' }); }
         if (x === 'busca') document.querySelector('[data-act="paleta-abre"]').click();
+        const g = window.__agroradar, top = g.ctx().topics[0].id;
+        if (x === 'bv') g.executa('bv-passo', { v: 2 });
+        if (x === 'area') { g.executa('foco-area', { id: 'agua' }); g.executa('painel', { tipo: 'area', id: 'agua' }); }
+        if (x === 'topico') g.executa('trilha-estudar', { id: top });
+        if (x === 'trilha') document.querySelector('.tr-l').click();
+        if (x === 'sessao') g.executa('sessao-ini', { id: top, min: 25 });
+        if (x === 'nota') { g.executa('sessao-ini', { id: top, min: 25 }); g.ui.sessao.ini -= 600000; g.executa('sessao-fim', {}); }
+        if (x === 'grupos') document.querySelectorAll('details.grupo').forEach(d => { d.open = true; });
         if (x === 'ganho') { const g = document.getElementById('ganho'); g.textContent = '+95 XP · +9 ouro'; g.className = 'on'; }
       }, extra);
       if (extra) { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('details.vinc').forEach((d, i) => { if (i < 3) d.open = true; })); await p.waitForTimeout(150); }
@@ -50,7 +59,8 @@ for (const [nomeDisp, opc] of DISPOSITIVOS) {
       if (detalhes) r.forEach(v => v.alvos.forEach(a => console.log('     ' + v.id + ': ' + a)));
       if (graves.length) falhas.push(nome);
       if (extra === 'busca') await p.keyboard.press('Escape');
-      if (extra === 'painel' || extra === 'avisos' || extra === 'ajustes') { await p.evaluate(() => { const f = document.querySelector('[data-act="fechar"]'); if (f) f.click(); }); await p.waitForTimeout(200); }
+      if (extra === 'sessao' || extra === 'nota') await p.evaluate(() => window.__agroradar.executa('sessao-descarta', {}));
+      if (['painel', 'avisos', 'ajustes', 'bv', 'area', 'topico', 'trilha'].indexOf(extra) >= 0) { await p.evaluate(() => { const f = document.querySelector('[data-act="fechar"]'); if (f) f.click(); }); await p.waitForTimeout(200); }
     }
     await ctx.close();
   }

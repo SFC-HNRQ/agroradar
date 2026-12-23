@@ -16,7 +16,7 @@ export function estadoInicial() {
     mastery: {}, studyLog: [], quizLog: [], plan: [],
     targets: [], customEditais: [], triage: {}, goals: [],
     capacity: { 0: 0, 1: 90, 2: 90, 3: 90, 4: 90, 5: 90, 6: 180 },
-    blocked: [], inbox: [], radarDispensados: [], avisos: {}, avisosVistos: [], events: [], studyWindow: {}, rules: {}, nodePos: {}, destino: null, compact: false, revisao: { ultima: null }, adiamentos: [], reentrada: null, game: { acessorio: '', sobrio: false, gasto: 0, comprados: [], selos: {} }, qbank: [], simulados: [], cursos: {}, cursoLog: [], customCursos: [], cursoLinks: {}, cursoVinculos: {},
+    blocked: [], inbox: [], radarDispensados: [], avisos: {}, avisosVistos: [], focos: [], objetivos: [], trilhaAtiva: null, topicos: {}, boasVindas: null, events: [], studyWindow: {}, rules: {}, nodePos: {}, destino: null, compact: false, revisao: { ultima: null }, adiamentos: [], reentrada: null, game: { acessorio: '', sobrio: false, gasto: 0, comprados: [], selos: {} }, qbank: [], simulados: [], cursos: {}, cursoLog: [], customCursos: [], cursoLinks: {}, cursoVinculos: {},
     perfil: { nome: '', instituicao: '' },
     theme: 'auto', lastBackupAt: null, lastModifiedAt: null
   };
@@ -43,6 +43,8 @@ export function normalizaEstado(raw) {
   base.perfil = { nome: typeof (base.perfil || {}).nome === 'string' ? base.perfil.nome.slice(0, 80) : '', instituicao: typeof (base.perfil || {}).instituicao === 'string' ? base.perfil.instituicao.slice(0, 160) : '' };
   base.weights = Object.assign({}, DEFAULT_WEIGHTS, base.weights);
   base.capacity = Object.assign({}, estadoInicial().capacity, base.capacity);
+  if (typeof base.trilhaAtiva !== 'string') base.trilhaAtiva = null;
+  if (typeof base.boasVindas !== 'string') base.boasVindas = null;
   base.version = 6;
   if (!(Number.isInteger(base.schemaVersion) && base.schemaVersion > 0)) base.schemaVersion = SCHEMA;
   const futuro = base.schemaVersion > SCHEMA;

@@ -12,6 +12,10 @@ import { kChip, kBotao, kPct, kInterruptor } from '../ui/kit.js';
 import { painelNovo, painelEvento, painelBloco } from './painel-cal.js';
 import { TRILHAS } from '../data/trilhas.js';
 import { painelAvisos } from './avisos.js';
+import { painelTopico } from './topico.js';
+import { painelArea, linhaTopico } from './areas.js';
+import { painelTrilha } from './trilhas.js';
+import { painelBoasVindas } from './boas-vindas.js';
 import { cursosDaVaga } from '../core/cursos-vagas.js';
 
 function cab(titulo, sub) { return '<div class="painel-h"><div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p class="mut peq">' + sub + '</p>' : '') + '</div><button class="btn suave peq" data-act="fechar" aria-label="Fechar painel">Fechar</button></div>'; }
@@ -77,10 +81,10 @@ function painelNo(ctx, id) {
   h += '<dl class="kv" style="margin-top:12px"><dt>O que você tem</dt><dd>' + esc(n.whatYouHave) + '</dd><dt>Salário e vagas</dt><dd>' + esc(n.rolesAndPay) + '</dd></dl>';
   if (pont && !pont.jaTenho && pont.caminho.length > 1) h += '<h3 style="margin-top:16px">Caminho a partir do que você domina</h3><p class="peq">' + pont.caminho.map(c => '<a href="#" data-act="mapa-no" data-id="' + esc(c) + '">' + esc(ctx.nodesById[c].short) + '</a>').join(' → ') + '</p>';
   if (n.bridges && n.bridges.length) h += '<h3 style="margin-top:16px">Pontes para chegar lá</h3><ul class="lim">' + n.bridges.map(b => '<li>' + esc(b) + '</li>').join('') + '</ul>';
-  if (ts.length) h += '<h3 style="margin-top:16px">Tópicos para estudar</h3>' + ts.map(t => '<div class="check" style="align-items:center">' + spEstagio(estagio(ctx.state, t.id, ctx.hoje), 2) + '<span>' + esc(t.title) + ' <span class="mut peq">' + t.estMin + ' min</span></span></div>').join('');
+  if (ts.length) h += '<h3 style="margin-top:16px">Tópicos para estudar</h3><ul class="tp-t">' + ts.map(t => linhaTopico(ctx, t)).join('') + '</ul>';
   if (os.length) h += '<h3 style="margin-top:16px">Oportunidades ligadas</h3>' + os.slice(0, 6).map(o => '<div class="check"><span><a href="#" data-act="painel" data-tipo="opp" data-id="' + esc(o.id) + '">' + esc(o.org) + '</a><br><span class="mut peq">' + esc(o.role) + '</span></span></div>').join('');
   const trs = TRILHAS.filter(t => t.nos.indexOf(id) >= 0);
-  if (trs.length) h += '<h3 style="margin-top:16px">Trilhas que passam aqui</h3><p class="peq">' + trs.map(t => '<a href="#" data-act="mapa-vista" data-v="trilhas">' + esc(t.titulo) + '</a>').join(' · ') + '</p>';
+  if (trs.length) h += '<h3 style="margin-top:16px">Trilhas que passam aqui</h3><p class="peq">' + trs.map(t => '<a href="#" data-act="painel" data-tipo="trilha" data-id="' + esc(t.id) + '">' + esc(t.titulo) + '</a>').join(' · ') + '</p>';
   if (n.discoveryQuery) h += '<p class="mut peq" style="margin-top:12px">Busca sugerida: ' + esc(n.discoveryQuery) + '</p>';
   h += '<p style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">' + kBotao(ctx.state.destino === id ? 'Tirar como destino' : 'Tornar destino', 'mapa-destino', { id: id }, 'pri') + (ts.length ? kBotao('Estudar próximo tópico', 'mapa-estudar', { id: id }) : '') + kBotao('Ver vagas no quadro', 'mapa-vagas', { id: id }) + kBotao('Criar meta', 'mapa-meta', { id: id }) + '</p>';
   h += '<p style="margin-top:10px">' + kBotao(explorado ? 'Marcado como explorado' : 'Marcar como explorado', 'explorar', { id: id }) + '</p>';
@@ -98,6 +102,10 @@ function painelDia(ctx, data) {
 
 export function viewPainel(ctx, painel, ui) {
   if (!painel) return '';
+  if (painel.tipo === 'topico') return painelTopico(ctx, painel.id, cab);
+  if (painel.tipo === 'area') return painelArea(ctx, painel.id, cab);
+  if (painel.tipo === 'trilha') return painelTrilha(ctx, painel.id, cab);
+  if (painel.tipo === 'bv') return painelBoasVindas(ctx, painel.id, cab);
   if (painel.tipo === 'avisos') return painelAvisos(ctx, ui || {}, painel.id);
   if (painel.tipo === 'opp') return painelOpp(ctx, painel.id);
   if (painel.tipo === 'edital') return painelEdital(ctx, painel.id);

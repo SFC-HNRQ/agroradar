@@ -25,6 +25,9 @@ import { diasSemBackup } from './core/store.js';
 import { htmlBusca } from './ui/paleta.js';
 import { criaNovidade } from './ui/novidade.js';
 import { criaPush } from './ui/push.js';
+import { viewSessao, viewSessaoFim, faixaSessao } from './views/sessao.js';
+import { leSessao, restanteMs, relogio, crescimento, decorridoMs } from './core/sessao.js';
+import { spEstagio } from './ui/sprites.js';
 import { avisosNovos, agendaDeAvisos, prefsAvisos } from './core/avisos.js';
 import { esc } from './core/util.js';
 import { xpTotal, nivelXp, jogoLigado, registraSelos } from './core/jogo.js';
@@ -104,8 +107,8 @@ function desenhaTela() {
   const app = document.getElementById('app');
   const gc0 = document.querySelector('.g-corpo'); if (gc0) ui.calScroll = gc0.scrollTop;
   const troca = rotaDesenhada !== ui.rota || ui.rota === 'mapa';
-  app.className = ui.painel ? 'com-painel' : '';
-  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + (ui.mobile ? '<div class="topo-bt">' + htmlSino('btn-topo', '') + '<button type="button" class="btn-topo btn-busca" data-act="paleta-abre" aria-label="Buscar em todo o app">' + spIcone('busca', 2) + '</button></div>' : '') + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlBusca(c, ui.paleta, ui.mobile) : ''));
+  app.className = [ui.painel ? 'com-painel' : '', ui.sessao && ui.sessao.mini ? 'com-faixa' : ''].filter(Boolean).join(' ');
+  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + (ui.mobile ? '<div class="topo-bt">' + htmlSino('btn-topo', '') + '<button type="button" class="btn-topo btn-busca" data-act="paleta-abre" aria-label="Buscar em todo o app">' + spIcone('busca', 2) + '</button></div>' : '') + VIEWS[ui.rota](c, ui) + '</main>' + painel + htmlSessao(c) + (ui.paleta ? htmlBusca(c, ui.paleta, ui.mobile) : ''));
   rotaDesenhada = ui.rota;
   if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], vb = svg.viewBox.baseVal, irm = n ? c.map.nodes.filter(q => q.cluster === n.cluster).map(q => state.nodePos[q.id] || q) : [], k = 1.2; if (irm.length) { const cx = irm.reduce((a, q) => a + q.x, 0) / irm.length, cy = irm.reduce((a, q) => a + q.y, 0) / irm.length; ui.pz = { k: k, x: Math.round(vb.width / 2 - cx * k), y: Math.round(vb.height * 0.36 - cy * k) }; } } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { limites: c.map.viewBox, folga: 100, arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
@@ -153,6 +156,19 @@ function atualizaMini(est) {
   r.setAttribute('x', (-est.x / k * f).toFixed(1)); r.setAttribute('y', (-est.y / k * f).toFixed(1)); r.setAttribute('width', (vb.width / k * f).toFixed(1)); r.setAttribute('height', (vb.height / k * f).toFixed(1));
 }
 
+// Sessão de estudo: tela cheia, faixa minimizada ou o resumo do fim.
+function htmlSessao(c) {
+  const s = ui.sessao; if (s && c.topicsById[s.topicId]) return s.mini ? faixaSessao(c, s, Date.now()) : viewSessao(c, ui, Date.now());
+  return ui.sessaoFim && c.topicsById[ui.sessaoFim.topicId] ? viewSessaoFim(c, ui) : '';
+}
+let plantaSessao = -1;
+function tiqueSessao() {
+  const s = ui.sessao; if (!s || s.fase !== 'estudo' || s.pausa) { plantaSessao = -1; return; }
+  const agora = Date.now(), falta = restanteMs(s, agora); if (falta <= 0) { executa('sessao-fim', {}); return; }
+  document.querySelectorAll('.ses-cron').forEach(e => { e.textContent = relogio(falta); });
+  const b = document.querySelector('.ses-barra i'); if (b) b.style.width = Math.min(100, decorridoMs(s, agora) / (s.dur * 600)).toFixed(1) + '%';
+  const g = crescimento(s, agora), p = document.getElementById('ses-planta'); if (p && g !== plantaSessao) { plantaSessao = g; p.innerHTML = spEstagio(g, 9); }
+}
 // Sino: número de avisos ainda não vistos; riscado quando os avisos estão desligados.
 function htmlSino(classe, texto) {
   const on = prefsAvisos(state).ligado, n = on ? avisosNovos(ctx()).length : 0;
@@ -183,7 +199,7 @@ function vaiPaleta(k) {
 // Espera a tela trocar (a transição é assíncrona) e leva até o bloco com aquele título.
 function rolaAte(titulo, tentativas) {
   const h = Array.from(document.querySelectorAll('main h2, main h3')).find(e => e.textContent.trim().indexOf(titulo) === 0);
-  if (h) h.scrollIntoView({ block: 'start' }); else if (tentativas > 0) setTimeout(() => rolaAte(titulo, tentativas - 1), 50);
+  if (h) { for (let d = h.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; h.scrollIntoView({ block: 'start' }); } else if (tentativas > 0) setTimeout(() => rolaAte(titulo, tentativas - 1), 50);
 }
 
 function atualizaSalvo() {
@@ -307,6 +323,7 @@ document.addEventListener('submit', ev => {
 document.addEventListener('keydown', ev => {
   const alvo = ev.target, digitando = !!alvo && (/^(TEXTAREA|SELECT)$/.test(alvo.tagName) || (alvo.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range)$/.test(alvo.type)));
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') { ev.preventDefault(); if (ui.paleta) fechaPaleta(); else abrePaleta(); return; }
+  if (ev.key === 'Escape' && !ui.paleta && (ui.sessaoFim || (ui.sessao && !ui.sessao.mini))) { executa(ui.sessaoFim ? 'sessao-fecha' : 'sessao-mini', {}); return; }
   if (ui.paleta) {
     if (ev.key === 'Escape') fechaPaleta(); else if (ev.key === 'Tab') ev.preventDefault(); else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); ui.paleta.i = Math.max(0, Math.min((ui.paleta.n || 1) - 1, ui.paleta.i + (ev.key === 'ArrowDown' ? 1 : -1))); render(); } else if (ev.key === 'Enter') { ev.preventDefault(); vaiPaleta(ui.paleta.i); }
     return;
@@ -345,6 +362,7 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
 (function iniciar() {
   const r0 = location.hash.replace('#/', ''); if (rotaValida(r0)) { const r = vaiPara(ui, r0); if (r !== r0) history.replaceState(null, '', '#/' + r); }
   if (state.targets.length) replan();
+  try { ui.sessao = leSessao(armazenamento.getItem('agroradar_sessao'), Date.now(), ctx().topicsById); } catch (e) { ui.sessao = null; }
   if (!ui.bloqueio) registraSelos(state, ctx()); // selos já conquistados ficam guardados sem festa
   disco = criaDisco({ state, ui, render, aviso, atualizaSalvo, propoe });
   render();
@@ -370,6 +388,7 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'abre') abreAlvo(ev.data.u); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
+  setInterval(tiqueSessao, 1000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
   window.__agroradar = { state, ui, ctx, executa, nova, push, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();

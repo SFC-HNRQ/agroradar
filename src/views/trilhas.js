@@ -1,6 +1,6 @@
 // trilhas.js (tela) — trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos.
 import { esc } from '../core/util.js';
-import { trilhasOrdenadas } from '../core/trilhas-calc.js';
+import { trilhasOrdenadas, trilhaAtiva } from '../core/trilhas-calc.js';
 import { kBotao, kChip } from '../ui/kit.js';
 import { spArea } from '../ui/sprites-mapa.js';
 import { COR_ESTAGIO, NOMES_ESTAGIOS, spBrotinho } from '../ui/sprites.js';
@@ -32,11 +32,12 @@ export function metroSvg(ctx, r) {
   return s + '</svg>';
 }
 
-// No celular a linha de metrô vira uma lista vertical: cada estação é uma linha de 48 pt que dá para tocar com o polegar.
-export function metroLista(ctx, r) {
-  const iProx = r.proxima ? r.estacoes.indexOf(r.proxima) : -1;
+// No celular a linha de metrô vira uma lista vertical: cada estação é uma linha de 48 pt. `janela` mostra só o trecho em volta da próxima estação.
+export function metroLista(ctx, r, janela) {
+  const iProx = r.proxima ? r.estacoes.indexOf(r.proxima) : -1, de = janela ? Math.max(0, iProx - 1) : 0, ate = janela ? de + janela : r.estacoes.length;
   let noAnt = null, h = '<ol class="metro-v" aria-label="Estações da trilha: ' + r.firmes + ' de ' + r.estacoes.length + ' firmes">';
   r.estacoes.forEach((e, i) => {
+    if (i < de || i >= ate) return;
     if (e.no !== noAnt) { const n = ctx.nodesById[e.no]; h += '<li class="campo-v">' + esc(n ? n.short : e.no) + '</li>'; noAnt = e.no; }
     h += '<li class="est-v' + (e.firme ? ' firme' : '') + (i === iProx ? ' prox' : '') + '"><button type="button" data-act="trilha-estudar" data-id="' + esc(e.id) + '"><span class="pt-v" style="--c:' + COR_ESTAGIO[e.est] + '"></span>'
       + '<span class="tt-v">' + esc(e.titulo) + '<small class="mut">' + NOMES_ESTAGIOS[e.est] + ' · ' + e.min + ' min</small></span>' + (i === iProx ? kChip('Próxima', 'ac') : '') + '</button></li>';
@@ -44,24 +45,33 @@ export function metroLista(ctx, r) {
   return h + '</ol>';
 }
 
-function cartaoTrilha(ctx, r, i, ui) {
-  const tr = r.trilha, aberta = ui.metroAberto === undefined ? i === 0 : ui.metroAberto === tr.id, pct = Math.round(r.progresso * 100);
-  const serve = tr.serve.map(c => '<span class="serve" style="--c:' + COR_CAT[c] + '"><i></i>' + NOME_CAT[c] + (r.porCat[c] ? ' · ' + r.porCat[c] : '') + '</span>').join('');
-  let h = '<article class="trilha' + (i === 0 ? ' top' : '') + '">'
-    + '<header class="trilha-h">' + spArea(tr.icone, 3) + '<div class="trilha-tt"><h3>' + esc(tr.titulo) + (i === 0 ? ' ' + kChip('mais útil agora', 'ac') : '') + '</h3><div class="serves">' + serve + '</div></div>'
-    + '<div class="trilha-pct"><b>' + pct + '%</b><span class="mut peq">' + (r.faltaMin ? 'faltam ' + horasTxt(r.faltaMin) : 'trilha completa') + '</span></div></header>'
-    + '<p class="trilha-p">' + esc(tr.porque) + '</p>'+ (ctx.mobile ? (aberta ? metroLista(ctx, r) : kBotao('Ver as ' + r.estacoes.length + ' estações', 'metro-abre', { id: tr.id }, 'suave')) : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>');
-  h += '<div class="trilha-pe">' + (r.proxima ? '<p><span class="mut peq">Próxima estação</span><br><b>' + esc(r.proxima.titulo) + '</b> <span class="mut peq">' + r.proxima.min + ' min</span></p>' : '<p><b>Todas as estações firmes.</b></p>')
-    + '<div class="trilha-acoes">' + (r.proxima ? kBotao('Estudar agora', 'trilha-estudar', { id: r.proxima.id }, 'pri peq') + kBotao('Pôr a trilha no plano', 'trilha-plano', { id: tr.id }, 'peq') : '')
-    + kBotao('Ver no mapa', 'trilha-mapa', { id: tr.id }, 'suave peq') + '</div></div>';
-  if (r.cursos.length) h += '<p class="trilha-cursos"><span class="mut peq">Cursos que ajudam:</span> ' + r.cursos.map(c => { const u = safeUrl(c.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(c.titulo) + ' ↗</a>' : esc(c.titulo); }).join(' · ') + '</p>';
-  return h + '</article>';
+const servesTrilha = r => r.trilha.serve.map(c => '<span class="serve" style="--c:' + COR_CAT[c] + '"><i></i>' + NOME_CAT[c] + (r.porCat[c] ? ' · ' + r.porCat[c] : '') + '</span>').join('');
+const cursosTrilha = r => (r.cursos.length ? '<p class="trilha-cursos"><span class="mut peq">Cursos que ajudam:</span> ' + r.cursos.map(c => { const u = safeUrl(c.url); return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(c.titulo) + ' ↗</a>' : esc(c.titulo); }).join(' · ') + '</p>' : '');
+
+// A trilha que você segue: o que fazer agora vem primeiro; a linha inteira fica a um toque.
+function trilhaPrincipal(ctx, r, ui) {
+  const tr = r.trilha, pct = Math.round(r.progresso * 100), toda = !!ui.metroAberto;
+  let h = '<article class="trilha top"><header class="trilha-h">' + spArea(tr.icone, 3) + '<div class="trilha-tt"><span class="mut peq">' + (r.seguida ? 'Sua trilha' : 'Sugerida para você') + '</span><h2>' + esc(tr.titulo) + '</h2></div>'
+    + '<div class="trilha-pct"><b>' + pct + '%</b><span class="mut peq">' + (r.faltaMin ? 'faltam ' + horasTxt(r.faltaMin) : 'completa') + '</span></div></header>';
+  if (r.proxima) h += '<div class="trilha-agora"><span class="mut peq">Próxima estação · ' + (r.firmes + 1) + ' de ' + r.estacoes.length + '</span><b>' + esc(r.proxima.titulo) + '</b><div class="trilha-acoes">' + kBotao('Estudar 25 min', 'sessao-ini', { id: r.proxima.id, min: 25 }, 'pri') + kBotao('Ver tópico', 'trilha-estudar', { id: r.proxima.id }, '') + '</div></div>';
+  else h += '<p><b>Todas as estações firmes.</b> Escolha outra trilha abaixo.</p>';
+  h += ctx.mobile ? metroLista(ctx, r, toda ? 0 : 4) + '<p>' + kBotao(toda ? 'Mostrar menos' : 'Ver as ' + r.estacoes.length + ' estações', 'metro-abre', {}, 'suave') + '</p>' : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>';
+  return h + '<details class="vinc" id="tr-mais"><summary>Mais desta trilha</summary><div class="vinc-c"><p>' + esc(tr.porque) + '</p><div class="serves">' + servesTrilha(r) + '</div>' + cursosTrilha(r) + '<div class="trilha-acoes">' + (r.proxima ? kBotao('Pôr no plano da semana', 'trilha-plano', { id: tr.id }) : '') + kBotao('Ver no mapa', 'trilha-mapa', { id: tr.id }, 'suave') + (r.seguida ? kBotao('Deixar de seguir', 'trilha-segue', { id: '' }, 'suave') : kBotao('Seguir esta trilha', 'trilha-segue', { id: tr.id })) + '</div></div></details></article>';
 }
 
+function linhaTrilha(r) {
+  const n = r.trilha.serve.reduce((s, c) => s + (r.porCat[c] || 0), 0);
+  return '<li><button type="button" class="tr-l" data-act="painel" data-tipo="trilha" data-id="' + esc(r.trilha.id) + '">' + spArea(r.trilha.icone, 2) + '<span class="tr-t"><b>' + esc(r.trilha.titulo) + '</b><span class="mut peq">' + r.firmes + ' de ' + r.estacoes.length + ' · ' + (r.faltaMin ? horasTxt(r.faltaMin) : 'completa') + ' · ' + n + (n === 1 ? ' vaga' : ' vagas') + '</span></span><span class="tr-p num">' + Math.round(r.progresso * 100) + '%</span></button></li>';
+}
+
+export function painelTrilha(ctx, id, cab) {
+  const r = trilhasOrdenadas(ctx).find(x => x.trilha.id === id); if (!r) return cab('Não encontrada');
+  return cab(r.trilha.titulo, esc(r.trilha.porque)) + '<div class="serves">' + servesTrilha(r) + '</div><p class="tp-b" style="margin:12px 0">' + (r.seguida ? kChip('Você segue esta trilha', 'ok') : kBotao('Seguir esta trilha', 'trilha-segue', { id: id }, 'pri')) + (r.proxima ? kBotao('Pôr no plano', 'trilha-plano', { id: id }) : '') + '</p>' + metroLista(ctx, r, 0) + cursosTrilha(r) + legendaEstagios();
+}
+const legendaEstagios = () => '<div class="mp-leg">' + NOMES_ESTAGIOS.map((n, i) => '<span><i class="leg-est" style="background:' + COR_ESTAGIO[i] + '"></i>' + n + '</span>').join('') + '<span>✓ = firme (domínio de 60% ou mais)</span></div>';
+
 export function viewTrilhas(ctx, ui) {
-  const lista = trilhasOrdenadas(ctx);
-  const leg = '<div class="mp-leg">' + NOMES_ESTAGIOS.map((n, i) => '<span><i class="leg-est" style="background:' + COR_ESTAGIO[i] + '"></i>' + n + '</span>').join('') + '<span>✓ = firme (domínio de 60% ou mais)</span></div>';
-  return '<p class="mut" style="margin-bottom:10px">Cada trilha é uma linha de metrô: as estações são tópicos, na ordem em que um depende do outro. A ordem das trilhas segue as vagas abertas agora, com peso maior para estágio.</p>' + leg
-    + '<div class="trilhas">' + lista.map((r, i) => cartaoTrilha(ctx, r, i, ui)).join('') + '</div>';
+  const ativa = trilhaAtiva(ctx), outras = trilhasOrdenadas(ctx).filter(r => r.trilha.id !== ativa.trilha.id);
+  return '<div class="trilhas">' + trilhaPrincipal(ctx, ativa, ui) + '</div><section class="sec"><header class="sec-h"><h2>Outras trilhas</h2></header><ul class="tr-ls">' + outras.map(linhaTrilha).join('') + '</ul></section>';
 }
 /* EOF:trilhas */

@@ -49,3 +49,7 @@ Falta: Querido Diário ainda recusa a conexão a partir do GitHub (TLS handshake
 ## 7.7.0 — estado
 Sessão 1 do plano (`docs/PLANO.md`) feita: busca no celular, abertura pela cópia guardada, cartão de versão nova, consertos. Próxima: sessão 2, calendário assinado. Atenção: o `sw.js` só responde navegação para `/` e `index.html`; outros arquivos do site (o futuro `.ics`) passam direto.
 Ao lançar versão: package.json, package-lock.json (2 lugares), `src/data/novidades.js` e CHANGELOG.
+
+## 7.8.0 e 7.9.0 — estado
+Sessões 2, 4 e 5 do plano feitas. Avisos: `src/core/avisos.js`, `src/ui/push.js`, `tools/avisos.mjs`; dependem de o usuário colar o código do aparelho nos segredos AVISOS_IPHONE / AVISOS_PC (a API de segredos não é acessível daqui). Estudo: `src/core/{sessao,foco,areas}.js`, `src/views/{sessao,topico,areas,boas-vindas}.js`, `src/acoes-estudo.js`, `src/styles/estudo.css`, testes em `tests/estudo.test.mjs`.
+Falta: seis tamanhos de letra; Concursos em até 4 telas; conferir sessão, faixa e aviso no iPhone real; material de estudo de verdade (sessões 6 a 9). A CETESB está em espera a pedido do usuário: não tirar do radar.
