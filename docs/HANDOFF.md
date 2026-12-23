@@ -66,3 +66,7 @@ Revisar em janeiro: preços da cobrança PCJ. O PDF do CONAMA e o da CETESB (Ap�
 Sessão 9 feita (`src/data/aulas-dados.js`). 41 aulas em 44 tópicos de 157. Completas: agua-saneamento e geo-agrodigital. concurso-ambiental-sp está em 14/20: faltam agências reguladoras, licitações (Lei 14.133, serve a 2 tópicos) e as 4 de áreas contaminadas.
 Tamanho: o HTML está em ~970 KB (cada aula pesa ~4 KB). Se passar de 1,3 MB, separar as aulas em um arquivo carregado sob demanda, com cópia no service worker.
 Falta: rodar o R de verdade e o script do Earth Engine em uma conta; simulado de um edital real; sessão 3 (tipos, formatação, fotos das telas).
+
+## 7.13.0 — estado
+`src/data/aulas-gestao.js` criado. 47 aulas em 51 tópicos de 157. Completas: agua-saneamento, geo-agrodigital e concurso-ambiental-sp. Próximas por cobertura: pericia (tem parte), lab-regulatorio (5/16), depois restauracao-florestal e clima-esg.
+Janeiro de 2027: trocar os valores de licitação (aula `licita`), os preços da cobrança PCJ e a prova da Anac (aula `drones`).

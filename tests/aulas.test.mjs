@@ -84,6 +84,7 @@ test('mistura traz as erradas primeiro e as nunca vistas depois; simulado funcio
 
 test('treino da trilha: só questões dos tópicos dela, contando aula que serve a dois tópicos', async () => {
   const { TRILHAS } = await import('../src/data/trilhas.js'), { topicosComQuestao } = await import('../src/core/aulas.js'), e = app(), agua = TRILHAS.find(t => t.id === 'agua-saneamento');
+  for (const id of ['geo-agrodigital', 'concurso-ambiental-sp']) { const t = TRILHAS.find(x => x.id === id), d = e.ctx().topics.filter(x => t.nos.includes(x.node)); assert.deepEqual(d.filter(x => !aulaDe(x.id)).map(x => x.id), [], 'trilha com aula em todos os tópicos: ' + id); }
   const c = e.ctx(), com = c.topics.filter(t => agua.nos.includes(t.node) && aulaDe(t.id)).length; assert.equal(com, c.topics.filter(t => agua.nos.includes(t.node)).length, 'a trilha de recursos hídricos tem aula em todos os tópicos');
   A['trilha-segue']({ id: 'agua-saneamento' }, e); T['treino-trilha']({}, e); const dela = new Set(topicosComQuestao(e.ctx(), agua)); assert.equal(e.ui.treino.ids.length, 10); assert.ok(e.ui.treino.ids.every(id => dela.has(achaQuestao(e.state, id).topicId)));
 });

@@ -12,7 +12,7 @@
 | 6 | Formato do tópico com material e questões corrigidas na hora (o agendador próprio ficou) | feita (7.10.0) |
 | 7 | Primeiro pacote: 13 aulas e 65 questões de legislação, saneamento, insumos, PRAD e SIG | feita (7.10.0) |
 | 8 | Recursos hídricos, outorga, hidrologia e qualidade da água: 14 aulas, 70 questões | feita (7.11.0) |
-| 9 | Geoprocessamento e dados: 14 aulas, 70 questões | feita (7.12.0), menos o simulado de um edital real |
+| 9 | Geoprocessamento e dados: 14 aulas, 70 questões | feita (7.12.0), menos o simulado de um edital real. A 7.13.0 completou a trilha Concurso ambiental de SP: 6 aulas, 30 questões |
 | 10 | Vagas fora do código; notícia vira ficha | |
 | 11 | Próximo passo, lembrete de retorno, histórias e funil | |
 | 12 | Currículo por vaga em PDF | |
