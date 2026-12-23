@@ -53,3 +53,7 @@ Ao lançar versão: package.json, package-lock.json (2 lugares), `src/data/novid
 ## 7.8.0 e 7.9.0 — estado
 Sessões 2, 4 e 5 do plano feitas. Avisos: `src/core/avisos.js`, `src/ui/push.js`, `tools/avisos.mjs`; dependem de o usuário colar o código do aparelho nos segredos AVISOS_IPHONE / AVISOS_PC (a API de segredos não é acessível daqui). Estudo: `src/core/{sessao,foco,areas}.js`, `src/views/{sessao,topico,areas,boas-vindas}.js`, `src/acoes-estudo.js`, `src/styles/estudo.css`, testes em `tests/estudo.test.mjs`.
 Falta: seis tamanhos de letra; Concursos em até 4 telas; conferir sessão, faixa e aviso no iPhone real; material de estudo de verdade (sessões 6 a 9). A CETESB está em espera a pedido do usuário: não tirar do radar.
+
+## 7.10.0 — estado
+Sessões 6 e 7 do plano feitas. Aulas em `src/data/aulas-*.js`, ligação em `src/core/aulas.js`, treino em `src/core/treino.js`, `src/views/{aula,treino}.js`, `src/acoes-treino.js`, testes em `tests/aulas.test.mjs`. Como escrever: `docs/AULAS.md`.
+Falta: pacote de água (Lei 9.433, outorga, vazões, balanço hídrico, IQA), pacote de geoprocessamento (QGIS, sensoriamento remoto, NDVI, GEE, MapBiomas, R), tipos e formatação (sessão 3). Conferir de novo as aulas de licenciamento se o STF julgar as ADIs 7913, 7916 e 7919.

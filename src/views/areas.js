@@ -7,6 +7,7 @@ import { todosCursos, estadoDoCurso } from '../core/cursos.js';
 import { spArea } from '../ui/sprites-mapa.js';
 import { spEstagio } from '../ui/sprites.js';
 import { kBotao, kChip, kPct } from '../ui/kit.js';
+import { chipAula } from './aula.js';
 import { horasTxt } from './mapa-modos.js';
 import { viewAssuntos } from './assuntos.js';
 
@@ -35,6 +36,6 @@ export function painelArea(ctx, id, cab) {
 }
 
 export function linhaTopico(ctx, t) {
-  return '<li><button type="button" data-act="painel" data-tipo="topico" data-id="' + esc(t.id) + '">' + spEstagio(estagio(ctx.state, t.id, ctx.hoje), 2) + '<span>' + esc(t.title) + '</span></button></li>';
+  return '<li><button type="button" data-act="painel" data-tipo="topico" data-id="' + esc(t.id) + '">' + spEstagio(estagio(ctx.state, t.id, ctx.hoje), 2) + '<span>' + esc(t.title) + '</span>' + chipAula(t.id) + '</button></li>';
 }
 /* EOF:areas */

@@ -71,6 +71,11 @@ export function saneiaColecao(nome, valor) {
     });
     return { ok: ok, descartados: d };
   }
+  if (nome === 'qhist') { // { questaoId: { ok, d, n } }: última resposta em cada questão
+    const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
+    Object.keys(o).forEach(k => { const x = o[k]; if (k === '__proto__' || k.length > 120 || !ehObj(x) || !/^\d{4}-\d\d-\d\d$/.test(x.d)) { d++; return; } ok[k] = { ok: x.ok ? 1 : 0, d: x.d, n: x.n > 0 && x.n < 1e5 ? Math.round(x.n) : 1 }; });
+    return { ok: ok, descartados: d };
+  }
   if (nome === 'avisos') { // preferências de aviso: { ligado, tipos: { prazo, prova, estudo, radar }, dias: [7, 3, 1, 0] }
     const o = ehObj(valor) ? valor : {}, ok = {};
     if (typeof o.ligado === 'boolean') ok.ligado = o.ligado;
@@ -85,5 +90,5 @@ export function saneiaColecao(nome, valor) {
   }
   return { ok: valor, descartados: 0 };
 }
-export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos', 'avisos', 'topicos']);
+export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos', 'avisos', 'topicos', 'qhist']);
 /* EOF:sanea */

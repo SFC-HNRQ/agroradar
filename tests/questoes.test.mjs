@@ -18,7 +18,7 @@ test('importa sem duplicar', () => {
 test('simulado: sorteia, corrige, registra questões e manda o erro para revisão', () => {
   const s = estadoInicial();
   importaQuestoes(s, validaQuestoes([q(), q({ topicId: 'a.c', enunciado: 'Segunda pergunta bem diferente sobre solos?' })], T).ok);
-  const ids = montaSimulado(s, 5, null, () => 0.5); assert.equal(ids.length, 2);
+  const ids = montaSimulado(s, 5, ['a.b', 'a.c'], () => 0.5); assert.equal(ids.length, 2);
   const resp = {}; s.qbank.forEach(x => { resp[x.id] = x.topicId === 'a.b' ? 0 : 3; });
   const r = corrigeSimulado(s, ids, resp, 600, '2026-12-20');
   assert.equal(r.reg.acertos, 1); assert.deepEqual(r.errados, ['a.c']);
@@ -29,6 +29,6 @@ test('simulado: sorteia, corrige, registra questões e manda o erro para revisã
 test('questões já vistas ficam por último no sorteio', () => {
   const s = estadoInicial(); importaQuestoes(s, validaQuestoes([q(), q({ enunciado: 'Outra pergunta qualquer sobre hidrologia aplicada?' })], T).ok);
   s.simulados.push({ vistas: [s.qbank[0].id] });
-  assert.equal(montaSimulado(s, 1, null, () => 0.1)[0], s.qbank[1].id);
+  assert.equal(montaSimulado(s, 1, ['a.b'], () => 0.1)[0], s.qbank[1].id);
 });
 test('prompt lista os tópicos', () => { assert.match(promptQuestoes([T['a.b']], 10, 'FGV'), /a\.b: Tópico B/); });

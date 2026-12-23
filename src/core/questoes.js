@@ -1,6 +1,8 @@
 // questoes.js — banco de questões (importado de uma IA), simulado cronometrado e correção que alimenta a revisão espaçada.
 import { uid } from './util.js';
 import { registrarQuestoes, registrarEstudo } from './mastery.js';
+import { achaQuestao, todasQuestoes } from './aulas.js';
+import { anotaQuestao } from './treino.js';
 
 export const MAX_BANCO = 1500;
 
@@ -50,7 +52,7 @@ export function resumoDoBanco(state, topicsById) {
 // Sorteio com prioridade: tópicos com revisão vencida e questões que você nunca viu; `sorteio` injetável para testes.
 export function montaSimulado(state, n, topicIds, sorteio) {
   const rnd = sorteio || Math.random, vistas = new Set(state.simulados.flatMap(s => s.vistas || []));
-  let pool = state.qbank.filter(q => !topicIds || !topicIds.length || topicIds.indexOf(q.topicId) >= 0);
+  let pool = todasQuestoes(state).filter(q => !topicIds || !topicIds.length || topicIds.indexOf(q.topicId) >= 0);
   pool = pool.map(q => ({ q: q, p: (vistas.has(q.id) ? 0 : 1) + rnd() })).sort((a, b) => b.p - a.p).slice(0, n).map(x => x.q);
   return pool.map(q => q.id);
 }
@@ -58,8 +60,8 @@ export function montaSimulado(state, n, topicIds, sorteio) {
 export function corrigeSimulado(state, ids, respostas, segundos, hoje) {
   const porTopico = {}, detalhe = [];
   ids.forEach(id => {
-    const q = state.qbank.find(x => x.id === id); if (!q) return;
-    const r = respostas[id], acertou = r === q.gabarito;
+    const q = achaQuestao(state, id); if (!q) return;
+    const r = respostas[id], acertou = r === q.gabarito; if (r !== undefined) anotaQuestao(state, id, acertou, hoje);
     const t = porTopico[q.topicId] = porTopico[q.topicId] || { acertos: 0, total: 0 };
     t.total++; if (acertou) t.acertos++;
     detalhe.push({ id: id, resp: r === undefined ? null : r, acertou: acertou });

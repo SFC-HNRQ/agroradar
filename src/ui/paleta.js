@@ -1,4 +1,5 @@
 // paleta.js — busca em todo o app (lupa no celular, Ctrl+K no PC): telas, vagas, campos, tópicos, cursos, trilhas e ajustes. Sem biblioteca.
+import { aulaDe } from '../core/aulas.js';
 import { semAcento, esc, fmtCurto, diasPrazo, prazoFechou } from '../core/util.js';
 import { todosCursos } from '../core/cursos.js';
 import { TRILHAS } from '../data/trilhas.js';
@@ -36,7 +37,7 @@ export function itensPaleta(ctx) {
   ctx.map.nodes.forEach(n => it.push({ rot: n.title, mais: n.short, sub: 'Campo do mapa', act: 'mapa-no', dados: { id: n.id } }));
   TRILHAS.forEach(t => it.push({ rot: t.titulo, sub: 'Trilha de estudo', act: 'ir', dados: { rota: 'estudar', estudar: 'trilhas', ancora: t.titulo } }));
   todosCursos(ctx.state).forEach(c => it.push({ rot: c.titulo, mais: c.org, sub: 'Curso · ' + c.org, act: 'ir', dados: { rota: 'estudar', estudar: 'cursos', curso: c.titulo } }));
-  ctx.topics.forEach(t => it.push({ rot: t.title, mais: t.discipline, sub: 'Tópico · ' + t.discipline, act: 'mapa-no', dados: { id: t.node } }));
+  ctx.topics.forEach(t => it.push({ rot: t.title, mais: t.discipline, sub: (aulaDe(t.id) ? 'Aula e questões · ' : 'Tópico · ') + t.discipline, act: 'painel', dados: { tipo: 'topico', id: t.id } }));
   return it;
 }
 

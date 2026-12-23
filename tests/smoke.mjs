@@ -499,6 +499,16 @@ const col = await page.locator('.g-col.hoje').boundingBox();
 await page.mouse.move(col.x + 20, col.y + 48 * 12); await page.mouse.down(); await page.mouse.move(col.x + 20, col.y + 48 * 13, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Novo evento') && (await page.inputValue('input[name=fim]')) !== (await page.inputValue('input[name=ini]')), 'arrastar numa faixa vazia abre o novo evento com início e fim');
 await page.keyboard.press('Escape');
+// 7.10 aula e treino com correção na hora
+await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(200); await page.evaluate(() => { window.__agroradar.executa('painel', { tipo: 'topico', id: 'sig-car.car-sicar-app-e-reserva-legal' }); }); await page.waitForTimeout(200);
+await page.locator('#painel .aula details summary').first().click(); ok((await page.locator('#painel .aula a[href*="planalto.gov.br"]').count()) >= 1 && (await page.locator('#painel .aula-tb tbody tr').count()) === 4, 'aula curta abre com tabela e fonte oficial');
+await page.click('#painel [data-act=treino-topico]'); await page.waitForTimeout(150);
+ok((await page.locator('.treino .tr-a').count()) === 4 && (await page.locator('.treino .tr-p').count()) === 0, 'treino mostra uma questão por vez');
+await page.click('.treino .tr-a >> nth=0'); await page.waitForTimeout(100);
+ok((await page.locator('.treino .tr-a.certa').count()) === 1 && /art\./.test(await txt('.tr-r')), 'a resposta certa e o artigo aparecem na hora');
+await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+ok((await page.locator('.treino').count()) === 0 && (await page.locator('#painel .aula').count()) === 1, 'Esc sai do treino e volta para o tópico');
+await page.evaluate(() => window.__agroradar.executa('fechar', {}));
 // 6.2-E banco de questões e simulado
 await page.evaluate(() => { document.activeElement.blur(); window.__agroradar.ui.estudarSub = 'pratica'; location.hash = '#/estudar'; }); await page.waitForTimeout(200);
 const tid = await page.evaluate(() => window.__agroradar.ctx().topics[0].id);
@@ -507,12 +517,12 @@ await page.fill('#json-questoes', lote); await page.click('button[data-act=qb-im
 ok(await page.evaluate(() => window.__agroradar.state.qbank.length) === 3, 'importa 3 questões e recusa a inválida');
 ok((await txt('body')).includes('não existe no app'), 'mostra o motivo da recusa');
 await page.click('button[data-act=sim-inicia]'); await page.waitForTimeout(200);
-ok((await txt('body')).includes('Questão 1 de 3') && (await page.locator('#sim-cron').count()) === 1, 'simulado abre com cronômetro');
+ok((await txt('body')).includes('Questão 1 de 10') && (await page.locator('#sim-cron').count()) === 1, 'simulado abre com cronômetro');
 await page.click('button[data-act=sim-resp][data-k="0"]'); await page.click('button:has-text("Próxima")'); await page.click('button[data-act=sim-resp][data-k="1"]'); await page.click('button:has-text("Entregar")'); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Resultado do simulado'), 'entrega mostra o resultado');
-ok(await page.evaluate(() => window.__agroradar.state.simulados.length === 1 && window.__agroradar.state.quizLog.length >= 1 && window.__agroradar.state.simulados[0].n === 3), 'simulado registrado e questões contadas');
+ok(await page.evaluate(() => window.__agroradar.state.simulados.length === 1 && window.__agroradar.state.quizLog.length >= 1 && window.__agroradar.state.simulados[0].n === 10), 'simulado registrado e questões contadas');
 await page.click('button[data-act=sim-sai]'); await page.waitForTimeout(150);
-ok((await txt('body')).includes('Banco de questões e simulado'), 'volta para Estudar');
+ok((await txt('body')).includes('Trazer questões da sua IA'), 'volta para Estudar');
 // aba Cursos
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/cursos'; }); await page.waitForTimeout(250);
 ok((await txt('body')).includes('Cursos e certificados') && (await page.locator('#conteudo .sec:has-text("Catálogo") .curso').count()) === 8, 'aba Cursos mostra 8 cursos por vez');

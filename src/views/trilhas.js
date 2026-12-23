@@ -2,6 +2,8 @@
 import { esc } from '../core/util.js';
 import { trilhasOrdenadas, trilhaAtiva } from '../core/trilhas-calc.js';
 import { kBotao, kChip } from '../ui/kit.js';
+import { chipAula } from './aula.js';
+import { aulaDe } from '../core/aulas.js';
 import { spArea } from '../ui/sprites-mapa.js';
 import { COR_ESTAGIO, NOMES_ESTAGIOS, spBrotinho } from '../ui/sprites.js';
 import { NOME_CAT, COR_CAT } from './mapa-svg.js';
@@ -40,7 +42,7 @@ export function metroLista(ctx, r, janela) {
     if (i < de || i >= ate) return;
     if (e.no !== noAnt) { const n = ctx.nodesById[e.no]; h += '<li class="campo-v">' + esc(n ? n.short : e.no) + '</li>'; noAnt = e.no; }
     h += '<li class="est-v' + (e.firme ? ' firme' : '') + (i === iProx ? ' prox' : '') + '"><button type="button" data-act="trilha-estudar" data-id="' + esc(e.id) + '"><span class="pt-v" style="--c:' + COR_ESTAGIO[e.est] + '"></span>'
-      + '<span class="tt-v">' + esc(e.titulo) + '<small class="mut">' + NOMES_ESTAGIOS[e.est] + ' · ' + e.min + ' min</small></span>' + (i === iProx ? kChip('Próxima', 'ac') : '') + '</button></li>';
+      + '<span class="tt-v">' + esc(e.titulo) + '<small class="mut">' + NOMES_ESTAGIOS[e.est] + ' · ' + e.min + ' min</small></span>' + (i === iProx ? kChip('Próxima', 'ac') : chipAula(e.id)) + '</button></li>';
   });
   return h + '</ol>';
 }
@@ -53,7 +55,7 @@ function trilhaPrincipal(ctx, r, ui) {
   const tr = r.trilha, pct = Math.round(r.progresso * 100), toda = !!ui.metroAberto;
   let h = '<article class="trilha top"><header class="trilha-h">' + spArea(tr.icone, 3) + '<div class="trilha-tt"><span class="mut peq">' + (r.seguida ? 'Sua trilha' : 'Sugerida para você') + '</span><h2>' + esc(tr.titulo) + '</h2></div>'
     + '<div class="trilha-pct"><b>' + pct + '%</b><span class="mut peq">' + (r.faltaMin ? 'faltam ' + horasTxt(r.faltaMin) : 'completa') + '</span></div></header>';
-  if (r.proxima) h += '<div class="trilha-agora"><span class="mut peq">Próxima estação · ' + (r.firmes + 1) + ' de ' + r.estacoes.length + '</span><b>' + esc(r.proxima.titulo) + '</b><div class="trilha-acoes">' + kBotao('Estudar 25 min', 'sessao-ini', { id: r.proxima.id, min: 25 }, 'pri') + kBotao('Ver tópico', 'trilha-estudar', { id: r.proxima.id }, '') + '</div></div>';
+  if (r.proxima) h += '<div class="trilha-agora"><span class="mut peq">Próxima estação · ' + (r.firmes + 1) + ' de ' + r.estacoes.length + (aulaDe(r.proxima.id) ? ' · com aula e questões' : '') + '</span><b>' + esc(r.proxima.titulo) + '</b><div class="trilha-acoes">' + kBotao('Estudar 25 min', 'sessao-ini', { id: r.proxima.id, min: 25 }, 'pri') + kBotao('Ver tópico', 'trilha-estudar', { id: r.proxima.id }, '') + '</div></div>';
   else h += '<p><b>Todas as estações firmes.</b> Escolha outra trilha abaixo.</p>';
   h += ctx.mobile ? metroLista(ctx, r, toda ? 0 : 4) + '<p>' + kBotao(toda ? 'Mostrar menos' : 'Ver as ' + r.estacoes.length + ' estações', 'metro-abre', {}, 'suave') + '</p>' : '<div class="metro-wrap">' + metroSvg(ctx, r) + '</div>';
   return h + '<details class="vinc" id="tr-mais"><summary>Mais desta trilha</summary><div class="vinc-c"><p>' + esc(tr.porque) + '</p><div class="serves">' + servesTrilha(r) + '</div>' + cursosTrilha(r) + '<div class="trilha-acoes">' + (r.proxima ? kBotao('Pôr no plano da semana', 'trilha-plano', { id: tr.id }) : '') + kBotao('Ver no mapa', 'trilha-mapa', { id: tr.id }, 'suave') + (r.seguida ? kBotao('Deixar de seguir', 'trilha-segue', { id: '' }, 'suave') : kBotao('Seguir esta trilha', 'trilha-segue', { id: tr.id })) + '</div></div></details></article>';

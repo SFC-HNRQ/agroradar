@@ -21,7 +21,7 @@ export const ACOES_ESTUDO = {
   'sessao-ini': (d, e) => {
     if (!e.ctx().topicsById[d.id]) return {};
     if (e.ui.sessao && e.ui.sessao.fase === 'estudo' && e.ui.sessao.topicId !== d.id && minutosDaSessao(e.ui.sessao, Date.now()) >= 1) { poeSessao(e, Object.assign({}, e.ui.sessao, { mini: false })); return { msg: 'Você já tem uma sessão aberta. Termine ou descarte antes de começar outra.' }; }
-    e.ui.painel = null; e.ui.sessaoFim = null; return poeSessao(e, novaSessao(d.id, d.min, Date.now()));
+    e.ui.painel = null; e.ui.sessaoFim = null; e.ui.sessaoQuiz = null; return poeSessao(e, novaSessao(d.id, d.min, Date.now()));
   },
   'sessao-pausa': (d, e) => (e.ui.sessao ? poeSessao(e, pausaSessao(e.ui.sessao, Date.now())) : {}),
   'sessao-mini': (d, e) => (e.ui.sessao ? poeSessao(e, Object.assign({}, e.ui.sessao, { mini: true })) : {}),

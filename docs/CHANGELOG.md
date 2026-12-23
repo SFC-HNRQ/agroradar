@@ -1,3 +1,11 @@
+# 7.10.0 — Aulas curtas e questões com resposta na hora
+**13 aulas (14 tópicos).** Ideia central, pontos, tabela, o que mudou, um caso para pensar e o link da fonte oficial, com a data em que foi conferida. Temas: licenciamento (com a Lei 15.190/2025), EIA/RIMA, sanções, Código Florestal, CAR, crimes ambientais (com as mudanças de 2026), enquadramento de rios, saneamento, tarifas, registro de defensivos, receituário, PRAD e fundamentos de SIG.
+**65 questões.** Uma por vez, com a explicação e o artigo assim que responde. A primeira resposta é a que vale.
+**Caderno de erros.** O que errou fica em Estudar → Prática → "O que errei" até acertar. Em tópico já estudado, o erro também adianta a revisão.
+**Dentro da sessão de estudo** a aula já aparece aberta, e o resultado das questões sugere como responder "Como foi?".
+**Prática** começa por "Treinar questões" e pela lista de aulas. O simulado com tempo funciona sem importar nada; trazer questões da IA virou opção.
+**Consertos:** no resultado do simulado, a alternativa certa aparecia riscada; o nome do link de estudo deixou de ser obrigatório; a busca por um tópico abre a folha dele, e não o mapa.
+
 # 7.9.0 — Sessão de estudo, áreas de foco e telas curtas
 **Sessão de estudo.** "Estudar 25 min" (ou 15, ou 50) abre uma tela com cronômetro e uma planta que cresce. O tempo sai do relógio: bloquear a tela ou fechar o app não estraga a conta. Dá para pausar, minimizar numa faixa e pedir mais 10 minutos. No fim, quatro respostas marcam a próxima revisão e fecham o bloco do plano.
 **Folha do tópico.** Tocar em qualquer tópico mostra como você está, onde estudar (buscas prontas de vídeo, apostila e questões), seus links e anotações, o que vem antes e quem pede aquilo. "Já sei este tópico" marca como firme sem precisar fingir estudo.

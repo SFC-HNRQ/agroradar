@@ -16,7 +16,7 @@ export function estadoInicial() {
     mastery: {}, studyLog: [], quizLog: [], plan: [],
     targets: [], customEditais: [], triage: {}, goals: [],
     capacity: { 0: 0, 1: 90, 2: 90, 3: 90, 4: 90, 5: 90, 6: 180 },
-    blocked: [], inbox: [], radarDispensados: [], avisos: {}, avisosVistos: [], focos: [], objetivos: [], trilhaAtiva: null, topicos: {}, boasVindas: null, events: [], studyWindow: {}, rules: {}, nodePos: {}, destino: null, compact: false, revisao: { ultima: null }, adiamentos: [], reentrada: null, game: { acessorio: '', sobrio: false, gasto: 0, comprados: [], selos: {} }, qbank: [], simulados: [], cursos: {}, cursoLog: [], customCursos: [], cursoLinks: {}, cursoVinculos: {},
+    blocked: [], inbox: [], radarDispensados: [], avisos: {}, avisosVistos: [], focos: [], objetivos: [], trilhaAtiva: null, topicos: {}, qhist: {}, boasVindas: null, events: [], studyWindow: {}, rules: {}, nodePos: {}, destino: null, compact: false, revisao: { ultima: null }, adiamentos: [], reentrada: null, game: { acessorio: '', sobrio: false, gasto: 0, comprados: [], selos: {} }, qbank: [], simulados: [], cursos: {}, cursoLog: [], customCursos: [], cursoLinks: {}, cursoVinculos: {},
     perfil: { nome: '', instituicao: '' },
     theme: 'auto', lastBackupAt: null, lastModifiedAt: null
   };

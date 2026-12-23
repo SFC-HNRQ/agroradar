@@ -1,0 +1,36 @@
+// acoes-treino.js — treinar questões com correção na hora (do tópico, misturadas ou só as que errou).
+import { aulaDe, questoesDaAula, achaQuestao } from './core/aulas.js';
+import { montaMistura, novoTreino, questoesErradas, fechaTreino } from './core/treino.js';
+
+function abreTreino(e, ids, topicId, titulo) {
+  if (!ids.length) return { msg: 'Nenhuma questão aqui ainda.' };
+  const volta = e.ui.painel || (e.ui.treino && e.ui.treino.volta) || null; // ao sair, reabre a folha de onde veio
+  e.ui.painel = null; e.ui.treino = Object.assign(novoTreino(ids, topicId, titulo), { volta: volta }); return {};
+}
+function encerraTreino(e) {
+  const t = e.ui.treino, s = e.ui.sessao, emSessao = !!(s && s.topicId === t.topicId), p = fechaTreino(e.state, t, e.ctx().hoje, emSessao);
+  if (emSessao && p.feitas) e.ui.sessaoQuiz = { topicId: s.topicId, certas: p.certas, total: p.feitas };
+  return p;
+}
+
+export const ACOES_TREINO = {
+  'treino-topico': (d, e) => { const t = e.ctx().topicsById[d.id], a = aulaDe(d.id); return t && a ? abreTreino(e, questoesDaAula(a).map(q => q.id), d.id, t.title) : {}; },
+  'treino-mistura': (d, e) => abreTreino(e, montaMistura(e.state, Number(d.n) || 10, null), null, 'Questões misturadas'),
+  'treino-erros': (d, e) => abreTreino(e, questoesErradas(e.state).slice(0, 15), null, 'O que você errou'),
+  'treino-resp': (d, e) => {
+    const t = e.ui.treino, id = t && t.ids[t.i], q = id && achaQuestao(e.state, id), k = Number(d.k);
+    if (!q || t.fim || t.resp[id] !== undefined || !(k >= 0 && k < q.alternativas.length)) return {}; // a primeira resposta é a que vale
+    t.resp[id] = k; return { rola: '.tr-r' };
+  },
+  'treino-prox': (d, e) => {
+    const t = e.ui.treino; if (!t || t.fim || t.resp[t.ids[t.i]] === undefined) return {};
+    if (t.i < t.ids.length - 1) { t.i++; return { rola: '.treino .ses-h' }; }
+    encerraTreino(e); t.fim = true; return { salva: true, rola: '.treino .ses-p' };
+  },
+  'treino-refaz': (d, e) => { const t = e.ui.treino; if (!t || !t.fim) return {}; const ids = t.ids.filter(id => { const q = achaQuestao(e.state, id); return q && q.gabarito !== t.resp[id]; }); return abreTreino(e, ids, t.topicId, t.titulo); },
+  'treino-sai': (d, e) => {
+    const t = e.ui.treino; if (!t) return {}; let n = 0; if (!t.fim) n = encerraTreino(e).feitas;
+    e.ui.treino = null; e.ui.painel = t.volta; return n ? { salva: true, msg: n === 1 ? 'Guardei a questão que você respondeu.' : 'Guardei as ' + n + ' que você respondeu.' } : {};
+  }
+};
+/* EOF:acoes-treino */
