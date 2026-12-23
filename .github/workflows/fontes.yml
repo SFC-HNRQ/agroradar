@@ -1,0 +1,50 @@
+# Conferir fontes: abre cada link de estudo, procura o trecho citado no texto oficial e avisa se uma lei mudou.
+# Roda toda terça e à mão (Actions → Conferir fontes → Run workflow). Também roda em branches "conferir-*", para testar fonte nova antes de publicar.
+name: Conferir fontes
+on:
+  schedule:
+    - cron: '17 8 * * 2'
+  workflow_dispatch:
+  push:
+    branches: ['conferir-**']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: fontes
+  cancel-in-progress: true
+jobs:
+  fontes:
+    if: github.actor != 'agroradar-bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Abrir as fontes e procurar os trechos
+        run: node tools/fontes.mjs
+      - name: Garantir que o resultado não quebra o app
+        if: github.ref == 'refs/heads/main'
+        run: |
+          node tools/build.mjs
+          node tools/check.mjs
+          node --test tests/*.test.mjs
+      - name: Gravar o resultado
+        id: grava
+        run: |
+          git config user.name "agroradar-bot"
+          git config user.email "agroradar-bot@users.noreply.github.com"
+          git add src/data/fontes-estado.js tools/fontes-memoria.json docs/FONTES.md 2>/dev/null || git add src/data/fontes-estado.js tools/fontes-memoria.json
+          if git diff --cached --quiet; then echo "mudou=nao" >> "$GITHUB_OUTPUT"; else
+            git commit -q -m "Fontes: conferência de $(TZ=America/Sao_Paulo date +%F) [skip ci]"
+            git push -q origin "HEAD:$GITHUB_REF_NAME"
+            echo "mudou=sim" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Republicar o app
+        if: steps.grava.outputs.mudou == 'sim' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publicar.yml --ref main
