@@ -1,3 +1,12 @@
+# 7.9.0 — Sessão de estudo, áreas de foco e telas curtas
+**Sessão de estudo.** "Estudar 25 min" (ou 15, ou 50) abre uma tela com cronômetro e uma planta que cresce. O tempo sai do relógio: bloquear a tela ou fechar o app não estraga a conta. Dá para pausar, minimizar numa faixa e pedir mais 10 minutos. No fim, quatro respostas marcam a próxima revisão e fecham o bloco do plano.
+**Folha do tópico.** Tocar em qualquer tópico mostra como você está, onde estudar (buscas prontas de vídeo, apostila e questões), seus links e anotações, o que vem antes e quem pede aquilo. "Já sei este tópico" marca como firme sem precisar fingir estudo.
+**Trilha que você segue.** Uma trilha aberta por vez, com a próxima estação no alto; as outras viraram uma lista.
+**Áreas de foco.** A aba Assuntos virou Áreas: vagas, tópicos firmes e um botão de foco (até 3). O foco puxa a trilha sugerida, o estudo de hoje, o destaque no mapa e a ordem do Radar.
+**Primeira vez.** Três perguntas (o que busca, áreas, tempo) montam a trilha e o ritmo. Também em Você.
+**Telas curtas no celular.** Altura no iPhone 12 simulado, em telas: Concursos 13,2 para 5,0; Estágios 10,3 para 4,2; Universidade 11,6 para 4,8; Trilha 10,1 para 2,4; Cursos 13,1 para 3,0; Você 9,6 para 1,7. O Radar mostra uma linha por vaga, 5 por grupo, com o prazo mais perto primeiro. Nada foi tirado: calendário, filtros e o resto abrem com um toque.
+**Hoje** começa pela ação; o placar do jogo vem depois.
+
 # 7.8.0 — Avisos com botão de desligar e vaga em espera
 **Sino.** No alto de cada tela (na barra lateral no PC), com o número do que é novo. Reúne prazos de inscrição, provas de quem já se inscreveu, revisões do dia e notícias da área. Tocar abre a vaga.
 **Ajustes na mesma folha.** Interruptor geral, quatro tipos e a antecedência (7, 3, 1 dia ou no dia). O interruptor geral também fica em Você e na busca ("desligar avisos"). Desligado, somem o número do sino, o do ícone, os alertas de Hoje e a notificação do aparelho.

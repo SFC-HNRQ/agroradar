@@ -49,7 +49,9 @@
 }
 @media (max-width:760px){.mapa-lado a,.mapa-lado h3 a,.mapa-lado h4 a{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:760px){
-  .chips-modo{display:flex;gap:8px;margin:-4px 0 14px}
+  .chips-modo{display:flex;flex-wrap:nowrap;gap:6px;margin:-4px 0 14px}
+  .chips-modo .chip-f{flex:1 0 auto;justify-content:center;padding:0 9px;font-size:14px}
+  .rnums{gap:12px;margin:0 0 10px;flex-wrap:wrap}.rnums span{white-space:nowrap}.rnums b{font-size:17px}
   .chip-f{min-height:44px;padding:0 16px;font-size:15px}
   .chip-f[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--sf2);font-weight:500}
   .filtros>label{flex:1 1 100%!important;min-width:0!important}

@@ -5,7 +5,7 @@ import { todosCursos, filtraCursos, estadoDoCurso, pontosDoCurso, nivelDoCurricu
 import { jogoLigado } from '../core/jogo.js';
 import { spBarra, spBrotinho, spNum } from '../ui/sprites.js';
 import { spSelo } from '../ui/sprites-jogo.js';
-import { kSecao, kBotao, kChip, kVazio } from '../ui/kit.js';
+import { kSecao, kBotao, kChip, kVazio, kRecolhe } from '../ui/kit.js';
 import { linksDoCurso, vinculosDoCurso, vagasSugeridasDoCurso } from '../core/cursos-vagas.js';
 
 const CUSTO_CURSO = { gratis: ['Grátis', 'ok'], pago: ['Pago', 'warn'], misto: ['Parte grátis', ''] };
@@ -52,19 +52,23 @@ function extrasCurso(ctx, c, onde) {
 function cartaoCurso(ctx, c, onde) {
   const { state } = ctx, e = estadoDoCurso(state, c.id), cu = CUSTO_CURSO[c.custo] || CUSTO_CURSO.misto, lig = jogoLigado(state);
   const reg = state.cursos[c.id] || {}, min = minutosNoCurso(state, c.id);
-  let h = '<div class="card curso' + (e === 'feito' ? ' feito' : '') + '" data-curso="' + esc(c.id) + '"><div class="barra-l"><div style="flex:1"><div style="font-weight:500">' + esc(c.titulo) + '</div><div class="mut peq">' + esc(c.org) + (c.horas ? ' · ' + esc(c.horas) : '') + '</div></div>'
-    + '<div class="nota" title="Avaliação do AgroRadar para o seu perfil"><b>' + notaFmt(c.nota) + '</b>' + spBarra(c.nota / 10, 10) + '</div></div>';
+  const cel = ctx.mobile, atr = 'class="card curso' + (e === 'feito' ? ' feito' : '') + '" data-curso="' + esc(c.id) + '"'; // no celular, o cartão abre com um toque
+  let h = (cel ? '<details ' + atr + ' id="cc-' + (onde || 'sug') + '-' + esc(c.id) + '"><summary>' : '<div ' + atr + '>') + '<div class="barra-l"><div style="flex:1"><div style="font-weight:500">' + esc(c.titulo) + '</div><div class="mut peq">' + esc(c.org) + (c.horas ? ' · ' + esc(c.horas) : '') + '</div></div>'
+    + '<div class="nota" title="Avaliação do AgroRadar para o seu perfil"><b>' + notaFmt(c.nota) + '</b>' + (cel ? '<span class="mut peq">' + esc(cu[0]) + '</span>' : spBarra(c.nota / 10, 10)) + '</div></div>' + (cel ? '</summary>' : '');
   h += '<p class="agrega">' + esc(c.agrega) + '</p>' + (c.cert ? '<p class="mut peq cert">Certificado: ' + esc(c.cert) + '</p>' : '') + '<p class="chips">' + kChip(cu[0], cu[1]) + kChip(QUANDO_CURSO[c.quando] || '') + (lig ? kChip('+' + pontosDoCurso(c) + ' pts no currículo', 'ac') : '') + (e ? kChip(ROTULO_ESTADO[e], e === 'feito' ? 'ok' : 'ac') : '') + (min ? kChip(min + ' min dedicados') : '') + seloFonte(c, ctx.radar) + '</p>';
   if (e === 'feito') h += '<p class="mut peq">Concluído em ' + fmtBR(reg.fim) + (reg.link ? ' · <a href="' + esc(reg.link) + '" target="_blank" rel="noopener noreferrer">ver certificado</a>' : '') + '</p><form class="filtros" data-form="curso-link"><input type="hidden" name="id" value="' + esc(c.id) + '"><input type="url" name="url" placeholder="Link do certificado (opcional)" value="' + esc(reg.link || '') + '" style="flex:1;min-width:200px" aria-label="Link do certificado"><button class="btn peq" type="submit">Guardar</button></form>';
-  return h + '<p class="acoes">' + botoesCurso(state, c) + '</p>' + extrasCurso(ctx, c, onde || 'sug') + '</div>';
+  return h + '<p class="acoes">' + botoesCurso(state, c) + '</p>' + extrasCurso(ctx, c, onde || 'sug') + (cel ? '</details>' : '</div>');
 }
+
+// Blocos de apoio: abertos no PC, recolhidos no celular.
+const secCurso = (ctx, id, titulo, corpo) => (ctx.mobile ? kRecolhe('cur-' + id, titulo, corpo) : kSecao(titulo, corpo));
 
 function topoCursos(ctx) {
   const { state, hoje } = ctx, nv = nivelDoCurriculo(state), feitos = cursosFeitos(state).length;
   const todos = todosCursos(state), fazendo = todos.filter(c => estadoDoCurso(state, c.id) === 'fazendo').length, quero = todos.filter(c => estadoDoCurso(state, c.id) === 'quero').length;
   const sem = state.cursoLog.filter(l => l.date >= mondayOf(hoje) && l.date <= addDays(mondayOf(hoje), 6)).reduce((s, l) => s + l.minutes, 0);
   const blocoOk = feitos > 0;
-  return kSecao('Nível do seu currículo', '<div class="card"><div class="barra-l">' + spBrotinho(3, 'feliz') + '<div style="flex:1"><div style="font-weight:500">Nível ' + spNum(nv.nivel) + ': ' + esc(nv.nome) + '</div><div class="mut peq">' + spNum(nv.pontos) + ' pontos de cursos concluídos'
+  return secCurso(ctx, 'nivel', 'Nível do seu currículo', '<div class="card"><div class="barra-l">' + spBrotinho(3, 'feliz') + '<div style="flex:1"><div style="font-weight:500">Nível ' + spNum(nv.nivel) + ': ' + esc(nv.nome) + '</div><div class="mut peq">' + spNum(nv.pontos) + ' pontos de cursos concluídos'
     + (nv.proximo ? ' · faltam ' + nv.falta + ' para o próximo nível' : ' · nível máximo') + '</div></div>' + spBarra(nv.proximo ? Math.min(1, nv.pontos / nv.proximo) : 1, 10) + '</div>'
     + '<p class="chips" style="margin-top:8px">' + kChip(feitos + ' concluídos', feitos ? 'ok' : '') + kChip(fazendo + ' em andamento') + kChip(quero + ' na lista') + kChip(sem + ' min nesta semana') + '</p>'
     + '<p class="mut peq" style="margin-top:6px">Cada curso concluído vale de 3 a 5 pontos, conforme a nota. O tempo que você dedica entra na rega diária e nas horas do Brotinho, e há selos e uma missão semanal ligados a cursos.</p>'
@@ -77,7 +81,7 @@ function sugeridosCursos(ctx) {
 }
 
 function trilhaInglesView(ctx) {
-  return kSecao('Inglês: trilha em 4 passos', '<div class="card">' + PASSOS_INGLES.map(p => '<p style="margin:6px 0"><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + '</p>').join('') + '<p class="mut peq" style="margin-top:6px">Seu currículo hoje diz "intermediário" sem prova. Com um teste comprovado ele fica mais forte do que qualquer outro certificado desta aba.</p></div>');
+  return secCurso(ctx, 'ingles', 'Inglês: trilha em 4 passos', '<div class="card">' + PASSOS_INGLES.map(p => '<p style="margin:6px 0"><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + '</p>').join('') + '<p class="mut peq" style="margin-top:6px">Seu currículo hoje diz "intermediário" sem prova. Com um teste comprovado ele fica mais forte do que qualquer outro certificado desta aba.</p></div>');
 }
 
 const PASSO_CATALOGO = 8; // cartões por vez: a lista inteira passava de 40 telas no iPhone
@@ -96,19 +100,19 @@ function catalogoCursos(ctx, ui) {
     + (resta > 0 ? '<p class="cur-mais">' + kBotao('Mostrar mais ' + Math.min(resta, PASSO_CATALOGO) + ' de ' + resta, 'curso-mais', { n: max + PASSO_CATALOGO }) + '</p>' : ''), '<span class="mut peq">ordenado pela nota</span>');
 }
 
-function portaisCursos() {
-  return kSecao('Portais para procurar mais', '<div class="card">' + PORTAIS.map(p => '<div class="linha"><div class="l-e">' + kChip((CUSTO_CURSO[p[2]] || CUSTO_CURSO.misto)[0], (CUSTO_CURSO[p[2]] || [0, ''])[1]) + '</div><div class="l-m"><div class="t"><a href="' + esc(p[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p[0]) + '</a></div><div class="mut peq">' + esc(p[3]) + '</div></div></div>').join('') + '</div>');
+function portaisCursos(ctx) {
+  return secCurso(ctx, 'portais', 'Portais para procurar mais', '<div class="card">' + PORTAIS.map(p => '<div class="linha"><div class="l-e">' + kChip((CUSTO_CURSO[p[2]] || CUSTO_CURSO.misto)[0], (CUSTO_CURSO[p[2]] || [0, ''])[1]) + '</div><div class="l-m"><div class="t"><a href="' + esc(p[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(p[0]) + '</a></div><div class="mut peq">' + esc(p[3]) + '</div></div></div>').join('') + '</div>');
 }
 
-function formNovoCurso() {
-  return kSecao('Adicionar um curso seu', '<form class="filtros" data-form="curso-novo"><input type="text" name="titulo" placeholder="Nome do curso" required maxlength="120" style="flex:1;min-width:200px"><input type="text" name="org" placeholder="Quem oferece" required maxlength="80" style="width:160px">'
+function formNovoCurso(ctx) {
+  return secCurso(ctx, 'novo', 'Adicionar um curso seu', '<form class="filtros" data-form="curso-novo"><input type="text" name="titulo" placeholder="Nome do curso" required maxlength="120" style="flex:1;min-width:200px"><input type="text" name="org" placeholder="Quem oferece" required maxlength="80" style="width:160px">'
     + '<input type="url" name="url" placeholder="https://..." style="flex:1;min-width:180px"><select name="area" aria-label="Área do curso">' + AREAS_CURSO.map(x => '<option value="' + x[0] + '">' + esc(x[1]) + '</option>').join('') + '</select><select name="custo" aria-label="Custo do curso"><option value="gratis">Grátis</option><option value="misto">Parte grátis</option><option value="pago">Pago</option></select><button class="btn" type="submit">Adicionar</button></form>');
 }
 
 export function viewCursos(ctx, ui) {
-  let h = '<h2 style="margin-bottom:6px">Cursos e certificados</h2><p class="mut" style="margin-bottom:14px">' + CURSOS.length + ' opções para subir o nível do currículo, do inglês à geotecnologia, de grátis a pago. A nota (0 a 10) é uma avaliação do AgroRadar para o seu perfil de estágio e primeiras vagas: discorde à vontade. Confirme valor, vagas e validade no site antes de pagar ou se inscrever.</p>';
-  if (jogoLigado(ctx.state)) h += topoCursos(ctx);
-  h += sugeridosCursos(ctx) + trilhaInglesView(ctx) + catalogoCursos(ctx, ui) + portaisCursos() + formNovoCurso();
-  return h;
+  const nota = CURSOS.length + ' opções para subir o nível do currículo, do inglês à geotecnologia, de grátis a pago. A nota (0 a 10) é uma avaliação do AgroRadar para o seu perfil de estágio e primeiras vagas: discorde à vontade. Confirme valor, vagas e validade no site antes de pagar ou se inscrever.';
+  const nivel = jogoLigado(ctx.state) ? topoCursos(ctx) : '', busca = ui.cursoBusca || ui.cursoArea || ui.cursoCusto || ui.cursoEstado;
+  if (ctx.mobile) return (busca ? '' : sugeridosCursos(ctx)) + catalogoCursos(ctx, ui) + nivel + trilhaInglesView(ctx) + portaisCursos(ctx) + formNovoCurso(ctx) + kRecolhe('cur-sobre', 'Sobre as notas', '<p class="mut peq">' + nota + '</p>');
+  return '<h2 style="margin-bottom:6px">Cursos e certificados</h2><p class="mut" style="margin-bottom:14px">' + nota + '</p>' + nivel + sugeridosCursos(ctx) + trilhaInglesView(ctx) + catalogoCursos(ctx, ui) + portaisCursos(ctx) + formNovoCurso(ctx);
 }
 /* EOF:cursos */

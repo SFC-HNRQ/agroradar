@@ -110,3 +110,13 @@
 - **Desligar é cancelar no sistema**, não só esconder. Religar gera outro código.
 - **`espera` é um campo da vaga** (overlay do usuário; valor inicial pode vir do catálogo). Diferente de Descartada: continua no radar e no calendário.
 - **`web-push` (MPL-2.0) roda só no GitHub**, nunca entra no app.
+
+## 7.9.0 — Estudo, foco e telas curtas
+- **O cronômetro guarda horas, não conta segundos** (`src/core/sessao.js`): início, pausa e tempo parado. O iPhone congela o app em segundo plano; um contador perderia a conta. O registro nunca passa da duração combinada, para celular esquecido na mesa não virar estudo.
+- **Sessão aberta fica só no aparelho** (localStorage `agroradar_sessao`, até 12 h), fora do estado, do backup e da sincronização. O registro final é que sincroniza.
+- **Uma sessão por vez** e uma trilha aberta por vez: a tela responde "o que eu faço agora", não "tudo o que existe".
+- **Foco manda, vaga desempata.** Na relevância da trilha, a parte dela que passa pelas áreas em foco vale até 100; a quantidade de vagas fica abaixo de 40. Com peso menor, focar em Público & Perícia ainda sugeria Geotecnologia (pego por teste).
+- **Material de estudo são buscas prontas, e a tela diz isso.** Não indicamos aula ou apostila sem conferir. Curadoria fica para as sessões 6 a 9.
+- **Lista curta só no celular** (`ctx.mobile`). No PC continuam os cartões, porque há espaço.
+- **`kRecolhe`** (kit.js) é o bloco que abre com um toque. O id mantém o estado aberto entre redesenhos, e a busca abre o bloco antes de rolar até o ajuste.
+- **Tópico do usuário** (`state.topicos`): nota de até 4.000 letras e 12 links `https`, saneados na leitura.

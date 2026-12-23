@@ -24,8 +24,15 @@ const tecla = async k => { const antes = await page.evaluate(() => { const c = d
 const txt = async sel => (await page.locator(sel).first().innerText()).replace(/\s+/g, ' ');
 
 ok(/Bo[ma] (dia|tarde|noite)/.test(await txt('h1')), 'Hoje mostra a saudação');
-ok((await page.locator('.vazio').count()) >= 1, 'Hoje sem alvo oferece escolher um alvo');
-await page.click('text=Usar o modelo como alvo >> nth=0');
+// Boas-vindas: três perguntas levam a uma trilha e a uma primeira sessão
+ok((await page.locator('[data-act=bv-passo]').count()) === 1 && (await page.locator('.foco,.estudo-hoje,.vazio').count()) >= 1, 'primeira abertura: convite curto, sem esconder o resto do Hoje');
+await page.click('[data-act=bv-passo]'); await page.click('[data-act=bv-obj][data-v=estagio]'); await page.click('#painel button:has-text("Continuar")');
+await page.click('#painel [data-act=foco-area][data-id=geotec]'); await page.click('#painel [data-act=foco-area][data-id=agua]'); await page.click('#painel button:has-text("Continuar")');
+await page.click('#painel [data-act=bv-ritmo][data-v="5"]'); await page.click('#painel button:has-text("Ver minha trilha")');
+ok(/Sua trilha é/.test(await txt('#painel')), 'as três respostas mostram a trilha');
+await page.click('#painel button:has-text("Ir para Hoje")'); await page.waitForTimeout(150);
+ok(await page.evaluate(() => { const s = window.__agroradar.state; return s.focos.length === 2 && s.objetivos[0] === 'estagio' && !!s.boasVindas && Object.values(s.capacity).reduce((a, b) => a + b, 0) === 300 && !document.querySelector('[data-act=bv-passo]'); }), 'respostas guardadas e o convite some do Hoje');
+await page.evaluate(() => { const g = window.__agroradar; g.state.focos = []; g.state.objetivos = []; g.executa('alvo-modelo', {}); }); await page.waitForTimeout(150);
 ok((await page.locator('.card.foco').count()) === 1, 'após escolher o alvo aparece o foco do dia');
 ok((await page.locator('section:has-text("Prontidão")').count()) === 0, 'Hoje calmo: prontidão fica em "ver mais"');
 ok(!(await page.locator('#app').innerText()).match(/atrasad|ficou para trás|na fila/), 'Hoje sem "atrasado" nem contadores de fila');
@@ -332,13 +339,42 @@ if (await page.locator('.mapa-lado button[data-act=rota-plano]').count()) {
 // Trilhas e quadro de assuntos
 await page.evaluate(() => { document.activeElement.blur(); location.hash = '#/estudar'; }); await page.waitForTimeout(150);
 await page.click('button[data-act=estudar-sub][data-sub=trilhas]'); await page.waitForTimeout(120);
-ok((await page.locator('article.trilha').count()) === TRILHAS.length && (await page.locator('.estacao').count()) > 40, 'trilhas desenhadas como metrô');
-await page.click('article.trilha.top button[data-act=trilha-plano]'); await page.waitForTimeout(150);
+ok((await page.locator('article.trilha').count()) === 1 && (await page.locator('.tr-l').count()) === TRILHAS.length - 1 && (await page.locator('.estacao').count()) > 5, 'uma trilha aberta em linha de metrô e as outras em lista curta');
+await page.click('#tr-mais summary'); await page.click('article.trilha.top button[data-act=trilha-plano]'); await page.waitForTimeout(150);
 ok((await page.evaluate(() => window.__agroradar.state.goals.some(g => /^Trilha:/.test(g.titulo)))), 'trilha no plano cria meta');
+await page.click('.tr-l >> nth=1'); await page.waitForTimeout(120); const idTr = await page.locator('#painel [data-act=trilha-segue]').getAttribute('data-id');
+await page.click('#painel [data-act=trilha-segue]'); await page.waitForTimeout(150);
+ok((await page.evaluate(() => window.__agroradar.state.trilhaAtiva)) === idTr && /Sua trilha/.test(await txt('article.trilha')), 'seguir outra trilha troca a principal');
+// Tópico, sessão com cronômetro, retomada depois de fechar e nota
+await page.click('article.trilha [data-act=trilha-estudar] >> nth=0'); await page.waitForTimeout(120);
+await page.locator('#painel details:has(form[data-form=topico-link]) summary').click();
+await page.fill('#painel form[data-form=topico-link] input[name=url]', 'http://sem-s.com'); await page.click('#painel form[data-form=topico-link] button[type=submit]'); await page.waitForTimeout(120);
+ok((await page.evaluate(() => Object.keys(window.__agroradar.state.topicos).length)) === 0, 'link sem https não entra no tópico');
+await page.evaluate(() => { const d = document.querySelector('#painel form[data-form=topico-link]').closest('details'); d.open = true; });
+await page.fill('#painel form[data-form=topico-link] input[name=url]', 'https://exemplo.org/aula'); await page.click('#painel form[data-form=topico-link] button[type=submit]'); await page.waitForTimeout(150);
+ok((await page.locator('#painel a[href="https://exemplo.org/aula"][rel~=noopener]').count()) === 1, 'link próprio guardado no tópico');
+await page.click('#painel [data-act=sessao-ini][data-min="25"]'); await page.waitForTimeout(200);
+ok((await page.locator('.sessao').count()) === 1 && /2[45]:\d\d/.test(await txt('.sessao')), 'sessão de 25 minutos começa');
+await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+ok((await page.locator('.ses-faixa').count()) === 1 && (await page.locator('.sessao').count()) === 0, 'Esc minimiza a sessão numa faixa, sem perder o tempo');
+await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('agroradar_sessao')); s.ini -= 12 * 60000; localStorage.setItem('agroradar_sessao', JSON.stringify(s)); });
+await page.waitForTimeout(500); await page.reload(); await page.waitForSelector('.ses-faixa'); await page.click('.ses-faixa'); await page.waitForTimeout(150);
+ok(/1[23]:\d\d/.test(await txt('.sessao')), 'fechar e abrir o app retoma a sessão no tempo certo');
+const minAntes = await page.evaluate(() => window.__agroradar.state.studyLog.length);
+await page.click('.sessao [data-act=sessao-fim]'); await page.waitForTimeout(120); await page.click('.sessao [data-act=sessao-nota][data-nota="3"]'); await page.waitForTimeout(250);
+ok(await page.evaluate(a => { const l = window.__agroradar.state.studyLog; return l.length === a + 1 && l[l.length - 1].minutes === 12 && !localStorage.getItem('agroradar_sessao'); }, minAntes), 'a nota registra os 12 minutos uma vez só');
+await page.click('.sessao button:has-text("Por hoje chega")'); await page.waitForTimeout(150);
+ok((await page.locator('.sessao').count()) === 0, 'e fecha a sessão');
+await page.evaluate(() => { location.hash = '#/estudar'; }); await page.waitForTimeout(150);
 await page.click('button[data-act=estudar-sub][data-sub=assuntos]'); await page.waitForTimeout(120);
+ok((await page.locator('.ar-l > li').count()) === CAREER_MAP.clusters.length, 'Áreas: um cartão por área');
+for (let i = 0; i < 4; i++) { await page.locator('.ar-l [data-act=foco-area][aria-pressed=false]').last().click(); await page.waitForTimeout(80); }
+ok((await page.evaluate(() => window.__agroradar.state.focos.length)) === 3, 'no máximo três áreas em foco');
+await page.click('[data-act=areas-quadro]'); await page.waitForTimeout(150);
 ok((await page.locator('.col-ass').count()) === CAREER_MAP.clusters.length && (await page.locator('.tile-ass').count()) === TOPICS.length, 'quadro de assuntos: uma coluna por área e todos os tópicos (' + TOPICS.length + ')');
 await page.click('.tile-ass >> nth=0'); await page.waitForTimeout(120);
-ok((await page.evaluate(() => window.__agroradar.ui.rota)) === 'estudar' && !!(await page.evaluate(() => window.__agroradar.ui.estudoTopic)), 'clicar num assunto leva para Estudar com o tópico escolhido');
+ok((await page.locator('#painel [data-act=sessao-ini]').count()) === 3, 'clicar num assunto abre a folha do tópico');
+await page.evaluate(() => { const g = window.__agroradar; g.state.focos = []; g.executa('fechar', {}); }); await page.waitForTimeout(100);
 await page.evaluate(() => { window.__agroradar.ui.mapaVista = 'mapa'; location.hash = '#/mapa'; }); await page.waitForTimeout(150);
 // arrastar campo
 await page.click('button[data-act=mapa-modo][data-v=explorar]'); await page.waitForTimeout(90);

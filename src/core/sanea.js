@@ -24,7 +24,7 @@ const ITENS = {
   qbank: q => ehObj(q) && ehTxt(q.id) && ehTxt(q.topicId) && ehTxt(q.enunciado, 3000) && Array.isArray(q.alternativas) && q.alternativas.length >= 2 && q.alternativas.length <= 6
     && q.alternativas.every(a => typeof a === 'string') && Number.isInteger(q.gabarito) && q.gabarito >= 0 && q.gabarito < q.alternativas.length
 };
-const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes', 'radarDispensados', 'avisosVistos'];
+const LISTAS_TEXTO = ['blocked', 'targets', 'exploredNodes', 'radarDispensados', 'avisosVistos', 'focos', 'objetivos'];
 
 // Devolve { ok: valor limpo, descartados: n } para uma coleção qualquer do estado.
 export function saneiaColecao(nome, valor) {
@@ -62,6 +62,15 @@ export function saneiaColecao(nome, valor) {
     });
     return { ok: ok, descartados: d };
   }
+  if (nome === 'topicos') { // { topicId: { nota, links: [{ t, u }] } }: anotações e links do próprio usuário
+    const o = ehObj(valor) ? valor : {}, ok = {}; let d = 0;
+    Object.keys(o).forEach(k => {
+      if (k === '__proto__' || !ehObj(o[k])) { d++; return; }
+      const nota = typeof o[k].nota === 'string' ? o[k].nota.slice(0, 4000) : '', links = (Array.isArray(o[k].links) ? o[k].links : []).filter(x => ehObj(x) && ehTxt(x.t, 120) && ehTxt(x.u, 500) && /^https:\/\//.test(x.u)).slice(0, 12).map(x => ({ t: x.t, u: x.u }));
+      if (nota || links.length) ok[k] = { nota: nota, links: links };
+    });
+    return { ok: ok, descartados: d };
+  }
   if (nome === 'avisos') { // preferências de aviso: { ligado, tipos: { prazo, prova, estudo, radar }, dias: [7, 3, 1, 0] }
     const o = ehObj(valor) ? valor : {}, ok = {};
     if (typeof o.ligado === 'boolean') ok.ligado = o.ligado;
@@ -76,5 +85,5 @@ export function saneiaColecao(nome, valor) {
   }
   return { ok: valor, descartados: 0 };
 }
-export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos', 'avisos']);
+export const COLECOES_SANEADAS = Object.keys(ITENS).concat(LISTAS_TEXTO, ['cursos', 'mastery', 'cursoLinks', 'cursoVinculos', 'avisos', 'topicos']);
 /* EOF:sanea */

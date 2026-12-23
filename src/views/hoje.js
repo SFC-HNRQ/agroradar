@@ -7,7 +7,10 @@ import { diasSemBackup } from '../core/store.js';
 import { minutosEstudados } from '../core/mastery.js';
 import { spBrotinho, spBrotinhoVivo, spBarra } from '../ui/sprites.js';
 import { viewRegas } from './jogo.js';
-import { acessorioEscolhido, jogoLigado } from '../core/jogo.js';
+import { acessorioEscolhido, jogoLigado, META_REGA_MIN } from '../core/jogo.js';
+import { estudoDeHoje } from '../core/trilhas-calc.js';
+import { spArea } from '../ui/sprites-mapa.js';
+import { cartaoBoasVindas } from './boas-vindas.js';
 import { viewRevisao } from './revisao.js';
 import { revisaoPendente } from '../core/revisao.js';
 import { alertasPrazo } from '../core/regras.js';
@@ -41,7 +44,6 @@ export function viewHoje(ctx, ui) {
   const proxProva = ctx.alvos.filter(e => e.examDate && e.examDate >= hoje).sort((a, b) => a.examDate < b.examDate ? -1 : 1)[0];
   const sub = fmtBR(hoje) + ' · ' + nomeDia(hoje) + (proxProva ? ' · prova em ' + daysBetween(hoje, proxProva.examDate) + ' dias' : '');
   let h = '<div class="topo">' + spBrotinhoVivo(5, poseDoDia(ctx), jogoLigado(state) ? acessorioEscolhido(state) : '') + '<div><h1>' + hojeSaudacao(ctx.agora) + (nome ? ', ' + esc(nome) : '') + '</h1><p class="mut">' + esc(sub) + '</p></div></div>';
-  h += viewRegas(ctx);
 
   // Avisos: só o mais importante aparece; os outros ficam em "ver mais".
   const avisos = [];
@@ -53,14 +55,16 @@ export function viewHoje(ctx, ui) {
   conflitos(ctx, itens, hoje, addDays(hoje, 7)).slice(0, 3).forEach(c => { avisos.push(kAviso(fmtCurto(c.date) + ': ' + c.msg, 'warn')); });
 
   const re = modoReentrada(ctx);
-  if (!ctx.alvos.length && !fila.length) h += kVazio('Escolha um alvo de estudo', 'Com um edital como alvo eu monto o plano até a prova e as revisões.', kBotao('Usar o modelo como alvo', 'alvo-modelo', {}, 'pri') + ' ' + kBotao('Ver editais', 'ir', { rota: 'alvos', sub: 'editais' }));
-  else if (!fila.length) h += kVazio('Nada urgente agora', 'Você está em dia. Se quiser, explore o mapa ou um curso.', kBotao('Abrir o mapa', 'ir', { rota: 'mapa' }, 'suave') + ' ' + kBotao('Ver cursos', 'ir', { rota: 'cursos' }, 'suave'));
+  if (!state.boasVindas && !(state.focos || []).length) h += cartaoBoasVindas();
+  const estudoNaFrente = fila[0] && (fila[0].kind === 'srs' || fila[0].kind === 'bloco');
+  if (!fila.length) h += cartaoEstudo(ctx) || kVazio('Nada urgente agora', 'Você está em dia. Se quiser, explore o mapa ou um curso.', kBotao('Abrir o mapa', 'ir', { rota: 'mapa' }, 'suave') + ' ' + kBotao('Ver cursos', 'ir', { rota: 'cursos' }, 'suave'));
   else {
     if (re && !re.leve) h += cartaoReentrada(re);
     h += cartaoFoco(ctx, ui, fila[0], re);
-    if (!ctx.alvos.length) h += kVazio('Escolha um alvo de estudo', 'Com um edital como alvo eu monto o plano até a prova e as revisões.', kBotao('Usar o modelo como alvo', 'alvo-modelo', {}, 'pri') + ' ' + kBotao('Ver editais', 'ir', { rota: 'alvos', sub: 'editais' }));
-    else if (fila.length > 1 && !(re && !re.leve)) h += '<div class="hoje-depois">' + kSecao('Depois', fila.slice(1, 3).map(i => linhaFila(i)).join('')) + '</div>';
+    if (!estudoNaFrente) h += cartaoEstudo(ctx);
+    if (fila.length > 1 && !(re && !re.leve)) h += '<div class="hoje-depois">' + kSecao('Depois', fila.slice(1, 3).map(i => linhaFila(i)).join('')) + '</div>';
   }
+  h += '<div class="hoje-regas">' + viewRegas(ctx) + '</div>'; // o placar vem depois da ação
   if (avisos.length) h += avisos[0];
   const restoFila = fila.length > 3 ? fila.slice(3) : [];
   h += '<p class="ver-mais">' + kBotao(ui.hojeMais ? 'Ver menos' : 'Ver mais' + (avisos.length > 1 ? ' (avisos, semana, metas)' : ' (semana, metas)'), 'hoje-mais', {}, 'suave peq') + '</p>';
@@ -95,13 +99,21 @@ export function viewHoje(ctx, ui) {
 
 function cartaoFoco(ctx, ui, i, re) {
   const raz = razoesDoItem(ctx, i);
-  const abrir = i.kind === 'srs' || i.kind === 'bloco' ? kBotao('Começar', 'ir', { rota: 'estudar' }, 'pri')
+  const abrir = i.kind === 'srs' || i.kind === 'bloco' ? (i.ref && ctx.topicsById[i.ref] && i.kind === 'bloco' ? kBotao('Começar ' + (i.min || 25) + ' min', 'sessao-ini', { id: i.ref, min: i.min || 25 }, 'pri') : kBotao('Começar', 'ir', { rota: 'estudar' }, 'pri'))
     : i.kind === 'opp' ? kBotao('Abrir', 'painel', { tipo: 'opp', id: i.ref }, 'pri') : kBotao('Feito', 'feito', { id: i.id, kind: i.kind, ref: i.ref }, 'pri');
   const motivos = ui.adiandoId === i.id ? '<div class="adia">' + Object.keys(MOTIVOS_ADIA).map(m => kBotao(MOTIVOS_ADIA[m], 'adia', { id: i.id, motivo: m }, 'suave peq')).join('') + '</div>' : '';
   return '<div class="card foco"><div class="foco-t"><span class="mut peq">' + (re && re.leve ? 'Reentrada leve até ' + fmtCurto(re.ate) + ' · ' : '') + 'Agora</span>' + kChip(rotuloItem(i), i.tipo === 'prazo' || i.tipo === 'prova' ? 'ac' : '') + ' <b>' + esc(i.titulo) + '</b>' + (i.min ? ' <span class="mut peq">' + i.min + ' min</span>' : '') + '</div>'
     + (raz.length ? '<ul class="razoes">' + raz.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul>' : '')
     + '<p class="passo"><span class="mut peq">Primeiro passo (2 min):</span> ' + esc(primeiroPasso(i)) + '</p>'
     + '<div class="foco-acoes">' + abrir + kBotao('Não hoje', 'nao-hoje', { id: i.id }, 'suave') + (re && re.leve ? kBotao('Voltar ao plano normal', 'reentrada-fim', {}, 'suave peq') : '') + '</div>' + motivos + '</div>';
+}
+
+// Um passo de estudo por dia: a próxima estação da sua trilha, pronta para começar.
+function cartaoEstudo(ctx) {
+  const e = estudoDeHoje(ctx, []); if (!e) return '';
+  const min = minutosEstudados(ctx.state, ctx.hoje, ctx.hoje), regou = min >= META_REGA_MIN;
+  return '<div class="card est-hoje">' + spArea(e.trilha.trilha.icone, 3) + '<div><span class="mut peq">' + (regou ? 'Regado hoje: ' + min + ' min. Quer mais um?' : 'Estudo de hoje') + '</span><b>' + esc(e.topico.title) + '</b><span class="mut peq">Trilha ' + esc(e.trilha.trilha.titulo) + '</span><p class="tp-b">'
+    + kBotao('Estudar 25 min', 'sessao-ini', { id: e.topico.id, min: 25 }, regou ? '' : 'pri') + kBotao('Ver tópico', 'painel', { tipo: 'topico', id: e.topico.id }, 'suave') + '</p></div></div>';
 }
 
 function cartaoReentrada(re) {

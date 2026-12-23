@@ -1,10 +1,10 @@
 // novidades.js — as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check confere).
 export const NOVIDADES = {
-  versao: '7.8.0',
+  versao: '7.9.0',
   itens: [
-    'Sino no alto da tela: prazos, provas, revisões e notícias em um lugar só.',
-    'Um botão desliga tudo, e dá para escolher o que avisar: no sino ou em Você.',
-    'Vaga em espera: sai de Hoje e dos avisos, mas continua no Radar.'
+    'Estudar 25 min: sessão com cronômetro que continua mesmo se você fechar o app.',
+    'Escolha até 3 áreas de foco: elas puxam a trilha, o Hoje e a ordem do Radar.',
+    'Radar, Cursos e Você bem mais curtos no celular: um toque abre o resto.'
   ]
 };
 /* EOF:novidades */
