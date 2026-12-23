@@ -129,3 +129,9 @@
 - **Sem contar em dobro:** questão nunca vira minuto de estudo. Dentro da sessão, quem agenda a revisão é a nota do fim; fora dela, o erro adianta a revisão.
 - **`state.qhist`** guarda só a última resposta por questão (`{ ok, d, n }`), por id estável `ar:<aula>:<n>`. Não mudar a ordem das questões de uma aula publicada: acrescentar no fim.
 - **Continua o agendador próprio** (FSRS 4.5) em vez de trocar por ts-fsrs: o cálculo é o mesmo e não obriga a migrar o histórico.
+
+## 7.11.0 — Aulas de água
+- **Fonte de pesquisa também vale**, além de norma: CETESB, ANA, Embrapa e ESALQ. Conceito de livro-texto aparece na questão como "Conceito de ...", e não como artigo de lei.
+- **Regra que mudou é ensinada junto com a antiga**, porque o material de concurso ainda cita a antiga: Lei paulista 9.034/1994 (revogada pela 16.337/2016), "70% da Q95" da ANA e o nome DAEE.
+- **Preço da cobrança tem ano no título da tabela.** Vence em 31/12/2026.
+- **Uma aula, dois tópicos:** comitês serve também a "Governança de recursos hídricos".

@@ -1,5 +1,6 @@
 // acoes-treino.js — treinar questões com correção na hora (do tópico, misturadas ou só as que errou).
-import { aulaDe, questoesDaAula, achaQuestao } from './core/aulas.js';
+import { aulaDe, questoesDaAula, achaQuestao, topicosComQuestao } from './core/aulas.js';
+import { trilhaAtiva } from './core/trilhas-calc.js';
 import { montaMistura, novoTreino, questoesErradas, fechaTreino } from './core/treino.js';
 
 function abreTreino(e, ids, topicId, titulo) {
@@ -16,6 +17,7 @@ function encerraTreino(e) {
 export const ACOES_TREINO = {
   'treino-topico': (d, e) => { const t = e.ctx().topicsById[d.id], a = aulaDe(d.id); return t && a ? abreTreino(e, questoesDaAula(a).map(q => q.id), d.id, t.title) : {}; },
   'treino-mistura': (d, e) => abreTreino(e, montaMistura(e.state, Number(d.n) || 10, null), null, 'Questões misturadas'),
+  'treino-trilha': (d, e) => { const c = e.ctx(), t = trilhaAtiva(c); return t ? abreTreino(e, montaMistura(e.state, 10, topicosComQuestao(c, t.trilha)), null, 'Trilha ' + t.trilha.titulo) : {}; },
   'treino-erros': (d, e) => abreTreino(e, questoesErradas(e.state).slice(0, 15), null, 'O que você errou'),
   'treino-resp': (d, e) => {
     const t = e.ui.treino, id = t && t.ids[t.i], q = id && achaQuestao(e.state, id), k = Number(d.k);

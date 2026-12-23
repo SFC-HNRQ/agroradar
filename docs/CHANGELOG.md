@@ -1,3 +1,10 @@
+# 7.11.0 — Trilha de recursos hídricos completa
+**14 aulas novas e 70 questões** (27 aulas e 135 questões no total): Política Nacional de Recursos Hídricos, comitês e agências, planos de bacia, cobrança (com os preços de 2026 das Bacias PCJ), ciclo da água e chuva, vazões de referência, balanço hídrico, outorga, parâmetros de qualidade, tratamento de esgoto, ecossistemas aquáticos, IQA, amostragem e bioindicadores.
+**A trilha Recursos hídricos e saneamento tem aula nos 16 tópicos.** Concurso ambiental de SP passou de 5 para 14 de 20.
+**Prática:** botão "Da minha trilha" e aulas agrupadas por área. A lista de trilhas mostra quantas aulas cada uma tem.
+**Consertos:** a porcentagem na lista de trilhas tinha ganhado uma caixa de fundo na 7.10.0; número e unidade não se separam mais nas tabelas.
+**Conferência:** a pena do laudo falso (Lei 9.605, art. 69-A) e as definições de recuperação e restauração (Lei 9.985, art. 2º) foram relidas no texto oficial e estavam certas.
+
 # 7.10.0 — Aulas curtas e questões com resposta na hora
 **13 aulas (14 tópicos).** Ideia central, pontos, tabela, o que mudou, um caso para pensar e o link da fonte oficial, com a data em que foi conferida. Temas: licenciamento (com a Lei 15.190/2025), EIA/RIMA, sanções, Código Florestal, CAR, crimes ambientais (com as mudanças de 2026), enquadramento de rios, saneamento, tarifas, registro de defensivos, receituário, PRAD e fundamentos de SIG.
 **65 questões.** Uma por vez, com a explicação e o artigo assim que responde. A primeira resposta é a que vale.

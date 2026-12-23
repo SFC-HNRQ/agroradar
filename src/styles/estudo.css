@@ -124,12 +124,13 @@ details.curso>summary::-webkit-details-marker{display:none}
 .aula-tb tbody tr{border-top:1px solid var(--line)}
 .aula-tb tbody th{font-weight:600}
 .aula-b{align-items:center;margin-top:16px}
-.tp-t button small{margin-left:auto}
+.tp-t button small{margin-left:auto;flex:none;white-space:nowrap}.tp-t button>svg{flex:none}
+.aula-ar{font-size:15px;margin:16px 0 2px}.aula-ar:first-child{margin-top:4px}
 .ses-notas .sug{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
 /* treino de questões */
 .treino{z-index:46}
 body:has(.sessao) #ganho{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));right:50%;translate:50% 0;white-space:nowrap}
-body:has(.tr-p) #ganho{bottom:calc(96px + env(safe-area-inset-bottom))}
+body:has(.tr-pe) #ganho{bottom:calc(96px + env(safe-area-inset-bottom))}
 #pr-horta .sec>h2{display:none}
 .treino .ses-h{gap:12px}
 .tr-c{max-width:560px;margin:0 auto}
@@ -145,7 +146,7 @@ body:has(.tr-p) #ganho{bottom:calc(96px + env(safe-area-inset-bottom))}
 .tr-a[aria-disabled=true]{cursor:default}
 .tr-r{margin-top:18px;line-height:1.5}.tr-r small{display:block;margin-top:6px;font-size:13px;color:var(--ink2)}
 .tr-r{scroll-margin-bottom:100px}.treino .ses-h{scroll-margin-top:40px}
-.tr-p{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:10px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));background:var(--bg)}.tr-p .btn{width:100%;min-height:50px;font-size:16px;justify-content:center}
+.tr-pe{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom));margin:10px 0 0;padding:10px 0 calc(14px + env(safe-area-inset-bottom));background:var(--bg)}.tr-pe .btn{width:100%;min-height:50px;font-size:16px;justify-content:center}
 .tr-e{list-style:none;margin:0;padding:0}.tr-e li{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--line)}.tr-e li:last-child{border:0}.tr-e b{font-weight:600}
 .treinar .tp-b{margin-top:12px}
 .sim-g{list-style:none;margin:8px 0;padding:0}.sim-g li{padding:6px 10px;border-radius:8px}.sim-g .certa{background:var(--ok-soft)}.sim-g b{font-size:13px}

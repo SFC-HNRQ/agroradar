@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 121 módulos, 11035 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 122 módulos, 11464 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -11,7 +11,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/agenda.js | 101 | junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única. | TIPOS, itensDaAgenda, itensDoDia, conflitos, filaDoDia, resumoSemana | 5 |
 | core/areas.js | 32 | resumo de cada área de concentração (ilha do mapa): domínio, horas que faltam, vagas, próximo tópico e trilhas | resumoDaArea, areasOrdenadas | 1 |
 | core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 5 |
-| core/aulas.js | 21 | liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou. | AULAS, VALE_DIAS, QUESTOES_PRONTAS, aulaDe, questoesDaAula, achaQuestao, todasQuestoes, aulaVelha | 10 |
+| core/aulas.js | 24 | liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou. | AULAS, VALE_DIAS, QUESTOES_PRONTAS, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 10 |
 | core/avisos.js | 76 | o que merece um aviso, quando, e com que palavras. Parte pura: a tela, o sino e a notificação do sistema leem  | TIPOS_AVISO, ANTECEDENCIAS, AVISOS_PADRAO, prefsAvisos, avisaPrazo, avisaProva, avisosAtuais, avisosNovos, marcaVistos, agendaDeAvisos | 4 |
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 4 |
 | core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
@@ -45,13 +45,14 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/store.js | 103 | estado do usuário (só o que ele alterou), salvamento, migração, backup e desfazer. | CHAVE_V6, FORMATO, SCHEMA, estadoInicial, normalizaEstado, carregar, salvar, exportarJSON, importarJSON, MAX_DESFAZER, criarHistorico, capturar (+2) | 8 |
 | core/terreno.js | 117 | o "chão" do mapa: transforma os campos (pontos com raio de influência) em ilhas feitas de quadradinhos. | CELULA_TERRENO, calculaTerreno, posicionaEnfeites | 1 |
 | core/treino.js | 50 | treino de questões com correção na hora: monta a lista, guarda acertos e erros por questão e avisa a revisão e | anotaQuestao, questoesErradas, placarQuestoes, montaMistura, novoTreino, placarTreino, fechaTreino, notaSugerida | 5 |
-| core/trilhas-calc.js | 67 | estações de cada trilha (tópicos em ordem de pré-requisito), progresso, próxima estação e relevância. | DOMINIO_FIRME, ordenaPorPrereq, estacoesDaTrilha, resumoDaTrilha, trilhasOrdenadas, trilhaAtiva, estudoDeHoje | 9 |
+| core/trilhas-calc.js | 67 | estações de cada trilha (tópicos em ordem de pré-requisito), progresso, próxima estação e relevância. | DOMINIO_FIRME, ordenaPorPrereq, estacoesDaTrilha, resumoDaTrilha, trilhasOrdenadas, trilhaAtiva, estudoDeHoje | 11 |
 | core/util.js | 55 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+10) | 68 |
 
 ## Dados estáticos (catálogos e pesquisas)
 
 | Módulo | Linhas | Para quê | Exporta | Usado por |
 | --- | --- | --- | --- | --- |
+| data/aulas-agua.js | 416 | aulas de recursos hídricos, hidrologia e qualidade da água. Mesmo formato de aulas-leis.js; ver docs/AULAS.md. | AULAS_AGUA | 1 |
 | data/aulas-campo.js | 194 | aulas de água, saneamento, insumos, recuperação e SIG. Mesmo formato e mesma conferência de aulas-leis.js. | AULAS_CAMPO | 1 |
 | data/aulas-leis.js | 178 | aulas de legislação ambiental. As normas foram conferidas no texto oficial na data de `conferido`; ver docs/AU | AULAS_LEIS | 1 |
 | data/catalog.js | 2237 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_OPPS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 17 |
@@ -73,7 +74,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/alvos.js | 91 | oportunidades, editais e triagem num só lugar. | promptEdital, viewAlvos | 2 |
 | views/areas.js | 42 | áreas de concentração: escolher até 3 focos, ver como anda cada uma e abrir a folha da área. | viewAreas, painelArea, linhaTopico | 2 |
 | views/assuntos.js | 37 | Quadro de assuntos: uma coluna por área, cada tópico como cartão com a plantinha do estágio. | viewAssuntos | 1 |
-| views/aula.js | 46 | a aula curta de um tópico: ideia central, pontos, tabela, o que mudou, um caso para pensar e a fonte oficial. | negritos, corpoAula, botaoTreino, blocoAula, chipAula, listaDeAulas | 5 |
+| views/aula.js | 52 | a aula curta de um tópico: ideia central, pontos, tabela, o que mudou, um caso para pensar e a fonte oficial. | negritos, corpoAula, botaoTreino, blocoAula, chipAula, listaDeAulas | 5 |
 | views/avisos.js | 58 | a folha do sino: a lista de avisos e os ajustes (ligar, desligar e escolher), tudo no mesmo lugar. | painelAvisos, cartaoAvisosVoce | 2 |
 | views/boas-vindas.js | 27 | três perguntas curtas que montam o app: o que você busca, em que áreas e quanto tempo tem. | RITMOS, capacidadeDoRitmo, ritmoAtual, cartaoBoasVindas, painelBoasVindas | 3 |
 | views/caixa.js | 25 | Caixa de entrada: varredura semanal, fichas novas aguardando conferência e vagas para conferir de novo. | viewCaixa | 1 |
@@ -98,8 +99,8 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/simulado.js | 44 | banco de questões, importação por IA, prova cronometrada e correção. | viewBanco, viewSimulado | 1 |
 | views/sync-card.js | 29 | seção "Sincronizar com outros aparelhos" (Gist privado do GitHub, cifrado). Mostrada em Você. | viewSync | 1 |
 | views/topico.js | 45 | folha de um tópico: como você está, estudar, onde procurar material, suas anotações e por que ele importa. | buscasDoTopico, blocoMaterial, painelTopico | 2 |
-| views/treino.js | 44 | uma questão por vez, em tela cheia: responde, vê na hora se acertou e por quê. | viewTreino, cartaoTreinar | 2 |
-| views/trilhas.js | 80 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, painelTrilha, viewTrilhas | 2 |
+| views/treino.js | 45 | uma questão por vez, em tela cheia: responde, vê na hora se acertou e por quê. | viewTreino, cartaoTreinar | 2 |
+| views/trilhas.js | 81 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, painelTrilha, viewTrilhas | 2 |
 | views/voce.js | 77 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
 
 ## Interface com DOM (sprites, gestos, armazenamento do navegador)
@@ -145,6 +146,6 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | acoes-revisao.js | 11 | revisão semanal guiada. | ACOES_REVISAO | 1 |
 | acoes-sim.js | 36 | importar questões, montar e corrigir simulados. | ACOES_SIM | 1 |
 | acoes-sync.js | 14 | ações da sincronização (ligar, sincronizar agora, desligar). O trabalho pesado fica em ui/sync.js. | ACOES_SYNC, FORMS_SYNC | 1 |
-| acoes-treino.js | 37 | treinar questões com correção na hora (do tópico, misturadas ou só as que errou). | ACOES_TREINO | 1 |
+| acoes-treino.js | 39 | treinar questões com correção na hora (do tópico, misturadas ou só as que errou). | ACOES_TREINO | 1 |
 | actions.js | 156 | tudo que o usuário pode fazer. Cada ação muda o estado e devolve uma mensagem (ou nada). | ACOES, MUDANCAS, FORMS | 1 |
 | main.js | 399 | liga tudo: estado, rotas por hash, eventos, atalhos, tema, toast e salvamento. |  | 0 |

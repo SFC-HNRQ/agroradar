@@ -63,7 +63,8 @@ function trilhaPrincipal(ctx, r, ui) {
 
 function linhaTrilha(r) {
   const n = r.trilha.serve.reduce((s, c) => s + (r.porCat[c] || 0), 0);
-  return '<li><button type="button" class="tr-l" data-act="painel" data-tipo="trilha" data-id="' + esc(r.trilha.id) + '">' + spArea(r.trilha.icone, 2) + '<span class="tr-t"><b>' + esc(r.trilha.titulo) + '</b><span class="mut peq">' + r.firmes + ' de ' + r.estacoes.length + ' · ' + (r.faltaMin ? horasTxt(r.faltaMin) : 'completa') + ' · ' + n + (n === 1 ? ' vaga' : ' vagas') + '</span></span><span class="tr-p num">' + Math.round(r.progresso * 100) + '%</span></button></li>';
+  const nAulas = r.estacoes.filter(e => aulaDe(e.id)).length;
+  return '<li><button type="button" class="tr-l" data-act="painel" data-tipo="trilha" data-id="' + esc(r.trilha.id) + '">' + spArea(r.trilha.icone, 2) + '<span class="tr-t"><b>' + esc(r.trilha.titulo) + '</b><span class="mut peq">' + r.firmes + ' de ' + r.estacoes.length + ' · ' + (r.faltaMin ? horasTxt(r.faltaMin) : 'completa') + ' · ' + n + (n === 1 ? ' vaga' : ' vagas') + (nAulas ? ' · ' + nAulas + (nAulas === 1 ? ' aula' : ' aulas') : '') + '</span></span><span class="tr-p num">' + Math.round(r.progresso * 100) + '%</span></button></li>';
 }
 
 export function painelTrilha(ctx, id, cab) {
