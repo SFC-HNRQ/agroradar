@@ -1,3 +1,9 @@
+# 7.8.0 — Avisos com botão de desligar e vaga em espera
+**Sino.** No alto de cada tela (na barra lateral no PC), com o número do que é novo. Reúne prazos de inscrição, provas de quem já se inscreveu, revisões do dia e notícias da área. Tocar abre a vaga.
+**Ajustes na mesma folha.** Interruptor geral, quatro tipos e a antecedência (7, 3, 1 dia ou no dia). O interruptor geral também fica em Você e na busca ("desligar avisos"). Desligado, somem o número do sino, o do ícone, os alertas de Hoje e a notificação do aparelho.
+**Notificação com o app fechado (opcional, por aparelho).** O aparelho cria a própria chave e um código, que a pessoa guarda uma vez nos segredos do GitHub. O robô `Avisos` manda só um sinal nos dias com data perto e às segundas; o texto é montado dentro do aparelho.
+**Vaga em espera.** Interruptor na ficha da vaga e botão no aviso. A vaga sai de Hoje, dos avisos e das sugestões, e fica recolhida no fim da lista do Radar. A CETESB já vem assim.
+
 # 7.7.0 — Busca no celular, abertura na hora e aviso de versão nova
 **Busca em todo o app.** Uma lupa no alto de cada tela do celular e um botão "Buscar" na barra do PC (Ctrl+K continua). Acha vagas, campos, tópicos e, agora, cursos, trilhas e ajustes. Aceita palavras fora de ordem e cidade ("estágio piracicaba"). Vazia, sugere os prazos mais próximos.
 **Abre na hora.** O app abre da cópia guardada e procura versão nova por trás. Antes, com internet ruim, esperava até 3 segundos.

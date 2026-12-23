@@ -81,7 +81,7 @@ function triagem(ctx, ui) {
 export function viewAlvos(ctx, ui) {
   ui.nCaixa = ctx.state.inbox.length; ui.nRadar = resumoRadar(ctx, ctx.hoje).total;
   const sub = ui.alvosSub, cat = ['concurso', 'estagio', 'universidade'].indexOf(sub) >= 0;
-  let h = '<h1 style="margin-bottom:16px">Radar de oportunidades</h1>' + abas(ui, contagemPorCategoria(ctx.opps.filter(o => FECHADO.indexOf(o.status) < 0)));
+  let h = '<h1 style="margin-bottom:16px">Radar</h1>' + abas(ui, contagemPorCategoria(ctx.opps.filter(o => FECHADO.indexOf(o.status) < 0)));
   if (['editais', 'prontidao', 'triagem'].indexOf(sub) >= 0) h += '<p class="voltar">' + kBotao('← Concursos e provas', 'alvos-sub', { sub: 'concurso' }, 'suave peq') + '</p>';
   if (cat) return h + viewCategoria(ctx, ui, sub);
   h += ui.alvosSub === 'editais' ? listaEditais(ctx, ui) : ui.alvosSub === 'caixa' ? viewCaixa(ctx, ui) : ui.alvosSub === 'radar' ? viewAtualizacoes(ctx, ui) : ui.alvosSub === 'quadro' ? viewQuadro(ctx, ui) : ui.alvosSub === 'prontidao' ? viewProntidao(ctx) : ui.alvosSub === 'triagem' ? triagem(ctx, ui) : listaOpps(ctx, ui);

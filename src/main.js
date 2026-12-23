@@ -24,6 +24,8 @@ import { htmlFaixa } from './ui/faixa.js';
 import { diasSemBackup } from './core/store.js';
 import { htmlBusca } from './ui/paleta.js';
 import { criaNovidade } from './ui/novidade.js';
+import { criaPush } from './ui/push.js';
+import { avisosNovos, agendaDeAvisos, prefsAvisos } from './core/avisos.js';
 import { esc } from './core/util.js';
 import { xpTotal, nivelXp, jogoLigado, registraSelos } from './core/jogo.js';
 import { H0, PX } from './views/calendario-grade.js';
@@ -51,6 +53,7 @@ const trava = criaTrava(armazenamento, () => { if (!ui.bloqueio) { ui.bloqueio =
 const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: 'semana', calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
 ui.podeCompartilhar = !!(navigator.share && navigator.canShare); ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
 const nova = criaNovidade({ armazem: armazenamento, usado: !carga.semDados, aviso: m => aviso(m), recarrega: () => { persiste(); location.reload(); } });
+const push = criaPush({ armazem: armazenamento, aoMudar: i => { ui.push = i; if (i.sit === 'codigo' || i.sit === 'ligado') guardaAgenda(); if (ui.painel && ui.painel.tipo === 'avisos') render(); } });
 let pz = null, timerToast = null, disco = null, rotaDesenhada = null;
 const cacheCtx = criaCacheCtx(state, montarContexto, todayISO);
 const ctx = () => cacheCtx.obter();
@@ -94,15 +97,15 @@ function desenhaTela() {
   const t0Render = performance.now();
   const c = ctx(); aplicaTema(); c.mobile = ui.mobile = !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches);
   const ativo = document.activeElement, idFoco = ativo && ativo.id, ini = ativo && ativo.selectionStart, fim = ativo && ativo.selectionEnd;
-  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + (ui.mobile ? '' : '<button type="button" class="lado-busca" data-act="paleta-abre">' + spIcone('busca', 2) + '<span>Buscar</span><kbd>Ctrl K</kbd></button>') + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
-  const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel) + '</aside>' : '';
+  const nav = '<nav class="lado" aria-label="Principal"><div class="marca">' + spBrotinho(2) + 'AgroRadar</div>' + (ui.mobile ? '' : '<button type="button" class="lado-busca" data-act="paleta-abre">' + spIcone('busca', 2) + '<span>Buscar</span><kbd>Ctrl K</kbd></button>' + htmlSino('lado-sino', '<span>Avisos</span>')) + ABAS.map((r, i) => '<a href="#/' + r + '"' + ((PAI[ui.rota] || ui.rota) === r ? ' aria-current="page"' : '') + '>' + spIcone(r, 2) + '<span>' + NOMES[r] + '</span><kbd>' + (i + 1) + '</kbd></a>').join('') + '<div class="grow"></div><a href="#/voce" id="salvo" class="salvo"></a></nav>';
+  const painel = ui.painel ? '<aside class="painel" id="painel" aria-label="Detalhes">' + viewPainel(c, ui.painel, ui) + '</aside>' : '';
   if (ui.rota === 'voce') ui.sync = Object.assign({}, ui.sync, sync.info());
   if (ui.rota === 'voce') ui.snaps = snaps.lista().map((x, i) => ({ i: i, d: x.d, rotulo: x.rotulo, kb: Math.round(x.json.length / 1024) }));
   const app = document.getElementById('app');
   const gc0 = document.querySelector('.g-corpo'); if (gc0) ui.calScroll = gc0.scrollTop;
   const troca = rotaDesenhada !== ui.rota || ui.rota === 'mapa';
   app.className = ui.painel ? 'com-painel' : '';
-  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + (ui.mobile ? '<button type="button" class="btn-busca" data-act="paleta-abre" aria-label="Buscar em todo o app">' + spIcone('busca', 2) + '</button>' : '') + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlBusca(c, ui.paleta, ui.mobile) : ''));
+  morphHtml(app, nav + '<main id="conteudo" data-rota="' + ui.rota + '"' + (troca ? ' data-morph="troca"' : '') + '>' + (ui.mobile ? '<div class="topo-bt">' + htmlSino('btn-topo', '') + '<button type="button" class="btn-topo btn-busca" data-act="paleta-abre" aria-label="Buscar em todo o app">' + spIcone('busca', 2) + '</button></div>' : '') + VIEWS[ui.rota](c, ui) + '</main>' + painel + (ui.paleta ? htmlBusca(c, ui.paleta, ui.mobile) : ''));
   rotaDesenhada = ui.rota;
   if (ui.rota === 'mapa') { const svg = document.getElementById('mapa-svg'), g = document.getElementById('mapa-g'); if (svg && g && ui.mobile && !ui.pzIniciado) { ui.pzIniciado = true; const n = c.nodesById[state.destino] || c.nodesById['gestao-bacias'] || c.map.nodes[0], vb = svg.viewBox.baseVal, irm = n ? c.map.nodes.filter(q => q.cluster === n.cluster).map(q => state.nodePos[q.id] || q) : [], k = 1.2; if (irm.length) { const cx = irm.reduce((a, q) => a + q.x, 0) / irm.length, cy = irm.reduce((a, q) => a + q.y, 0) / irm.length; ui.pz = { k: k, x: Math.round(vb.width / 2 - cx * k), y: Math.round(vb.height * 0.36 - cy * k) }; } } if (svg && g) pz = criarPanZoom(g, svg, ui.pz, { limites: c.map.viewBox, folga: 100, arrastaNo: (id, dx, dy) => { const n = c.nodesById[id], p = state.nodePos[id] || { x: n.x, y: n.y }; state.nodePos[id] = { x: Math.round(p.x + dx), y: Math.round(p.y + dy) }; persiste(); render(); }, aoMover: atualizaMini }); }
   registraTempo(ui.rota, performance.now() - t0Render);
@@ -150,6 +153,23 @@ function atualizaMini(est) {
   r.setAttribute('x', (-est.x / k * f).toFixed(1)); r.setAttribute('y', (-est.y / k * f).toFixed(1)); r.setAttribute('width', (vb.width / k * f).toFixed(1)); r.setAttribute('height', (vb.height / k * f).toFixed(1));
 }
 
+// Sino: número de avisos ainda não vistos; riscado quando os avisos estão desligados.
+function htmlSino(classe, texto) {
+  const on = prefsAvisos(state).ligado, n = on ? avisosNovos(ctx()).length : 0;
+  return '<button type="button" class="' + classe + '" data-act="avisos-abre"' + (texto ? '' : ' aria-label="Avisos' + (on ? (n ? ': ' + n + ' novos' : '') : ' desligados') + '"') + '>' + spIcone(on ? 'sino' : 'sino0', 2) + texto + (n ? '<i class="sino-n">' + n + '</i>' : '') + '</button>';
+}
+// O que o service worker mostra com o app fechado: agenda dos próximos 90 dias, já em palavras.
+let timerAgenda = null;
+function guardaAgenda() {
+  clearTimeout(timerAgenda); const s = push.info().sit; if (s !== 'codigo' && s !== 'ligado') return;
+  if (!prefsAvisos(state).ligado) { push.desliga(); return; } // desligado em outro aparelho e recebido pela sincronização
+  timerAgenda = setTimeout(() => { snaps.guardaKv('avisos', agendaDeAvisos(ctx())); }, 800);
+}
+// Toque na notificação: "opp:<id>" abre a vaga; "avisos" abre o sino.
+function abreAlvo(u) {
+  if (typeof u !== 'string') return;
+  if (u.indexOf('opp:') === 0 && ctx().oppsById[u.slice(4)]) executa('painel', { tipo: 'opp', id: u.slice(4) }); else if (u) executa('avisos-abre', {});
+}
 function abrePaleta() { ui.paleta = { q: '', i: 0 }; render(); } // no iPhone o teclado só sobe se o foco vier no mesmo toque
 function fechaPaleta() { ui.paleta = null; render(); const b = document.querySelector('.btn-busca'); if (b && b.getClientRects().length) b.focus({ preventScroll: true }); }
 
@@ -179,7 +199,7 @@ function persiste() {
   const novos = registraSelos(state, ctx()); if (novos.length && jogoLigado(state)) ui.seloNovo = novos[0];
   const ok = salvar(armazenamento, state), mudou = ui.falhaSalvar === ok;
   ui.falhaSalvar = !ok; if (mudou) render();
-  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo(); agendaEspelho(); agendaSync();
+  ui.ultimoSalvo = Date.now(); disco.agenda(); atualizaSalvo(); agendaEspelho(); agendaSync(); guardaAgenda();
 }
 let timerEspelho = null;
 function agendaEspelho() { clearTimeout(timerEspelho); timerEspelho = setTimeout(() => { if (!ui.bloqueio) snaps.espelha(JSON.stringify(state)); }, 2500); }
@@ -217,7 +237,7 @@ const env = {
   // Compartilhar (iPhone): devolve null se o aparelho não abre o menu com arquivo; senão uma promessa que diz se a pessoa concluiu.
   compartilha: (nome, texto) => { try { const f = new File([texto], nome, { type: 'application/json' }); if (!(navigator.share && navigator.canShare && navigator.canShare({ files: [f] }))) return null; return navigator.share({ files: [f], title: 'Backup do AgroRadar' }).then(() => true, () => false); } catch (e) { return null; } },
   salva: () => { persiste(); }, aviso,
-  get nova() { return nova; },
+  get nova() { return nova; }, get push() { return push; },
   syncLiga: (t, sn) => { sync.liga(t, sn); ui.sync = Object.assign(ui.sync || {}, sync.info(), { estado: 'ok', msg: '' }); },
   syncDesliga: () => { clearTimeout(timerSync); sync.desliga().then(() => { ui.sync = { ligado: false, ultimo: 0 }; if (ui.rota === 'voce') render(); }); },
   syncAgora: manual => { roda(manual ? 'agora' : 'auto'); },
@@ -341,14 +361,16 @@ if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEven
       if (r && r.ok && !r.futuro) { await snaps.guarda(r.state, esp.t.slice(0, 10), 'cópia contínua'); propoe(r.state, 'a cópia automática de ' + esp.t.slice(8, 10) + '/' + esp.t.slice(5, 7)); aviso('Encontrei uma cópia dos seus dados. Confira e restaure em Você.'); return; }
     }
     if (!ui.bloqueio) snaps.guarda(state, todayISO());
-    roda('abrir');
+    push.confere(); roda('abrir');
   });
   if (carga.descartados) aviso(carga.descartados + ' item(ns) com formato inválido foram descartados ao abrir os dados.');
   try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { /* sem service worker: o app segue normal */ }); } catch (e) { /* sem suporte */ }
   if (!ui.bloqueio) nova.inicia();
+  const alvo = new URLSearchParams(location.search).get('abre'); if (alvo) { history.replaceState(null, '', location.pathname + location.hash); abreAlvo(alvo); }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.tipo === 'abre') abreAlvo(ev.data.u); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().then(v => { ui.persistente = v; if (ui.rota === 'voce') render(); }).catch(() => { /* sem resposta */ }); } catch (e) { /* sem suporte */ }
   disco.iniciar(); setInterval(atualizaSalvo, 15000);
   setInterval(() => { const c = document.getElementById('sim-cron'); if (!c) return; const s = Math.round((Number(c.dataset.fim) - Date.now()) / 1000); c.textContent = String(Math.floor(Math.max(0, s) / 60)).padStart(2, '0') + ':' + String(Math.max(0, s) % 60).padStart(2, '0'); if (s <= 0 && ui.sim && !ui.sim.resultado) executa('sim-entrega', {}); }, 1000);
-  window.__agroradar = { state, ui, ctx, executa, nova, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
+  window.__agroradar = { state, ui, ctx, executa, nova, push, copias: () => snaps.lista().map(x => x.rotulo), morph: morphHtml, lock: () => trava.lockEstado(), cache: () => cacheCtx.contagem() };
 })();
 /* EOF:main */

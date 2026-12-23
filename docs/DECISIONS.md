@@ -102,3 +102,11 @@
 - **`versao vista` fica só no aparelho** (localStorage `agroradar_versao_vista`), fora do estado, do backup e da sincronização.
 - **`src/data/novidades.js` é obrigatório a cada versão:** o `check` reprova se não bater com o package.json.
 - **Busca: havendo acerto de verdade (nota 60 ou mais), os palpites por letras soltas somem.**
+
+## 7.8.0 — Avisos
+- **Sem servidor e sem dado pessoal no robô.** O repositório é público, então o robô só conhece o catálogo público. Ele manda o sinal; o `sw.js` lê do IndexedDB (`kv:avisos`) a agenda que o app deixou pronta, com as preferências e as vagas em espera já aplicadas.
+- **Chave por aparelho, criada no aparelho** (par P-256). O código (`AR1.` + endereço + chaves) vai só para os segredos AVISOS_IPHONE / AVISOS_PC. Depois de "já colei", some do aparelho. Nunca entra em estado, backup, sincronização ou registro do robô.
+- **Todo sinal mostra alguma coisa.** O iPhone retira a permissão de quem recebe sinal sem mostrar aviso. Por isso o robô só manda em dia com data a 7, 3, 1 ou 0 dias e às segundas, e o aparelho sempre tem um texto de reserva.
+- **Desligar é cancelar no sistema**, não só esconder. Religar gera outro código.
+- **`espera` é um campo da vaga** (overlay do usuário; valor inicial pode vir do catálogo). Diferente de Descartada: continua no radar e no calendário.
+- **`web-push` (MPL-2.0) roda só no GitHub**, nunca entra no app.

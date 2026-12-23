@@ -8,9 +8,10 @@ import { oppsDoNo, topicosDoNo } from '../core/ctx.js';
 import { pontesParaAlvo } from '../core/graph.js';
 import { estagio } from '../core/mastery.js';
 import { spEstagio, spBarra } from '../ui/sprites.js';
-import { kChip, kBotao, kPct } from '../ui/kit.js';
+import { kChip, kBotao, kPct, kInterruptor } from '../ui/kit.js';
 import { painelNovo, painelEvento, painelBloco } from './painel-cal.js';
 import { TRILHAS } from '../data/trilhas.js';
+import { painelAvisos } from './avisos.js';
 import { cursosDaVaga } from '../core/cursos-vagas.js';
 
 function cab(titulo, sub) { return '<div class="painel-h"><div><h2>' + esc(titulo) + '</h2>' + (sub ? '<p class="mut peq">' + sub + '</p>' : '') + '</div><button class="btn suave peq" data-act="fechar" aria-label="Fechar painel">Fechar</button></div>'; }
@@ -38,6 +39,7 @@ function painelOpp(ctx, id) {
   if (o.deadline) h += '<dt>Prazo</dt><dd>' + fmtBR(o.deadline) + (o.deadlineHora ? ' às ' + esc(o.deadlineHora) : '') + ' · ' + (o.deadline === ctx.hoje && prazoFechou(o, ctx.hoje, ctx.agora) ? 'encerrou hoje' : diasTxt(daysBetween(ctx.hoje, o.deadline))) + '</dd>';
   if (o.examDate) h += '<dt>Prova</dt><dd>' + fmtBR(o.examDate) + '</dd>';
   h += '<dt>Verificado</dt><dd>' + esc(o.lastVerified || 'nunca') + '</dd><dt>Status</dt><dd>' + stat + '</dd></dl>';
+  h += '<div class="av-g espera-c">' + kInterruptor('Em espera', o.espera ? 'Fora de Hoje e dos avisos. Continua no Radar.' : 'Tira de Hoje e dos avisos sem apagar', !!o.espera, 'opp-espera', { id: o.id }) + '</div>';
   if (o.pitch) h += '<p style="margin-top:14px">' + esc(o.pitch) + '</p>';
   const labs = (o.labels || []).map(l => '<span class="chip lab">' + esc(l) + ' <button type="button" class="x" data-act="etiqueta-del" data-id="' + esc(o.id) + '" data-l="' + esc(l) + '" aria-label="Tirar etiqueta ' + esc(l) + '">×</button></span>').join(' ');
   h += '<h3 style="margin-top:16px">Etiquetas</h3><p>' + labs + '</p><form data-form="etiqueta" class="linha-form"><input type="hidden" name="id" value="' + esc(o.id) + '"><input type="text" name="texto" maxlength="20" placeholder="nova etiqueta (ex.: remoto)"><button class="btn peq" type="submit">Adicionar</button></form>';
@@ -94,8 +96,9 @@ function painelDia(ctx, data) {
   return h;
 }
 
-export function viewPainel(ctx, painel) {
+export function viewPainel(ctx, painel, ui) {
   if (!painel) return '';
+  if (painel.tipo === 'avisos') return painelAvisos(ctx, ui || {}, painel.id);
   if (painel.tipo === 'opp') return painelOpp(ctx, painel.id);
   if (painel.tipo === 'edital') return painelEdital(ctx, painel.id);
   if (painel.tipo === 'no') return painelNo(ctx, painel.id);

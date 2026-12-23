@@ -14,7 +14,6 @@
 .lado-busca:hover{color:var(--ink);border-color:var(--ink2)}
 .lado-busca span{flex:1}
 .lado-busca kbd{margin-left:auto}
-.btn-busca{display:none}
 .marca-l{display:inline-flex;align-items:center;gap:6px}
 
 #novidade{display:none;position:fixed;right:20px;bottom:20px;z-index:40;width:min(360px,calc(100vw - 24px));background:var(--sf);color:var(--ink);border:1px solid var(--ac);border-radius:14px;padding:14px 16px;box-shadow:0 6px 24px rgba(31,30,29,.16)}
@@ -23,13 +22,10 @@
 #novidade li{margin:4px 0}
 .nov-t{display:flex;align-items:center;gap:10px}
 .nov-b{display:flex;gap:8px;margin-top:12px}
-@media print{#novidade,.btn-busca,.lado-busca{display:none!important}}
+@media print{#novidade,.topo-bt,.lado-busca,.lado-sino{display:none!important}}
 
 @media (max-width:760px){
   main{position:relative}
-  .btn-busca{display:flex;align-items:center;justify-content:center;position:absolute;z-index:2;top:calc(max(20px,env(safe-area-inset-top)) - 5px);right:12px;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink2)}
-  .btn-busca:active{background:var(--sf2)}
-  main>h1,main>.topo{padding-right:48px}
   .paleta-fundo{padding:0;background:rgba(31,30,29,.45)}
   .paleta{width:100%;border:0;border-radius:0 0 16px 16px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
   .paleta ul{max-height:46vh;margin:0}

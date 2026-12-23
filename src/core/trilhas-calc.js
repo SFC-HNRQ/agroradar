@@ -34,7 +34,7 @@ export function resumoDaTrilha(ctx, tr) {
   const faltaMin = Math.round(est.reduce((s, e) => s + (e.firme ? 0 : e.min * (1 - e.dom)), 0));
   const prox = est.find(e => !e.firme) || null;
   const nos = new Set(tr.nos), porCat = { concurso: 0, estagio: 0, universidade: 0 };
-  ctx.opps.filter(o => abertas(o) && (o.mapNodes || []).some(id => nos.has(id))).forEach(o => { porCat[o.categoria] = (porCat[o.categoria] || 0) + 1; });
+  ctx.opps.filter(o => abertas(o) && !o.espera && (o.mapNodes || []).some(id => nos.has(id))).forEach(o => { porCat[o.categoria] = (porCat[o.categoria] || 0) + 1; });
   const cursos = todosCursos(ctx.state).filter(c => tr.areas.indexOf(c.area) >= 0 && estadoDoCurso(ctx.state, c.id) !== 'feito')
     .sort((a, b) => tr.areas.indexOf(a.area) - tr.areas.indexOf(b.area) || (b.nota || 0) - (a.nota || 0)).slice(0, 3);
   return { trilha: tr, estacoes: est, progresso: Math.min(1, feito / tot), faltaMin: faltaMin, proxima: prox, firmes: est.filter(e => e.firme).length, porCat: porCat, cursos: cursos };

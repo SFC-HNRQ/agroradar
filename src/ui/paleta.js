@@ -15,7 +15,7 @@ export function pontua(q, texto) {
 const TELAS = [['hoje', 'Hoje'], ['alvos', 'Radar'], ['mapa', 'Mapa'], ['estudar', 'Estudar'], ['calendario', 'Calendário'], ['voce', 'Você']];
 // Blocos da tela Você: [título exato do bloco, outras palavras que a pessoa pode digitar].
 export const AJUSTES_BUSCA = [['Seu perfil', 'nome curso faculdade'], ['Quanto você consegue estudar por dia', 'horas capacidade'], ['Janela de estudo', 'horario'], ['O que pesa na aderência das vagas', 'pesos nota'],
-  ['Conquistas', 'selos xp ouro nivel'], ['Seus dados', 'backup salvar restaurar exportar'], ['Sincronizar com outros aparelhos', 'nuvem github celular computador'], ['Automações do quadro', 'regras'],
+  ['Avisos', 'notificacao lembrete desligar silenciar sino'], ['Conquistas', 'selos xp ouro nivel'], ['Seus dados', 'backup salvar restaurar exportar'], ['Sincronizar com outros aparelhos', 'nuvem github celular computador'], ['Automações do quadro', 'regras'],
   ['Aparência', 'tema escuro claro compacto modo noturno'], ['Diagnóstico', 'erro versao atualizar novidades']];
 
 const FECHADAS_BUSCA = ['Encerrada', 'Descartada'];
@@ -42,7 +42,7 @@ export function itensPaleta(ctx) {
 
 // Campo vazio: os prazos mais próximos e os lugares que não estão na barra de abas.
 function sugestoesBusca(ctx, todos) {
-  const vagas = ctx.opps.filter(o => !o.arquivada && FECHADAS_BUSCA.indexOf(o.status) < 0 && o.deadline && !prazoFechou(o, ctx.hoje, ctx.agora))
+  const vagas = ctx.opps.filter(o => !o.arquivada && !o.espera && FECHADAS_BUSCA.indexOf(o.status) < 0 && o.deadline && !prazoFechou(o, ctx.hoje, ctx.agora))
     .sort((a, b) => diasPrazo(a, ctx.hoje, ctx.agora) - diasPrazo(b, ctx.hoje, ctx.agora)).slice(0, 4).map(o => o.id);
   const acha = f => todos.filter(f);
   return acha(x => x.act === 'painel' && vagas.indexOf(x.dados.id) >= 0).sort((a, b) => vagas.indexOf(a.dados.id) - vagas.indexOf(b.dados.id))
@@ -65,7 +65,7 @@ export function htmlBusca(ctx, est, mobile) {
   const r = buscaPaleta(ctx, est.q, mobile ? 20 : 10); est.n = r.length; est.i = Math.min(est.i, Math.max(0, r.length - 1)); est.itens = r;
   return '<div class="paleta-fundo" data-act="paleta-fecha"><div class="paleta" role="dialog" aria-modal="true" aria-label="Busca em todo o app"><div class="paleta-t"><input id="paleta-q" type="text" data-input="paleta-q" placeholder="Vaga, curso, tópico, ajuste…" aria-label="Buscar em todo o app"'
     + ' autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="go"' + (r.length ? ' aria-controls="paleta-l" aria-activedescendant="pal-' + est.i + '"' : '') + ' value="' + esc(est.q) + '">' + (mobile ? kBotao('Cancelar', 'paleta-fecha', {}, 'suave') : '') + '</div>'
-    + (r.length ? '<ul id="paleta-l" role="listbox" aria-label="Resultados">' + r.map((x, k) => '<li id="pal-' + k + '" role="option" aria-selected="' + (k === est.i) + '" class="' + (k === est.i ? 'on' : '') + '" data-act="paleta-vai" data-k="' + k + '"><span>' + esc(x.rot) + '</span><span class="mut peq">' + esc(x.sub) + '</span></li>').join('') + '</ul>'
+    + (r.length ? '<ul id="paleta-l" role="listbox" tabindex="0" aria-label="Resultados">' + r.map((x, k) => '<li id="pal-' + k + '" role="option" aria-selected="' + (k === est.i) + '" class="' + (k === est.i ? 'on' : '') + '" data-act="paleta-vai" data-k="' + k + '"><span>' + esc(x.rot) + '</span><span class="mut peq">' + esc(x.sub) + '</span></li>').join('') + '</ul>'
       : '<p class="mut paleta-0">Nada com "' + esc(est.q) + '". Tente uma palavra só, como a cidade ou a empresa.</p>')
     + (mobile ? '' : '<p class="mut peq">↑ ↓ para escolher · Enter abre · Esc fecha</p>') + '</div></div>';
 }

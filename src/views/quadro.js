@@ -26,7 +26,7 @@ function cartao(ctx, o) {
   const labels = (o.labels || []).slice(0, 2).map(l => '<span class="chip lab">' + esc(l) + '</span>').join('');
   return '<div class="cartao k-' + esc(o.kind) + '" draggable="true" data-drag="1" data-kind="card" data-id="' + esc(o.id) + '" data-act="painel" data-tipo="opp">'
     + '<div class="t">' + esc(o.org) + '</div><div class="mut peq">' + esc(o.role) + '</div>'
-    + '<div class="cartao-c">' + labels + prazo + (chk.length ? kChip(feitos + '/' + chk.length) : '') + (o.verificationStatus !== 'verificado' ? kChip('hipótese', 'warn') : '') + '<b class="num">' + ad + '</b></div></div>';
+    + '<div class="cartao-c">' + labels + (o.espera ? kChip('em espera') : prazo) + (chk.length ? kChip(feitos + '/' + chk.length) : '') + (o.verificationStatus !== 'verificado' ? kChip('hipótese', 'warn') : '') + '<b class="num">' + ad + '</b></div></div>';
 }
 
 export function viewQuadro(ctx, ui) {

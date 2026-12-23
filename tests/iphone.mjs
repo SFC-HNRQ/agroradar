@@ -41,7 +41,8 @@ for (const r of orc.rotas) {
     const alvos = [...document.querySelectorAll('#app button, #app a, #app [data-act], #app input, #app select, #app textarea')].filter(vis);
     // link no meio de uma frase fica fora da regra de 44 pt (exceção "em linha" da WCAG 2.5.8); links soltos e botões entram
     const emFrase = e => e.tagName === 'A' && !e.classList.contains('btn') && !e.closest('nav') && [...e.parentElement.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
-    const peq = alvos.filter(e => { const b = e.getBoundingClientRect(); return (b.height < 43.5 || b.width < 43.5) && !emFrase(e) && !espacial(e); });
+    const alvoReal = e => e.closest('label.inter') || e; // no interruptor, a linha inteira recebe o toque
+    const peq = alvos.filter(e => { const b = alvoReal(e).getBoundingClientRect(); return (b.height < 43.5 || b.width < 43.5) && !emFrase(e) && !espacial(e); });
     const campos = [...document.querySelectorAll('#app input:not([type=checkbox]):not([type=radio]):not([type=file]), #app select, #app textarea')].filter(vis);
     // culpado = o elemento mais interno que passa da borda (o pai só passa porque o filho passa)
     const passa = e => e.getBoundingClientRect().right > 391;

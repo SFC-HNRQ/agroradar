@@ -12,7 +12,7 @@ const SIT = { aberta: ['Aberta agora', 'ok'], 'em-breve': ['Abre em breve', 'ac'
 const mesFormatura = () => NOMES_MES[Number(PROFILE.graduationIso.slice(5, 7)) - 1] + '/' + PROFILE.graduationIso.slice(0, 4);
 
 function chipsDaOpp(ctx, o) {
-  const c = [], sit = situacaoAgora(o, ctx.hoje);
+  const c = o.espera ? [kChip('em espera')] : [], sit = situacaoAgora(o, ctx.hoje);
   if (o.categoria === 'concurso') { const et = etapaConcurso(o, ctx.hoje); c.push(kChip(et === 'encerrado' ? 'Encerrado' : ETAPAS_CONCURSO[et] || et, et === 'aberto' ? 'ok' : et === 'abre-em-breve' ? 'ac' : et === 'pedido' || et === 'previsto' ? 'ac' : '')); }
   else c.push(kChip(SIT[sit][0], SIT[sit][1]));
   if (o.deadline) { const d = diasPrazo(o, ctx.hoje, ctx.agora); if (d >= 0) c.push(kChip('inscrição ' + diasTxt(d), d <= 7 ? 'warn' : '')); }
@@ -56,8 +56,8 @@ function portais(cat) {
   return kSecao('Onde procurar mais', '<div class="portais">' + PORTAIS_RADAR[cat].map(p => '<a class="portal" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.nome) + ' ↗</a>').join('') + '</div><p class="mut peq" style="margin-top:6px">Achou algo? Cole o anúncio na Caixa: a ficha entra conferida no radar.</p>');
 }
 
-function grupos(ctx, ui, cat, lista) {
-  const g = [];
+function grupos(ctx, ui, cat, todas) {
+  const g = [], lista = todas.filter(o => !o.espera), espera = todas.filter(o => o.espera);
   if (cat === 'concurso') {
     const por = k => lista.filter(o => etapaConcurso(o, ctx.hoje) === k);
     g.push(['Inscrições abertas', por('aberto')], ['Abrem em breve', por('abre-em-breve')], ['Previstos, pedidos e autorizados', lista.filter(o => ['previsto', 'pedido', 'autorizado', 'banca'].indexOf(etapaConcurso(o, ctx.hoje)) >= 0)], ['Sem previsão (acompanhar)', por('sem-previsao')], ['Encerrados', por('encerrado')]);
@@ -67,10 +67,11 @@ function grupos(ctx, ui, cat, lista) {
   } else {
     Object.keys(SUBTIPOS_UNIV).forEach(k => g.push([SUBTIPOS_UNIV[k], lista.filter(o => subtipoUniv(o) === k)]));
   }
+  const emEspera = espera.length ? '<details class="vinc espera" id="espera-' + cat + '"><summary>Em espera (' + espera.length + ')</summary><div class="vinc-c"><p class="mut peq">Você deixou para depois. Não aparecem em Hoje nem nos avisos.</p><div class="rgrid">' + espera.map(o => cartaoRadar(ctx, o)).join('') + '</div></div></details>' : '';
   return g.filter(x => x[1].length).map((x, i) => {
     const fechado = (x[0] === 'Encerrados' || x[0] === 'Empresas para acompanhar') && !ui.radarTudo;
     return kSecao(x[0] + ' (' + x[1].length + ')', fechado ? '<p class="mut peq">' + kBotao('Mostrar', 'radar-tudo', {}, 'suave peq') + '</p>' : '<div class="rgrid">' + x[1].map(o => cartaoRadar(ctx, o)).join('') + '</div>');
-  }).join('');
+  }).join('') + emEspera;
 }
 
 export function viewCategoria(ctx, ui, cat) {
@@ -79,7 +80,7 @@ export function viewCategoria(ctx, ui, cat) {
   let lista = ctx.opps.filter(o => o.categoria === cat && !o.arquivada && FECHADO_R.indexOf(o.status) < 0);
   if (q) lista = lista.filter(o => semAcento(o.org + ' ' + o.role + ' ' + (o.city || '') + ' ' + (o.track || '')).indexOf(q) >= 0);
   if (ui.soEncaixa) lista = lista.filter(o => encaixeFormatura(o) !== 'nao');
-  const abertas = lista.filter(o => cat === 'concurso' ? etapaConcurso(o, ctx.hoje) === 'aberto' : situacaoAgora(o, ctx.hoje) === 'aberta').length;
+  const abertas = lista.filter(o => !o.espera).filter(o => cat === 'concurso' ? etapaConcurso(o, ctx.hoje) === 'aberto' : situacaoAgora(o, ctx.hoje) === 'aberta').length;
   const breve = lista.filter(o => situacaoAgora(o, ctx.hoje) === 'em-breve').length;
   let h = '<div class="rtopo"><p class="mut">' + esc(info.desc) + '</p><div class="rnums"><span><b>' + abertas + '</b> abertas agora</span>' + (cat !== 'concurso' ? '<span><b>' + breve + '</b> abrem em breve</span>' : '') + '<span><b>' + lista.length + '</b> no radar</span></div></div>';
   h += '<div class="filtros"><input type="text" id="busca" data-input="busca" placeholder="' + (ctx.mobile ? 'Buscar nesta categoria' : 'Buscar nesta categoria (atalho: /)') + '" aria-label="Buscar nesta categoria" value="' + esc(ui.busca || '') + '" style="flex:1;min-width:200px">'

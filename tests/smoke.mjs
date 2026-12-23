@@ -364,6 +364,16 @@ await page.keyboard.press('Control+k'); await page.waitForTimeout(80); await pag
 ok((await page.locator('.paleta').count()) === 0, 'Esc fecha a busca rápida');
 await page.click('.lado-busca'); await page.waitForTimeout(100); await page.keyboard.type('tema escuro'); await page.waitForTimeout(120); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
 ok(await page.evaluate(() => { const h = [...document.querySelectorAll('main h2')].find(e => e.textContent === 'Aparência'); return location.hash === '#/voce' && h && h.getBoundingClientRect().top < innerHeight; }), 'busca acha um ajuste por outra palavra e rola até ele');
+// Sino, ajustes e vaga em espera
+await page.evaluate(() => { location.hash = '#/hoje'; }); await page.waitForTimeout(200);
+await page.click('.lado-sino'); await page.waitForTimeout(200);
+ok((await page.locator('#painel h2').innerText()) === 'Avisos', 'o sino abre a folha de avisos');
+await page.click('[data-act=avisos-aba]'); await page.waitForTimeout(120); await page.click('#painel .inter >> nth=0'); await page.waitForTimeout(200);
+ok(await page.evaluate(() => window.__agroradar.state.avisos.ligado === false && document.querySelectorAll('#painel .inter').length === 1 && !document.querySelector('.sino-n')), 'um toque desliga todos os avisos');
+await page.click('#painel .inter >> nth=0'); await page.waitForTimeout(200); await page.click('#painel [data-act=fechar]'); await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(250);
+ok(await page.evaluate(() => window.__agroradar.state.avisos.ligado === true && !![...document.querySelectorAll('main h2')].find(h => h.textContent === 'Avisos')), 'e religa; o mesmo interruptor fica em Você');
+await page.evaluate(() => { window.__agroradar.ui.alvosSub = 'concurso'; location.hash = '#/alvos'; }); await page.waitForTimeout(300);
+ok(await page.evaluate(() => { const d = document.getElementById('espera-concurso'); return d && !d.open && /CETESB/.test(d.textContent); }), 'vaga em espera fica recolhida no fim da lista, sem sumir');
 { // celular: lupa no alto, foco no campo, cidade e palavras fora de ordem, meses em uma linha, aba ativa volta ao topo
   const cx = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true }), m = await cx.newPage(); m.on('pageerror', e => erros.push('celular: ' + e.message));
   await m.goto(page.url().split('#')[0]); await m.waitForSelector('#app *');
