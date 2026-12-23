@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 127 módulos, 12516 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 138 módulos, 12117 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -11,11 +11,11 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/agenda.js | 101 | junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única. | TIPOS, itensDaAgenda, itensDoDia, conflitos, filaDoDia, resumoSemana | 5 |
 | core/areas.js | 32 | resumo de cada área de concentração (ilha do mapa): domínio, horas que faltam, vagas, próximo tópico e trilhas | resumoDaArea, areasOrdenadas | 1 |
 | core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 5 |
-| core/aulas.js | 27 | liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou. | AULAS, VALE_DIAS, QUESTOES_PRONTAS, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 12 |
+| core/aulas.js | 48 | liga tópico → aula → questão → fonte. É a única porta de entrada do conteúdo: as telas não leem os arquivos de | AULAS, VALE_DIAS, fonteDe, QUESTOES_PRONTAS, questaoProvada, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 13 |
 | core/avisos.js | 76 | o que merece um aviso, quando, e com que palavras. Parte pura: a tela, o sino e a notificação do sistema leem  | TIPOS_AVISO, ANTECEDENCIAS, AVISOS_PADRAO, prefsAvisos, avisaPrazo, avisaProva, avisosAtuais, avisosNovos, marcaVistos, agendaDeAvisos | 4 |
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 4 |
 | core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
-| core/ctx.js | 35 | monta o "contexto" que as telas e os motores leem: catálogo + edições do usuário, já mesclados. | oppsMescladas, montarContexto, oppsDoNo, topicosDoNo | 2 |
+| core/ctx.js | 32 | monta o "contexto" que as telas e os motores leem: catálogo + edições do usuário, já mesclados. | oppsMescladas, montarContexto, oppsDoNo, topicosDoNo | 2 |
 | core/cursos-vagas.js | 78 | links externos que você guarda em cada curso, e a ligação entre cursos e vagas (manual ou sugerida pelas trilh | MAX_LINKS_CURSO, MAX_VAGAS_CURSO, linksDoCurso, adicionaLinkCurso, removeLinkCurso, vinculosDoCurso, ligaCursoVaga, vagasSugeridasDoCurso, cursosDaVaga | 3 |
 | core/cursos.js | 96 | estado dos cursos (quero, fazendo, feito), tempo dedicado, nível do currículo e bloco pronto para o currículo. | ESTADOS_CURSO, ROTULO_ESTADO, NIVEIS_CV, NOMES_CV, todosCursos, filtraCursos, pontosDoCurso, estadoDoCurso, marcaCurso, guardaLinkCertificado, registraMinutosCurso, cursosFeitos (+9) | 7 |
 | core/diarios.js | 31 | monta a busca no Querido Diário (API pública) e converte a resposta em rascunhos de ficha. | API_DIARIOS, CIDADES_IBGE, PALAVRAS_DIARIOS, urlBusca, rascunhosDeResposta, semRepetidos, ehRascunhoValido | 2 |
@@ -47,29 +47,39 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/terreno.js | 117 | o "chão" do mapa: transforma os campos (pontos com raio de influência) em ilhas feitas de quadradinhos. | CELULA_TERRENO, calculaTerreno, posicionaEnfeites | 1 |
 | core/treino.js | 50 | treino de questões com correção na hora: monta a lista, guarda acertos e erros por questão e avisa a revisão e | anotaQuestao, questoesErradas, placarQuestoes, montaMistura, novoTreino, placarTreino, fechaTreino, notaSugerida | 5 |
 | core/trilhas-calc.js | 67 | estações de cada trilha (tópicos em ordem de pré-requisito), progresso, próxima estação e relevância. | DOMINIO_FIRME, ordenaPorPrereq, estacoesDaTrilha, resumoDaTrilha, trilhasOrdenadas, trilhaAtiva, estudoDeHoje | 11 |
-| core/util.js | 55 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+10) | 69 |
+| core/util.js | 55 | funções puras de apoio: segurança de HTML, datas ISO, ids. | esc, safeUrl, todayISO, isISO, addDays, daysBetween, weekday, mondayOf, monthStart, daysInMonth, fmtBR, fmtCurto (+10) | 70 |
+| core/vaga-padrao.js | 8 | o valor de cada campo quando a vaga não diz nada. "hipotese" e "a-confirmar" são o padrão de propósito: verifi | VAGA_PADRAO | 1 |
+| core/vagas.js | 13 | a lista única de oportunidades do app. Antes eram três listas e um remendo por cima; agora cada vaga mora em u | VAGAS, linkGenerico | 1 |
 
 ## Dados estáticos (catálogos e pesquisas)
 
 | Módulo | Linhas | Para quê | Exporta | Usado por |
 | --- | --- | --- | --- | --- |
-| data/aulas-agua.js | 416 | aulas de recursos hídricos, hidrologia e qualidade da água. Mesmo formato de aulas-leis.js; ver docs/AULAS.md. | AULAS_AGUA | 1 |
-| data/aulas-campo.js | 194 | aulas de água, saneamento, insumos, recuperação e SIG. Mesmo formato e mesma conferência de aulas-leis.js. | AULAS_CAMPO | 1 |
-| data/aulas-dados.js | 445 | aulas de geoprocessamento, sensoriamento remoto, dados e agricultura digital. Mesmo formato de aulas-leis.js;  | AULAS_DADOS | 1 |
-| data/aulas-gerais.js | 169 | matérias gerais de concurso: português, lógica, administração pública, informática e dados públicos. Mesmo for | AULAS_GERAIS | 1 |
-| data/aulas-gestao.js | 196 | aulas de licitações, agências reguladoras e áreas contaminadas. Mesmo formato de aulas-leis.js. | AULAS_GESTAO | 1 |
-| data/aulas-leis.js | 178 | aulas de legislação ambiental. As normas foram conferidas no texto oficial na data de `conferido`; ver docs/AU | AULAS_LEIS | 1 |
-| data/catalog.js | 2237 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_OPPS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 17 |
+| data/aulas/agua.js | 360 | aulas de água: política, comitês, planos, cobrança, outorga e hidrologia. Formato em docs/AULAS.md; fontes só  | AULAS_AGUA | 1 |
+| data/aulas/campo.js | 236 | aulas de campo: insumos, receituário e agricultura digital. Formato em docs/AULAS.md; fontes só pelo id de fon | AULAS_CAMPO | 1 |
+| data/aulas/dados.js | 142 | aulas de estatística, R e gráficos. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_DADOS | 1 |
+| data/aulas/geo.js | 288 | aulas de geoprocessamento e satélite. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_GEO | 1 |
+| data/aulas/gerais.js | 187 | aulas de matérias gerais de prova. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_GERAIS | 1 |
+| data/aulas/legislacao.js | 231 | aulas de legislação ambiental: licenciamento, EIA, infrações, crimes, Código Florestal e CAR. Formato em docs/ | AULAS_LEGISLACAO | 1 |
+| data/aulas/poluicao.js | 160 | aulas de resíduos sólidos, qualidade do ar e clima. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_POLUICAO | 1 |
+| data/aulas/publico.js | 298 | aulas de setor público: saneamento, agências, licitações, administração e dados públicos. Formato em docs/AULA | AULAS_PUBLICO | 1 |
+| data/aulas/qualidade.js | 271 | aulas de qualidade da água e esgoto. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_QUALIDADE | 1 |
+| data/aulas/solo.js | 207 | aulas de solo: áreas contaminadas, remediação e recuperação. Formato em docs/AULAS.md; fontes só pelo id de fo | AULAS_SOLO | 1 |
+| data/catalog.js | 381 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 16 |
 | data/cursos.js | 178 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |
-| data/editais.js | 85 | programas de editais. O primeiro é um MODELO DE DEMONSTRAÇÃO (dados fictícios); os outros são reais, lidos no  | EDITAIS | 2 |
-| data/extra-opps.js | 187 | oportunidades acrescentadas por tools/merge-opps.mjs (não edite à mão). | EXTRA_OPPS | 1 |
+| data/editais.js | 86 | programas de editais. O primeiro é um MODELO DE DEMONSTRAÇÃO (dados fictícios); os outros são reais, lidos no  | EDITAIS | 2 |
+| data/fontes-estado.js | 136 | escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes. | FONTES_ESTADO | 2 |
+| data/fontes.js | 144 | registro único de todas as fontes do conteúdo de estudo. Aula, questão e edital apontam para o id daqui; nenhu | FONTES, NIVEL_DO_TIPO | 2 |
 | data/map-data.js | 607 |  | CAREER_MAP | 1 |
 | data/map-novos.js | 116 | ampliação do mapa (22/12/2026): três ilhas novas com carreiras fora do óbvio para quem faz Agronomia. | ILHAS_NOVAS, CAMPOS_NOVOS, LIGACOES_NOVAS | 1 |
 | data/novidades.js | 11 | as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check | NOVIDADES | 2 |
 | data/radar-relatorio.js | 196 | GERADO por `npm run radar` (toda segunda, pelo GitHub; notícias, todo dia). Não edite à mão: a próxima rodada  | RADAR_RELATORIO | 1 |
-| data/radar.js | 232 | pesquisa de 20/12/2026: oportunidades novas nas 3 categorias do radar, ciclos anuais e portais. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, RADAR_OPPS, RADAR_PATCH, PORTAIS_RADAR | 2 |
-| data/topics.js | 169 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
+| data/radar.js | 40 | as 3 categorias do Radar e os portais onde procurar. As vagas moram em src/data/vagas/. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, PORTAIS_RADAR | 1 |
+| data/topics.js | 172 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
 | data/trilhas.js | 39 | trilhas de estudo: caminhos entre campos do mapa, ligados às 3 categorias do radar e às áreas de Cursos. | TRILHAS | 7 |
+| data/vagas/concursos.js | 238 | concursos e provas. Uma vaga por item; o que falta aqui vem de src/core/vaga-padrao.js. Regras em docs/DADOS.m | VAGAS_CONCURSOS | 1 |
+| data/vagas/estagios.js | 292 | estágios e trainees em empresas e órgãos. Uma vaga por item; o que falta aqui vem de src/core/vaga-padrao.js.  | VAGAS_ESTAGIOS | 1 |
+| data/vagas/universidade.js | 162 | bolsas, pesquisa, extensão, intercâmbio e pós. Uma vaga por item; o que falta aqui vem de src/core/vaga-padrao | VAGAS_UNIVERSIDADE | 1 |
 
 ## Telas (devolvem HTML em texto)
 
@@ -78,7 +88,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/alvos.js | 91 | oportunidades, editais e triagem num só lugar. | promptEdital, viewAlvos | 2 |
 | views/areas.js | 42 | áreas de concentração: escolher até 3 focos, ver como anda cada uma e abrir a folha da área. | viewAreas, painelArea, linhaTopico | 2 |
 | views/assuntos.js | 37 | Quadro de assuntos: uma coluna por área, cada tópico como cartão com a plantinha do estágio. | viewAssuntos | 1 |
-| views/aula.js | 57 | a aula curta de um tópico: ideia central, pontos, tabela, o que mudou, um caso para pensar e a fonte oficial. | negritos, corpoAula, botaoTreino, blocoAula, chipAula, listaDeAulas | 5 |
+| views/aula.js | 58 | a aula curta de um tópico: ideia central, pontos, tabela, o que mudou, um caso para pensar e a fonte oficial. | negritos, corpoAula, botaoTreino, blocoAula, chipAula, listaDeAulas | 5 |
 | views/avisos.js | 58 | a folha do sino: a lista de avisos e os ajustes (ligar, desligar e escolher), tudo no mesmo lugar. | painelAvisos, cartaoAvisosVoce | 2 |
 | views/boas-vindas.js | 27 | três perguntas curtas que montam o app: o que você busca, em que áreas e quanto tempo tem. | RITMOS, capacidadeDoRitmo, ritmoAtual, cartaoBoasVindas, painelBoasVindas | 3 |
 | views/caixa.js | 25 | Caixa de entrada: varredura semanal, fichas novas aguardando conferência e vagas para conferir de novo. | viewCaixa | 1 |
@@ -86,7 +96,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/calendario.js | 56 | agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app. | CAMADAS, viewCalendario | 1 |
 | views/categorias.js | 114 | as 3 categorias do radar: concursos, estágios em empresas e universidade. | cartaoRadar, linhaRadar, viewCategoria | 1 |
 | views/cursos.js | 119 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
-| views/estudar.js | 82 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
+| views/estudar.js | 83 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
 | views/hoje.js | 133 | tela inicial: o que fazer agora, em ordem, e como estou indo. | viewHoje | 1 |
 | views/jogo.js | 54 | rega diária, horta de tópicos, conquistas e missões. Tudo some com o "modo sóbrio". | viewRegas, viewHorta, viewConquistas | 3 |
 | views/mapa-modos.js | 59 | o painel ao lado do mapa: "você está aqui", destino com rota e o conteúdo de cada lente. | LENTES, horasTxt, lateral | 3 |
@@ -96,17 +106,18 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/painel-cal.js | 33 | painéis do calendário: novo evento, evento, bloco de estudo. | painelNovo, painelEvento, painelBloco | 1 |
 | views/painel.js | 123 | painel de contexto à direita: detalhes de vaga, edital, campo do mapa ou dia. | viewPainel | 1 |
 | views/prontidao.js | 24 | painel de prontidão por alvo: cobertura por disciplina e projeção até a prova. | viewProntidao | 1 |
-| views/prova.js | 56 | simulado de edital: cartão na aba Prática, como é a prova na folha do edital e o resultado com a nota da banca | secaoProvas, blocoProva, resultadoDaProva | 3 |
+| views/prova.js | 57 | simulado de edital: cartão na aba Prática, como é a prova na folha do edital e o resultado com a nota da banca | secaoProvas, blocoProva, resultadoDaProva | 3 |
 | views/quadro.js | 52 | quadro estilo Trello: uma coluna por etapa, cartões que se arrastam e regras que ajudam. | viewQuadro | 1 |
 | views/radar-painel.js | 55 | Radar → Atualizações: o que mudou desde a última conferência e o que pede uma decisão sua. | radarAnimado, viewAtualizacoes | 1 |
+| views/ref.js | 26 | de onde saiu cada resposta, com link para abrir o material inteiro. Usado no treino, no simulado, na prova e n | PAGINA_FONTES, refDaQuestao, linhaFonte, linkFontes | 6 |
 | views/revisao.js | 44 | assistente de revisão semanal (domingo, ~10 min), em 5 passos. | viewRevisao | 1 |
 | views/sessao.js | 46 | sessão de estudo em tela cheia: um tópico, um relógio, uma plantinha crescendo. Minimiza para uma faixa sem pa | NOTAS_SESSAO, faixaSessao, viewSessao, viewSessaoFim, sessaoValida | 2 |
-| views/simulado.js | 65 | banco de questões, importação por IA, prova cronometrada em tela cheia e correção. | viewBanco, questaoCorrigida, viewSimulado | 3 |
+| views/simulado.js | 66 | banco de questões, importação por IA, prova cronometrada em tela cheia e correção. | viewBanco, questaoCorrigida, viewSimulado | 3 |
 | views/sync-card.js | 29 | seção "Sincronizar com outros aparelhos" (Gist privado do GitHub, cifrado). Mostrada em Você. | viewSync | 1 |
 | views/topico.js | 45 | folha de um tópico: como você está, estudar, onde procurar material, suas anotações e por que ele importa. | buscasDoTopico, blocoMaterial, painelTopico | 2 |
-| views/treino.js | 45 | uma questão por vez, em tela cheia: responde, vê na hora se acertou e por quê. | viewTreino, cartaoTreinar | 2 |
+| views/treino.js | 46 | uma questão por vez, em tela cheia: responde, vê na hora se acertou e por quê. | viewTreino, cartaoTreinar | 2 |
 | views/trilhas.js | 81 | trilhas de estudo desenhadas como linha de metrô: cada estação é um tópico, na ordem dos pré-requisitos. | metroSvg, metroLista, painelTrilha, viewTrilhas | 2 |
-| views/voce.js | 77 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
+| views/voce.js | 85 | preferências: capacidade, dias indisponíveis, pesos, backup, calendário externo, tema e saúde dos dados. | viewVoce | 1 |
 
 ## Interface com DOM (sprites, gestos, armazenamento do navegador)
 

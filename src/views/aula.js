@@ -1,10 +1,11 @@
 // aula.js — a aula curta de um tópico: ideia central, pontos, tabela, o que mudou, um caso para pensar e a fonte oficial.
-import { esc, safeUrl, fmtBR } from '../core/util.js';
+import { esc, fmtBR } from '../core/util.js';
 import { aulaDe, questoesDaAula, aulaVelha, AULAS } from '../core/aulas.js';
 import { placarQuestoes } from '../core/treino.js';
 import { estagio } from '../core/mastery.js';
 import { spEstagio } from '../ui/sprites.js';
 import { kBotao, kChip } from '../ui/kit.js';
+import { linhaFonte, linkFontes } from './ref.js';
 
 export const negritos = s => esc(s).replace(/R\$ (?=\d)/g, 'R$\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const listaAula = l => '<ul>' + l.map(x => '<li>' + negritos(x) + '</li>').join('') + '</ul>';
@@ -24,8 +25,8 @@ export function corpoAula(ctx, a, onde) {
   return a.blocos.map(b => '<h4>' + esc(b[0]) + '</h4>' + listaAula(b[1])).join('') + (a.tabela ? tabelaAula(a.tabela) : '') + (a.codigo ? codigoAula(a) : '')
     + '<div class="aula-at"><h4>Fique de olho</h4>' + listaAula(a.atencao) + '</div>'
     + '<h4>Pense num caso</h4><p>' + esc(a.caso[0]) + '</p><details class="vinc" id="ac-' + onde + '-' + esc(a.id) + '"><summary>Ver a resposta</summary><div class="vinc-c"><p>' + esc(a.caso[1]) + '</p></div></details>'
-    + '<h4>Direto na fonte</h4><ul class="tp-l">' + a.fontes.map(f => '<li><a href="' + esc(safeUrl(f[1])) + '" target="_blank" rel="noopener noreferrer">' + esc(f[0]) + ' ↗</a><span class="mut peq">' + esc(f[2]) + '</span></li>').join('') + '</ul>'
-    + '<p class="mut peq">Conferido em ' + fmtBR(a.conferido) + '.' + (aulaVelha(a, ctx.hoje) ? ' <b>Já faz mais de um ano: confira se a norma mudou.</b>' : ' Norma muda: antes de uma prova, abra a fonte.') + '</p>';
+    + '<h4>Direto na fonte</h4><ul class="tp-l">' + a.fontes.map(linhaFonte).join('') + '</ul>'
+    + '<p class="mut peq">Conferido em ' + fmtBR(a.conferido) + '.' + (aulaVelha(a, ctx.hoje) ? ' <b>Já faz mais de um ano: confira se a norma mudou.</b>' : ' Norma muda: antes de uma prova, abra a fonte.') + ' ' + linkFontes() + '</p>';
 }
 
 export function botaoTreino(ctx, id, a, cls) {

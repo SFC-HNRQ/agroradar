@@ -5,7 +5,7 @@ import { classificaManchete, itensDoRss, escolheNoticias, buscaNoticias } from '
 import { CAREER_MAP } from '../src/data/map-data.js';
 import { TOPICS, DISCIPLINAS } from '../src/data/topics.js';
 import { MAP_NODE_IDS } from '../src/data/catalog.js';
-import { RADAR_OPPS } from '../src/data/radar.js';
+import { VAGAS } from '../src/core/vagas.js';
 import { montarContexto } from '../src/core/ctx.js';
 import { estadoInicial } from '../src/core/store.js';
 import { resumoRadar, chaveDispensa } from '../src/core/radar-saude.js';
@@ -66,6 +66,6 @@ test('mapa ampliado: 10 ilhas, 38 campos completos, com tópicos, ligações e v
   });
   TOPICS.forEach(t => assert.ok(DISCIPLINAS.includes(t.discipline), t.id + ': ' + t.discipline));
   CAREER_MAP.nodes.filter(n => n.cluster === 'estado').forEach(n => assert.ok(c.opps.some(o => (o.mapNodes || []).includes(n.id)), n.id + ' sem vaga'));
-  const r = RADAR_OPPS.find(o => o.id === '2027-receita-federal'); assert.equal(r.deadline, '2027-02-04'); assert.equal(r.deadlineHora, '16:00');
+  const r = VAGAS.find(o => o.id === '2027-receita-federal'); assert.equal(r.deadline, '2027-02-04'); assert.equal(r.deadlineHora, '16:00');
 });
 /* EOF:noticias-test */

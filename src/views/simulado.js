@@ -5,6 +5,7 @@ import { achaQuestao } from '../core/aulas.js';
 import { restanteProva, relogioProva } from '../core/prova.js';
 import { kBotao, kChip } from '../ui/kit.js';
 import { resultadoDaProva } from './prova.js';
+import { refDaQuestao } from './ref.js';
 
 const LETRAS = 'ABCDEF';
 const fmtT = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.max(0, s % 60)).padStart(2, '0');
@@ -29,7 +30,7 @@ export function questaoCorrigida(ctx, d, i) {
   const q = achaQuestao(ctx.state, d.id); if (!q) return ''; const t = ctx.topicsById[q.topicId];
   return '<div class="card"><p class="mut peq">' + (i + 1) + ' · ' + esc(t ? t.title : '') + ' ' + kChip(d.acertou ? 'acertou' : d.resp === null ? 'em branco' : 'errou', d.acertou ? 'ok' : 'bad') + '</p><p style="margin:6px 0">' + esc(q.enunciado) + '</p>'
     + '<ul class="sim-g">' + q.alternativas.map((a, k) => '<li' + (k === q.gabarito ? ' class="certa"' : k === d.resp ? ' class="errada"' : '') + '>' + LETRAS[k] + ') ' + esc(a) + (k === q.gabarito ? ' <b>certa</b>' : k === d.resp ? ' <b>sua resposta</b>' : '') + '</li>').join('') + '</ul>'
-    + (q.comentario ? '<p class="mut peq" style="margin-top:6px">' + esc(q.comentario) + '</p>' : '') + '<p class="mut peq">' + (q.conferida ? esc(q.ref || '') : 'Questão da sua IA, não conferida.') + '</p></div>';
+    + (q.comentario ? '<p class="mut peq" style="margin-top:6px">' + esc(q.comentario) + '</p>' : '') + '<p class="mut peq">' + refDaQuestao(q) + '</p></div>';
 }
 
 function corrigido(ctx, ui) {

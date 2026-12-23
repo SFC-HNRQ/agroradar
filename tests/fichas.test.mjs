@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { validaFicha, normalizaFicha, acharDuplicada, criaId, similaridade, promptFicha, vencidasParaConferir } from '../src/core/ficha.js';
 import { urlBusca, rascunhosDeResposta, semRepetidos, ehRascunhoValido } from '../src/core/diarios.js';
 import { CAREER_MAP } from '../src/data/map-data.js';
-import { DEFAULT_OPPS, ENUMS } from '../src/data/catalog.js';
+import { ENUMS } from '../src/data/catalog.js';
+import { VAGAS } from '../src/core/vagas.js';
 
 const nos = CAREER_MAP.nodes.map(n => n.id);
 const boa = { org: 'CETESB Piracicaba', role: 'Estagiário de Engenharia', kind: 'vaga-aberta', sourceUrl: 'https://exemplo.org/vaga/1', city: 'Piracicaba', modality: 'Presencial', shift: 'Manhã', deadline: '2027-02-10', payMin: 1500, payMax: 1800, track: ENUMS.tracks[0], mapNodes: [nos[0]], checklist: ['Enviar currículo'] };
@@ -18,7 +19,7 @@ test('ficha: válida passa, erros vêm em português por campo', () => {
 });
 
 test('ficha: normaliza como hipótese, com id único e fonte registrada', () => {
-  const o = normalizaFicha(boa, DEFAULT_OPPS.map(x => x.id), '2026-12-20', 'manual');
+  const o = normalizaFicha(boa, VAGAS.map(x => x.id), '2026-12-20', 'manual');
   assert.equal(o.verificationStatus, 'hipotese'); assert.equal(o.status, 'No Radar'); assert.equal(o.distanceKm, 0);
   assert.match(o.id, /^2027-cetesb-piracicaba-estagiario/); assert.equal(o.checklist[0].done, false); assert.equal(o.foundAt, '2026-12-20');
   assert.notEqual(criaId(boa, [o.id], '2026-12-20'), o.id);

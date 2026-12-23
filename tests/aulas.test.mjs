@@ -1,7 +1,7 @@
 // Aulas e treino: dados completos e com fonte, correção na hora, caderno de erros e nada contado em dobro.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AULAS, QUESTOES_PRONTAS, aulaDe, achaQuestao, aulaVelha } from '../src/core/aulas.js';
+import { AULAS, QUESTOES_PRONTAS, aulaDe, achaQuestao, aulaVelha, fonteDe } from '../src/core/aulas.js';
 import { montaMistura, questoesErradas, placarQuestoes, notaSugerida, fechaTreino, novoTreino } from '../src/core/treino.js';
 import { montaSimulado, corrigeSimulado } from '../src/core/questoes.js';
 import { ACOES_TREINO as T } from '../src/acoes-treino.js';
@@ -23,14 +23,14 @@ function responde(e, certas) { // responde o treino inteiro: as primeiras `certa
   const t = e.ui.treino; for (let i = 0; i < t.ids.length; i++) { const q = achaQuestao(e.state, t.ids[i]); T['treino-resp']({ k: i < certas ? q.gabarito : (q.gabarito + 1) % 4 }, e); T['treino-prox']({}, e); }
 }
 
-test('aulas: tópicos existem, 5 a 15 questões cada, fonte https, data de conferência e textos completos', () => {
+test('aulas: tópicos existem, 5 a 30 questões cada, fonte do registro, data de conferência e textos completos', () => {
   const topicos = app().ctx().topicsById, vistos = new Set(), ids = new Set();
   assert.ok(AULAS.length >= 13);
   for (const a of AULAS) {
     assert.ok(!ids.has(a.id)); ids.add(a.id); assert.match(a.conferido, /^\d{4}-\d\d-\d\d$/); assert.ok(a.ideia.length > 40 && a.min >= 3 && a.blocos.length && a.atencao.length && a.caso.length === 2, a.id);
     for (const t of a.ids) { assert.ok(topicos[t], t); assert.ok(!vistos.has(t), 'um tópico, uma aula: ' + t); vistos.add(t); }
-    for (const f of a.fontes) { assert.match(f[1], /^(https:\/\/[a-z0-9.-]*(gov\.br|leg\.br|embrapa\.br|usp\.br|inpe\.br|baciaspcj\.org\.br|mapbiomas\.org|copernicus\.eu|developers\.google\.com|r4ds\.hadley\.nz|sistemafaep\.org\.br|tjsp\.jus\.br|dronesense\.com\.br)|http:\/\/www\.leb\.esalq\.usp\.br)\//, 'fonte oficial ou de pesquisa: ' + f[1]); assert.ok(f[2]); }
-    assert.ok(a.questoes.length >= 5 && a.questoes.length <= 15, a.id); if (a.tabela) for (const l of a.tabela.linhas) assert.equal(l.length, a.tabela.cab.length, a.id);
+    assert.ok(a.fontes.length); for (const f of a.fontes) { assert.ok(fonteDe(f[0]), a.id + ' ' + f[0]); assert.ok(f[1], a.id + ' diz o que ler em ' + f[0]); }
+    assert.ok(a.questoes.length >= 5 && a.questoes.length <= 30, a.id); if (a.tabela) for (const l of a.tabela.linhas) assert.equal(l.length, a.tabela.cab.length, a.id);
   }
 });
 

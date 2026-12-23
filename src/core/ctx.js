@@ -1,7 +1,5 @@
 // ctx.js — monta o "contexto" que as telas e os motores leem: catálogo + edições do usuário, já mesclados.
-import { DEFAULT_OPPS } from '../data/catalog.js';
-import { EXTRA_OPPS } from '../data/extra-opps.js';
-import { RADAR_OPPS, RADAR_PATCH } from '../data/radar.js';
+import { VAGAS } from './vagas.js';
 import { categoriaDaOpp } from './radar-calc.js';
 import { TOPICS } from '../data/topics.js';
 import { RADAR_RELATORIO } from '../data/radar-relatorio.js';
@@ -10,8 +8,7 @@ import { CAREER_MAP } from '../data/map-data.js';
 import { todayISO } from './util.js';
 
 export function oppsMescladas(state) {
-  const base = DEFAULT_OPPS.concat(EXTRA_OPPS).map(o => RADAR_PATCH[o.id] ? Object.assign({}, o, RADAR_PATCH[o.id]) : o).concat(RADAR_OPPS);
-  return base.concat(state.customOpps).map(o => { const m = Object.assign({}, o, state.oppOverlay[o.id] || {}); m.categoria = categoriaDaOpp(m); return m; });
+  return VAGAS.concat(state.customOpps).map(o => { const m = Object.assign({}, o, state.oppOverlay[o.id] || {}); m.categoria = categoriaDaOpp(m); return m; });
 }
 
 export function montarContexto(state, hoje) {
