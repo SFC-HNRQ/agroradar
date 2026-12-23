@@ -10,7 +10,7 @@ import { FONTES_ESTADO } from '../src/data/fontes-estado.js';
 import { TRECHOS } from '../tools/fontes-trechos.mjs';
 import { refDaQuestao, linhaFonte } from '../src/views/ref.js';
 import { robotsPermite } from '../tools/radar-lib.mjs';
-import { semEntidades, decodifica, limpa } from '../tools/fontes.mjs';
+import { semEntidades, decodifica, limpa, mantem } from '../tools/fontes.mjs';
 
 const chaves = AULAS.flatMap(a => a.questoes.map(q => a.id + ':' + q.n)), ARQ = 'tests/questoes-ids.json';
 
@@ -51,5 +51,10 @@ test('robô das fontes: acento por entidade, latin1 e robots.txt com curinga', (
   assert.equal(limpa(semEntidades('Interven&ccedil;&atilde;o n&ordm; 5, &sect; 2&#186;')), 'intervencao no 5 2o'); assert.equal(decodifica(Buffer.from([0x63, 0xe7, 0xe3, 0x6f]), 'text/html'), 'cção');
   const r = 'User-agent: *\nDisallow: /*busca$\nDisallow: /privado\nAllow: /privado/ok\n';
   assert.deepEqual(['/leis/9433.html', '/a/busca', '/privado/x', '/privado/ok/1'].map(c => robotsPermite(r, c)), [true, false, false, true]);
+});
+test('site fora do ar não apaga leitura boa; página que sumiu conta na hora', () => {
+  const ok = ['ok', '2026-12-23'];
+  assert.equal(mantem(ok, 'sem-resposta', '2026-12-30'), true); assert.equal(mantem(ok, 'bloqueada', '2027-01-05'), true); assert.equal(mantem(ok, 'sem-resposta', '2027-01-20'), false);
+  assert.equal(mantem(ok, 'quebrada', '2026-12-30'), false); assert.equal(mantem(['bloqueada', '2026-12-23'], 'sem-resposta', '2026-12-30'), false); assert.equal(mantem(undefined, 'ok', '2026-12-30'), false);
 });
 /* EOF:fontes.test */

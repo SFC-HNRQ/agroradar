@@ -1,7 +1,7 @@
 // tools/fontes.mjs — robô das fontes: abre cada link de src/data/fontes.js, lê a página ou o PDF, procura os trechos de fontes-trechos.mjs e grava src/data/fontes-estado.js.
 // Lei federal: o Planalto recusa robôs, então o texto é lido na base pública do Congresso Nacional (normas.leg.br), que libera a leitura. O link que o app mostra continua o do Planalto.
 // Educação igual à do Radar: identifica-se, um pedido por vez em cada site, respeita robots.txt e não insiste quando o site recusa. Ler PDF pede o pdftotext (poppler-utils).
-// Uso: node tools/fontes.mjs [--so id1,id2] [--seco]
+// Uso: node tools/fontes.mjs [--so id1,id2] [--seco] · depois de reler uma lei que mudou: node tools/fontes.mjs --relido id1,id2 (tira o aviso, sem rede)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { AULAS } from '../src/core/aulas.js';
 import { FONTES_ESTADO } from '../src/data/fontes-estado.js';
 import { TRECHOS } from './fontes-trechos.mjs';
 
-const args = process.argv.slice(2), so = args.includes('--so') ? args[args.indexOf('--so') + 1].split(',') : null;
+const args = process.argv.slice(2), relido = args.includes('--relido') ? args[args.indexOf('--relido') + 1].split(',') : null, so = relido ? [] : args.includes('--so') ? args[args.indexOf('--so') + 1].split(',') : null;
 const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const espera = ms => new Promise(r => setTimeout(r, ms)), MEM = 'tools/fontes-memoria.json';
 export const limpa = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -31,6 +31,8 @@ function textoDoPdf(buf) {
   const f = path.join(os.tmpdir(), 'fonte-' + process.pid + '-' + Math.random().toString(36).slice(2) + '.pdf');
   try { fs.writeFileSync(f, buf); return execFileSync('pdftotext', ['-q', '-enc', 'UTF-8', f, '-'], { maxBuffer: 200e6 }).toString('utf8'); } catch (e) { return null; } finally { fs.rmSync(f, { force: true }); }
 }
+// Um dia ruim do site não apaga o que já foi lido: a leitura boa vale por 21 dias. Página que não existe mais (404) conta na hora.
+export function mantem(antes, st, dia) { return !!antes && ['ok', 'congresso'].includes(antes[0]) && ['sem-resposta', 'bloqueada', 'navegador'].includes(st) && (Date.parse(dia) - Date.parse(antes[1])) / 864e5 <= 21; }
 async function abre(url, lingua) {
   for (let t = 0; t < 2; t++) {
     try {
@@ -76,14 +78,15 @@ function procuraEm(id, txt) {
 const porFonte = {}; AULAS.forEach(a => a.questoes.forEach(q => { const k = a.id + ':' + q.n; if (q.f && TRECHOS[k]) (porFonte[q.f] = porFonte[q.f] || []).push(k); }));
 const ids = Object.keys(FONTES).filter(id => !so || so.includes(id)), hosts = {}; ids.forEach(id => { const h = FONTES[id].n ? 'normas.leg.br' : hostDe(FONTES[id].u); (hosts[h] = hosts[h] || []).push(id); });
 const mem = fs.existsSync(MEM) ? JSON.parse(fs.readFileSync(MEM, 'utf8')) : {}, links = Object.assign({}, FONTES_ESTADO.links), provas = new Set(FONTES_ESTADO.provas), temas = new Set(FONTES_ESTADO.temas || []), mudou = Object.assign({}, FONTES_ESTADO.mudou), faltou = [];
-Object.keys(links).forEach(id => { if (!FONTES[id]) delete links[id]; });
+Object.keys(links).forEach(id => { if (!FONTES[id]) delete links[id]; }); (relido || []).forEach(id => delete mudou[id]);
 
 async function host(h) {
-  let robots = ''; const fora = hostForaDaLista(FONTES[hosts[h][0]].u) && h !== 'developers.google.com';
+  let robots = '', quedas = 0; const fora = hostForaDaLista(FONTES[hosts[h][0]].u) && h !== 'developers.google.com';
   if (!fora && h !== 'normas.leg.br') try { const r = await fetch('https://' + new URL(FONTES[hosts[h][0]].u).host + '/robots.txt', { headers: { 'user-agent': AGENTE }, signal: AbortSignal.timeout(20000) }); if (r.ok && /text\/plain/.test(r.headers.get('content-type') || '')) robots = await r.text(); } catch (e) { /* sem robots.txt */ }
   for (const id of hosts[h]) {
-    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u, /Em inglês/.test(FONTES[id].e || '') ? 'en' : 'pt-BR,pt;q=0.9') : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
-    if (r.st === 'sem-resposta' && links[id] && ['ok', 'congresso'].includes(links[id][0])) { console.log('?  ' + id + ' não respondeu hoje (' + r.det + '); fica a última conferência'); continue; }
+    const u = new URL(FONTES[id].u), pode = !fora && robotsPermite(robots, u.pathname + u.search), r = quedas > 1 ? { st: 'sem-resposta', det: 'site fora do ar hoje', pulou: true } : FONTES[id].n ? await abreNoCongresso(FONTES[id].n) : pode ? await abre(FONTES[id].u, /Em inglês/.test(FONTES[id].e || '') ? 'en' : 'pt-BR,pt;q=0.9') : { st: 'bloqueada', det: fora ? 'site fora da lista do robô' : 'robots.txt' };
+    if (!r.pulou) quedas = /TIMEOUT|TIMEDOUT|TimeoutError|REFUSED|RESET/i.test(r.det) ? quedas + 1 : 0; // dois tombos seguidos: não insiste neste site hoje
+    if (mantem(links[id], r.st, hoje)) { console.log('?  ' + id + ': hoje não deu (' + r.det + '); vale a leitura de ' + links[id][1]); if (!r.pulou) await espera(2500); continue; }
     if (r.txt) procuraEm(id, r.txt);
     links[id] = r.extra ? [r.st, hoje, r.extra] : [r.st, hoje]; const achou = [];
     (porFonte[id] || []).forEach(k => {
@@ -102,7 +105,7 @@ if (import.meta.url === 'file://' + path.resolve(process.argv[1])) {
   if (achados.length) console.log('\nPROCURA:\n' + achados.sort().join('\n'));
   if (!args.includes('--seco')) {
     const chaves = s => [...s].sort(), linha = l => JSON.stringify(l).replace(/"/g, "'");
-    fs.writeFileSync('src/data/fontes-estado.js', "// fontes-estado.js — escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes.\n// links: { id da fonte: [situação, dia] } · provas: questões com o trecho literal achado na fonte · temas: só o assunto foi achado · mudou: lei ou norma cujo texto mudou desde a última leitura.\nexport const FONTES_ESTADO = {\n  em: '" + hoje + "',\n  links: {\n" + Object.entries(ord(links)).map(([k, v]) => "    '" + k + "': " + linha(v)).join(',\n') + '\n  },\n  provas: ' + linha(chaves(provas)) + ',\n  temas: ' + linha(chaves(temas)) + ',\n  mudou: ' + linha(ord(mudou)) + '\n};\n/* EOF:fontes-estado */\n');
+    fs.writeFileSync('src/data/fontes-estado.js', "// fontes-estado.js — escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes.\n// links: { id da fonte: [situação, dia] } · provas: questões com o trecho literal achado na fonte · temas: só o assunto foi achado · mudou: lei ou norma cujo texto mudou desde a última leitura.\nexport const FONTES_ESTADO = {\n  em: '" + (relido ? FONTES_ESTADO.em : hoje) + "',\n  links: {\n" + Object.entries(ord(links)).map(([k, v]) => "    '" + k + "': " + linha(v)).join(',\n') + '\n  },\n  provas: ' + linha(chaves(provas)) + ',\n  temas: ' + linha(chaves(temas)) + ',\n  mudou: ' + linha(ord(mudou)) + '\n};\n/* EOF:fontes-estado */\n');
     fs.writeFileSync(MEM, JSON.stringify(ord(mem), null, 1) + '\n');
   }
 }

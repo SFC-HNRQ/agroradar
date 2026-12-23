@@ -65,14 +65,14 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.0, robô em 23/12/2
 | [Resolução IBGE PR 1/2005, SIRGAS2000](https://geoftp.ibge.gov.br/metodos_e_outros_documentos_de_referencia/normas/rpr_01_25fev2005.pdf) | IBGE | Oficial | Link abre |
 | [Decisão de Diretoria 009/2022/E/I, valores orientadores de 2021](https://cetesb.sp.gov.br/wp-content/uploads/2022/09/DD-009-2022-E-I-Valores-Orientadores-prazo.pdf) | CETESB | Oficial | Só abre no navegador. Abra e confira |
 | [Decisão de Diretoria 056/2024/E, etapas em blocos](https://cetesb.sp.gov.br/wp-content/uploads/2024/07/DD-056-2024-E-Agrupamento-em-blocos-etapas-gerenciamento-areas-contaminadas.pdf) | CETESB | Oficial | Só abre no navegador. Abra e confira |
-| [Decisão de Diretoria 078/2025/I/C, transição da NBR 10004](https://chemreg.net/regulations/gmsds-_aug26-84.pdf/@@download/file/gmsds-_aug26-84.pdf.pdf) | CETESB, em cópia do Diário Oficial de SP | Oficial | Link abre |
+| [Decisão de Diretoria 078/2025/I/C, transição da NBR 10004](https://chemreg.net/regulations/gmsds-_aug26-84.pdf/@@download/file/gmsds-_aug26-84.pdf.pdf) | CETESB | Oficial | Link abre |
 
 ## Editais
 
 | Fonte | Órgão | Nível | Situação |
 | --- | --- | --- | --- |
 | [Edital 01/2026 da SP Águas](https://conhecimento.fgv.br/sites/default/files/concursos/edital_sp_aguas_versao-final-revisao-comissao-versao-aprovada_aasncskaj_0.pdf) | FGV | Oficial | Link abre |
-| [Edital 01/2026 da CETESB](https://dhg1h5j42swfq.cloudfront.net/2026/11/10090223/edital-cetesb.pdf) | FCC, em cópia de um site de cursos | Oficial | Link abre |
+| [Edital 01/2026 da CETESB](https://dhg1h5j42swfq.cloudfront.net/2026/11/10090223/edital-cetesb.pdf) | FCC | Oficial | Link abre |
 
 ## Manuais, guias e dados de órgãos públicos
 

@@ -1,3 +1,12 @@
+# 7.15.0 — Fontes que você pode conferir
+**Cada resposta diz de onde saiu**, com link: treino, simulado, prova e aula. Separa o que está escrito na fonte do que é conhecimento da área ou conta.
+**Documento oficial de fontes:** 124 fontes e as 329 questões, uma por uma, em https://sfc-hnrq.github.io/agroradar/fontes.html. É gerado dos mesmos dados do app.
+**Robô de fontes:** toda terça abre os links, procura no texto o trecho que sustenta cada resposta e avisa se uma lei mudou.
+**Dados reorganizados:** registro único de fontes, questões com número fixo, aulas por assunto e lista única de vagas. A crítica completa está em `docs/DADOS.md`.
+**24 vagas perderam o selo "verificado"**, porque o link só abria a página inicial da instituição. Nenhuma saiu do Radar.
+**3 aulas novas e 43 questões** (54 aulas e 329 questões): resíduos sólidos, qualidade do ar, leis do clima, e português com 30 questões. O simulado da CETESB agora cobra os três assuntos.
+**Mapa:** as faixas de salário avisam que são estimativa.
+
 # 7.14.0 — Simulado de edital real
 **Dois editais de verdade:** SP Águas (FGV, 70 questões, 4 h) e CETESB, Engenharia Agronômica (FCC, 60 questões). Cada um tem versão rápida, de 20 questões, e prova inteira.
 **Tela de prova:** cheia, com relógio, marcar para rever, mapa das questões e pausa. Fechar o app não perde a prova.

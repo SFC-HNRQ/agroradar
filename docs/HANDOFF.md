@@ -76,3 +76,10 @@ Simulado de edital: `src/core/prova.js`, `src/views/prova.js`, `src/views/simula
 `src/main.js` está no limite (399 de 400 linhas): a próxima mudança ali pede separar um pedaço.
 Prova inteira da CETESB pede 12 de português e há 15: a segunda prova repete a maior parte. Priorizar mais questões de português, resíduos sólidos, mudança do clima e poluição do ar.
 Depois de 31/01 e 07/03/2027: guardar os dois editais como histórico e trocar pelos novos.
+
+## 7.15.0 — estado
+Leia `docs/DADOS.md` primeiro. Novos: `src/data/fontes.js`, `src/data/aulas/`, `src/data/vagas/`, `src/core/{vagas,vaga-padrao}.js`, `src/views/ref.js`, `tools/{fontes,fontes-trechos,fontes-doc,vagas-lib}.mjs`, `tests/fontes.test.mjs`, `.github/workflows/fontes.yml`. Saíram: `aulas-*.js`, `extra-opps.js` e `RADAR_PATCH`.
+164 tópicos, 54 aulas, 329 questões. Para conferir conteúdo novo, use uma branch `conferir-*`.
+Falta achar o trecho de parte das questões: a lista está na página de fontes, em "Confira à mão" e "Assunto achado".
+Janeiro de 2027: valores de licitação, preços PCJ, prova da Anac, NBR 10004:2024 em vigor na CETESB e regulamentação do SBCE.
+

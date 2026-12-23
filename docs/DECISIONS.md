@@ -157,3 +157,14 @@
 - **Revisão com limite.** Uma prova de 70 pode errar em 30 tópicos. Só os 5 com mais erros entram na revisão; o resto fica em "O que errei". Questão em branco não conta contra o domínio.
 - **Tempo esgotado não entrega sozinho.** A pessoa escolhe entregar ou terminar sem relógio.
 - **Matérias gerais no campo Regulação pública**, porque servem à trilha Concurso ambiental de SP, que passou de 20 para 24 tópicos.
+
+## 7.15.0 — Fontes e modelo de dados
+- **Registro único em vez de link em cada aula.** Trocar um link quebrado é mudar uma linha. O check recusa fonte sem uso, link repetido e fonte secundária sem aviso.
+- **A prova é o trecho, não a palavra de quem escreveu.** O robô procura o texto na fonte. Quatro palavras ou mais contam como trecho; menos que isso só mostra que o assunto está lá.
+- **Leis lidas no Congresso.** O Planalto derruba a conexão de robôs. A base normas.leg.br é pública e libera a leitura. Só o texto em vigor conta; sem ele, vale o original, e a página avisa.
+- **Site que recusa robô não é contornado.** CETESB, Conama, Ibama e parte da ANA ficam como "confira à mão".
+- **Id da questão pelo campo `n`.** Os ids antigos não mudaram: a migração foi comparada questão por questão, com zero diferença.
+- **"Verificado" ficou mais difícil.** Página inicial prova que a instituição existe, não que há vaga.
+- **Sem banco na nuvem.** Traria login, custo e risco sem resolver um problema que exista hoje.
+- **CETESB, prova de março de 2027:** o edital pede a NBR 10004 de 2004, e a companhia passa a usar a de 2024 em 01/01/2027. A aula ensina as duas.
+
