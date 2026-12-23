@@ -141,3 +141,9 @@
 - **Drones:** a página da Anac bloqueia robô. Os detalhes do RBAC 100 vieram do trecho público da notícia oficial e do resumo de uma empresa do setor, identificada como tal na lista de fontes.
 - **Fontes em inglês** entram quando são a origem (Google, Copernicus, R for Data Science), e a lista avisa o idioma.
 - **`IMPORT_RE` do build exige começo de linha.** Conteúdo de aula pode ter a palavra import.
+
+## 7.13.0 — Aulas de concurso e áreas contaminadas
+- **Nenhuma questão depende do valor em reais da dispensa**, porque ele muda todo 1º de janeiro. O valor de 2026 fica só no "Fique de olho" e no caso.
+- **Lei 14.133:** os artigos citados até o 106 foram lidos em uma cópia de 2026 do texto do Planalto. Os arts. 107, 115 e 125 (dez anos, licença prévia e 25%/50%) vieram de conhecimento geral. Conferir na próxima revisão, junto com a mudança do art. 75 pela Lei 15.471/2026.
+- **O PDF da CETESB agora abre para o robô de leitura.** O manual é a fonte principal das 4 aulas de áreas contaminadas.
+- **Trilha completa é teste:** se um tópico novo entrar em uma trilha completa sem aula, o teste avisa.

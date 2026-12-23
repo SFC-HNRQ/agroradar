@@ -6,7 +6,7 @@ import { estagio } from '../core/mastery.js';
 import { spEstagio } from '../ui/sprites.js';
 import { kBotao, kChip } from '../ui/kit.js';
 
-export const negritos = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+export const negritos = s => esc(s).replace(/R\$ (?=\d)/g, 'R$\u00a0').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const listaAula = l => '<ul>' + l.map(x => '<li>' + negritos(x) + '</li>').join('') + '</ul>';
 
 // Número e unidade ficam juntos na linha: "60 mm", "47 a 52", "R$ 50".

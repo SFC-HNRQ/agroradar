@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 123 módulos, 11915 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 124 módulos, 12112 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -11,7 +11,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | core/agenda.js | 101 | junta tudo que tem data (prazos, provas, estudos, revisões, tarefas, metas) numa lista única. | TIPOS, itensDaAgenda, itensDoDia, conflitos, filaDoDia, resumoSemana | 5 |
 | core/areas.js | 32 | resumo de cada área de concentração (ilha do mapa): domínio, horas que faltam, vagas, próximo tópico e trilhas | resumoDaArea, areasOrdenadas | 1 |
 | core/arquivo.js | 44 | cópias automáticas (uma por dia, as últimas 8) e resumo de um backup para conferir antes de restaurar. | CHAVE_SNAPS, MAX_SNAPS, lerSnapshots, guardaSnapshot, escolheSnaps, resumoDoEstado, textoResumo, textoHa | 5 |
-| core/aulas.js | 25 | liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou. | AULAS, VALE_DIAS, QUESTOES_PRONTAS, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 10 |
+| core/aulas.js | 26 | liga cada tópico à sua aula e junta as questões prontas com as que o usuário importou. | AULAS, VALE_DIAS, QUESTOES_PRONTAS, aulaDe, questoesDaAula, topicosComQuestao, achaQuestao, todasQuestoes, aulaVelha | 10 |
 | core/avisos.js | 76 | o que merece um aviso, quando, e com que palavras. Parte pura: a tela, o sino e a notificação do sistema leem  | TIPOS_AVISO, ANTECEDENCIAS, AVISOS_PADRAO, prefsAvisos, avisaPrazo, avisaProva, avisosAtuais, avisosNovos, marcaVistos, agendaDeAvisos | 4 |
 | core/calmo.js | 76 | Hoje calmo: uma ação com porquê, primeiro passo de 2 min, saída digna ("Não hoje") e reentrada depois de dias  | DIAS_REENTRADA, MAX_REV_DIA, MOTIVOS_ADIA, ultimaAtividade, modoReentrada, iniciaReentrada, pesoDosTopicos, revisoesDoDia, adiadoHoje, adia, razoesDoItem, primeiroPasso | 4 |
 | core/cripto-sync.js | 25 | cifra os dados com uma senha antes de mandá-los à nuvem (PBKDF2 + AES-GCM, do próprio navegador; sem bibliotec | cifraTexto, decifraTexto | 1 |
@@ -55,6 +55,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | data/aulas-agua.js | 416 | aulas de recursos hídricos, hidrologia e qualidade da água. Mesmo formato de aulas-leis.js; ver docs/AULAS.md. | AULAS_AGUA | 1 |
 | data/aulas-campo.js | 194 | aulas de água, saneamento, insumos, recuperação e SIG. Mesmo formato e mesma conferência de aulas-leis.js. | AULAS_CAMPO | 1 |
 | data/aulas-dados.js | 445 | aulas de geoprocessamento, sensoriamento remoto, dados e agricultura digital. Mesmo formato de aulas-leis.js;  | AULAS_DADOS | 1 |
+| data/aulas-gestao.js | 196 | aulas de licitações, agências reguladoras e áreas contaminadas. Mesmo formato de aulas-leis.js. | AULAS_GESTAO | 1 |
 | data/aulas-leis.js | 178 | aulas de legislação ambiental. As normas foram conferidas no texto oficial na data de `conferido`; ver docs/AU | AULAS_LEIS | 1 |
 | data/catalog.js | 2237 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_OPPS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 17 |
 | data/cursos.js | 178 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |

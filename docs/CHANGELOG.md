@@ -1,3 +1,9 @@
+# 7.13.0 — Trilha Concurso ambiental de SP completa
+**6 aulas novas e 30 questões** (47 aulas e 235 questões no total): licitações e contratos, agências reguladoras, contaminação de solo e água, gerenciamento de áreas contaminadas, investigação e avaliação de risco, e técnicas de remediação.
+**A trilha Concurso ambiental de SP tem aula nos 20 tópicos.** A aula de licitações serve também a Controle Público.
+**Conteúdo atualizado:** 3ª edição do manual de áreas contaminadas da CETESB (2025), relatórios em três blocos (2024), valores de licitação de 2026 e SP Águas no lugar do DAEE.
+**Visual:** "R$" não se separa mais do número na quebra de linha.
+
 # 7.12.0 — Trilha de geotecnologia e agro digital completa
 **14 aulas novas e 70 questões** (41 aulas e 205 questões no total): QGIS, delimitação de bacias, princípios de sensoriamento remoto, NDVI, Google Earth Engine, MapBiomas, estatística, R, séries do Hidroweb, gráficos, agricultura de precisão, sensores, drones e dados de fazenda.
 **A trilha Geotecnologia e agro digital tem aula nos 16 tópicos.** A aula de gráficos serve também a Comunicação Agro.
