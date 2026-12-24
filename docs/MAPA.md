@@ -1,6 +1,6 @@
 # Mapa do código
 
-Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 139 módulos, 12197 linhas.
+Gerado por `node tools/mapa-codigo.mjs` — não editar à mão. 139 módulos, 12217 linhas.
 
 Regras do build: só `import { a } from './x.js'`, `export function|const|let|class`, nomes de topo únicos entre TODOS os módulos, cada arquivo termina com `/* EOF:<nome> */`, até 400 linhas (exceto src/data).
 
@@ -58,7 +58,7 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | data/aulas/agua.js | 360 | aulas de água: política, comitês, planos, cobrança, outorga e hidrologia. Formato em docs/AULAS.md; fontes só  | AULAS_AGUA | 1 |
 | data/aulas/campo.js | 236 | aulas de campo: insumos, receituário e agricultura digital. Formato em docs/AULAS.md; fontes só pelo id de fon | AULAS_CAMPO | 1 |
 | data/aulas/dados.js | 142 | aulas de estatística, R e gráficos. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_DADOS | 1 |
-| data/aulas/geo.js | 288 | aulas de geoprocessamento e satélite. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_GEO | 1 |
+| data/aulas/geo.js | 289 | aulas de geoprocessamento e satélite. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_GEO | 1 |
 | data/aulas/gerais.js | 187 | aulas de matérias gerais de prova. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_GERAIS | 1 |
 | data/aulas/legislacao.js | 231 | aulas de legislação ambiental: licenciamento, EIA, infrações, crimes, Código Florestal e CAR. Formato em docs/ | AULAS_LEGISLACAO | 1 |
 | data/aulas/poluicao.js | 160 | aulas de resíduos sólidos, qualidade do ar e clima. Formato em docs/AULAS.md; fontes só pelo id de fontes.js. | AULAS_POLUICAO | 1 |
@@ -68,11 +68,11 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | data/catalog.js | 381 |  | APP_META, STORAGE_KEYS, ENUMS, MAP_NODE_IDS, PROFILE, DEFAULT_WEIGHTS, WEIGHT_LABELS, STATUSES, KANBAN_COLUMNS, CITY_DISTANCES_KM, DEFAULT_MONDAY_PORTALS, DEFAULT_SPECS, DEFAULT_ACADEMIC_TASKS, DEFAULT_ASSETS, TECHNICAL_DECISIONS | 16 |
 | data/cursos.js | 178 | cursos, testes e certificações para o currículo, e os portais onde procurar mais. | AREAS_CURSO, CURSOS, PORTAIS, PASSOS_INGLES | 2 |
 | data/editais.js | 86 | programas de editais. O primeiro é um MODELO DE DEMONSTRAÇÃO (dados fictícios); os outros são reais, lidos no  | EDITAIS | 2 |
-| data/fontes-estado.js | 143 | escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes. | FONTES_ESTADO | 2 |
-| data/fontes.js | 151 | registro único de todas as fontes do conteúdo de estudo. Aula, questão e edital apontam para o id daqui; nenhu | FONTES, NIVEL_DO_TIPO | 2 |
+| data/fontes-estado.js | 151 | escrito pelo robô (tools/fontes.mjs). Não edite à mão: rode Actions → Conferir fontes. | FONTES_ESTADO | 2 |
+| data/fontes.js | 159 | registro único de todas as fontes do conteúdo de estudo. Aula, questão e edital apontam para o id daqui; nenhu | FONTES, NIVEL_DO_TIPO | 2 |
 | data/map-data.js | 607 |  | CAREER_MAP | 1 |
 | data/map-novos.js | 116 | ampliação do mapa (22/12/2026): três ilhas novas com carreiras fora do óbvio para quem faz Agronomia. | ILHAS_NOVAS, CAMPOS_NOVOS, LIGACOES_NOVAS | 1 |
-| data/novidades.js | 10 | as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check | NOVIDADES | 2 |
+| data/novidades.js | 11 | as até 3 novidades que o app mostra quando a versão muda. `versao` tem de ser a mesma do package.json (o check | NOVIDADES | 2 |
 | data/radar-relatorio.js | 196 | GERADO por `npm run radar` (toda segunda, pelo GitHub; notícias, todo dia). Não edite à mão: a próxima rodada  | RADAR_RELATORIO | 1 |
 | data/radar.js | 40 | as 3 categorias do Radar e os portais onde procurar. As vagas moram em src/data/vagas/. | CATEGORIAS_RADAR, SUBTIPOS_UNIV, PORTAIS_RADAR | 1 |
 | data/topics.js | 172 | tópicos estudáveis ligados aos campos do mapa (nível 'tópicos'). Edite livremente: título, disciplina, tempo e | TOPICS, DISCIPLINAS | 2 |
@@ -94,9 +94,9 @@ Regras do build: só `import { a } from './x.js'`, `export function|const|let|cl
 | views/boas-vindas.js | 27 | três perguntas curtas que montam o app: o que você busca, em que áreas e quanto tempo tem. | RITMOS, capacidadeDoRitmo, ritmoAtual, cartaoBoasVindas, painelBoasVindas | 3 |
 | views/caixa.js | 25 | Caixa de entrada: varredura semanal, fichas novas aguardando conferência e vagas para conferir de novo. | viewCaixa | 1 |
 | views/calendario-grade.js | 68 | grade de horas (dia e semana) estilo Google Agenda: eventos posicionados, arrastar, linha do "agora". | H0, camadaDe, modoCal, itensVisiveis, gradeHoras | 4 |
-| views/calendario.js | 68 | agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app. | CAMADAS, viewCalendario | 1 |
+| views/calendario.js | 69 | agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app. | CAMADAS, viewCalendario | 1 |
 | views/categorias.js | 114 | as 3 categorias do radar: concursos, estágios em empresas e universidade. | cartaoRadar, linhaRadar, viewCategoria | 1 |
-| views/cursos.js | 119 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
+| views/cursos.js | 120 | aba Cursos: nível do currículo, próximos passos, trilha de inglês, catálogo com nota, portaisCursos e cursos s | viewCursos | 1 |
 | views/estudar.js | 83 | revisões do dia, blocos do plano, estudo livre, questões e trilhas. | viewEstudar | 1 |
 | views/hoje.js | 133 | tela inicial: o que fazer agora, em ordem, e como estou indo. | viewHoje | 1 |
 | views/jogo.js | 54 | rega diária, horta de tópicos, conquistas e missões. Tudo some com o "modo sóbrio". | viewRegas, viewHorta, viewConquistas | 3 |

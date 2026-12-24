@@ -3,7 +3,7 @@
 Atualizada ao fim de cada sessão. Plano completo: doc "AgroRadar 7 — plano de arquitetura e design para iPhone".
 
 ## Onde estamos
-- Versão 7.0.0. **Fases 0 a 5 concluídas; falta conferir no iPhone real (Fases 3, 4 e 5)**. Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
+- Versão 7.16.0. **Fases 0 a 6 concluídas; plano de melhoria em `docs/PLANO.md` (próxima: sessão 3). Falta conferir no iPhone real.** Repositório: SFC-HNRQ/agroradar (público). Dados pessoais ficam só no estado do usuário (Você → Seu perfil); `npm run check` barra nomes e identificadores pessoais no código.
 - Decisões do usuário: Windows; GitHub sim; web app instalado também no PC; demais decisões seguem as recomendações do plano (5 abas, notificações depois, fonte pixel só nos números do jogo).
 
 ## Como começar uma sessão sem gastar tokens

@@ -2,7 +2,7 @@
 
 Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.16.0, robô em 23/12/2026. Página completa, questão por questão: https://sfc-hnrq.github.io/agroradar/fontes.html
 
-139 fontes, 124 abertas pelo robô. 329 questões: 270 com o trecho achado na fonte ou em outra que a confirma, 2 lidas à mão, 25 com texto de apoio, 1 só com o assunto, 30 de conta ou dedução e 1 para conferir à mão.
+139 fontes, 125 abertas pelo robô. 329 questões: 272 com o trecho achado na fonte ou em outra que a confirma, 2 lidas à mão, 25 com texto de apoio, 0 só com o assunto, 30 de conta ou dedução e 0 para conferir à mão.
 
 ## Leis e decretos federais
 
@@ -123,7 +123,7 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.16.0, robô em 23/12/2
 | Fonte | Órgão | Nível | Situação |
 | --- | --- | --- | --- |
 | [Análise de sensibilidade dos parâmetros do IQA, 2013](https://files.abrhidro.org.br/Eventos/Trabalhos/66/SBRH2013__PAP013026.pdf) | XX Simpósio Brasileiro de Recursos Hídricos | Técnica | Link abre |
-| [Estratificação da água em áreas de piscicultura do reservatório de Nova Avanhandava, dissertação de mestrado](https://repositorio.unesp.br/bitstreams/afbb5902-192c-4e51-89b1-32e9bd2c1b2d/download) | Centro de Aquicultura da Unesp | Técnica | Ainda não testada |
+| [Estratificação da água em áreas de piscicultura do reservatório de Nova Avanhandava, dissertação de mestrado](https://repositorio.unesp.br/bitstreams/afbb5902-192c-4e51-89b1-32e9bd2c1b2d/download) | Centro de Aquicultura da Unesp | Técnica | Link abre |
 | [Trabalho de engenharia da UFRJ sobre remediação de solos](https://pantheon.ufrj.br/bitstream/11422/7442/1/monopoli10001691.pdf) | UFRJ | Técnica | Link abre |
 | [Tecnologias de remediação em áreas com hidrocarbonetos de petróleo, 2009](https://rema.ufsc.br/pdfs/2009_tcc_araujo.pdf) | UFSC, Gabriel Sampaio de Araujo | Técnica | Link abre |
 | [Proteção da Qualidade da Água Subterrânea, guia em português](https://documents1.worldbank.org/curated/en/211991468005114562/pdf/250710REVISED01R01OFFICAL0USE0ONLY1.pdf) | Banco Mundial | Técnica | Link abre |

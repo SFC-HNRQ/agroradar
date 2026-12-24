@@ -141,7 +141,7 @@ export const AULAS_CAMPO = [
       x: 'O capacitivo fica no meio do caminho e pede calibração.', f: 'embrapa-irrigacao', l: 'sensores do tipo TDR' },
     { n: 3, p: 'Por que usar duas profundidades?',
       a: ['Para saber quando irrigar e se passou do ponto.', 'Para gastar menos bateria no aparelho.', 'Porque um dos sensores sempre acaba quebrando.', 'Para medir a chuva.'], c: 0,
-      x: 'Água chegando embaixo da raiz é água e adubo perdidos.', f: 'embrapa-irrigacao' },
+      x: 'Água chegando embaixo da raiz é água e adubo perdidos.', f: 'embrapa-irrigacao', l: 'estações de controle e profundidade dos sensores' },
     { n: 4, p: 'O que falta quando o painel mostra o dado e ninguém age?',
       a: ['Mais sensores', 'Internet mais rápida', 'Uma regra de decisão', 'Outra cor no gráfico'], c: 2,
       x: 'Defina antes: com qual número, quem faz o quê.', f: null, b: 'r' },
