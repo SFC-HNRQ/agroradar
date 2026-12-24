@@ -1,5 +1,5 @@
 // agenda-linha.js — a linha de um item com data (prazo, prova, estudo, evento), igual na Agenda, no resumo da semana e do mês e no painel do dia.
-import { esc, addDays, daysBetween, diasTxt, nomeDia, nomeMes, monthStart } from '../core/util.js';
+import { esc, addDays, daysBetween, diasTxt, nomeDia, nomeMes, monthStart, prazoFechou } from '../core/util.js';
 import { TIPOS } from '../core/agenda.js';
 import { hhmm } from '../core/eventos.js';
 
@@ -9,7 +9,7 @@ const MES3 = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'ou
 // `extra` entra do lado direito (ex.: o botão Feito); sem destino próprio, a linha é só leitura.
 export function linhaAgenda(ctx, i, extra) {
   const o = i.kind === 'opp' ? ctx.oppsById[i.ref] : null;
-  const notas = [i.aula ? 'Aula' : TIPOS[i.tipo] || i.tipo, i.start != null ? hhmm(i.start) + (i.dur ? ' às ' + hhmm(i.start + i.dur) : '') : i.min ? i.min + ' min' : '', i.hip ? 'data a confirmar' : '', o && o.espera ? 'em espera' : '', i.done ? 'feito' : ''].filter(Boolean).join(' · ');
+  const notas = [i.aula ? 'Aula' : TIPOS[i.tipo] || i.tipo, i.start != null ? hhmm(i.start) + (i.dur ? ' às ' + hhmm(i.start + i.dur) : '') : i.min ? i.min + ' min' : '', i.hip ? 'data a confirmar' : '', o && o.espera ? 'em espera' : '', i.tipo === 'prova' && o && o.status === 'No Radar' && o.deadline && prazoFechou(o, ctx.hoje, ctx.agora) ? 'inscrição encerrada' : '', i.done ? 'feito' : ''].filter(Boolean).join(' · ');
   const miolo = '<i class="ag-m ' + i.tipo + '"></i><span class="ag-t"><b>' + esc(i.nome || i.titulo) + '</b><span class="ag-n">' + esc(notas) + '</span>' + (i.sub ? '<span class="ag-s">' + esc(i.sub) + '</span>' : '') + '</span>';
   const cls = 'ag-i' + (i.done ? ' done' : '');
   const linha = ABRE_ALGO.indexOf(i.kind) >= 0
@@ -26,7 +26,7 @@ export function diasAgenda(ctx, grupos) {
   grupos.forEach(g => {
     if (monthStart(g.d) !== mes) { mes = monthStart(g.d); h += '<p class="ag-mes">' + esc(nomeMes(mes)) + '</p>'; }
     const n = daysBetween(ctx.hoje, g.d), dia = Number(g.d.slice(8));
-    h += '<div class="ag-dia' + (n === 0 ? ' hoje' : n < 0 ? ' passou' : '') + '"><button type="button" class="ag-d" data-act="cal-ir" data-date="' + g.d + '" data-modo="dia" aria-label="' + esc('Abrir ' + nomeDia(g.d) + ', ' + dia + ' de ' + nomeMes(monthStart(g.d))) + '"><b>' + dia + '</b><span>' + nomeDia(g.d).slice(0, 3) + ', ' + MES3[Number(g.d.slice(5, 7)) - 1] + '</span><span class="ag-f">' + diasTxt(n) + '</span></button><div class="ag-l">'
+    h += '<div class="ag-dia' + (n === 0 ? ' hoje' : n < 0 ? ' passou' : '') + '"><button type="button" class="ag-d" data-act="cal-ir" data-date="' + g.d + '" data-modo="dia"><b>' + dia + '</b><span>' + nomeDia(g.d).slice(0, 3) + ', ' + MES3[Number(g.d.slice(5, 7)) - 1] + '</span><span class="ag-f">' + diasTxt(n) + '</span></button><div class="ag-l">'
       + (g.itens.length ? g.itens.map(i => linhaAgenda(ctx, i)).join('') : '<p class="ag-0">Nada marcado para hoje.</p>') + '</div></div>';
   });
   return h;

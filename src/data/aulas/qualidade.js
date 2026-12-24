@@ -172,7 +172,7 @@ export const AULAS_QUALIDADE = [
     'Mata na beira do rio faz sombra, segura barranco, filtra enxurrada e alimenta a vida na água. Tirar a mata muda o rio inteiro.',
     'Cianobactéria não é alga verdadeira. É bactéria que faz fotossíntese.'],
   caso: ['Uma represa cercada de granjas amanhece com peixes mortos, e a água está verde. À tarde o oxigênio estava ótimo. O que houve?', 'Eutrofização. De dia, as algas produzem oxigênio. À noite só respiram, junto com os decompositores, e o oxigênio despenca de madrugada. A solução é cortar a entrada de fósforo, e não só colocar aerador.'],
-  fontes: [['cetesb-indices', 'estado trófico e vida aquática'], ['conama-357', 'art. 2º'], ['usp-saneamento', 'eutrofização'], ['ufc-anoxia', 'oxigênio no fundo de reservatórios']],
+  fontes: [['cetesb-indices', 'estado trófico e vida aquática'], ['conama-357', 'art. 2º'], ['usp-saneamento', 'eutrofização'], ['unesp-camadas', 'itens 1.3 e 1.4, camadas e oxigênio']],
   questoes: [
     { n: 1, p: 'Um riacho de água corrente é um ambiente:',
       a: ['lêntico', 'lótico', 'bentônico', 'limnético'], c: 1,
@@ -185,7 +185,7 @@ export const AULAS_QUALIDADE = [
       x: 'À noite todo mundo respira e ninguém repõe.', f: 'usp-saneamento', l: 'eutrofização' },
     { n: 4, p: 'Na estratificação térmica do verão, a camada do fundo tende a:',
       a: ['receber mais luz.', 'ficar mais quente que a de cima.', 'perder oxigênio.', 'evaporar primeiro.'], c: 2,
-      x: 'Sem mistura com a superfície, o oxigênio gasto não volta.', f: 'ufc-anoxia' },
+      x: 'Sem mistura com a superfície, o oxigênio gasto não volta.', f: 'unesp-camadas' },
     { n: 5, p: 'Para conter a eutrofização, o que resolve na origem?',
       a: ['Cortar a entrada de fósforo.', 'Soltar mais peixes.', 'Aumentar a sombra no meio do lago.', 'Coletar amostras todo dia.'], c: 0,
       x: 'Aerador e peixe tratam o sintoma.', f: 'usp-saneamento', l: 'item 2.9, nutrientes e eutrofização' }] },

@@ -28,9 +28,10 @@ button.ag-i{cursor:pointer}button.ag-i:hover,.ag-d:hover b{background:var(--sf2)
 .ag-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ag-i.done b{text-decoration:line-through;color:var(--ink2);font-weight:400}
 .ag-0{margin:0;padding:12px 8px;color:var(--ink2);font-size:14px}.ag-mes{margin:18px 0 0;font-family:var(--serif);font-size:18px}.ag-dep{margin:26px 0 0;font-size:18px}
+.cal-lado .mini{width:auto}
 .ag-x{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
 .rapido-f{margin:0 0 12px}.rapido-ou{margin:0 0 10px}
-@media (max-width:900px){.cal-layout{grid-template-columns:minmax(0,1fr)}.cal-corpo,.cal-lado{grid-column:1;grid-row:auto}.cal-lado{position:static;flex-direction:row;flex-wrap:wrap}.mini{width:210px}}
+@media (max-width:900px){.cal-layout{grid-template-columns:minmax(0,1fr)}.cal-corpo,.cal-lado{grid-column:1;grid-row:auto}.cal-lado{position:static;flex-direction:row;flex-wrap:wrap}.cal-lado .mini{width:210px}}
 @media (max-width:760px){
   .cal-barra{display:block;margin-bottom:8px}.cal-barra .segs.cal-modos{width:100%;margin:0 0 10px}.cal-barra .cal-modos button{min-height:44px;padding:0 2px}
   .cal-tit{font-size:17px;line-height:22px;margin:0 2px}.cal-seta{width:44px;padding:0;justify-content:center;text-align:center;font-size:20px}
