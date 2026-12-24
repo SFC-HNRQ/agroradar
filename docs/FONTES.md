@@ -2,7 +2,7 @@
 
 Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.1, robô em 23/12/2026. Página completa, questão por questão: https://sfc-hnrq.github.io/agroradar/fontes.html
 
-131 fontes, 117 abertas pelo robô. 329 questões: 204 com o trecho achado na fonte ou em outra que a confirma, 2 lidas à mão, 16 com texto de apoio, 77 só com o assunto, 30 de conta ou dedução e 0 para conferir à mão.
+139 fontes, 117 abertas pelo robô. 329 questões: 204 com o trecho achado na fonte ou em outra que a confirma, 2 lidas à mão, 16 com texto de apoio, 69 só com o assunto, 30 de conta ou dedução e 8 para conferir à mão.
 
 ## Leis e decretos federais
 
@@ -94,6 +94,7 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.1, robô em 23/12/2
 | [Manual de áreas contaminadas, 3ª ed., cap. 15: medidas de intervenção](https://cetesb.sp.gov.br/areas-contaminadas/wp-content/uploads/sites/17/2025/08/Cap-15-Medidas-de-Intervencao-em-Areas-Contaminadas.pdf) | CETESB | Oficial | Só abre no navegador. Abra e confira |
 | [Cobrança pelo uso da água nas Bacias PCJ](https://agencia.baciaspcj.org.br/instrumento-de-gesto/cobranca-pelo-uso-da-agua/) | Agência das Bacias PCJ | Oficial | Link abre |
 | [HidroSeries, dados do Hidroweb mais fáceis de baixar](https://apps.sgb.gov.br/hidro-series/) | Serviço Geológico do Brasil | Oficial | Link abre |
+| [Séries históricas de níveis e vazões, dado bruto e consistido](https://www.gov.br/ana/pt-br/assuntos/noticias-e-eventos/noticias/agencia-disponibiliza-series-historicas-de-dados-de-niveis-e-vazoes-de-estacoes-em-todo-o-pais) | Agência Nacional de Águas e Saneamento Básico | Oficial | Ainda não testada |
 | [Regionalização da Q95 na sub-bacia 39, relatório de 2011](https://rigeo.sgb.gov.br/bitstream/doc/11221/1/Relatorio_SB39_final.pdf) | Serviço Geológico do Brasil | Oficial | Link abre |
 | [Tutorial de delimitação com modelo de elevação](https://rigeo.sgb.gov.br/server/api/core/bitstreams/983948e2-810f-4c09-82a6-2d4389ee0281/content) | Serviço Geológico do Brasil | Oficial | Link abre |
 | [Introdução ao ambiente SIG QGIS, 2ª edição](https://geoftp.ibge.gov.br/metodos_e_outros_documentos_de_referencia/outros_documentos_tecnicos/introducao_sig_qgis/Introducao_ao_ambiente_SIG_QGIS_2edicao.pdf) | IBGE | Oficial | Link abre |
@@ -121,19 +122,25 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.1, robô em 23/12/2
 
 | Fonte | Órgão | Nível | Situação |
 | --- | --- | --- | --- |
+| [Análise de sensibilidade dos parâmetros do IQA, 2013](https://files.abrhidro.org.br/Eventos/Trabalhos/66/SBRH2013__PAP013026.pdf) | XX Simpósio Brasileiro de Recursos Hídricos | Técnica | Ainda não testada |
+| [Previsão de anóxia em reservatórios tropicais semiáridos, 2022](https://repositorio.ufc.br/ri/handle/riufc/68120) | Universidade Federal do Ceará | Técnica | Ainda não testada |
 | [Trabalho de engenharia da UFRJ sobre remediação de solos](https://pantheon.ufrj.br/bitstream/11422/7442/1/monopoli10001691.pdf) | UFRJ | Técnica | Link abre |
 | [Tecnologias de remediação em áreas com hidrocarbonetos de petróleo, 2009](https://rema.ufsc.br/pdfs/2009_tcc_araujo.pdf) | UFSC, Gabriel Sampaio de Araujo | Técnica | Link abre |
 | [Proteção da Qualidade da Água Subterrânea, guia em português](https://documents1.worldbank.org/curated/en/211991468005114562/pdf/250710REVISED01R01OFFICAL0USE0ONLY1.pdf) | Banco Mundial | Técnica | Link abre |
+| [Meteorologia agrícola, aula 9: ciclo hidrológico e balanço hídrico](https://www.esalq.usp.br/departamentos/leb/aulas/lce306/Aula9_2012.pdf) | ESALQ/USP | Técnica | Ainda não testada |
 | [Manual do QGIS 3.40: geometria vetorial](https://docs.qgis.org/3.40/pt_BR/docs/user_manual/processing_algs/qgis/vectorgeometry.html) | Projeto QGIS | Técnica | Link abre |
+| [Manual do QGIS 3.40: formatos de dados](https://docs.qgis.org/3.40/en/docs/user_manual/managing_data_source/supported_data.html) | Projeto QGIS | Técnica | Ainda não testada |
 | [Gráficos em linguagem simples, 2022](https://books-sol.sbc.org.br/index.php/sbc/catalog/download/121/537/823?inline=1) | Sociedade Brasileira de Computação | Técnica | Link abre |
 | [Balanço hídrico de Planaltina (Doc. 389)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1140495/1/Doc-389.pdf) | Embrapa | Técnica | Link abre |
 | [Métodos de recomposição da vegetação nativa](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1063546/1/foldermetodosderecomposicaodavegetacaonativa.pdf) | Embrapa | Técnica | Link abre |
 | [Organismos bentônicos: biomonitoramento da água](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/15644/1/LivroBentonicos.pdf) | Embrapa | Técnica | Link abre |
+| [Uso de coletores com substrato artificial para monitoramento biológico da água, 2006](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/15134/1/comunicado39.pdf) | Embrapa | Técnica | Ainda não testada |
 | [Teste do Copernicus de 30 m no rio Ipanema](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1159848/1/Uso-da-extensao-Arc-Hydro-e-MDE-Copernicus-de-30-m-2023.pdf) | Embrapa | Técnica | Link abre |
 | [Delimitação de bacias e variação do relevo](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/940510/1/p180.pdf) | Embrapa | Técnica | Link abre |
 | [Capítulo sobre índices de vegetação](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/988078/1/Cap.7.pdf) | Embrapa | Técnica | Link abre |
 | [NDVI e SAVI com Landsat](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/956305/1/Aplicacaoindices.pdf) | Embrapa | Técnica | Link abre |
 | [Estatística experimental na agropecuária, 2022](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1149859/1/Estatistica-experimental-na-agropecuaria-ed-01-2022-publicacao-digital.pdf) | Embrapa | Técnica | Link abre |
+| [Teste de hipóteses, aula 11 da disciplina MAE116, 2017](https://www.ime.usp.br/~chang/home/mae116/MAE116-Farmacia%202017-2/aulas/mae116-2017-aula11.pdf) | IME/USP | Técnica | Ainda não testada |
 | [Agricultura de precisão no Brasil](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1008255/1/AgriculturadeprecisaonoBrasil.pdf) | Embrapa | Técnica | Link abre |
 | [Tecnologias de agricultura de precisão e zonas de manejo](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/337701/4/bpd182003tecagricprecisao.pdf) | Embrapa | Técnica | Link abre |
 | [Onde posicionar sensores de umidade (Circular 109)](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1010147/1/CircularTecnica109Ondeposicionarsensores.pdf) | Embrapa | Técnica | Link abre |
@@ -154,6 +161,7 @@ Gerado por `tools/fontes-doc.mjs` (não edite). Versão 7.15.1, robô em 23/12/2
 | [Earth Engine: filterDate](https://developers.google.com/earth-engine/apidocs/ee-imagecollection-filterdate) | Google | Técnica | Link abre |
 | [Earth Engine: normalizedDifference](https://developers.google.com/earth-engine/apidocs/ee-image-normalizeddifference) | Google | Técnica | Link abre |
 | [Earth Engine: median](https://developers.google.com/earth-engine/apidocs/ee-imagecollection-median) | Google | Técnica | Link abre |
+| [Earth Engine: composição, máscara e mosaico](https://developers.google.com/earth-engine/tutorials/tutorial_api_05) | Google | Técnica | Ainda não testada |
 | [R para Ciência de Dados: importação](https://r4ds.hadley.nz/data-import) | Hadley Wickham e outros | Técnica | Link abre |
 | [R para Ciência de Dados: dados arrumados](https://r4ds.hadley.nz/data-tidy.html) | Hadley Wickham e outros | Técnica | Link abre |
 | [R para Ciência de Dados: transformação](https://r4ds.hadley.nz/data-transform) | Hadley Wickham e outros | Técnica | Link abre |

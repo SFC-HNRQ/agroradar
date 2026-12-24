@@ -56,7 +56,7 @@ const state = carga.state;
 const hist = criarHistorico();
 const snaps = criaSnaps(armazenamento, () => { if (ui.rota === 'voce') render(); });
 const trava = criaTrava(armazenamento, () => { if (!ui.bloqueio) { ui.bloqueio = 'outra-aba'; render(); } });
-const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: 'semana', calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
+const ui = { rota: 'hoje', alvosSub: 'estagio', busca: '', filtroTipo: '', ordem: 'ad', mostrarFechadas: false, mapaNivel: 'campos', mapaSel: null, calModo: null, calRef: null, camadas: {}, painel: null, trilhaAberta: null, avisos: [], jsonEdital: '', errosEdital: [], triagemId: null, pz: { x: 0, y: 0, k: 1 } };
 ui.podeCompartilhar = !!(navigator.share && navigator.canShare); ui.bloqueio = carga.problema === 'corrompido' ? 'corrompido' : carga.problema === 'futuro' ? 'futuro' : null; ui.soMemoria = soMemoria; ui.falhaSalvar = false; ui.textoCorrompido = carga.textoBruto || '';
 const nova = criaNovidade({ armazem: armazenamento, usado: !carga.semDados, aviso: m => aviso(m), recarrega: () => { persiste(); location.reload(); } });
 const push = criaPush({ armazem: armazenamento, aoMudar: i => { ui.push = i; if (i.sit === 'codigo' || i.sit === 'ligado') guardaAgenda(); if (ui.painel && ui.painel.tipo === 'avisos') render(); } });

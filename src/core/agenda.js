@@ -21,10 +21,10 @@ export function itensDaAgenda(ctx) {
 
   for (const o of ctx.opps) {
     if (FECHADAS.indexOf(o.status) >= 0) continue;
-    const nome = o.org + ' — ' + o.role;
-    if (o.opensAt) add(o.opensAt, 'abertura', nome, { ref: o.id, kind: 'opp' });
-    if (o.deadline) add(o.deadline, 'prazo', nome, { ref: o.id, kind: 'opp', done: INSCRITO.indexOf(o.status) >= 0, hip: o.verificationStatus !== 'verificado' });
-    if (o.examDate) add(o.examDate, 'prova', nome, { ref: o.id, kind: 'opp' });
+    const nome = o.org + ' — ' + o.role, vaga = { ref: o.id, kind: 'opp', nome: o.org, sub: o.role };
+    if (o.opensAt) add(o.opensAt, 'abertura', nome, vaga);
+    if (o.deadline) add(o.deadline, 'prazo', nome, Object.assign({}, vaga, { done: INSCRITO.indexOf(o.status) >= 0, hip: o.verificationStatus !== 'verificado' }));
+    if (o.examDate) add(o.examDate, 'prova', nome, vaga);
   }
   for (const e of ctx.editais) {
     if (e.oppId && ctx.oppsById[e.oppId]) continue;       // já aparece pela vaga

@@ -8,6 +8,8 @@ import { jogoLigado } from '../core/jogo.js';
 export const H0 = 6, H1 = 23, PX = 48;
 const CAMADA = { simulado: 'estudo' };
 export function camadaDe(tipo) { return CAMADA[tipo] || tipo; }
+// No celular o calendário abre na Agenda; no PC, na semana.
+export function modoCal(ui) { return ui.calModo || (ui.mobile ? 'agenda' : 'semana'); }
 const ARRASTAVEL = ['bloco', 'evento', 'meta'];
 
 export function itensVisiveis(itens, d, ui) { return itensDoDia(itens, d).filter(i => !i.calOculto && ui.camadas[camadaDe(i.tipo)] !== false); }
@@ -43,12 +45,12 @@ function progressoDoDia(ctx, itens, d) {
 
 export function gradeHoras(ctx, ui, datas, itens) {
   const colunas = datas.length, modelo = 'grid-template-columns:var(--gh,52px) repeat(' + colunas + ',minmax(0,1fr))';
-  let cab = '<div class="g-cab" style="' + modelo + '"><div></div>' + datas.map(d => '<div class="g-dia' + (d === ctx.hoje ? ' hoje' : '') + '" data-act="cal-ir" data-date="' + d + '" data-modo="dia"><span>' + nomeDia(d).slice(0, 3) + '</span><b>' + Number(d.slice(8)) + '</b>' + progressoDoDia(ctx, itens, d) + '</div>').join('') + '</div>';
-  let dia = '<div class="g-todo" style="' + modelo + '"><div class="g-rot">dia todo</div>' + datas.map(d => {
+  let cab = '<div class="g-cab" style="' + modelo + '"><div></div>' + datas.map(d => '<div class="g-dia' + (d === ctx.hoje ? ' hoje' : '') + '" data-act="cal-ir" data-date="' + d + '" data-modo="dia"><span>' + nomeDia(d).slice(0, 3) + '</span><b>' + Number(d.slice(8)) + '</b>' + (ui.mobile ? '' : progressoDoDia(ctx, itens, d)) + '</div>').join('') + '</div>';
+  const dia = ui.mobile ? '' : '<div class="g-todo" style="' + modelo + '"><div class="g-rot">dia todo</div>' + datas.map(d => {
     const lista = itensVisiveis(itens, d, ui).filter(i => i.start == null);
     return '<div class="g-cel" data-drop="dia" data-date="' + d + '">' + lista.map(i => '<div class="ev ' + i.tipo + (i.done ? ' done' : '') + '" title="' + esc(i.titulo) + '"' + atributosItem(i) + '>' + esc(i.titulo) + '</div>').join('') + '</div>';
   }).join('') + '</div>';
-  let horas = '<div class="g-hrs">'; for (let h = H0; h < H1; h++) horas += '<div style="height:' + PX + 'px"><span>' + String(h).padStart(2, '0') + ':00</span></div>'; horas += '</div>';
+  let horas = '<div class="g-hrs">'; for (let h = H0; h < H1; h++) horas += '<div style="height:' + PX + 'px"><span>' + String(h).padStart(2, '0') + 'h</span></div>'; horas += '</div>';
   const agoraMin = ctx.agora.getHours() * 60 + ctx.agora.getMinutes();
   const cols = datas.map(d => {
     const timed = itensVisiveis(itens, d, ui).filter(i => i.start != null).map(i => ({ id: i.id, start: i.start, dur: i.dur || i.min || 30, item: i }));

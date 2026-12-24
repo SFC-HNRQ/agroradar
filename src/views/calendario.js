@@ -1,10 +1,12 @@
 // calendario.js — agenda com Dia, Semana, Mês e lista; mini-mês, camadas e avisos. Lê tudo da agenda do app.
 import { esc, addDays, mondayOf, monthStart, nomeMes, fmtBR, fmtCurto, nomeDia } from '../core/util.js';
-import { itensDaAgenda, conflitos, TIPOS } from '../core/agenda.js';
+import { itensDaAgenda, conflitos } from '../core/agenda.js';
 import { sobrecargaDoDia } from '../core/planner.js';
 import { hhmm } from '../core/eventos.js';
 import { kBotao, kAviso, kVazio } from '../ui/kit.js';
-import { gradeHoras, itensVisiveis } from './calendario-grade.js';
+import { gradeHoras, itensVisiveis, camadaDe, modoCal } from './calendario-grade.js';
+import { formRapido } from './painel-cal.js';
+import { agrupaDias, diasAgenda, porHora } from './agenda-linha.js';
 
 export const CAMADAS = [['prazo', 'Prazos'], ['prova', 'Provas'], ['abertura', 'Aberturas'], ['estudo', 'Estudo'], ['revisao', 'Revisões'], ['evento', 'Eventos'], ['academico', 'Acadêmico'], ['meta', 'Metas'], ['marco', 'Marcos']];
 const CAB = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
@@ -22,34 +24,45 @@ function miniMes(ctx, ui, ref) {
   return '<div class="mini"><div class="mm-t">' + esc(nomeMes(monthStart(ref))) + '</div><div class="mm-g">' + g + '</div></div>';
 }
 
+const FORTES = ['prazo', 'prova', 'abertura', 'marco', 'meta', 'academico'];
+const visivel = ui => i => !i.calOculto && ui.camadas[camadaDe(i.tipo)] !== false;
+
 function listaAgenda(ctx, ui, itens, ini) {
-  let h = '';
-  for (let k = 0; k < 30; k++) {
-    const d = addDays(ini, k), its = itensVisiveis(itens, d, ui).sort((a, b) => (a.start == null ? -1 : a.start) - (b.start == null ? -1 : b.start));
-    if (!its.length) continue;
-    h += '<div class="ag-dia' + (d === ctx.hoje ? ' hoje' : '') + '"><div class="ag-d" data-act="cal-ir" data-date="' + d + '" data-modo="dia"><b>' + Number(d.slice(8)) + '</b><span>' + nomeDia(d).slice(0, 3) + ' · ' + fmtCurto(d) + '</span></div><div class="ag-l">'
-      + its.map(i => '<div class="ag-i" data-act="abre-item" data-id="' + esc(i.id) + '" data-kind="' + esc(i.kind) + '" data-ref="' + esc(i.ref || '') + '" data-date="' + d + '"><span class="ag-h">' + (i.start != null ? hhmm(i.start) : 'dia todo') + '</span><span class="ev ' + i.tipo + (i.done ? ' done' : '') + '">' + esc(TIPOS[i.tipo] || i.tipo) + '</span> ' + esc(i.titulo) + '</div>').join('') + '</div></div>';
-  }
-  return h || kVazio('Nada nos próximos 30 dias', 'Crie um evento clicando num horário da semana.');
+  const ver = itens.filter(visivel(ui)), fim = addDays(ini, 30);
+  const grupos = agrupaDias(ver, ini, 30, ctx.hoje), cheio = grupos.some(g => g.itens.length);
+  const depois = ver.filter(i => i.date >= fim && !i.done && (i.tipo === 'prazo' || i.tipo === 'prova')).slice(0, 6);
+  const longe = []; depois.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : porHora(a, b)).forEach(i => { const u = longe[longe.length - 1]; if (u && u.d === i.date) u.itens.push(i); else longe.push({ d: i.date, itens: [i] }); });
+  return (cheio ? diasAgenda(ctx, grupos) : kVazio('Nada nestes 30 dias', ui.mobile ? 'Toque em "Novo" para criar um evento.' : 'Crie um evento clicando num horário da semana.'))
+    + (longe.length ? '<h2 class="ag-dep">Mais para a frente</h2>' + diasAgenda(ctx, longe) : '');
+}
+
+// No celular a grade é estreita: o que não tem hora vira uma lista legível e tocável, junto da semana ou do mês.
+function listaDoPeriodo(ctx, ui, itens, de, ate, titulo) {
+  const comeca = ctx.hoje >= de && ctx.hoje <= ate ? ctx.hoje : de; // o que já passou fica nos quadradinhos e no dia
+  const ver = itens.filter(visivel(ui)).filter(i => i.date >= comeca && i.date <= ate && (FORTES.indexOf(i.tipo) >= 0 || (i.kind === 'evento' && i.start == null)));
+  if (!ver.length) return '';
+  const grupos = agrupaDias(ver, de, 42, '').filter(g => g.d <= ate);
+  return '<div class="agenda cal-res"><h2 class="ag-dep">' + esc(titulo) + '</h2>' + diasAgenda(ctx, grupos) + '</div>';
 }
 
 export function viewCalendario(ctx, ui) {
   const itens = itensDaAgenda(ctx);
-  const ref = ui.calRef || ctx.hoje, modo = ui.calModo;
+  const ref = ui.calRef || ctx.hoje, modo = modoCal(ui), cel = !!ui.mobile;
   let datas, titulo, ini, fim;
   if (modo === 'dia') { datas = [ref]; titulo = nomeDia(ref) + ', ' + fmtBR(ref); ini = fim = ref; }
   else if (modo === 'semana') { ini = mondayOf(ref); datas = [0, 1, 2, 3, 4, 5, 6].map(k => addDays(ini, k)); fim = datas[6]; titulo = fmtCurto(ini) + ' a ' + fmtBR(fim); }
-  else if (modo === 'agenda') { ini = ref; fim = addDays(ref, 29); titulo = 'Próximos 30 dias'; }
+  else if (modo === 'agenda') { ini = ref; fim = addDays(ref, 29); titulo = ref === ctx.hoje ? 'Próximos 30 dias' : fmtCurto(ini) + ' a ' + fmtBR(fim); }
   else { ini = mondayOf(monthStart(ref)); fim = addDays(ini, 41); titulo = nomeMes(monthStart(ref)); }
-  let barra = '<div class="filtros">' + kBotao('‹', 'cal-nav', { v: '-1' }) + kBotao('Hoje', 'cal-nav', { v: '0' }) + kBotao('›', 'cal-nav', { v: '1' }) + '<b class="cal-tit">' + esc(titulo) + '</b><span style="flex:1"></span>'
-    + [['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês'], ['agenda', 'Agenda']].map(m => kBotao(m[1], 'cal-modo', { v: m[0] }, modo === m[0] ? 'pri' : '')).join('') + kBotao('Novo evento', 'cal-novo', { date: ref }) + '</div>'
-    + '<form class="filtros" data-form="rapido" style="margin-top:8px"><input class="rapido" type="text" name="texto" maxlength="120" placeholder="Criar digitando: prova 14h amanhã · aula seg 8h-10h semanal" aria-label="Criar evento digitando"><button class="btn" type="submit">Criar</button></form>';
+  const modos = '<div class="segs seg-grande cal-modos" role="group" aria-label="Ver por">' + [['agenda', 'Agenda'], ['dia', 'Dia'], ['semana', 'Semana'], ['mes', 'Mês']].map(m => '<button type="button" data-act="cal-modo" data-v="' + m[0] + '" aria-pressed="' + (modo === m[0]) + '">' + m[1] + '</button>').join('') + '</div>';
+  const seta = (v, rot, txt) => '<button type="button" class="btn cal-seta" data-act="cal-nav" data-v="' + v + '" aria-label="' + rot + '">' + txt + '</button>';
+  const barra = '<div class="cal-barra">' + modos + '<div class="cal-nav">' + seta('-1', 'Período anterior', '‹') + seta('1', 'Próximo período', '›') + '<b class="cal-tit">' + esc(titulo) + '</b>' + (cel && !ui.calRef ? '' : kBotao('Hoje', 'cal-nav', { v: '0' })) + kBotao(cel ? 'Novo' : 'Novo evento', 'cal-novo', { date: ref }, cel ? 'pri' : '') + '</div></div>' + (cel ? '' : formRapido());
   let aviso = ''; conflitos(ctx, itens, ini, fim).slice(0, 3).forEach(c => { aviso += kAviso(fmtCurto(c.date) + ': ' + c.msg, 'warn'); });
   let corpo;
-  if (modo === 'dia' || modo === 'semana') corpo = gradeHoras(ctx, ui, datas, itens);
+  if (modo === 'dia' || modo === 'semana') corpo = (cel ? listaDoPeriodo(ctx, ui, itens, ini, fim, modo === 'dia' ? 'Neste dia' : 'Prazos e datas da semana') : '') + gradeHoras(ctx, ui, datas, itens);
   else if (modo === 'agenda') corpo = '<div class="agenda">' + listaAgenda(ctx, ui, itens, ini) + '</div>';
-  else { let g = CAB.map(c => '<div class="cab">' + c + '</div>').join(''); for (let k = 0; k < 42; k++) g += celulaMes(ctx, ui, itens, addDays(ini, k), monthStart(ref)); corpo = '<div class="cal">' + g + '</div>'; }
-  const lado = '<div class="cal-lado">' + miniMes(ctx, ui, ref) + '<div class="camadas"><p class="mut peq">Camadas</p>' + CAMADAS.map(c => '<label class="camada t-' + c[0] + '"><input type="checkbox" data-act="camada" data-id="' + c[0] + '"' + (ui.camadas[c[0]] === false ? '' : ' checked') + '><span>' + c[1] + '</span></label>').join('') + '</div><p class="mut peq">Atalhos: n novo evento · t hoje · d dia · w semana · m mês · a agenda · ← →</p></div>';
-  return '<h1 style="margin-bottom:14px">Calendário</h1>' + barra + aviso + '<div class="cal-layout">' + lado + '<div class="cal-corpo' + (ui.calAnim ? ' anim-' + ui.calAnim : '') + '">' + corpo + '</div></div>';
+  else { let g = CAB.map(c => '<div class="cab">' + c + '</div>').join(''); for (let k = 0; k < 42; k++) g += celulaMes(ctx, ui, itens, addDays(ini, k), monthStart(ref)); corpo = '<div class="cal">' + g + '</div>' + (cel ? listaDoPeriodo(ctx, ui, itens, monthStart(ref), addDays(monthStart(addDays(monthStart(ref), 32)), -1), 'Prazos e datas do mês') : ''); }
+  const camadas = '<div class="camadas" role="group" aria-label="O que mostrar no calendário"><p class="mut peq">Mostrar</p>' + CAMADAS.map(c => '<label class="camada t-' + c[0] + '"><input type="checkbox" data-act="camada" data-id="' + c[0] + '"' + (ui.camadas[c[0]] === false ? '' : ' checked') + '><span>' + c[1] + '</span></label>').join('') + '</div>';
+  const lado = '<div class="cal-lado">' + (cel ? '' : miniMes(ctx, ui, ref)) + camadas + (cel ? '' : '<p class="mut peq">Atalhos: n novo evento · t hoje · d dia · w semana · m mês · a agenda · ← →</p>') + '</div>';
+  return '<h1 style="margin-bottom:14px">Calendário</h1>' + barra + aviso + '<div class="cal-layout"><div class="cal-corpo' + (ui.calAnim ? ' anim-' + ui.calAnim : '') + '">' + corpo + '</div>' + lado + '</div>';
 }
 /* EOF:calendario */

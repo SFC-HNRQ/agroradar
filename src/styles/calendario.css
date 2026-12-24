@@ -1,0 +1,50 @@
+/* calendario.css — agenda, dia, semana e mês; no celular a agenda vem primeiro e os controles depois. */
+/* O conteúdo vem antes no HTML (teclado e celular chegam nele primeiro); no PC a lateral fica à esquerda. */
+.cal-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start}
+.cal-corpo{grid-column:2;grid-row:1;min-width:0}.cal-lado{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+.cal-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.cal-nav{display:flex;align-items:center;gap:8px;flex:1 1 380px;min-width:0}.cal-tit{font-family:var(--serif);font-size:18px;margin:0 8px;flex:1;min-width:0}
+.cal-barra .segs.cal-modos{width:auto;margin:0;order:2}.cal-barra .cal-modos button{padding:0 14px;min-height:36px;font-size:14px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--sf)}.mm-t{font-size:13px;margin-bottom:6px;text-align:center}.mm-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.mm-c{font-size:11px;color:var(--ink2);text-align:center}.mm-d{border:0;background:none;font-size:12px;padding:3px 0;border-radius:6px;cursor:pointer;color:var(--ink)}.mm-d:hover{background:var(--sf2)}.mm-d.fora{color:var(--ink2)}.mm-d.hoje{outline:1px solid var(--ac)}.mm-d.sel{background:var(--ac);color:var(--ac-ink)}
+.camadas{display:flex;flex-direction:column;gap:4px}.camada{display:flex;align-items:center;gap:8px;font-size:14px}.camada input{width:14px;height:14px}
+.grade{border:1px solid var(--line);border-radius:12px;background:var(--sf);overflow:hidden}.g-cab,.g-todo,.g-corpo{display:grid}.g-cab{border-bottom:1px solid var(--line)}.g-dia{text-align:center;padding:6px 0;cursor:pointer;font-size:12px;color:var(--ink2)}.g-dia b{display:block;font-weight:500;font-size:18px;color:var(--ink)}.g-dia.hoje b{color:var(--ac)}
+.g-todo{border-bottom:1px solid var(--line)}.g-rot{font-size:11px;color:var(--ink2);padding:4px;text-align:right}.g-cel{padding:2px;min-height:24px;border-left:1px solid var(--line)}
+.g-corpo{max-height:640px;overflow:auto}.g-hrs span{display:block;font-size:11px;color:var(--ink2);text-align:right;padding-right:6px;transform:translateY(-7px)}
+.g-col{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent 48px);cursor:cell}.g-col.hoje{background-color:var(--ac-soft)}.g-col.bloq{background-color:var(--sf2)}
+.evt{position:absolute;border-radius:6px;padding:2px 6px;font-size:12px;line-height:1.25;overflow:hidden;background:var(--sf2);border-left:3px solid var(--ink2);cursor:pointer}.evt b{font-weight:500}.evt[draggable=true]{cursor:grab}.evt.passado{opacity:.55}.evt.done{text-decoration:line-through;opacity:.5}.evt.fixado{border-style:dashed}
+.evt.estudo,.evt.revisao,.evt.simulado{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}.evt.evento{background:var(--sf2);border-color:var(--ink2)}.evt.prazo,.evt.prova{background:var(--ac-soft);border-color:var(--ac)}.ev.evento{background:var(--sf2);color:var(--ink)}
+.g-agora{position:absolute;left:0;right:0;height:2px;background:var(--bad);z-index:2;pointer-events:none}.g-agora:before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;background:var(--bad)}
+.form-ev{display:flex;flex-direction:column;gap:10px}.form-ev label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--ink2)}.form-ev label.check{flex-direction:row;color:var(--ink)}.form-ev input[type=text],.form-ev input[type=date],.form-ev input[type=time],.form-ev select{width:100%}.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agenda{display:flex;flex-direction:column}
+.ag-dia{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ag-d{display:block;align-self:start;padding:6px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ag-d b{display:block;font-family:var(--serif);font-size:26px;line-height:28px;font-weight:400}.ag-d span{display:block;font-size:12px;line-height:17px;color:var(--ink2)}
+.ag-dia.hoje .ag-d b,.ag-dia.hoje .ag-f{color:var(--act)}.ag-dia.passou .ag-d b{color:var(--ink2)}
+.ag-i{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;text-align:left}
+button.ag-i{cursor:pointer}button.ag-i:hover,.ag-d:hover b{background:var(--sf2)}
+.ag-m{flex:none;width:10px;height:10px;margin-top:6px;background:var(--ink2)}
+.ag-m.prazo,.ag-m.prova{background:var(--ac)}.ag-m.estudo,.ag-m.revisao,.ag-m.simulado{background:var(--ok)}.ag-m.abertura{background:var(--warn)}
+.ag-t{flex:1;min-width:0}.ag-t b{display:block;font-weight:500;line-height:1.35;overflow-wrap:anywhere}.ag-n,.ag-s{display:block;font-size:13px;line-height:1.4;color:var(--ink2)}
+.ag-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ag-i.done b{text-decoration:line-through;color:var(--ink2);font-weight:400}
+.ag-0{margin:0;padding:12px 8px;color:var(--ink2);font-size:14px}.ag-mes{margin:18px 0 0;font-family:var(--serif);font-size:18px}.ag-dep{margin:26px 0 0;font-size:18px}
+.ag-x{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.rapido-f{margin:0 0 12px}.rapido-ou{margin:0 0 10px}
+@media (max-width:900px){.cal-layout{grid-template-columns:minmax(0,1fr)}.cal-corpo,.cal-lado{grid-column:1;grid-row:auto}.cal-lado{position:static;flex-direction:row;flex-wrap:wrap}.mini{width:210px}}
+@media (max-width:760px){
+  .cal-barra{display:block;margin-bottom:8px}.cal-barra .segs.cal-modos{width:100%;margin:0 0 10px}.cal-barra .cal-modos button{min-height:44px;padding:0 2px}
+  .cal-tit{font-size:17px;line-height:22px;margin:0 2px}.cal-seta{width:44px;padding:0;justify-content:center;text-align:center;font-size:20px}
+  .ag-dia{grid-template-columns:68px minmax(0,1fr);gap:4px}.ag-d span{white-space:nowrap}.cal-res .ag-s{display:none}.agenda.cal-res{margin-bottom:18px}.cal+.cal-res{margin-top:8px}.cal-res .ag-dep{margin-top:10px}
+  /* camadas: fichas numa caixa que quebra linha, depois do conteúdo */
+  .cal-lado{display:block;margin-top:10px}.camadas{flex-direction:row;flex-wrap:wrap;gap:8px}.camadas p{flex:1 0 100%;margin:0}
+  .camada{min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:22px;background:var(--sf)}
+  .camada.t-estudo input:checked::before,.camada.t-revisao input:checked::before{background:var(--ok);border-color:var(--ok)}.camada.t-abertura input:checked::before{background:var(--warn);border-color:var(--warn)}.camada.t-evento input:checked::before,.camada.t-academico input:checked::before,.camada.t-meta input:checked::before,.camada.t-marco input:checked::before{background:var(--ink2);border-color:var(--ink2)}
+  /* mês: cada item vira um quadradinho; o texto está na lista logo abaixo e no dia, ao tocar */
+  .cal{gap:4px}.cel{min-height:58px;padding:5px;border-radius:7px}.cel .n span+span,.cel .cap:not(.ex){display:none}
+  .cel .ev{display:inline-block;width:8px;height:8px;margin:4px 3px 0 0;padding:0;border-radius:0;font-size:0;background:var(--ink2);opacity:1}
+  .cel .ev.prazo,.cel .ev.prova{background:var(--ac)}.cel .ev.estudo,.cel .ev.revisao,.cel .ev.simulado{background:var(--ok)}.cel .ev.abertura{background:var(--warn)}.cel .ev.done{opacity:.4}
+  .grade{--gh:34px}.g-dia{min-height:44px}.g-corpo{max-height:62vh}.g-hrs span{white-space:nowrap;padding-right:4px}
+}
+.hoje-cal{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:4px 0;color:var(--ink2);text-decoration:none}.hoje-cal .px{flex:none}.hoje-cal:hover span{text-decoration:underline}
+@media (max-width:760px){.hoje-cal{min-height:44px;margin-top:0;padding:0;line-height:20px}}
+/* EOF:calendario */
