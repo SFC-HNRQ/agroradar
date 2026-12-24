@@ -29,7 +29,6 @@
   .ciclos-l a{display:block;line-height:44px;min-height:44px}
   .cols-cap{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (max-width:760px){.grade{--gh:36px}.g-dia{min-height:44px}}
 /* lista vertical de estações (celular) */
 .metro-v{list-style:none;margin:10px 0 4px;padding:0;position:relative}
 .metro-v li{position:relative}
@@ -59,7 +58,6 @@
 }
 @media (max-width:760px){
   .seg-grande button{font-size:14px;padding:0 2px;white-space:nowrap}
-  .cal-lado{flex-direction:column;flex-wrap:nowrap}.cal-lado .mini{width:100%}
 }
 
 /* folha inferior: o painel de detalhes (vaga, campo do mapa) sobe de baixo em vez de cobrir a tela */

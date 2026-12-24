@@ -5,7 +5,7 @@ import { TIPOS, itensDaAgenda, filaDoDia, conflitos, itensDoDia } from '../core/
 import { prontidaoEdital } from '../core/score.js';
 import { diasSemBackup } from '../core/store.js';
 import { minutosEstudados } from '../core/mastery.js';
-import { spBrotinho, spBrotinhoVivo, spBarra } from '../ui/sprites.js';
+import { spBrotinho, spBrotinhoVivo, spBarra, spIcone } from '../ui/sprites.js';
 import { viewRegas } from './jogo.js';
 import { acessorioEscolhido, jogoLigado, META_REGA_MIN } from '../core/jogo.js';
 import { estudoDeHoje } from '../core/trilhas-calc.js';
@@ -43,7 +43,7 @@ export function viewHoje(ctx, ui) {
   const nome = ((state.perfil && state.perfil.nome) || PROFILE.displayName || '').trim().split(' ')[0];
   const proxProva = ctx.alvos.filter(e => e.examDate && e.examDate >= hoje).sort((a, b) => a.examDate < b.examDate ? -1 : 1)[0];
   const sub = fmtBR(hoje) + ' · ' + nomeDia(hoje) + (proxProva ? ' · prova em ' + daysBetween(hoje, proxProva.examDate) + ' dias' : '');
-  let h = '<div class="topo">' + spBrotinhoVivo(5, poseDoDia(ctx), jogoLigado(state) ? acessorioEscolhido(state) : '') + '<div><h1>' + hojeSaudacao(ctx.agora) + (nome ? ', ' + esc(nome) : '') + '</h1><p class="mut">' + esc(sub) + '</p></div></div>';
+  let h = '<div class="topo">' + spBrotinhoVivo(5, poseDoDia(ctx), jogoLigado(state) ? acessorioEscolhido(state) : '') + '<div><h1>' + hojeSaudacao(ctx.agora) + (nome ? ', ' + esc(nome) : '') + '</h1><a class="hoje-cal" href="#/calendario" aria-label="' + esc('Abrir o calendário. ' + sub) + '">' + spIcone('calendario', 2) + '<span>' + esc(sub) + '</span></a></div></div>';
 
   // Avisos: só o mais importante aparece; os outros ficam em "ver mais".
   const avisos = [];

@@ -423,7 +423,20 @@ ok(await page.evaluate(() => { const d = document.getElementById('espera-concurs
   await m.evaluate(() => { window.__agroradar.executa('fechar', {}); location.hash = '#/alvos'; }); await m.waitForTimeout(400);
   ok(await m.evaluate(() => [...document.querySelectorAll('.ciclos-l.cab span')].slice(1).every(e => e.getBoundingClientRect().height < 24)), 'celular: meses do calendário cabem em uma linha');
   await m.evaluate(() => window.scrollTo(0, 2000)); await m.tap('nav.lado a[aria-current=page]'); await m.waitForTimeout(900);
-  ok((await m.evaluate(() => scrollY)) < 5, 'celular: tocar na aba ativa volta ao topo'); await cx.close();
+  ok((await m.evaluate(() => scrollY)) < 5, 'celular: tocar na aba ativa volta ao topo');
+  // calendário no celular: agenda primeiro; na semana e no mês, prazo sem hora não pode sumir
+  await m.evaluate(() => { const g = window.__agroradar; g.state.events = [{ id: 'ev-dia', titulo: 'Entregar relatório', date: g.ctx().hoje, start: null, dur: 60, repete: null, ate: '', tipo: 'evento' }]; location.hash = '#/hoje'; }); await m.waitForTimeout(350);
+  await m.tap('.hoje-cal'); await m.waitForTimeout(400);
+  ok(await m.evaluate(() => { const d = document.querySelector('.ag-dia.hoje'); return location.hash === '#/calendario' && d && d.getBoundingClientRect().top < 260 && !document.querySelector('.cal-lado .mini'); }), 'celular: a data em Hoje abre o calendário, e a agenda vem logo no topo');
+  await m.tap('[data-act=cal-modo][data-v=semana]'); await m.waitForTimeout(300);
+  ok(await m.evaluate(() => { const i = [...document.querySelectorAll('.cal-res .ag-i')].find(x => x.textContent.includes('Entregar relatório')); return !!i && i.getBoundingClientRect().height >= 44; }), 'celular: item sem hora aparece na semana');
+  await m.tap('[data-act=cal-modo][data-v=mes]'); await m.waitForTimeout(300);
+  ok(await m.evaluate(() => { const e = document.querySelector('.cel.hoje .ev'); return !!e && e.getBoundingClientRect().width >= 6; }), 'celular: o mês marca os dias com item');
+  await m.tap('.cel.hoje'); await m.waitForTimeout(300); await m.tap('#painel .ag-i:has-text("Entregar relatório")'); await m.waitForTimeout(300);
+  ok((await m.locator('#painel h2').innerText()) === 'Entregar relatório', 'celular: do dia se abre o item');
+  await m.tap('#painel [data-act=fechar]'); await m.waitForTimeout(300); await m.tap('[data-act=cal-novo]'); await m.waitForTimeout(300);
+  await m.fill('#painel form[data-form=rapido] input', 'dentista 15h amanhã'); await m.tap('#painel form[data-form=rapido] button'); await m.waitForTimeout(300);
+  ok(await m.evaluate(() => window.__agroradar.state.events.some(e => e.start === 900) && !document.getElementById('painel')), 'celular: escrever o evento cria e fecha a folha'); await cx.close();
 }
 await page.evaluate(() => { location.hash = '#/voce'; }); await page.waitForTimeout(120);
 await page.click('button[data-act=compacto]'); await page.waitForTimeout(90);

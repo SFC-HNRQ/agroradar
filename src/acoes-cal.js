@@ -4,14 +4,15 @@ import { validaEvento, novoEvento, minDeHHMM } from './core/eventos.js';
 import { novaMeta } from './core/metas.js';
 import { lerICS } from './core/ics.js';
 import { leRapido } from './core/rapido.js';
+import { modoCal } from './views/calendario-grade.js';
 
 const PASSO = { dia: 1, semana: 7, agenda: 30 };
 
 export const ACOES_CAL = {
   'cal-nav': (d, e) => {
     const v = Number(d.v); e.ui.calAnim = v > 0 ? 'dir' : v < 0 ? 'esq' : 'sobe'; if (v === 0) { e.ui.calRef = null; return {}; }
-    const ref = e.ui.calRef || e.ctx().hoje;
-    e.ui.calRef = e.ui.calModo === 'mes' ? addDays(monthStart(ref), v > 0 ? 32 : -1) : addDays(ref, PASSO[e.ui.calModo] * v);
+    const ref = e.ui.calRef || e.ctx().hoje, modo = modoCal(e.ui);
+    e.ui.calRef = modo === 'mes' ? monthStart(addDays(monthStart(ref), v > 0 ? 32 : -1)) : addDays(ref, PASSO[modo] * v);
   },
   'cal-modo': (d, e) => { e.ui.calModo = d.v; },
   'cal-ir': (d, e) => { e.ui.calRef = d.date; if (d.modo) e.ui.calModo = d.modo; e.ui.rota = 'calendario'; return { nav: true, mantemPainel: false }; },
@@ -56,7 +57,7 @@ export const FORMS_CAL = {
     const r = leRapido(txt, e.ctx().hoje);
     if (!r) { e.ui.painel = { tipo: 'novo', id: (e.ui.calRef || e.ctx().hoje) + '|' + (9 * 60) }; return { msg: 'Não achei data ou hora em "' + txt.slice(0, 40) + '". Preencha o formulário ou escreva, por exemplo, "prova 14h amanhã".' }; }
     const erros = validaEvento(r); if (erros.length) return { msg: erros[0] };
-    e.state.events.push(novoEvento(r)); e.ui.calRef = r.date;
+    e.state.events.push(novoEvento(r)); e.ui.painel = null; e.ui.calRef = r.date;
     return { salva: true, replan: true, undo: true, msg: 'Criado: ' + r.titulo + (r.ini ? ' às ' + r.ini : ' (dia inteiro)') + (r.repete ? ', toda semana.' : '.') };
   },
   evento: (f, e) => {

@@ -30,8 +30,8 @@ test('trechos e provas só falam de questões e fontes que existem', () => {
   assert.ok(!FONTES_ESTADO.provas.some(k => FONTES_ESTADO.temas.includes(k)));
 });
 
-test('metade ou mais das questões tem o trecho literal conferido, e o que não tem fonte é conta', () => {
-  assert.ok(FONTES_ESTADO.provas.length >= QUESTOES_PRONTAS.length * 0.5, FONTES_ESTADO.provas.length + ' de ' + QUESTOES_PRONTAS.length);
+test('nove em cada dez questões têm o trecho literal conferido, e o que não tem fonte é conta', () => {
+  assert.ok(FONTES_ESTADO.provas.length >= QUESTOES_PRONTAS.length * 0.9, FONTES_ESTADO.provas.length + ' de ' + QUESTOES_PRONTAS.length);
   // Nenhuma questão fica sem conferência: trecho achado, assunto achado ou leitura à mão com data.
   for (const q of QUESTOES_PRONTAS) { const k = q.id.slice(3); if (q.base !== 'conta') assert.ok(q.lida || FONTES_ESTADO.provas.includes(k) || FONTES_ESTADO.temas.includes(k), q.id + ' sem conferência: rode o robô em uma branch conferir-*'); }
   for (const q of QUESTOES_PRONTAS) { if (!q.fonte) assert.equal(q.base, 'conta', q.id); else assert.ok(fonteDe(q.fonte), q.id); assert.ok(!/Conceito de/.test(q.ref), q.id); }

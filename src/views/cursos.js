@@ -81,7 +81,7 @@ function sugeridosCursos(ctx) {
 }
 
 function trilhaInglesView(ctx) {
-  return secCurso(ctx, 'ingles', 'Inglês: trilha em 4 passos', '<div class="card">' + PASSOS_INGLES.map(p => '<p style="margin:6px 0"><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + '</p>').join('') + '<p class="mut peq" style="margin-top:6px">Seu currículo hoje diz "intermediário" sem prova. Com um teste comprovado ele fica mais forte do que qualquer outro certificado desta aba.</p></div>');
+  return secCurso(ctx, 'ingles', 'Inglês: trilha em 4 passos', '<div class="card">' + PASSOS_INGLES.map(p => '<p style="margin:6px 0"><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + '</p>').join('') + '<p class="mut peq" style="margin-top:6px">Nível de inglês sem prova convence pouco. Um teste comprovado pesa mais no currículo do que qualquer outro certificado desta aba.</p></div>');
 }
 
 const PASSO_CATALOGO = 8; // cartões por vez: a lista inteira passava de 40 telas no iPhone
@@ -95,8 +95,9 @@ function filtrosCursos(ui) {
 }
 
 function catalogoCursos(ctx, ui) {
-  const lista = filtraCursos(ctx.state, { area: ui.cursoArea, custo: ui.cursoCusto, estado: ui.cursoEstado, busca: ui.cursoBusca }), max = ui.cursoMax || PASSO_CATALOGO, resta = lista.length - max;
-  return kSecao('Catálogo (' + lista.length + ')', filtrosCursos(ui) + (lista.length ? lista.slice(0, max).map(c => cartaoCurso(ctx, c, 'cat')).join('') : kVazio('Nada com esses filtros', 'Tire um filtro ou mude a busca para ver mais.'))
+  const filtrado = ui.cursoBusca || ui.cursoArea || ui.cursoCusto || ui.cursoEstado, acima = ctx.mobile && !filtrado ? proximosCursos(ctx.state, 3).map(c => c.id) : []; // os 3 sugeridos já estão logo acima
+  const lista = filtraCursos(ctx.state, { area: ui.cursoArea, custo: ui.cursoCusto, estado: ui.cursoEstado, busca: ui.cursoBusca }).filter(c => acima.indexOf(c.id) < 0), max = ui.cursoMax || PASSO_CATALOGO, resta = lista.length - max;
+  return kSecao((acima.length ? 'Mais cursos (' : 'Catálogo (') + lista.length + ')', filtrosCursos(ui) + (lista.length ? lista.slice(0, max).map(c => cartaoCurso(ctx, c, 'cat')).join('') : kVazio('Nada com esses filtros', 'Tire um filtro ou mude a busca para ver mais.'))
     + (resta > 0 ? '<p class="cur-mais">' + kBotao('Mostrar mais ' + Math.min(resta, PASSO_CATALOGO) + ' de ' + resta, 'curso-mais', { n: max + PASSO_CATALOGO }) + '</p>' : ''), '<span class="mut peq">ordenado pela nota</span>');
 }
 

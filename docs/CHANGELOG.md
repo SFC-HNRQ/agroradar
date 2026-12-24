@@ -1,3 +1,13 @@
+# 7.16.0 — Calendário que serve no celular
+**Prazo e prova sumiam no celular:** na semana e no mês, tudo que não tinha hora ficava escondido em telas estreitas. Agora a semana traz a lista de prazos acima da grade, e o mês marca cada dia com quadradinhos e lista as datas embaixo.
+**Agenda primeiro:** no celular o calendário abre na lista dos próximos 30 dias. O mini mês saiu, e os filtros foram para o fim da tela. "Mais para a frente" mostra os próximos prazos e provas depois disso.
+**Um toque a menos:** a data em Hoje abre o calendário; do dia se abre a vaga; "Novo" aceita escrever "prova 14h amanhã".
+**Vaga com inscrição encerrada** ganhou etiqueta, e a data de conferência saiu do formato 2026-12-20.
+**Radar, Cursos e Prática no celular:** salário e cidade sem corte, cursos sugeridos sem repetir no catálogo, e seis blocos recolhidos viraram três. "Plano de hoje" vazio leva à escolha da prova.
+**Questões:** as 77 que só tinham o assunto confirmado ganharam um trecho literal. Das 329, 272 têm o trecho que sustenta a resposta, 2 foram lidas à mão, 25 são conhecimento da área com texto de apoio e 30 são conta ou dedução.
+**8 fontes novas**, entre elas uma aula de balanço hídrico da ESALQ, o comunicado 39 da Embrapa e a ANA. São 139 no total, e o robô abre 125.
+**Aula de SIG:** entrou a recomendação do IBGE para medir áreas com mais de 50 km de extensão.
+
 # 7.15.1 — Nenhuma questão sem conferência
 **As 35 questões "confira à mão" foram resolvidas.** O trecho foi achado em fonte aberta em 33 delas; as outras 2 foram lidas no texto oficial, com a data anotada.
 **Segunda fonte:** quando o site oficial recusa robô (manual da CETESB, Ibama), a resposta mostra a fonte oficial e outra, aberta, que confirma.

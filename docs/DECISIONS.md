@@ -174,3 +174,11 @@
 - **Cópias oficiais valem:** a Conama 1 está no site da CETESB, a 430 no do Ministério Público do RS, a 420 no acervo da FAO e o Manual da Presidência no da UFGD.
 - **O manual de áreas contaminadas, seção 1.5, não pôde ser relido em 23/12/2026.** As questões `contam` 1, 2 e 4 dependem da segunda fonte.
 
+## 7.16.0 — Calendário no celular
+- **A causa era uma linha de estilo:** `.ev{display:none}` abaixo de 760 px, de quando o calendário só tinha grade. O teste de celular agora cria um item sem hora e confere que ele aparece na semana e no mês.
+- **No celular, a grade não carrega texto.** Coluna de 43 px não cabe nome de vaga. O texto vai para uma lista com toque de 44 px; a grade fica só para o que tem hora.
+- **Uma linha só para item com data** (`src/views/agenda-linha.js`): Agenda, resumo da semana e do mês, e painel do dia usam a mesma.
+- **O conteúdo vem antes da lateral no HTML.** No PC, a grade de colunas põe a lateral à esquerda; o teclado chega primeiro à agenda.
+- **Prova de vaga sem inscrição continua na agenda**, com "inscrição encerrada". Sumir com ela esconderia uma data que serve de treino.
+- **Trecho literal é meta, não enfeite.** Quando a fonte só tinha o assunto, a questão ganhou fonte melhor em vez de um trecho frouxo.
+
